@@ -15,12 +15,13 @@ Since the `1.0.0-beta` release, the version in `package.json` has stayed at `1.0
 
 - **New games (dev / experimental only):** Agents of MARS, Bagh Chal, Colorfield, DVONN, GIPF, Golomb's Game, Ice Palace, LYNGK, Morelli, Polypods, PÜNCT, Residuel, Skisma, Squares, TZAAR, YINSH, ZERTZ.
 
-## [1.0.0-ci] - 2026-12-18
+## [1.0.0-ci] - 2026-12-19
 
 ### Changed
 
 - **Pinch:** multi-step turns (pinch captures and relocations) render as animation frames derived on demand; single-step turns still use one board; **`custom-randomization`** with `randomMove()` that picks a random empty cell and completes relocations via validation.
 - **Playground (local dev):** Vite resolves a sibling `../renderer/build` checkout for all `@abstractplay/renderer` imports when present, so multicell boundary-walk fixes are visible before the published renderer dep is bumped.
+- **Clear Path:** the dots now mark the vital points of both players at all times, whoever is to move: red for a point vital to Red, blue for one vital to Blue, and a larger purple dot for a point vital to both. Before, only the placements illegal for the player to move were dotted (`version` `20261128`).
 
 ### Added
 

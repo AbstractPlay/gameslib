@@ -2207,6 +2207,10 @@
     "src": "Prudh (\"prew\") is a game of shared pieces where one player owns the light squares and the other owns the dark. Manipulate stacks of pieces to earn points. Highest score at the end of the game wins.",
     "out": "Prudh (\"prew\") est un jeu de pièces partagées où un joueur possède les cases claires et l'autre les cases sombres. Manipulez des piles de pièces pour gagner des points. Le score le plus élevé à la fin de la partie gagne."
   },
+  "descriptions.punct": {
+    "src": "Connect opposite sides of the board with a chain of your dots. Three-hex pieces slide, rotate, and stack to cut connections and pin the opponent.",
+    "out": "Reliez les côtés opposés du plateau avec une chaîne de vos points. Les pièces de trois hexagones glissent, pivotent et s'empilent pour couper les connexions et immobiliser l'adversaire."
+  },
   "descriptions.pylon": {
     "src": "The game is played in two phases: a placement phase, in which all the pyramids are placed onto the board, followed by a stacking phase, in which pyramids are collected into stacks. Control the majority of the pyramids to win.",
     "out": "Le jeu se joue en deux phases : une phase de placement, au cours de laquelle toutes les pyramides sont placées sur le plateau, suivie d'une phase d'empilement, au cours de laquelle les pyramides sont rassemblées en piles. Contrôlez la majorité des pyramides pour gagner."
@@ -3234,6 +3238,18 @@
   "displays.pontedd.vertex-board.name": {
     "src": "Play on intersections instead of squares",
     "out": "Jouer sur les intersections au lieu des cases"
+  },
+  "displays.punct.#projection.name": {
+    "src": "Isometric view",
+    "out": "Vue isométrique"
+  },
+  "displays.punct.flat.description": {
+    "src": "Top-down view showing the uppermost dot on each cell.",
+    "out": "Vue du dessus montrant le point le plus élevé sur chaque case."
+  },
+  "displays.punct.flat.name": {
+    "src": "Overhead view",
+    "out": "Vue du dessus"
   },
   "displays.quax.diamond-board.description": {
     "src": "Show diagonal connections as filled diamonds between stones on a squares-and-diamonds board.",
@@ -4426,6 +4442,10 @@
   "names.prudh": {
     "src": "Prudh",
     "out": "Prudh"
+  },
+  "names.punct": {
+    "src": "PÜNCT",
+    "out": "PÜNCT"
   },
   "names.pylon": {
     "src": "Pylon",
@@ -13591,6 +13611,58 @@
     "src": "Slides must move diagonally.",
     "out": "Les glissements doivent se déplacer en diagonale."
   },
+  "validation.punct.BAD_LINE": {
+    "src": "The PÜNCT must move in a straight line.",
+    "out": "Le PÜNCT doit se déplacer en ligne droite."
+  },
+  "validation.punct.BAD_ORIENT": {
+    "src": "That orientation is not valid for the piece.",
+    "out": "Cette orientation n'est pas valide pour la pièce."
+  },
+  "validation.punct.BAD_PLACE": {
+    "src": "That placement is not legal.",
+    "out": "Ce placement n'est pas autorisé."
+  },
+  "validation.punct.BAD_STACK": {
+    "src": "That stack placement is not legal.",
+    "out": "Ce placement en empilement n'est pas autorisé."
+  },
+  "validation.punct.CENTER_FIRST_WHITE": {
+    "src": "White may not place the first piece in the central zone.",
+    "out": "Les Blancs ne peuvent pas placer la première pièce dans la zone centrale."
+  },
+  "validation.punct.CENTER_FORBIDDEN": {
+    "src": "New pieces may not be placed in the central zone.",
+    "out": "Les nouvelles pièces ne peuvent pas être placées dans la zone centrale."
+  },
+  "validation.punct.INITIAL_INSTRUCTIONS": {
+    "src": "Place a piece from your stash, or select one of your pieces on the board to move.",
+    "out": "Placez une pièce de votre réserve, ou sélectionnez l'une de vos pièces sur le plateau pour la déplacer."
+  },
+  "validation.punct.NOT_PLAYABLE": {
+    "src": "{{where}} is not on the board.",
+    "out": "{{where}} n'est pas sur le plateau."
+  },
+  "validation.punct.NOT_YOURS": {
+    "src": "That piece is not yours.",
+    "out": "Cette pièce ne vous appartient pas."
+  },
+  "validation.punct.NO_STASH": {
+    "src": "You do not have that piece in your stash.",
+    "out": "Vous n'avez pas cette pièce dans votre réserve."
+  },
+  "validation.punct.PINNED": {
+    "src": "That piece is pinned and cannot move.",
+    "out": "Cette pièce est immobilisée et ne peut pas se déplacer."
+  },
+  "validation.punct.SELECT_DEST": {
+    "src": "Click a destination for the PÜNCT along a straight line.",
+    "out": "Cliquez sur une destination pour le PÜNCT le long d'une ligne droite."
+  },
+  "validation.punct.SELECT_STASH": {
+    "src": "Select a piece from your stash, then rotate it if needed and click where its PÜNCT should go.",
+    "out": "Sélectionnez une pièce dans votre réserve, faites-la pivoter si besoin, puis cliquez là où son PÜNCT doit aller."
+  },
   "validation.pylon.ADJ_ONLY": {
     "src": "Pieces may only move to orthogonally adjacent spaces.",
     "out": "Les pièces ne peuvent se déplacer que vers des espaces adjacents orthogonalement."
@@ -21742,6 +21814,22 @@
   "variants.product.size-7.name": {
     "src": "Hexagonal board (base-7)",
     "out": "Plateau hexagonal (base 7)"
+  },
+  "variants.punct.#rules.description": {
+    "src": "New pieces may not enter the central zone. Tie-break by central control if no connection.",
+    "out": "Les nouvelles pièces ne peuvent pas entrer dans la zone centrale. Départage par le contrôle du centre en l'absence de connexion."
+  },
+  "variants.punct.#rules.name": {
+    "src": "Standard rules",
+    "out": "Règles standard"
+  },
+  "variants.punct.basic.description": {
+    "src": "Only White's first placement avoids the center. Draw if no connection when pieces run out.",
+    "out": "Seul le premier placement des Blancs évite le centre. Égalité en l'absence de connexion lorsque les pièces viennent à manquer."
+  },
+  "variants.punct.basic.name": {
+    "src": "Basic rules",
+    "out": "Règles de base"
   },
   "variants.pylon.#setup.description": {
     "src": "The board starts empty, and the first half of the game is the players placing their pyramids.",

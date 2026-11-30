@@ -2295,6 +2295,26 @@
     "src": "{{player}} sowed checkers from {{from}} to {{to}}.",
     "out": "{{player}} hat Steine von {{from}} nach {{to}} gesät."
   },
+  "punct.EOG.center": {
+    "src": "{{player}} wins by controlling more of the central zone.",
+    "out": "{{player}} gewinnt durch mehr Kontrolle über die zentrale Zone."
+  },
+  "punct.EOG.connect": {
+    "src": "{{player}} connected two opposite sides.",
+    "out": "{{player}} hat zwei gegenüberliegende Seiten verbunden."
+  },
+  "punct.EOG.draw": {
+    "src": "The game is a draw.",
+    "out": "Das Spiel endet unentschieden."
+  },
+  "punct.MOVE.default": {
+    "src": "{{player}} moved {{what}}.",
+    "out": "{{player}} hat {{what}} bewegt."
+  },
+  "punct.PLACE.default": {
+    "src": "{{player}} placed {{what}} at {{where}}.",
+    "out": "{{player}} hat {{what}} auf {{where}} platziert."
+  },
   "qbf.EOG.root": {
     "src": "{{player}} claims the root.",
     "out": "{{player}} beansprucht die Wurzel."

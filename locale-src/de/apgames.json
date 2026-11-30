@@ -2207,6 +2207,10 @@
     "src": "Prudh (\"prew\") is a game of shared pieces where one player owns the light squares and the other owns the dark. Manipulate stacks of pieces to earn points. Highest score at the end of the game wins.",
     "out": "Prudh (\"prew\") ist ein Spiel mit gemeinsamen Steinen, bei dem ein Spieler die hellen Felder besitzt und der andere die dunklen. Manipulieren Sie Steinstapel, um Punkte zu erzielen. Die höchste Punktzahl am Ende des Spiels gewinnt."
   },
+  "descriptions.punct": {
+    "src": "Connect opposite sides of the board with a chain of your dots. Three-hex pieces slide, rotate, and stack to cut connections and pin the opponent.",
+    "out": "Verbinde gegenüberliegende Seiten des Spielbretts mit einer Kette aus deinen Punkten. Spielsteine aus drei Hexfeldern gleiten, drehen und stapeln sich, um Verbindungen zu unterbrechen und den Gegner zu blockieren."
+  },
   "descriptions.pylon": {
     "src": "The game is played in two phases: a placement phase, in which all the pyramids are placed onto the board, followed by a stacking phase, in which pyramids are collected into stacks. Control the majority of the pyramids to win.",
     "out": "Das Spiel wird in zwei Phasen gespielt: einer Platzierungsphase, in der alle Pyramiden auf dem Brett platziert werden, gefolgt von einer Stapelphase, in der Pyramiden zu Stapeln gesammelt werden. Kontrollieren Sie die Mehrheit der Pyramiden, um zu gewinnen."
@@ -3234,6 +3238,18 @@
   "displays.pontedd.vertex-board.name": {
     "src": "Play on intersections instead of squares",
     "out": "Auf Schnittpunkten statt Feldern spielen"
+  },
+  "displays.punct.#projection.name": {
+    "src": "Isometric view",
+    "out": "Isometrische Ansicht"
+  },
+  "displays.punct.flat.description": {
+    "src": "Top-down view showing the uppermost dot on each cell.",
+    "out": "Draufsicht, die den obersten Punkt auf jedem Feld anzeigt."
+  },
+  "displays.punct.flat.name": {
+    "src": "Overhead view",
+    "out": "Draufsicht"
   },
   "displays.quax.diamond-board.description": {
     "src": "Show diagonal connections as filled diamonds between stones on a squares-and-diamonds board.",
@@ -4426,6 +4442,10 @@
   "names.prudh": {
     "src": "Prudh",
     "out": "Prudh"
+  },
+  "names.punct": {
+    "src": "PÜNCT",
+    "out": "PÜNCT"
   },
   "names.pylon": {
     "src": "Pylon",
@@ -13591,6 +13611,58 @@
     "src": "Slides must move diagonally.",
     "out": "Gleitbewegungen müssen sich diagonal bewegen."
   },
+  "validation.punct.BAD_LINE": {
+    "src": "The PÜNCT must move in a straight line.",
+    "out": "Der PÜNCT muss sich in einer geraden Linie bewegen."
+  },
+  "validation.punct.BAD_ORIENT": {
+    "src": "That orientation is not valid for the piece.",
+    "out": "Diese Ausrichtung ist für den Stein ungültig."
+  },
+  "validation.punct.BAD_PLACE": {
+    "src": "That placement is not legal.",
+    "out": "Diese Platzierung ist nicht zulässig."
+  },
+  "validation.punct.BAD_STACK": {
+    "src": "That stack placement is not legal.",
+    "out": "Diese Stapelplatzierung ist nicht zulässig."
+  },
+  "validation.punct.CENTER_FIRST_WHITE": {
+    "src": "White may not place the first piece in the central zone.",
+    "out": "Weiß darf den ersten Stein nicht im zentralen Bereich platzieren."
+  },
+  "validation.punct.CENTER_FORBIDDEN": {
+    "src": "New pieces may not be placed in the central zone.",
+    "out": "Neue Steine dürfen nicht im zentralen Bereich platziert werden."
+  },
+  "validation.punct.INITIAL_INSTRUCTIONS": {
+    "src": "Place a piece from your stash, or select one of your pieces on the board to move.",
+    "out": "Platziere einen Stein aus deinem Vorrat oder wähle einen deiner Steine auf dem Spielbrett aus, um ihn zu bewegen."
+  },
+  "validation.punct.NOT_PLAYABLE": {
+    "src": "{{where}} is not on the board.",
+    "out": "{{where}} liegt nicht auf dem Spielbrett."
+  },
+  "validation.punct.NOT_YOURS": {
+    "src": "That piece is not yours.",
+    "out": "Das ist nicht dein Stein."
+  },
+  "validation.punct.NO_STASH": {
+    "src": "You do not have that piece in your stash.",
+    "out": "Du hast diesen Stein nicht in deinem Vorrat."
+  },
+  "validation.punct.PINNED": {
+    "src": "That piece is pinned and cannot move.",
+    "out": "Dieser Stein ist blockiert und kann nicht bewegt werden."
+  },
+  "validation.punct.SELECT_DEST": {
+    "src": "Click a destination for the PÜNCT along a straight line.",
+    "out": "Klicke auf ein Ziel für den PÜNCT entlang einer geraden Linie."
+  },
+  "validation.punct.SELECT_STASH": {
+    "src": "Select a piece from your stash, then rotate it if needed and click where its PÜNCT should go.",
+    "out": "Wähle einen Stein aus deinem Vorrat, drehe ihn bei Bedarf und klicke auf das Feld, auf dem sich sein PÜNCT befinden soll."
+  },
   "validation.pylon.ADJ_ONLY": {
     "src": "Pieces may only move to orthogonally adjacent spaces.",
     "out": "Figuren dürfen sich nur auf orthogonal benachbarte Felder bewegen."
@@ -21742,6 +21814,22 @@
   "variants.product.size-7.name": {
     "src": "Hexagonal board (base-7)",
     "out": "Hexagonales Brett (Basis 7)"
+  },
+  "variants.punct.#rules.description": {
+    "src": "New pieces may not enter the central zone. Tie-break by central control if no connection.",
+    "out": "Neue Steine dürfen nicht im zentralen Bereich platziert werden. Bei Gleichstand entscheidet die Kontrolle des Zentrums, falls keine Verbindung besteht."
+  },
+  "variants.punct.#rules.name": {
+    "src": "Standard rules",
+    "out": "Standardregeln"
+  },
+  "variants.punct.basic.description": {
+    "src": "Only White's first placement avoids the center. Draw if no connection when pieces run out.",
+    "out": "Nur die erste Platzierung von Weiß meidet das Zentrum. Unentschieden, wenn keine Steine mehr da sind und keine Verbindung besteht."
+  },
+  "variants.punct.basic.name": {
+    "src": "Basic rules",
+    "out": "Grundregeln"
   },
   "variants.pylon.#setup.description": {
     "src": "The board starts empty, and the first half of the game is the players placing their pyramids.",

@@ -2295,6 +2295,26 @@
     "src": "{{player}} sowed checkers from {{from}} to {{to}}.",
     "out": "{{player}} sembró fichas de {{from}} a {{to}}."
   },
+  "punct.EOG.center": {
+    "src": "{{player}} wins by controlling more of the central zone.",
+    "out": "{{player}} gana al controlar más de la zona central."
+  },
+  "punct.EOG.connect": {
+    "src": "{{player}} connected two opposite sides.",
+    "out": "{{player}} conectó dos lados opuestos."
+  },
+  "punct.EOG.draw": {
+    "src": "The game is a draw.",
+    "out": "La partida terminó en empate."
+  },
+  "punct.MOVE.default": {
+    "src": "{{player}} moved {{what}}.",
+    "out": "{{player}} movió {{what}}."
+  },
+  "punct.PLACE.default": {
+    "src": "{{player}} placed {{what}} at {{where}}.",
+    "out": "{{player}} colocó {{what}} en {{where}}."
+  },
   "qbf.EOG.root": {
     "src": "{{player}} claims the root.",
     "out": "{{player}} reclama la raíz."

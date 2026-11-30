@@ -3171,6 +3171,21 @@
       "WRONGDIR_run": "Les courses doivent se déplacer orthogonalement.",
       "WRONGDIR_slide": "Les glissements doivent se déplacer en diagonale."
     },
+    "punct": {
+      "INITIAL_INSTRUCTIONS": "Placez une pièce de votre réserve, ou sélectionnez l'une de vos pièces sur le plateau pour la déplacer.",
+      "SELECT_STASH": "Sélectionnez une pièce dans votre réserve, faites-la pivoter si besoin, puis cliquez là où son PÜNCT doit aller.",
+      "SELECT_DEST": "Cliquez sur une destination pour le PÜNCT le long d'une ligne droite.",
+      "CENTER_FORBIDDEN": "Les nouvelles pièces ne peuvent pas être placées dans la zone centrale.",
+      "CENTER_FIRST_WHITE": "Les Blancs ne peuvent pas placer la première pièce dans la zone centrale.",
+      "NOT_PLAYABLE": "{{where}} n'est pas sur le plateau.",
+      "NOT_YOURS": "Cette pièce ne vous appartient pas.",
+      "PINNED": "Cette pièce est immobilisée et ne peut pas se déplacer.",
+      "BAD_LINE": "Le PÜNCT doit se déplacer en ligne droite.",
+      "BAD_ORIENT": "Cette orientation n'est pas valide pour la pièce.",
+      "NO_STASH": "Vous n'avez pas cette pièce dans votre réserve.",
+      "BAD_PLACE": "Ce placement n'est pas autorisé.",
+      "BAD_STACK": "Ce placement en empilement n'est pas autorisé."
+    },
     "pylon": {
       "ADJ_ONLY": "Les pièces ne peuvent se déplacer que vers des espaces adjacents orthogonalement.",
       "BAD_PASS": "Vous ne pouvez pas passer si des coups légaux sont disponibles.",
@@ -4625,6 +4640,7 @@
     "posit": "Essayez d'immobiliser l'adversaire en construisant des piles infranchissables.",
     "product": "Les joueurs marquent des points en multipliant leurs deux plus grands groupes. Le plus grand score gagne. En cas d'égalité, le second joueur gagne.",
     "prudh": "Prudh (\"prew\") est un jeu de pièces partagées où un joueur possède les cases claires et l'autre les cases sombres. Manipulez des piles de pièces pour gagner des points. Le score le plus élevé à la fin de la partie gagne.",
+    "punct": "Reliez les côtés opposés du plateau avec une chaîne de vos points. Les pièces de trois hexagones glissent, pivotent et s'empilent pour couper les connexions et immobiliser l'adversaire.",
     "pylon": "Le jeu se joue en deux phases : une phase de placement, au cours de laquelle toutes les pyramides sont placées sur le plateau, suivie d'une phase d'empilement, au cours de laquelle les pyramides sont rassemblées en piles. Contrôlez la majorité des pyramides pour gagner.",
     "qbf": "Rouge et Bleu font grandir un arbre de pions à partir du premier pion de Rouge, la racine. Chaque pion doit être placé de manière orthogonalement adjacente à exactement un pion. Lorsqu'il ne reste aucune case valide, les pions sont attribués depuis les feuilles vers l'intérieur : un pion appartient à sa propre couleur si tous ses enfants appartiennent à sa propre couleur, et sinon à l'autre couleur. Quiconque remporte la racine gagne.",
     "quagmire": "Une course pour rester à flot tandis que le sol se dérobe sous vos pieds. Marchez, courez et sautez sur le plateau pour gêner l'équipe adverse, mais veillez à laisser assez d'espace pour la vôtre !",
@@ -4939,6 +4955,7 @@
     "posit": "Posit",
     "product": "Product",
     "prudh": "Prudh",
+    "punct": "PÜNCT",
     "pylon": "Pylon",
     "qbf": "QBF",
     "quagmire": "Quagmire",
@@ -5592,6 +5609,15 @@
     "pontedd": {
       "vertex-board": {
         "name": "Jouer sur les intersections au lieu des cases"
+      }
+    },
+    "punct": {
+      "#projection": {
+        "name": "Vue isométrique"
+      },
+      "flat": {
+        "name": "Vue du dessus",
+        "description": "Vue du dessus montrant le point le plus élevé sur chaque case."
       }
     },
     "quax": {
@@ -8538,6 +8564,16 @@
       "1-group": {
         "description": "Un seul groupe donne un score égal à sa taille.",
         "name": "Un groupe requis"
+      }
+    },
+    "punct": {
+      "#rules": {
+        "name": "Règles standard",
+        "description": "Les nouvelles pièces ne peuvent pas entrer dans la zone centrale. Départage par le contrôle du centre en l'absence de connexion."
+      },
+      "basic": {
+        "name": "Règles de base",
+        "description": "Seul le premier placement des Blancs évite le centre. Égalité en l'absence de connexion lorsque les pièces viennent à manquer."
       }
     },
     "pylon": {

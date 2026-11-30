@@ -1413,6 +1413,19 @@
       "default": "{{player}} sowed checkers from {{from}} to {{to}}."
     }
   },
+  "punct": {
+    "PLACE": {
+      "default": "{{player}} placed {{what}} at {{where}}."
+    },
+    "MOVE": {
+      "default": "{{player}} moved {{what}}."
+    },
+    "EOG": {
+      "connect": "{{player}} connected two opposite sides.",
+      "center": "{{player}} wins by controlling more of the central zone.",
+      "draw": "The game is a draw."
+    }
+  },
   "qbf": {
     "PLACE": {
       "root": "{{player}} placed the root on {{where}}."

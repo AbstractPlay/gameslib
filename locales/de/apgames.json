@@ -3171,6 +3171,21 @@
       "WRONGDIR_run": "Läufe müssen sich orthogonal bewegen.",
       "WRONGDIR_slide": "Gleitbewegungen müssen sich diagonal bewegen."
     },
+    "punct": {
+      "INITIAL_INSTRUCTIONS": "Platziere einen Stein aus deinem Vorrat oder wähle einen deiner Steine auf dem Spielbrett aus, um ihn zu bewegen.",
+      "SELECT_STASH": "Wähle einen Stein aus deinem Vorrat, drehe ihn bei Bedarf und klicke auf das Feld, auf dem sich sein PÜNCT befinden soll.",
+      "SELECT_DEST": "Klicke auf ein Ziel für den PÜNCT entlang einer geraden Linie.",
+      "CENTER_FORBIDDEN": "Neue Steine dürfen nicht im zentralen Bereich platziert werden.",
+      "CENTER_FIRST_WHITE": "Weiß darf den ersten Stein nicht im zentralen Bereich platzieren.",
+      "NOT_PLAYABLE": "{{where}} liegt nicht auf dem Spielbrett.",
+      "NOT_YOURS": "Das ist nicht dein Stein.",
+      "PINNED": "Dieser Stein ist blockiert und kann nicht bewegt werden.",
+      "BAD_LINE": "Der PÜNCT muss sich in einer geraden Linie bewegen.",
+      "BAD_ORIENT": "Diese Ausrichtung ist für den Stein ungültig.",
+      "NO_STASH": "Du hast diesen Stein nicht in deinem Vorrat.",
+      "BAD_PLACE": "Diese Platzierung ist nicht zulässig.",
+      "BAD_STACK": "Diese Stapelplatzierung ist nicht zulässig."
+    },
     "pylon": {
       "ADJ_ONLY": "Figuren dürfen sich nur auf orthogonal benachbarte Felder bewegen.",
       "BAD_PASS": "Sie dürfen nicht passen, wenn legale Züge verfügbar sind.",
@@ -4625,6 +4640,7 @@
     "posit": "Versuchen Sie, den Gegner zugunfähig zu machen, indem Sie unersteigbare Stapel bauen.",
     "product": "Spieler erzielen Punkte, indem sie ihre zwei größten Gruppen multiplizieren. Die höchste Punktzahl gewinnt. Bei Gleichstand gewinnt der zweite Spieler.",
     "prudh": "Prudh (\"prew\") ist ein Spiel mit gemeinsamen Steinen, bei dem ein Spieler die hellen Felder besitzt und der andere die dunklen. Manipulieren Sie Steinstapel, um Punkte zu erzielen. Die höchste Punktzahl am Ende des Spiels gewinnt.",
+    "punct": "Verbinde gegenüberliegende Seiten des Spielbretts mit einer Kette aus deinen Punkten. Spielsteine aus drei Hexfeldern gleiten, drehen und stapeln sich, um Verbindungen zu unterbrechen und den Gegner zu blockieren.",
     "pylon": "Das Spiel wird in zwei Phasen gespielt: einer Platzierungsphase, in der alle Pyramiden auf dem Brett platziert werden, gefolgt von einer Stapelphase, in der Pyramiden zu Stapeln gesammelt werden. Kontrollieren Sie die Mehrheit der Pyramiden, um zu gewinnen.",
     "qbf": "Rot und Blau lassen einen Baum aus Spielsteinen aus Rots erstem Stein, der Wurzel, wachsen. Jeder Spielstein muss orthogonal benachbart zu genau einem Spielstein platziert werden. Wenn kein solches Feld mehr übrig ist, werden die Spielsteine von den Blättern nach innen hin beansprucht: Ein Spielstein gehört seiner eigenen Farbe, wenn alle seine Kindsteine seiner eigenen Farbe gehören, und andernfalls der anderen Farbe. Wer die Wurzel beansprucht, gewinnt.",
     "quagmire": "Ein Wettlauf ums Überleben, während der Boden unter den Füßen nachgibt. Gehen, laufen und springen Sie über das Brett, um das andere Team zu behindern, aber achten Sie darauf, genügend Platz für Ihr eigenes Team zu lassen!",
@@ -4939,6 +4955,7 @@
     "posit": "Posit",
     "product": "Product",
     "prudh": "Prudh",
+    "punct": "PÜNCT",
     "pylon": "Pylon",
     "qbf": "QBF",
     "quagmire": "Quagmire",
@@ -5592,6 +5609,15 @@
     "pontedd": {
       "vertex-board": {
         "name": "Auf Schnittpunkten statt Feldern spielen"
+      }
+    },
+    "punct": {
+      "#projection": {
+        "name": "Isometrische Ansicht"
+      },
+      "flat": {
+        "name": "Draufsicht",
+        "description": "Draufsicht, die den obersten Punkt auf jedem Feld anzeigt."
       }
     },
     "quax": {
@@ -8538,6 +8564,16 @@
       "1-group": {
         "description": "Nur eine Gruppe führt zu einer Punktzahl in Höhe ihrer Größe.",
         "name": "Eine Gruppe erforderlich"
+      }
+    },
+    "punct": {
+      "#rules": {
+        "name": "Standardregeln",
+        "description": "Neue Steine dürfen nicht im zentralen Bereich platziert werden. Bei Gleichstand entscheidet die Kontrolle des Zentrums, falls keine Verbindung besteht."
+      },
+      "basic": {
+        "name": "Grundregeln",
+        "description": "Nur die erste Platzierung von Weiß meidet das Zentrum. Unentschieden, wenn keine Steine mehr da sind und keine Verbindung besteht."
       }
     },
     "pylon": {

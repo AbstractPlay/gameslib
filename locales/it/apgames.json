@@ -3171,6 +3171,21 @@
       "WRONGDIR_run": "Le corse devono muoversi ortogonalmente.",
       "WRONGDIR_slide": "Gli scivolamenti devono muoversi in diagonale."
     },
+    "punct": {
+      "INITIAL_INSTRUCTIONS": "Posiziona un pezzo dalla tua riserva, oppure seleziona uno dei tuoi pezzi sulla plancia da muovere.",
+      "SELECT_STASH": "Seleziona un pezzo dalla tua riserva, poi ruotalo se necessario e fai clic dove posizionare il suo PÜNCT.",
+      "SELECT_DEST": "Fai clic su una destinazione per il PÜNCT lungo una linea retta.",
+      "CENTER_FORBIDDEN": "I nuovi pezzi non possono essere posizionati nella zona centrale.",
+      "CENTER_FIRST_WHITE": "Il Bianco non può posizionare il primo pezzo nella zona centrale.",
+      "NOT_PLAYABLE": "{{where}} non è sulla plancia.",
+      "NOT_YOURS": "Quel pezzo non è tuo.",
+      "PINNED": "Quel pezzo è bloccato e non può muoversi.",
+      "BAD_LINE": "Il PÜNCT deve muoversi in linea retta.",
+      "BAD_ORIENT": "Quell'orientamento non è valido per il pezzo.",
+      "NO_STASH": "Non hai quel pezzo nella tua riserva.",
+      "BAD_PLACE": "Quel posizionamento non è valido.",
+      "BAD_STACK": "Quel posizionamento in pila non è valido."
+    },
     "pylon": {
       "ADJ_ONLY": "I pezzi possono muoversi solo su spazi ortogonalmente adiacenti.",
       "BAD_PASS": "Non puoi passare se ci sono mosse legali disponibili.",
@@ -4625,6 +4640,7 @@
     "posit": "Cerca di mandare in stallo l'avversario costruendo pile inaccessibili.",
     "product": "I giocatori segnano punti moltiplicando i loro due gruppi più grandi. Il punteggio più alto vince. In caso di parità, vince il secondo giocatore.",
     "prudh": "Prudh (\"prew\") è un gioco a pezzi condivisi in cui un giocatore possiede le caselle chiare e l'altro quelle scure. Manipola le pile di pezzi per guadagnare punti. Il punteggio più alto alla fine della partita vince.",
+    "punct": "Collega i lati opposti della plancia con una catena dei tuoi punti. I pezzi da tre esagoni scivolano, ruotano e si impilano per tagliare le connessioni e bloccare l'avversario.",
     "pylon": "Il gioco si svolge in due fasi: una fase di posizionamento, in cui tutte le piramidi vengono posizionate sul tabellone, seguita da una fase di impilamento, in cui le piramidi vengono raccolte in pile. Controlla la maggior parte delle piramidi per vincere.",
     "qbf": "Il Rosso e il Blu sviluppano un albero di pedine a partire dalla prima pedina del Rosso, la radice. Ogni pedina deve essere posizionata in modo ortogonalmente adiacente a esattamente una pedina. Quando non rimane alcuna casella valida, le pedine vengono assegnate dalle foglie verso l'interno: una pedina appartiene al proprio colore se tutti i suoi figli appartengono al suo stesso colore, altrimenti appartiene all'altro colore. Chi controlla la radice vince.",
     "quagmire": "Una corsa per rimanere a galla mentre il terreno cede sotto i piedi. Cammina, corri e salta sul tabellone per ostacolare l'altra squadra, ma assicurati di lasciare abbastanza spazio per la tua!",
@@ -4939,6 +4955,7 @@
     "posit": "Posit",
     "product": "Product",
     "prudh": "Prudh",
+    "punct": "PÜNCT",
     "pylon": "Pylon",
     "qbf": "QBF",
     "quagmire": "Quagmire",
@@ -5592,6 +5609,15 @@
     "pontedd": {
       "vertex-board": {
         "name": "Gioca sulle intersezioni invece che sulle caselle"
+      }
+    },
+    "punct": {
+      "#projection": {
+        "name": "Vista isometrica"
+      },
+      "flat": {
+        "name": "Vista dall'alto",
+        "description": "Vista dall'alto che mostra il punto più in alto su ciascuna casella."
       }
     },
     "quax": {
@@ -8538,6 +8564,16 @@
       "1-group": {
         "description": "Un solo gruppo comporta un punteggio pari alla sua dimensione.",
         "name": "Serve un solo gruppo"
+      }
+    },
+    "punct": {
+      "#rules": {
+        "name": "Regole standard",
+        "description": "I nuovi pezzi non possono entrare nella zona centrale. Spareggio in base al controllo centrale se non c'è alcuna connessione."
+      },
+      "basic": {
+        "name": "Regole base",
+        "description": "Solo il primo posizionamento del Bianco evita il centro. Patta se non ci sono connessioni all'esaurimento dei pezzi."
       }
     },
     "pylon": {

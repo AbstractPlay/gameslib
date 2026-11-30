@@ -1413,6 +1413,19 @@
       "default": "{{player}} sembró fichas de {{from}} a {{to}}."
     }
   },
+  "punct": {
+    "PLACE": {
+      "default": "{{player}} colocó {{what}} en {{where}}."
+    },
+    "MOVE": {
+      "default": "{{player}} movió {{what}}."
+    },
+    "EOG": {
+      "connect": "{{player}} conectó dos lados opuestos.",
+      "center": "{{player}} gana al controlar más de la zona central.",
+      "draw": "La partida terminó en empate."
+    }
+  },
   "qbf": {
     "PLACE": {
       "root": "{{player}} colocó la raíz en {{where}}."

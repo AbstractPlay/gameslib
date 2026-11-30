@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-27",
+  "generatedAt": "2026-11-30",
   "schemaVersion": 1,
   "entries": [
     {
@@ -5741,6 +5741,56 @@
       "newPath": "prudh.SOW.default",
       "newFullKey": "apresults:prudh.SOW.default",
       "english": "{{player}} sowed checkers from {{from}} to {{to}}."
+    },
+    {
+      "oldPath": "EOG.punct_center",
+      "oldFullKey": "apresults:EOG.punct_center",
+      "uid": "punct",
+      "resultType": "EOG",
+      "newLeaf": "center",
+      "newPath": "punct.EOG.center",
+      "newFullKey": "apresults:punct.EOG.center",
+      "english": "{{player}} wins by controlling more of the central zone."
+    },
+    {
+      "oldPath": "EOG.punct_connect",
+      "oldFullKey": "apresults:EOG.punct_connect",
+      "uid": "punct",
+      "resultType": "EOG",
+      "newLeaf": "connect",
+      "newPath": "punct.EOG.connect",
+      "newFullKey": "apresults:punct.EOG.connect",
+      "english": "{{player}} connected two opposite sides."
+    },
+    {
+      "oldPath": "EOG.punct_draw",
+      "oldFullKey": "apresults:EOG.punct_draw",
+      "uid": "punct",
+      "resultType": "EOG",
+      "newLeaf": "draw",
+      "newPath": "punct.EOG.draw",
+      "newFullKey": "apresults:punct.EOG.draw",
+      "english": "The game is a draw."
+    },
+    {
+      "oldPath": "MOVE.punct",
+      "oldFullKey": "apresults:MOVE.punct",
+      "uid": "punct",
+      "resultType": "MOVE",
+      "newLeaf": "default",
+      "newPath": "punct.MOVE.default",
+      "newFullKey": "apresults:punct.MOVE.default",
+      "english": "{{player}} moved {{what}}."
+    },
+    {
+      "oldPath": "PLACE.punct",
+      "oldFullKey": "apresults:PLACE.punct",
+      "uid": "punct",
+      "resultType": "PLACE",
+      "newLeaf": "default",
+      "newPath": "punct.PLACE.default",
+      "newFullKey": "apresults:punct.PLACE.default",
+      "english": "{{player}} placed {{what}} at {{where}}."
     },
     {
       "oldPath": "EOG.qbf_root",

@@ -13,12 +13,13 @@ Since the `1.0.0-beta` release, the version in `package.json` has stayed at `1.0
 
 ### Added
 
-- **New games (dev / experimental only):** Agents of MARS, Bagh Chal, Colorfield, DVONN, GIPF, Golomb's Game, Ice Palace, LYNGK, Polypods, Skisma, Squares, TZAAR, YINSH, ZERTZ.
+- **New games (dev / experimental only):** Agents of MARS, Bagh Chal, Colorfield, DVONN, GIPF, Golomb's Game, Ice Palace, LYNGK, Polypods, PÜNCT, Skisma, Squares, TZAAR, YINSH, ZERTZ.
 
-## [1.0.0-ci] - 2026-11-27
+## [1.0.0-ci] - 2026-11-29
 
 ### Added
 
+- **New games (experimental):** PÜNCT — final GIPF Project connection game on the hexhex-4 board with polyhex pieces, stacking, bridges, Standard/Basic rules, isometric and overhead views, and layer peel.
 - **New games (experimental):** LYNGK — GIPF Project #7 on the 43-intersection hex-of-tri board with colour claiming, LYNGK chains, stack capture scoring, and capture/tiebreak endgame.
 - **New games:** Bashni, Counterflow, Croda, Dama, QBF
 - **New games:** Bricka, Neutron, Outbound, Thricewise

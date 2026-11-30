@@ -1413,6 +1413,19 @@
       "default": "{{player}} a semé des pions de {{from}} à {{to}}."
     }
   },
+  "punct": {
+    "PLACE": {
+      "default": "{{player}} a placé {{what}} en {{where}}."
+    },
+    "MOVE": {
+      "default": "{{player}} a déplacé {{what}}."
+    },
+    "EOG": {
+      "connect": "{{player}} a relié deux côtés opposés.",
+      "center": "{{player}} gagne en contrôlant davantage la zone centrale.",
+      "draw": "La partie est nulle."
+    }
+  },
   "qbf": {
     "PLACE": {
       "root": "{{player}} a placé la racine sur {{where}}."

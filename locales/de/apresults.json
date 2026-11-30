@@ -1413,6 +1413,19 @@
       "default": "{{player}} hat Steine von {{from}} nach {{to}} gesät."
     }
   },
+  "punct": {
+    "PLACE": {
+      "default": "{{player}} hat {{what}} auf {{where}} platziert."
+    },
+    "MOVE": {
+      "default": "{{player}} hat {{what}} bewegt."
+    },
+    "EOG": {
+      "connect": "{{player}} hat zwei gegenüberliegende Seiten verbunden.",
+      "center": "{{player}} gewinnt durch mehr Kontrolle über die zentrale Zone.",
+      "draw": "Das Spiel endet unentschieden."
+    }
+  },
   "qbf": {
     "PLACE": {
       "root": "{{player}} platzierte die Wurzel auf {{where}}."

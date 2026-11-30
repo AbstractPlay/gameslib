@@ -2295,6 +2295,26 @@
     "src": "{{player}} sowed checkers from {{from}} to {{to}}.",
     "out": "{{player}} ha seminato dame da {{from}} a {{to}}."
   },
+  "punct.EOG.center": {
+    "src": "{{player}} wins by controlling more of the central zone.",
+    "out": "{{player}} vince controllando la maggior parte della zona centrale."
+  },
+  "punct.EOG.connect": {
+    "src": "{{player}} connected two opposite sides.",
+    "out": "{{player}} ha collegato due lati opposti."
+  },
+  "punct.EOG.draw": {
+    "src": "The game is a draw.",
+    "out": "La partita termina in parità."
+  },
+  "punct.MOVE.default": {
+    "src": "{{player}} moved {{what}}.",
+    "out": "{{player}} ha mosso {{what}}."
+  },
+  "punct.PLACE.default": {
+    "src": "{{player}} placed {{what}} at {{where}}.",
+    "out": "{{player}} ha posizionato {{what}} in {{where}}."
+  },
   "qbf.EOG.root": {
     "src": "{{player}} claims the root.",
     "out": "{{player}} rivendica la radice."

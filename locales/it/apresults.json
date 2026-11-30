@@ -1413,6 +1413,19 @@
       "default": "{{player}} ha seminato dame da {{from}} a {{to}}."
     }
   },
+  "punct": {
+    "PLACE": {
+      "default": "{{player}} ha posizionato {{what}} in {{where}}."
+    },
+    "MOVE": {
+      "default": "{{player}} ha mosso {{what}}."
+    },
+    "EOG": {
+      "connect": "{{player}} ha collegato due lati opposti.",
+      "center": "{{player}} vince controllando la maggior parte della zona centrale.",
+      "draw": "La partita termina in parità."
+    }
+  },
   "qbf": {
     "PLACE": {
       "root": "{{player}} ha posizionato la radice su {{where}}."

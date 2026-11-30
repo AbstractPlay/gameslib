@@ -3171,6 +3171,21 @@
       "WRONGDIR_run": "Las carreras deben moverse ortogonalmente.",
       "WRONGDIR_slide": "Los deslizamientos deben moverse diagonalmente."
     },
+    "punct": {
+      "INITIAL_INSTRUCTIONS": "Coloca una pieza de tu reserva o selecciona una de tus piezas en el tablero para moverla.",
+      "SELECT_STASH": "Selecciona una pieza de tu reserva, gírala si es necesario y haz clic en donde deba ir su PÜNCT.",
+      "SELECT_DEST": "Haz clic en un destino para el PÜNCT a lo largo de una línea recta.",
+      "CENTER_FORBIDDEN": "No se pueden colocar piezas nuevas en la zona central.",
+      "CENTER_FIRST_WHITE": "Las blancas no pueden colocar la primera pieza en la zona central.",
+      "NOT_PLAYABLE": "{{where}} no está en el tablero.",
+      "NOT_YOURS": "Esa pieza no es tuya.",
+      "PINNED": "Esa pieza está inmovilizada y no se puede mover.",
+      "BAD_LINE": "El PÜNCT debe moverse en línea recta.",
+      "BAD_ORIENT": "Esa orientación no es válida para la pieza.",
+      "NO_STASH": "No tienes esa pieza en tu reserva.",
+      "BAD_PLACE": "Esa colocación no es legal.",
+      "BAD_STACK": "Esa colocación al apilar no es legal."
+    },
     "pylon": {
       "ADJ_ONLY": "Las piezas solo pueden moverse a espacios ortogonalmente adyacentes.",
       "BAD_PASS": "No puedes pasar si hay movimientos legales disponibles.",
@@ -4625,6 +4640,7 @@
     "posit": "Intenta ahogar (dejar sin movimientos) al adversario construyendo pilas inescalables.",
     "product": "Los jugadores puntúan multiplicando sus dos grupos más grandes. La puntuación más alta gana. En caso de empate, gana el segundo jugador.",
     "prudh": "Prudh (\"pru\") es un juego de piezas compartidas en el que un jugador posee las casillas claras y el otro las oscuras. Manipula pilas de piezas para ganar puntos. La puntuación más alta al final del juego gana.",
+    "punct": "Conecta lados opuestos del tablero con una cadena de tus puntos. Las piezas de tres hexágonos se deslizan, rotan y apilan para cortar conexiones e inmovilizar al oponente.",
     "pylon": "El juego se juega en dos fases: una fase de colocación, en la que se colocan todas las pirámides en el tablero, seguida de una fase de apilamiento, en la que las pirámides se recogen en pilas. Controla la mayoría de las pirámides para ganar.",
     "qbf": "Rojo y Azul hacen crecer un árbol de fichas a partir de la primera ficha de Rojo, la raíz. Cada ficha debe colocarse ortogonalmente adyacente a exactamente una ficha. Cuando no quede ninguna casilla así, las fichas se reclaman desde las hojas hacia adentro: una ficha pertenece a su propio color si todos sus hijos pertenecen a su propio color, y de lo contrario al otro color. Quien reclame la raíz gana.",
     "quagmire": "Una carrera por mantenerse a flote mientras la tierra se cede bajo tus pies. ¡Camina, corre y salta por el tablero para obstaculizar al otro equipo, pero asegúrate de dejar suficiente espacio para el tuyo!",
@@ -4939,6 +4955,7 @@
     "posit": "Posit",
     "product": "Product",
     "prudh": "Prudh",
+    "punct": "PÜNCT",
     "pylon": "Pylon",
     "qbf": "QBF",
     "quagmire": "Quagmire",
@@ -5592,6 +5609,15 @@
     "pontedd": {
       "vertex-board": {
         "name": "Jugar en intersecciones en lugar de casillas"
+      }
+    },
+    "punct": {
+      "#projection": {
+        "name": "Vista isométrica"
+      },
+      "flat": {
+        "name": "Vista superior",
+        "description": "Vista superior que muestra el punto más alto de cada casilla."
       }
     },
     "quax": {
@@ -8538,6 +8564,16 @@
       "1-group": {
         "description": "Un solo grupo otorga una puntuación equivalente a su tamaño.",
         "name": "Se necesita un solo grupo"
+      }
+    },
+    "punct": {
+      "#rules": {
+        "name": "Reglas estándar",
+        "description": "Las piezas nuevas no pueden entrar en la zona central. Desempate por control central si no hay conexión."
+      },
+      "basic": {
+        "name": "Reglas básicas",
+        "description": "Solo la primera colocación de las blancas evita el centro. Empate si no hay conexión cuando se agoten las piezas."
       }
     },
     "pylon": {

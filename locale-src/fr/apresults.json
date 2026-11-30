@@ -2295,6 +2295,26 @@
     "src": "{{player}} sowed checkers from {{from}} to {{to}}.",
     "out": "{{player}} a semé des pions de {{from}} à {{to}}."
   },
+  "punct.EOG.center": {
+    "src": "{{player}} wins by controlling more of the central zone.",
+    "out": "{{player}} gagne en contrôlant davantage la zone centrale."
+  },
+  "punct.EOG.connect": {
+    "src": "{{player}} connected two opposite sides.",
+    "out": "{{player}} a relié deux côtés opposés."
+  },
+  "punct.EOG.draw": {
+    "src": "The game is a draw.",
+    "out": "La partie est nulle."
+  },
+  "punct.MOVE.default": {
+    "src": "{{player}} moved {{what}}.",
+    "out": "{{player}} a déplacé {{what}}."
+  },
+  "punct.PLACE.default": {
+    "src": "{{player}} placed {{what}} at {{where}}.",
+    "out": "{{player}} a placé {{what}} en {{where}}."
+  },
   "qbf.EOG.root": {
     "src": "{{player}} claims the root.",
     "out": "{{player}} revendique la racine."

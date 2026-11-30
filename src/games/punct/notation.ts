@@ -1,0 +1,123 @@
+import type { PunctGraph } from "./graph.js";
+import { pieceCellsSorted, pieceDots } from "./pieces.js";
+import type { PieceCode } from "./types.js";
+
+const CODE_RE = /^(T|SC|SE|AM|AR|AL)$/;
+
+export interface ParsedPlace {
+    kind: "place";
+    code: PieceCode;
+    punct: string;
+    minorA: string;
+    minorB: string;
+}
+
+export interface ParsedMove {
+    kind: "move";
+    code: PieceCode;
+    fromPunct: string;
+    toPunct: string;
+    minorA: string;
+    minorB: string;
+}
+
+export type ParsedPunctMove = ParsedPlace | ParsedMove;
+
+function normCell(c: string): string {
+    return c.trim().toLowerCase();
+}
+
+export function parsePunctMove(m: string): ParsedPunctMove | undefined {
+    const s = m.replace(/\s+/g, "");
+    if (s.length === 0) {
+        return undefined;
+    }
+    const at = s.indexOf("@");
+    if (at < 1) {
+        return undefined;
+    }
+    const code = s.slice(0, at);
+    if (!CODE_RE.test(code)) {
+        return undefined;
+    }
+    const rest = s.slice(at + 1);
+    const parts = rest.split("/").map(normCell);
+    if (parts.length !== 3) {
+        return undefined;
+    }
+    const gt = parts[0]!.indexOf(">");
+    if (gt < 0) {
+        return {
+            kind: "place",
+            code: code as PieceCode,
+            punct: parts[0]!,
+            minorA: parts[1]!,
+            minorB: parts[2]!,
+        };
+    }
+    const fromPunct = parts[0]!.slice(0, gt);
+    const toPunct = parts[0]!.slice(gt + 1);
+    if (fromPunct.length === 0 || toPunct.length === 0) {
+        return undefined;
+    }
+    return {
+        kind: "move",
+        code: code as PieceCode,
+        fromPunct,
+        toPunct,
+        minorA: parts[1]!,
+        minorB: parts[2]!,
+    };
+}
+
+const STAGE_RE = /^(T|SC|SE|AM|AR|AL)\/([0-5])$/;
+const MOVE_SELECT_DASH_RE = /^(p\d+)-$/;
+const MOVE_SELECT_ORIENT_RE = /^(p\d+)\/([0-5])$/;
+
+/** Partial move while rotating a stash piece (`T/2`). */
+export function formatStagingMove(code: PieceCode, orient: number): string {
+    return `${code}/${orient}`;
+}
+
+/** Partial move while reorienting a board piece (`p3/2` or selection prefix `p3-`). */
+export function formatMoveSelectPartial(id: string, orient: number): string {
+    return `${id}/${orient}`;
+}
+
+export function formatMoveSelectPending(id: string): string {
+    return `${id}-`;
+}
+
+export function parseMoveSelectPartial(m: string): { id: string; orient?: number } | undefined {
+    const s = m.replace(/\s+/g, "");
+    const dash = MOVE_SELECT_DASH_RE.exec(s);
+    if (dash !== null) {
+        return { id: dash[1]! };
+    }
+    const orient = MOVE_SELECT_ORIENT_RE.exec(s);
+    if (orient !== null) {
+        return { id: orient[1]!, orient: Number(orient[2]) };
+    }
+    return undefined;
+}
+
+export function parseStagingMove(m: string): { code: PieceCode; orient: number } | undefined {
+    const hit = STAGE_RE.exec(m.replace(/\s+/g, ""));
+    if (hit === null) {
+        return undefined;
+    }
+    return { code: hit[1] as PieceCode, orient: Number(hit[2]) };
+}
+
+export function formatFromPiece(
+    graph: PunctGraph,
+    code: PieceCode,
+    orient: number,
+    punct: string,
+    movePrefix?: { fromPunct: string },
+): string {
+    const dots = pieceDots(graph, code, orient, punct);
+    const [p, a, b] = pieceCellsSorted(dots);
+    const trip = movePrefix ? `${movePrefix.fromPunct}>${p}` : p;
+    return `${code}@${trip}/${a}/${b}`;
+}

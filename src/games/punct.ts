@@ -187,11 +187,6 @@ export class PunctGame extends GameBase {
             "components>poly",
         ],
         flags: [
-            "custom-colours",
-            "custom-rotation",
-            "player-stashes",
-            "custom-buttons",
-            "check",
             "experimental",
         ],
     };
@@ -1103,13 +1098,6 @@ export class PunctGame extends GameBase {
             winner: [...this.winner],
             stack: [...this.stack],
         };
-    }
-
-    public getPlayerColour(p: playerid): Colourfuncs {
-        if (p === 1) {
-            return { func: "custom", default: GIPF_P1, palette: 1 };
-        }
-        return { func: "custom", default: GIPF_P2, palette: 2 };
     }
 
     public render(opts: IRenderOpts = {}): APRenderRep {

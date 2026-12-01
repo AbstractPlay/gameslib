@@ -8,7 +8,7 @@ import type {
 } from "@abstractplay/renderer/build/schemas/schema";
 import { boardPieceDotsToHexLintels } from "../../common/hexPolyToLintels.js";
 import { legalMovePunctTargets } from "./moveLegality.js";
-import type { IRenderOpts } from "../_base.js";
+import type { IRenderOpts, StructuredRenderLabel } from "../_base.js";
 import type { PunctGame } from "../punct.js";
 import { parsePunctMove } from "./notation.js";
 import type { PunctGraph } from "./graph.js";
@@ -153,7 +153,16 @@ function registerFlatHexLegend(
     legend[key] = punct ? [hex, punctDotGlyph(owner)] : hex;
 }
 
-export function buildPunctRender(game: PunctGame, opts: IRenderOpts): APRenderRep {
+const DEFAULT_SELECTED_PIECE_LABEL: StructuredRenderLabel = {
+    textKey: "apgames:validation.punct.LABEL_SELECTED",
+    actor: { kind: "none" },
+};
+
+export function buildPunctRender(
+    game: PunctGame,
+    opts: IRenderOpts,
+    areaLabels?: { selectedPiece: StructuredRenderLabel },
+): APRenderRep {
     const flat = game.hasDisplay(opts, "flat");
     const maxLayer = stackMaxLayer(game.stacks);
     const sliceCurrent = flat ? undefined : opts.hideLayer;
@@ -315,7 +324,7 @@ export function buildPunctRender(game: PunctGame, opts: IRenderOpts): APRenderRe
     if (stagingMatrix !== undefined) {
         rep.areas.push({
             type: "polyomino",
-            label: "Staging",
+            label: areaLabels?.selectedPiece ?? DEFAULT_SELECTED_PIECE_LABEL,
             lattice: "hex",
             matrix: stagingMatrix,
         });

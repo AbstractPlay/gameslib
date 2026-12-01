@@ -3172,6 +3172,7 @@
       "WRONGDIR_slide": "Los deslizamientos deben moverse diagonalmente."
     },
     "punct": {
+      "LABEL_SELECTED": "Pieza seleccionada",
       "INITIAL_INSTRUCTIONS": "Coloca una pieza de tu reserva o selecciona una de tus piezas en el tablero para moverla.",
       "SELECT_STASH": "Selecciona una pieza de tu reserva, gírala si es necesario y haz clic en donde deba ir su PÜNCT.",
       "SELECT_DEST": "Haz clic en un destino para el PÜNCT a lo largo de una línea recta.",

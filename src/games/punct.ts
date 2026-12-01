@@ -54,6 +54,7 @@ import { buildPunctRender } from "./punct/render.js";
 
 export const gameApgamesEn = {
     validation: {
+        LABEL_SELECTED: "Selected piece",
         INITIAL_INSTRUCTIONS:
             "Place a piece from your stash, or select one of your pieces on the board to move.",
         SELECT_STASH: "Select a piece from your stash, then rotate it if needed and click where its PÜNCT should go.",
@@ -1103,7 +1104,9 @@ export class PunctGame extends GameBase {
         } else {
             delete renderOpts.hideLayer;
         }
-        return buildPunctRender(this, renderOpts);
+        return buildPunctRender(this, renderOpts, {
+            selectedPiece: this.neutralAreaLabel("apgames:validation.punct.LABEL_SELECTED"),
+        });
     }
 
     public clone(): PunctGame {

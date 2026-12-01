@@ -13639,6 +13639,10 @@
     "src": "Place a piece from your stash, or select one of your pieces on the board to move.",
     "out": "Platziere einen Stein aus deinem Vorrat oder wähle einen deiner Steine auf dem Spielbrett aus, um ihn zu bewegen."
   },
+  "validation.punct.LABEL_SELECTED": {
+    "src": "Selected piece",
+    "out": "Ausgewählter Stein"
+  },
   "validation.punct.NOT_PLAYABLE": {
     "src": "{{where}} is not on the board.",
     "out": "{{where}} liegt nicht auf dem Spielbrett."

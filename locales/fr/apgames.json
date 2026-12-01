@@ -3172,6 +3172,7 @@
       "WRONGDIR_slide": "Les glissements doivent se déplacer en diagonale."
     },
     "punct": {
+      "LABEL_SELECTED": "Pièce sélectionnée",
       "INITIAL_INSTRUCTIONS": "Placez une pièce de votre réserve, ou sélectionnez l'une de vos pièces sur le plateau pour la déplacer.",
       "SELECT_STASH": "Sélectionnez une pièce dans votre réserve, faites-la pivoter si besoin, puis cliquez là où son PÜNCT doit aller.",
       "SELECT_DEST": "Cliquez sur une destination pour le PÜNCT le long d'une ligne droite.",

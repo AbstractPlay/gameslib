@@ -3172,6 +3172,7 @@
       "WRONGDIR_slide": "Gleitbewegungen müssen sich diagonal bewegen."
     },
     "punct": {
+      "LABEL_SELECTED": "Ausgewählter Stein",
       "INITIAL_INSTRUCTIONS": "Platziere einen Stein aus deinem Vorrat oder wähle einen deiner Steine auf dem Spielbrett aus, um ihn zu bewegen.",
       "SELECT_STASH": "Wähle einen Stein aus deinem Vorrat, drehe ihn bei Bedarf und klicke auf das Feld, auf dem sich sein PÜNCT befinden soll.",
       "SELECT_DEST": "Klicke auf ein Ziel für den PÜNCT entlang einer geraden Linie.",

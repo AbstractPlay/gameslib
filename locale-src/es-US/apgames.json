@@ -13639,6 +13639,10 @@
     "src": "Place a piece from your stash, or select one of your pieces on the board to move.",
     "out": "Coloca una pieza de tu reserva o selecciona una de tus piezas en el tablero para moverla."
   },
+  "validation.punct.LABEL_SELECTED": {
+    "src": "Selected piece",
+    "out": "Pieza seleccionada"
+  },
   "validation.punct.NOT_PLAYABLE": {
     "src": "{{where}} is not on the board.",
     "out": "{{where}} no está en el tablero."

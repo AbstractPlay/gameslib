@@ -3172,6 +3172,7 @@
       "WRONGDIR_slide": "Gli scivolamenti devono muoversi in diagonale."
     },
     "punct": {
+      "LABEL_SELECTED": "Pedina selezionata",
       "INITIAL_INSTRUCTIONS": "Posiziona un pezzo dalla tua riserva, oppure seleziona uno dei tuoi pezzi sulla plancia da muovere.",
       "SELECT_STASH": "Seleziona un pezzo dalla tua riserva, poi ruotalo se necessario e fai clic dove posizionare il suo PÜNCT.",
       "SELECT_DEST": "Fai clic su una destinazione per il PÜNCT lungo una linea retta.",

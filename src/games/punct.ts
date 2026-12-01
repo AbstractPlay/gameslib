@@ -615,7 +615,7 @@ export class PunctGame extends GameBase {
                                 pendingBoard.toPunct,
                                 { fromPunct },
                             );
-                            const v = this.validateMove(rotated, { partial: true });
+                            const v = this.validateMove(rotated);
                             return {
                                 move: rotated,
                                 valid: v.valid,
@@ -730,7 +730,7 @@ export class PunctGame extends GameBase {
                     newmove = formatFromPiece(this.graph, piece.code, this.selectedOrient, cell, {
                         fromPunct,
                     });
-                    const result = this.validateMove(newmove, { partial: true }) as IClickResult;
+                    const result = this.validateMove(newmove) as IClickResult;
                     if (result.valid) {
                         result.move = newmove;
                         result.complete = 0;
@@ -780,7 +780,7 @@ export class PunctGame extends GameBase {
         }
     }
 
-    public validateMove(m: string, { partial = false } = {}): IValidationResult {
+    public validateMove(m: string): IValidationResult {
         const result: IValidationResult = { valid: false, complete: 0, message: "" };
         if (this.gameover) {
             result.message = i18next.t("apgames:validation._general.MOVES_GAMEOVER");
@@ -788,20 +788,17 @@ export class PunctGame extends GameBase {
         }
         m = m.replace(/\s+/g, "");
         if (m.length === 0) {
-            if (partial) {
-                result.valid = true;
-                result.complete = -1;
-                result.canrender = true;
-                result.message = i18next.t("apgames:validation.punct.INITIAL_INSTRUCTIONS");
-                return result;
-            }
+            result.valid = true;
+            result.complete = -1;
+            result.canrender = true;
+            result.message = i18next.t("apgames:validation.punct.INITIAL_INSTRUCTIONS");
             return result;
         }
 
         const parsed = parsePunctMove(m);
         if (parsed === undefined) {
             const moveSelect = parseMoveSelectPartial(m);
-            if (moveSelect !== undefined && (partial || this.phase === "move-select")) {
+            if (moveSelect !== undefined) {
                 const piece = this.onBoard.find((p) => p.id === moveSelect.id);
                 if (
                     piece !== undefined &&
@@ -816,7 +813,7 @@ export class PunctGame extends GameBase {
                 }
             }
             const stage = parseStagingMove(m);
-            if (stage !== undefined && partial) {
+            if (stage !== undefined) {
                 if (!this.stashes[this.currplayer - 1].includes(stage.code)) {
                     result.message = i18next.t("apgames:validation.punct.NO_STASH");
                     return result;
@@ -827,7 +824,7 @@ export class PunctGame extends GameBase {
                 result.message = i18next.t("apgames:validation.punct.SELECT_STASH");
                 return result;
             }
-            if (m in PIECE_TEMPLATES && partial) {
+            if (m in PIECE_TEMPLATES && this.stashes[this.currplayer - 1].includes(m as PieceCode)) {
                 result.valid = true;
                 result.complete = -1;
                 result.canrender = true;
@@ -881,10 +878,8 @@ export class PunctGame extends GameBase {
                 return result;
             }
             result.valid = true;
-            result.complete = partial ? -1 : 1;
-            if (partial) {
-                result.canrender = true;
-            }
+            result.complete = 1;
+            result.canrender = true;
             result.message = i18next.t("apgames:validation._general.VALID_MOVE");
             return result;
         }
@@ -912,10 +907,8 @@ export class PunctGame extends GameBase {
             return result;
         }
         result.valid = true;
-        result.complete = partial ? 0 : 1;
-        if (partial) {
-            result.canrender = true;
-        }
+        result.complete = 1;
+        result.canrender = true;
         result.message = i18next.t("apgames:validation._general.VALID_MOVE");
         return result;
     }
@@ -926,7 +919,7 @@ export class PunctGame extends GameBase {
         }
         m = m.replace(/\s+/g, "");
         if (!trusted) {
-            const v = this.validateMove(m, { partial });
+            const v = this.validateMove(m);
             if (!v.valid) {
                 throw new UserFacingError("VALIDATION_GENERAL", v.message);
             }

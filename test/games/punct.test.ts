@@ -195,6 +195,22 @@ describe("PÜNCT notation", () => {
         expect(formatMoveSelectPending("p2")).to.equal("p2-");
         expect(formatMoveSelectPartial("p2", 1)).to.equal("p2/1");
     });
+
+    it("validateMove treats stash staging as in-progress (complete -1)", () => {
+        const game = new PunctGame(undefined, ["basic"]);
+        const v = game.validateMove("T/0");
+        expect(v.valid).to.equal(true);
+        expect(v.complete).to.equal(-1);
+        expect(v.canrender).to.equal(true);
+    });
+
+    it("validateMove treats empty input as in-progress", () => {
+        const game = new PunctGame(undefined, ["basic"]);
+        const v = game.validateMove("");
+        expect(v.valid).to.equal(true);
+        expect(v.complete).to.equal(-1);
+        expect(v.canrender).to.equal(true);
+    });
 });
 
 describe("PÜNCT board move staging", () => {

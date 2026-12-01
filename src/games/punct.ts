@@ -46,7 +46,6 @@ import {
 } from "./punct/pieces.js";
 import { StackModel } from "./punct/stacks.js";
 import type { PieceCode, PlacedPiece, StackDot, playerid } from "./punct/types.js";
-import type { Colourfuncs } from "@abstractplay/renderer/build/schemas/schema";
 import {
     PUNCT_CENTER_ZONE_HIGHLIGHT_DEFAULT,
 } from "./punct/colours.js";

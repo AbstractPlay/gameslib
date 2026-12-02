@@ -1,7 +1,22 @@
 import type { PunctGraph } from "./graph.js";
 import { canBridge, classifyBridgeDots, pieceDots } from "./pieces.js";
 import type { StackModel } from "./stacks.js";
-import type { PieceCode, PlacedPiece, playerid } from "./types.js";
+import type { PieceCode, PlacedPiece, StackDot, playerid } from "./types.js";
+
+export interface StackPlacementOptions {
+    /** Cells the moving piece vacates (PÜNCT may slide onto its own former footprint). */
+    vacatedFootprint?: ReadonlySet<string>;
+    vacatedPieceId?: string;
+}
+
+export function vacatedStackOptions(graph: PunctGraph, piece: PlacedPiece): StackPlacementOptions {
+    return {
+        vacatedFootprint: new Set(
+            pieceDots(graph, piece.code, piece.orient, piece.punct).map((d) => d.cell),
+        ),
+        vacatedPieceId: piece.id,
+    };
+}
 
 export function orientFromCells(
     graph: PunctGraph,
@@ -67,6 +82,7 @@ export function planStackPlacement(
     owner: playerid,
     orient: number,
     punct: string,
+    options?: StackPlacementOptions,
 ): StackPlacementPlan | undefined {
     const dots = pieceDots(graph, code, orient, punct);
     if (dots.length !== 3 || !dotsPlayable(graph, dots.map((d) => d.cell))) {
@@ -84,11 +100,20 @@ export function planStackPlacement(
     let level: number;
     let stacked: boolean;
 
+    const punctVacated = options?.vacatedFootprint?.has(punctDot.cell) === true;
+
     if (topAtPunct === undefined && punctHeight === 0) {
-        level = 0;
-        stacked = false;
-        if (!stacks.surfaceFree(dots.map((d) => d.cell))) {
-            return undefined;
+        const footprintCells = dots.map((d) => d.cell);
+        const surfaceFree = stacks.surfaceFree(footprintCells);
+        if (punctVacated && !surfaceFree) {
+            level = 1;
+            stacked = true;
+        } else {
+            level = 0;
+            stacked = false;
+            if (!surfaceFree) {
+                return undefined;
+            }
         }
     } else if (topAtPunct !== undefined && topAtPunct.owner === owner) {
         level = punctHeight;
@@ -103,9 +128,29 @@ export function planStackPlacement(
     }
     const { ends, middle } = bridgeShape;
 
-    const endHeights = [stacks.height(ends[0].cell), stacks.height(ends[1].cell)];
+    const resolveEndHeight = (cell: string): number => {
+        if (cell === punctDot.cell && punctVacated) {
+            return level;
+        }
+        return stacks.height(cell);
+    };
+    const resolveEndTop = (cell: string): StackDot | undefined => {
+        const top = stacks.topDot(cell);
+        if (top !== undefined) {
+            return top;
+        }
+        if (
+            cell === punctDot.cell &&
+            punctVacated &&
+            options?.vacatedPieceId !== undefined
+        ) {
+            return { pieceId: options.vacatedPieceId, owner, role: "punct", level: 0 };
+        }
+        return undefined;
+    };
+    const endHeights = [resolveEndHeight(ends[0].cell), resolveEndHeight(ends[1].cell)];
     const midHeight = stacks.height(middle.cell);
-    const endTops = [stacks.topDot(ends[0].cell), stacks.topDot(ends[1].cell)];
+    const endTops = [resolveEndTop(ends[0].cell), resolveEndTop(ends[1].cell)];
 
     const uniformHeights = endHeights[0] === level && endHeights[1] === level && midHeight === level;
 
@@ -160,7 +205,15 @@ export function legalMovePunctTargets(
             continue;
         }
         const tmpStacks = stacks.cloneWithoutPiece(piece.id);
-        const trialPlan = planStackPlacement(graph, tmpStacks, piece.code, player, orient, dest);
+        const trialPlan = planStackPlacement(
+            graph,
+            tmpStacks,
+            piece.code,
+            player,
+            orient,
+            dest,
+            vacatedStackOptions(graph, piece),
+        );
         if (trialPlan !== undefined) {
             out.push(dest);
         }

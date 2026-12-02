@@ -69,7 +69,7 @@ export const PIECE_TEMPLATES: Record<PieceCode, PieceTemplate> = {
     },
     AL: {
         code: "AL",
-        canBridge: false,
+        canBridge: true,
         matrix: [
             [-1, 0, punctDesc()],
             [0, 0, minor],
@@ -78,7 +78,7 @@ export const PIECE_TEMPLATES: Record<PieceCode, PieceTemplate> = {
     },
     AR: {
         code: "AR",
-        canBridge: false,
+        canBridge: true,
         matrix: [
             [-1, 0, minor],
             [0, 0, minor],

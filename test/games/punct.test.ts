@@ -1,6 +1,6 @@
 import { expect } from "chai";
 import { PunctGraph } from "../../src/games/punct/graph.js";
-import { PunctGame } from "../../src/games/punct.js";
+import { PunctGame, type IPunctState } from "../../src/games/punct.js";
 import {
     formatFromPiece,
     formatMoveSelectPartial,
@@ -10,7 +10,13 @@ import {
     parsePunctMove,
     parseStagingMove,
 } from "../../src/games/punct/notation.js";
-import { legalMovePunctTargets, planStackPlacement } from "../../src/games/punct/moveLegality.js";
+import {
+    legalMovePunctTargets,
+    planStackPlacement,
+    vacatedStackOptions,
+} from "../../src/games/punct/moveLegality.js";
+import { punctBridgeL11State } from "../fixtures/punct-bridge-l11.js";
+import { punctBridgeMinimalGame } from "../fixtures/punct-bridge-minimal.js";
 import { buildPunctRender } from "../../src/games/punct/render.js";
 import {
     countPolymatrixHexCells,
@@ -23,6 +29,7 @@ import {
     matrixForStashLegend,
     normalizeOrient,
     parseStashLegendKey,
+    canBridge,
     pieceDots,
     rotatedAxialTemplate,
     stepOrient,
@@ -190,10 +197,16 @@ describe("PÜNCT notation", () => {
     });
 
     it("parses board-piece partial moves", () => {
+        const board: PlacedPiece[] = [
+            { id: "p7", code: "AL", owner: 1, punct: "h14", orient: 0 },
+            { id: "p2", code: "T", owner: 1, punct: "d5", orient: 0 },
+        ];
         expect(parseMoveSelectPartial("p7-")).to.deep.equal({ id: "p7" });
         expect(parseMoveSelectPartial("p7/3")).to.deep.equal({ id: "p7", orient: 3 });
-        expect(formatMoveSelectPending("p2")).to.equal("p2-");
-        expect(formatMoveSelectPartial("p2", 1)).to.equal("p2/1");
+        expect(parseMoveSelectPartial("AL@h14>", board)).to.deep.equal({ id: "p7" });
+        expect(parseMoveSelectPartial("T@d5/3", board)).to.deep.equal({ id: "p2", orient: 3 });
+        expect(formatMoveSelectPending(board[1]!)).to.equal("T@d5>");
+        expect(formatMoveSelectPartial(board[1]!, 1)).to.equal("T@d5/1");
     });
 
     it("validateMove treats stash staging as in-progress (complete -1)", () => {
@@ -214,17 +227,37 @@ describe("PÜNCT notation", () => {
 });
 
 describe("PÜNCT board move staging", () => {
+    it("shows algebraic partial when a board piece is selected by punct click", () => {
+        const game = new PunctGame(punctBridgeL11State);
+        const cell = "h14";
+        const cells = game.graph.listCells(true) as string[][];
+        let row = -1;
+        let col = -1;
+        for (let r = 0; r < cells.length; r++) {
+            for (let c = 0; c < cells[r]!.length; c++) {
+                if (cells[r]![c] === cell) {
+                    row = r;
+                    col = c;
+                    break;
+                }
+            }
+        }
+        const r = game.handleClick("", row, col);
+        expect(r.move).to.equal("AL@h14>");
+        expect(r.valid).to.equal(true);
+    });
+
     it("rotates a selected board piece without stash staging", () => {
         const game = new PunctGame(undefined, ["basic"]);
         const punct = game.graph.coords2algebraic(5, game.graph.midrow + 3);
         game.move(formatFromPiece(game.graph, "T", 0, punct), { trusted: true });
         const piece = game.onBoard[0]!;
         game.currplayer = 1;
-        game.move(formatMoveSelectPending(piece.id), { partial: true, trusted: true });
+        game.move(formatMoveSelectPending(piece), { partial: true, trusted: true });
         expect(game.phase).to.equal("move-select");
-        const r = game.handleClick(formatMoveSelectPending(piece.id), -1, -1, "_btn_cw");
+        const r = game.handleClick(formatMoveSelectPending(piece), -1, -1, "_btn_cw");
         expect(r.valid).to.equal(true);
-        expect(r.move).to.equal(formatMoveSelectPartial(piece.id, stepOrient(piece.code, 0, 1)));
+        expect(r.move).to.equal(formatMoveSelectPartial(piece, stepOrient(piece.code, 0, 1)));
         expect(game.phase).to.equal("move-select");
     });
 
@@ -277,8 +310,8 @@ describe("PÜNCT board move staging", () => {
             }
             return [-1, -1];
         })();
-        game.move(formatMoveSelectPartial(piece.id, 0), { partial: true, trusted: true });
-        const r = game.handleClick(formatMoveSelectPartial(piece.id, 0), row, col);
+        game.move(formatMoveSelectPartial(piece, 0), { partial: true, trusted: true });
+        const r = game.handleClick(formatMoveSelectPartial(piece, 0), row, col);
         expect(r.valid).to.equal(true);
         expect(r.complete).to.equal(0);
         expect(r.move).to.include(`${piece.punct}>`);
@@ -290,7 +323,7 @@ describe("PÜNCT board move staging", () => {
         game.move(formatFromPiece(game.graph, "T", 0, punct), { trusted: true });
         const piece = game.onBoard[0]!;
         game.currplayer = 1;
-        game.move(formatMoveSelectPartial(piece.id, 0), { partial: true, trusted: true });
+        game.move(formatMoveSelectPartial(piece, 0), { partial: true, trusted: true });
         const rep = buildPunctRender(game, { view: "player", overview: false, display: [], userDisplay: [] });
         expect(rep.annotations).to.not.equal(undefined);
         expect(rep.annotations!.some((a) => a.type === "enter")).to.equal(true);
@@ -434,6 +467,20 @@ describe("PÜNCT rules (surface)", () => {
         g2.move(m, { trusted: true });
         expect(g2.onBoard).to.have.length(1);
         expect(g2.currplayer).to.equal(2);
+    });
+
+    it("reuses a cached move list while the position is unchanged", () => {
+        const game = new PunctGame();
+        const first = game.moves(1);
+        expect(game.moves(1)).to.equal(first);
+    });
+
+    it("recomputes the move list after a ply", () => {
+        const game = new PunctGame();
+        const before = game.moves(1);
+        const ply = before[0]!;
+        game.move(ply, { trusted: true });
+        expect(game.moves(2)).not.to.equal(before);
     });
 });
 
@@ -585,6 +632,92 @@ describe("PÜNCT stacking plans", () => {
         expect(middle).to.be.a("string");
         expect(level).to.equal(1);
     });
+
+    it("allows SE, AL, and AR bridges when end supports match height", () => {
+        for (const code of ["SE", "AL", "AR"] as const) {
+            const triple = findBridgeStackTriple(graph, code);
+            expect(triple, `need ${code} bridge layout`).to.not.equal(undefined);
+            const { ends, middle, orient, punct } = triple!;
+            const level = 1;
+            const punctEnd = punct;
+            const otherEnd = ends[0] === punctEnd ? ends[1] : ends[0];
+            const stacks = new StackModel();
+            stacks.columns.set(punctEnd, [dot("a", 1, 0)]);
+            stacks.columns.set(otherEnd, [dot("b", 1, 0)]);
+            stacks.pieces.set("a", supportAt(punctEnd, "a", 1));
+            stacks.pieces.set("b", supportAt(otherEnd, "b", 1));
+            const plan = planStackPlacement(graph, stacks, code, 1, orient, punct);
+            expect(plan).to.deep.equal({ level, stacked: true, bridgeGapCell: middle });
+        }
+    });
+
+    it("stacks without bridgeGap when the bridge middle is already supported", () => {
+        const stacks = new StackModel();
+        const { ends, middle, orient, punct, code } = stackBridge;
+        const punctEnd = punct;
+        const otherEnd = ends[0] === punctEnd ? ends[1] : ends[0];
+        stacks.columns.set(punctEnd, [dot("a", 1, 0)]);
+        stacks.columns.set(otherEnd, [dot("b", 1, 0)]);
+        stacks.columns.set(middle, [dot("block", 2, 0)]);
+        stacks.pieces.set("a", supportAt(punctEnd, "a", 1));
+        stacks.pieces.set("b", supportAt(otherEnd, "b", 1));
+        const plan = planStackPlacement(graph, stacks, code, 1, orient, punct);
+        expect(plan).to.deep.equal({ level: 1, stacked: true });
+        expect(plan?.bridgeGapCell).to.equal(undefined);
+    });
+
+    it("rejects bridge when end columns are at different heights", () => {
+        const stacks = new StackModel();
+        const { ends, orient, punct, code } = stackBridge;
+        const punctEnd = punct;
+        const otherEnd = ends[0] === punctEnd ? ends[1] : ends[0];
+        stacks.columns.set(punctEnd, [dot("a", 1, 0)]);
+        stacks.columns.set(otherEnd, [
+            { pieceId: "b", owner: 1, role: "punct", level: 0 },
+            { pieceId: "c", owner: 1, role: "punct", level: 1 },
+        ]);
+        stacks.pieces.set("a", supportAt(punctEnd, "a", 1));
+        stacks.pieces.set("b", supportAt(otherEnd, "b", 1));
+        const plan = planStackPlacement(graph, stacks, code, 1, orient, punct);
+        expect(plan).to.equal(undefined);
+    });
+
+    it("vacated footprint still allows level-0 board slides", () => {
+        const stacks = new StackModel();
+        let punct = "";
+        for (const tryPunct of playable) {
+            if (pieceDots(graph, "T", 0, tryPunct).length === 3) {
+                punct = tryPunct;
+                break;
+            }
+        }
+        expect(punct.length).to.be.greaterThan(0);
+        const piece: PlacedPiece = { id: "t1", code: "T", owner: 1, punct, orient: 0 };
+        stacks.placeOnSurface(graph, piece);
+        const dest = legalMovePunctTargets(graph, stacks, piece, 0, 1)[0]!;
+        const tmp = stacks.cloneWithoutPiece(piece.id);
+        const plan = planStackPlacement(graph, tmp, "T", 1, 0, dest, vacatedStackOptions(graph, piece));
+        expect(plan).to.deep.equal({ level: 0, stacked: false });
+    });
+
+    it("rejects stack jumps when the PÜNCT would land on an opponent dot", () => {
+        const stacks = new StackModel();
+        const { ends, orient, punct, code } = stackBridge;
+        const punctEnd = punct;
+        stacks.columns.set(punctEnd, [{ pieceId: "foe", owner: 2, role: "punct", level: 0 }]);
+        stacks.columns.set(ends[0] === punctEnd ? ends[1] : ends[0], [
+            { pieceId: "ally", owner: 1, role: "punct", level: 0 },
+        ]);
+        const plan = planStackPlacement(graph, stacks, code, 1, orient, punct);
+        expect(plan).to.equal(undefined);
+    });
+
+    it("treats only triangles as non-bridge piece types", () => {
+        expect(canBridge("T")).to.equal(false);
+        for (const code of ["SC", "SE", "AM", "AR", "AL"] as const) {
+            expect(canBridge(code)).to.equal(true);
+        }
+    });
 });
 
 describe("PÜNCT pinning and moves", () => {
@@ -603,6 +736,59 @@ describe("PÜNCT pinning and moves", () => {
         stacks.pieces.set(high.id, high);
         expect(stacks.isPinned("low")).to.equal(true);
         expect(stacks.isPinned("high")).to.equal(false);
+    });
+
+    it("allows AL board bridge when PÜNCT slides onto its own former minor", () => {
+        const game = new PunctGame(punctBridgeL11State);
+        const move = "AL@l10>l11/j12/k11";
+        expect(game.validateMove(move).valid).to.equal(true);
+        expect(game.moves(1)).to.include(move);
+        const piece = game.onBoard.find((p) => p.id === "p3")!;
+        const tmp = game.stacks.cloneWithoutPiece(piece.id);
+        const plan = planStackPlacement(
+            game.graph,
+            tmp,
+            "AL",
+            1,
+            2,
+            "l11",
+            vacatedStackOptions(game.graph, piece),
+        );
+        expect(plan).to.deep.equal({ level: 1, stacked: true, bridgeGapCell: "k11" });
+    });
+
+    it("marks the bridge middle column after a bridged board move", () => {
+        const game = new PunctGame(punctBridgeL11State);
+        game.move("AL@l10>l11/j12/k11", { trusted: true });
+        const mid = game.stacks.columns.get("k11");
+        expect(mid?.some((d) => d.bridgeGap === true)).to.equal(true);
+    });
+
+    it("preserves bridgeGap through serialize and reload", () => {
+        const game = new PunctGame(punctBridgeL11State);
+        game.move("AL@l10>l11/j12/k11", { trusted: true });
+        const reloaded = new PunctGame(JSON.parse(JSON.stringify(game.state())) as IPunctState, []);
+        const mid = reloaded.stacks.columns.get("k11");
+        expect(mid?.some((d) => d.bridgeGap === true)).to.equal(true);
+        expect(reloaded.onBoard.find((p) => p.id === "p3")?.punct).to.equal("l11");
+    });
+
+    it("lists a bridged board jump on a compact fixture", () => {
+        const game = punctBridgeMinimalGame();
+        expect(game.moves(1)).to.include("AL@l10>l11/j12/k11");
+    });
+
+    it("pins a piece underneath a bridge middle", () => {
+        const game = new PunctGame(punctBridgeL11State);
+        game.move("AL@l10>l11/j12/k11", { trusted: true });
+        const victim: PlacedPiece = { id: "victim", code: "T", owner: 2, punct: "k11", orient: 0 };
+        game.onBoard.push(victim);
+        const col = game.stacks.columns.get("k11") ?? [];
+        col.unshift({ pieceId: "victim", owner: 2, role: "punct", level: 0 });
+        game.stacks.columns.set("k11", col);
+        game.stacks.pieces.set(victim.id, victim);
+        expect(game.stacks.isPinned("victim")).to.equal(true);
+        expect(game.moves(2).some((m) => m.startsWith("T@k11"))).to.equal(false);
     });
 
     it("omits pinned pieces from move list", () => {

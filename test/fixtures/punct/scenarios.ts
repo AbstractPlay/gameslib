@@ -1,5 +1,5 @@
 import { PunctGraph } from "../../../src/games/punct/graph.js";
-import { classifyBridgeDots, pieceDots } from "../../../src/games/punct/pieces.js";
+import { classifyBridgeDots, distinctOrients, pieceDots } from "../../../src/games/punct/pieces.js";
 import type { PieceCode } from "../../../src/games/punct/types.js";
 
 export interface OrientedTriple {
@@ -16,7 +16,7 @@ const playableList = (graph: PunctGraph): string[] => [...graph.playable];
 /** First legal triple in a straight line useful for bridge/stack tests. */
 export function findOrientedTriple(graph: PunctGraph, code: PieceCode): OrientedTriple | undefined {
     for (const punct of playableList(graph)) {
-        for (let orient = 0; orient < 6; orient++) {
+        for (const orient of distinctOrients(code)) {
             const dots = pieceDots(graph, code, orient, punct);
             if (dots.length !== 3) {
                 continue;
@@ -46,7 +46,7 @@ export function findOrientedTriple(graph: PunctGraph, code: PieceCode): Oriented
 /** Colinear triple where the PÜNCT sits on an end (can stack onto support under the punct). */
 export function findBridgeStackTriple(graph: PunctGraph, code: PieceCode): OrientedTriple | undefined {
     for (const punct of playableList(graph)) {
-        for (let orient = 0; orient < 6; orient++) {
+        for (const orient of distinctOrients(code)) {
             const dots = pieceDots(graph, code, orient, punct);
             if (dots.length !== 3) {
                 continue;

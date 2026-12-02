@@ -1,6 +1,6 @@
 import type { PunctGraph } from "./graph.js";
 import { pieceCellsSorted, pieceDots } from "./pieces.js";
-import type { PieceCode } from "./types.js";
+import type { PieceCode, PlacedPiece } from "./types.js";
 
 const CODE_RE = /^(T|SC|SE|AM|AR|AL)$/;
 
@@ -71,32 +71,58 @@ export function parsePunctMove(m: string): ParsedPunctMove | undefined {
 }
 
 const STAGE_RE = /^(T|SC|SE|AM|AR|AL)\/([0-5])$/;
-const MOVE_SELECT_DASH_RE = /^(p\d+)-$/;
-const MOVE_SELECT_ORIENT_RE = /^(p\d+)\/([0-5])$/;
+const MOVE_SELECT_LEGACY_DASH_RE = /^(p\d+)-$/;
+const MOVE_SELECT_LEGACY_ORIENT_RE = /^(p\d+)\/([0-5])$/;
+const MOVE_SELECT_PENDING_RE = /^(T|SC|SE|AM|AR|AL)@([a-z]+\d+)>$/;
+const MOVE_SELECT_ORIENT_RE = /^(T|SC|SE|AM|AR|AL)@([a-z]+\d+)\/([0-5])$/;
 
 /** Partial move while rotating a stash piece (`T/2`). */
 export function formatStagingMove(code: PieceCode, orient: number): string {
     return `${code}/${orient}`;
 }
 
-/** Partial move while reorienting a board piece (`p3/2` or selection prefix `p3-`). */
-export function formatMoveSelectPartial(id: string, orient: number): string {
-    return `${id}/${orient}`;
+/** Partial move after picking a board piece (`AL@h14>` — destination not chosen yet). */
+export function formatMoveSelectPending(piece: PlacedPiece): string {
+    return `${piece.code}@${piece.punct}>`;
 }
 
-export function formatMoveSelectPending(id: string): string {
-    return `${id}-`;
+/** Partial move while reorienting a selected board piece (`AL@h14/2`). */
+export function formatMoveSelectPartial(piece: PlacedPiece, orient: number): string {
+    return `${piece.code}@${piece.punct}/${orient}`;
 }
 
-export function parseMoveSelectPartial(m: string): { id: string; orient?: number } | undefined {
+export function parseMoveSelectPartial(
+    m: string,
+    onBoard?: PlacedPiece[],
+): { id: string; orient?: number } | undefined {
     const s = m.replace(/\s+/g, "");
-    const dash = MOVE_SELECT_DASH_RE.exec(s);
-    if (dash !== null) {
-        return { id: dash[1]! };
+    const legacyDash = MOVE_SELECT_LEGACY_DASH_RE.exec(s);
+    if (legacyDash !== null) {
+        return { id: legacyDash[1]! };
     }
-    const orient = MOVE_SELECT_ORIENT_RE.exec(s);
-    if (orient !== null) {
-        return { id: orient[1]!, orient: Number(orient[2]) };
+    const legacyOrient = MOVE_SELECT_LEGACY_ORIENT_RE.exec(s);
+    if (legacyOrient !== null) {
+        return { id: legacyOrient[1]!, orient: Number(legacyOrient[2]) };
+    }
+    const pending = MOVE_SELECT_PENDING_RE.exec(s);
+    if (pending !== null) {
+        const code = pending[1] as PieceCode;
+        const fromPunct = normCell(pending[2]!);
+        const piece = onBoard?.find((p) => p.code === code && p.punct === fromPunct);
+        if (piece === undefined) {
+            return undefined;
+        }
+        return { id: piece.id };
+    }
+    const orientHit = MOVE_SELECT_ORIENT_RE.exec(s);
+    if (orientHit !== null) {
+        const code = orientHit[1] as PieceCode;
+        const fromPunct = normCell(orientHit[2]!);
+        const piece = onBoard?.find((p) => p.code === code && p.punct === fromPunct);
+        if (piece === undefined) {
+            return undefined;
+        }
+        return { id: piece.id, orient: Number(orientHit[3]) };
     }
     return undefined;
 }

@@ -2001,7 +2001,7 @@
       "ring": "{{player}} a retiré un anneau depuis {{where}}."
     },
     "EOG": {
-      "score": "{{player}} gagne avec {{count}} anneaux marqués.",
+      "score": "{{player}} gagne en marquant suffisamment d'anneaux.",
       "pool": "La réserve de marqueurs est vide ; {{player}} gagne avec plus d'anneaux marqués.",
       "draw": "La réserve de marqueurs est vide et le nombre d'anneaux marqués est égal ; la partie se termine par une égalité."
     }

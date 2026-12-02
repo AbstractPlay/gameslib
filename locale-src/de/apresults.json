@@ -3404,8 +3404,8 @@
     "out": "Der Markervorrat ist leer; {{player}} gewinnt mit mehr gewerteten Ringen."
   },
   "yinsh.EOG.score": {
-    "src": "{{player}} wins with {{count}} scored rings.",
-    "out": "{{player}} gewinnt mit {{count}} gewerteten Ringen."
+    "src": "{{player}} wins by scoring enough rings.",
+    "out": "{{player}} gewinnt durch das Erzielen von genügend Ringen."
   },
   "yinsh.MOVE.ring": {
     "src": "{{player}} moved a ring from {{from}} to {{to}}.",

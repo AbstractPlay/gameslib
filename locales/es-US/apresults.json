@@ -2001,7 +2001,7 @@
       "ring": "{{player}} anotó un anillo desde {{where}}."
     },
     "EOG": {
-      "score": "{{player}} gana con {{count}} anillos anotados.",
+      "score": "{{player}} gana al anotar suficientes anillos.",
       "pool": "La reserva de marcadores está vacía; {{player}} gana con más anillos anotados.",
       "draw": "La reserva de marcadores está vacía con igual número de anillos anotados; la partida termina en empate."
     }

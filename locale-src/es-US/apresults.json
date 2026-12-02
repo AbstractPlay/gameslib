@@ -3404,8 +3404,8 @@
     "out": "La reserva de marcadores está vacía; {{player}} gana con más anillos anotados."
   },
   "yinsh.EOG.score": {
-    "src": "{{player}} wins with {{count}} scored rings.",
-    "out": "{{player}} gana con {{count}} anillos anotados."
+    "src": "{{player}} wins by scoring enough rings.",
+    "out": "{{player}} gana al anotar suficientes anillos."
   },
   "yinsh.MOVE.ring": {
     "src": "{{player}} moved a ring from {{from}} to {{to}}.",

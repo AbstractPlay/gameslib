@@ -8520,7 +8520,7 @@
       "newLeaf": "score",
       "newPath": "yinsh.EOG.score",
       "newFullKey": "apresults:yinsh.EOG.score",
-      "english": "{{player}} wins with {{count}} scored rings."
+      "english": "{{player}} wins by scoring enough rings."
     },
     {
       "oldPath": "MOVE.yinsh_ring",

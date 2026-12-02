@@ -3404,8 +3404,8 @@
     "out": "La riserva di marcatori è vuota; {{player}} vince con più anelli totalizzati."
   },
   "yinsh.EOG.score": {
-    "src": "{{player}} wins with {{count}} scored rings.",
-    "out": "{{player}} vince con {{count}} anelli totalizzati."
+    "src": "{{player}} wins by scoring enough rings.",
+    "out": "{{player}} vince conquistando abbastanza anelli."
   },
   "yinsh.MOVE.ring": {
     "src": "{{player}} moved a ring from {{from}} to {{to}}.",

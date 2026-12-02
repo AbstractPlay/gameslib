@@ -59,22 +59,6 @@ function lintelDrawMode(level: number, sliceCurrent: number | undefined, maxLaye
     return "shell";
 }
 
-function pieceLevels(stacks: PunctGame["stacks"], pieceId: string): number[] {
-    const levels: number[] = [];
-    for (const col of stacks.columns.values()) {
-        for (const d of col) {
-            if (d.pieceId === pieceId) {
-                levels.push(d.level);
-            }
-        }
-    }
-    return levels;
-}
-
-function pieceBaseLevel(levels: number[]): number {
-    return levels.length > 0 ? Math.min(...levels) : 0;
-}
-
 function topDotAtCell(stacks: PunctGame["stacks"], cell: string): StackDot | undefined {
     const col = stacks.columns.get(cell);
     if (col === undefined || col.length === 0) {
@@ -88,7 +72,6 @@ function registerLintelLegend(
     key: string,
     lintelName: string,
     owner: 1 | 2,
-    level: number,
     punctTop: boolean,
     draw: "solid" | "shell",
 ): void {
@@ -98,7 +81,7 @@ function registerLintelLegend(
     const entry: IsoPiece = {
         piece: lintelName as IsometricPieces,
         colour: owner,
-        height: CUBE_HEIGHT * (level + 1),
+        height: CUBE_HEIGHT,
         scale: HEX_SCALE,
         ...(draw === "shell" ? { opacity: SHELL_FACE_OPACITY } : {}),
     };
@@ -106,20 +89,6 @@ function registerLintelLegend(
         entry.top = [punctDotGlyph(owner)];
     }
     legend[key] = entry;
-}
-
-function isoLegendDrawHeight(
-    legend: NonNullable<APRenderRep["legend"]>,
-    glyphKey: string,
-): number {
-    if (glyphKey === SPACER_KEY) {
-        return CUBE_HEIGHT - 1;
-    }
-    const entry = legend[glyphKey];
-    if (entry !== undefined && typeof entry === "object" && !Array.isArray(entry) && "height" in entry) {
-        return (entry as IsoPiece).height ?? CUBE_HEIGHT;
-    }
-    return 0;
 }
 
 function pushPunctMoveArrow(
@@ -224,60 +193,49 @@ export function buildPunctRender(
             }
         }
     } else {
-        for (const piece of game.onBoard) {
-            const levels = pieceLevels(stacks, piece.id);
-            const dots = pieceDots(
-                game.graph,
-                piece.code,
-                piece.orient,
-                piece.punct,
-            );
-            for (const cellLint of boardPieceDotsToHexLintels(game.graph, dots)) {
-                const idx = cellIndex.get(cellLint.cell);
-                if (idx === undefined) {
+        for (const [cell, col] of stacks.columns) {
+            if (!game.graph.isPlayable(cell)) {
+                continue;
+            }
+            const idx = cellIndex.get(cell);
+            if (idx === undefined) {
+                continue;
+            }
+            const stack: ({ glyph: string } | string)[] = pstr[idx.row]![idx.col]!;
+            for (let stackIdx = 0; stackIdx < col.length; stackIdx++) {
+                const dot = col[stackIdx]!;
+                const piece = game.onBoard.find((p) => p.id === dot.pieceId);
+                if (piece === undefined) {
                     continue;
                 }
-                const col = stacks.columns.get(cellLint.cell);
-                const stackDot = col?.find((d) => d.pieceId === piece.id);
-                const level = stackDot?.level ?? pieceBaseLevel(levels);
-                const draw = lintelDrawMode(level, sliceCurrent, maxLayer);
-                const stackIdx =
-                    col === undefined ? -1 : col.findIndex((d) => d.pieceId === piece.id);
-                const stack: ({ glyph: string } | string)[] = pstr[idx.row]![idx.col]!;
-                if (stackDot?.bridgeGap === true && stackIdx >= 0) {
-                    const pad = level - stackIdx;
+                const lintels = boardPieceDotsToHexLintels(
+                    game.graph,
+                    pieceDots(game.graph, piece.code, piece.orient, piece.punct),
+                );
+                const cellLint = lintels.find((l) => l.cell === cell);
+                if (cellLint === undefined) {
+                    continue;
+                }
+                const draw = lintelDrawMode(dot.level, sliceCurrent, maxLayer);
+                if (dot.bridgeGap === true) {
+                    const pad = dot.level - stackIdx;
                     for (let p = 0; p < pad; p++) {
                         stack.push({ glyph: SPACER_KEY });
                     }
                 }
                 const key =
                     draw === "shell"
-                        ? `Is${piece.id}_${cellLint.cell}`
-                        : `I${piece.id}_${cellLint.cell}`;
+                        ? `Is${piece.id}_${cell}`
+                        : `I${piece.id}_${cell}`;
                 registerLintelLegend(
                     legend,
                     key,
                     cellLint.lintel,
                     piece.owner,
-                    level,
                     cellLint.punct,
                     draw,
                 );
                 stack.push({ glyph: key });
-            }
-        }
-        for (const row of pstr) {
-            for (const stack of row) {
-                stack.sort((a, b) => {
-                    const ka = typeof a === "string" ? a : a.glyph;
-                    const kb = typeof b === "string" ? b : b.glyph;
-                    const ha = isoLegendDrawHeight(legend, ka);
-                    const hb = isoLegendDrawHeight(legend, kb);
-                    if (ha !== hb) {
-                        return ha - hb;
-                    }
-                    return ka.localeCompare(kb);
-                });
             }
         }
     }

@@ -872,6 +872,42 @@ describe("PÜNCT bridge render", () => {
         }
     });
 
+    it("uses the same isometric lintel height at every stack level", () => {
+        const onBoard: PlacedPiece[] = [
+            { id: "p3", code: "T", owner: 1, punct: "i5", orient: 3 },
+            { id: "p4", code: "AM", owner: 2, punct: "j5", orient: 0 },
+        ];
+        const columns: Array<[string, StackDot[]]> = [
+            ["j4", [
+                { pieceId: "p4", owner: 2, role: "minor", level: 0 },
+                { pieceId: "p3", owner: 1, role: "minor", level: 1 },
+            ]],
+            ["j5", [
+                { pieceId: "p4", owner: 2, role: "punct", level: 0 },
+                { pieceId: "p3", owner: 1, role: "minor", level: 1 },
+            ]],
+            ["i5", [{ pieceId: "p3", owner: 1, role: "punct", level: 1 }]],
+            ["k5", [{ pieceId: "p4", owner: 2, role: "minor", level: 0 }]],
+        ];
+        const game = punctFromColumns(onBoard, columns);
+        const rep = buildPunctRender(game, { view: "player", overview: false, display: [], userDisplay: [] });
+        const low = rep.legend!["Ip4_j4"];
+        const high = rep.legend!["Ip3_j4"];
+        expect(low).to.not.equal(undefined);
+        expect(high).to.not.equal(undefined);
+        if (
+            low !== undefined &&
+            high !== undefined &&
+            typeof low === "object" &&
+            !Array.isArray(low) &&
+            typeof high === "object" &&
+            !Array.isArray(high)
+        ) {
+            expect((low as { height?: number }).height).to.equal(50);
+            expect((high as { height?: number }).height).to.equal((low as { height?: number }).height);
+        }
+    });
+
     it("draws higher stack levels above lower ones on the same cell", () => {
         const onBoard: PlacedPiece[] = [
             { id: "p3", code: "T", owner: 1, punct: "i5", orient: 3 },

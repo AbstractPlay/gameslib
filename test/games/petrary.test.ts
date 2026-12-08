@@ -9,12 +9,12 @@ import { HexTriGraph } from "../../src/common/graphs/hextri";
 import { assertChatLogParity } from "../fixtures/chat/helpers";
 
 // Board: 61-space hexhex, rows a (bottom, 5 spaces) to i (top, 5 spaces),
-// spaces numbered left to right. White (1) starts on rows a-c and moves up;
-// Black (2) starts on rows g-i and moves down.
+// spaces numbered left to right. Red (1) starts on rows a-c and moves up;
+// Blue (2) starts on rows g-i and moves down.
 
 type Fixture = Record<string, string>;
 
-// "S1" = white soldier, "K2" = black sovereign, "S1G1" = white general on a white soldier (bottom first)
+// "S1" = red soldier, "K2" = blue sovereign, "S1G1" = red general on a red soldier (bottom first)
 const parse = (s: string): Piece[] => {
     const pieces: Piece[] = [];
     for (let i = 0; i < s.length; i += 2) {
@@ -62,7 +62,7 @@ describe("Petrary", () => {
             expect(g.board.get("g4")).to.deep.equal([["G", 2]]);
         });
 
-        it("white moves first", () => {
+        it("red moves first", () => {
             const g = new PetraryGame();
             expect(g.currplayer).to.equal(1);
             expect(g.moves()).to.include("c3-d3");
@@ -195,7 +195,7 @@ describe("Petrary", () => {
             expect(g.winner).to.deep.equal([2]);
         });
 
-        it("black wins by reaching row a", () => {
+        it("blue wins by reaching row a", () => {
             const g = setup({ c1: "K1", b3: "K2", e1: "S1" }, 2);
             g.move("b3-a3");
             g.move("e1-e2");
@@ -231,6 +231,32 @@ describe("Petrary", () => {
             expect(click(g, "e2", "e6").move).to.equal("e2xe6");
             expect(click(g, "d3", "d4").move).to.equal("d3-d4");
             expect(click(g, "e2", "d3").move).to.equal("d3");
+        });
+
+        it("selecting a stack shows it, its steps and its launch targets", () => {
+            const g = setup({ ...kings, e2: "S1S1", e6: "S2", f2: "S1" });
+            const result = g.validateMove("e2");
+            expect(result.valid).to.be.true;
+            expect(result.canrender).to.be.true;
+            g.move("e2", {partial: true});
+            const anns = g.render().annotations ?? [];
+            const cells = (type: string, shape?: string) => anns
+                .filter(a => a.type === type && (a as {dotShape?: string}).dotShape === shape)
+                .flatMap(a => (a as {targets: {row: number; col: number}[]}).targets)
+                .map(t => graph.coords2algebraic(t.col, t.row));
+            expect(cells("enter")).to.deep.equal(["e2"]);
+            expect(cells("dots")).to.have.members(g.moves().filter(m => m.startsWith("e2-")).map(m => m.slice(3)));
+            expect(cells("dots", "explosion")).to.deep.equal(["e6"]);
+        });
+
+        it("shows the last move as an arrow, including after a reload", () => {
+            const g = setup({ ...kings, e2: "S1S1", e6: "S2" });
+            g.move("e2xe6");
+            const h = new PetraryGame(g.serialize());
+            const arrows = (h.render().annotations ?? []).filter(a => a.type === "move");
+            expect(arrows).to.have.length(1);
+            const [from, to] = (arrows[0] as {targets: {row: number; col: number}[]}).targets.map(t => graph.coords2algebraic(t.col, t.row));
+            expect([from, to]).to.deep.equal(["e2", "e6"]);
         });
 
         it("survives serialization", () => {

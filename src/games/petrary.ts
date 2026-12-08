@@ -1,6 +1,6 @@
 import { GameBase, IAPGameState, IClickResult, ICustomButton, IIndividualState, IValidationResult, type ChatLogCollectContext, type ChatLogLine } from "./_base.js";
 import type { APGamesInformation } from "../schemas/gameinfo.js";
-import type { APRenderRep, Glyph } from "@abstractplay/renderer/build/schemas/schema";
+import type { AnnotationBasic, APRenderRep, Glyph, RowCol } from "@abstractplay/renderer/build/schemas/schema";
 import type { APMoveResult } from "../schemas/moveresults.js";
 import { reviver, UserFacingError, cloneState } from "../common/index.js";
 import i18next from "i18next";
@@ -67,7 +67,7 @@ export class PetraryGame extends GameBase {
         version: "20261208",
         dateAdded: "2026-12-08",
         description: "Each side's soldiers, general and sovereign advance across a hexagonal board. Pair soldiers into stacks and launch the bottom soldier of a stack at an enemy piece in a straight line, removing both. Hit the enemy sovereign, or begin your turn with your own sovereign on the far row, to win.",
-        notes: "White starts at the bottom and moves first. Forward means the two directions toward the far edge (up for White, down for Black); sideways means along the row. Notation: `c3-d3` steps (or stacks onto a friendly soldier), `c3xf6` launches the bottom soldier of the stack on c3 at the enemy piece on f6. If you have no legal action you must pass; if both players pass in a row, the game is a draw.",
+        notes: "Red moves first. Forward means the two directions toward the far edge; sideways means along the row. Notation: `c3-d3` steps (or stacks onto a friendly soldier), `c3xf6` launches the bottom soldier of the stack on c3 at the enemy piece on f6. If you have no legal action you must pass; if both players pass in a row, the game is a draw.",
         urls: ["https://cjffield.com/petrary/petrary.html"],
         people: [
             {
@@ -93,6 +93,10 @@ export class PetraryGame extends GameBase {
     public variants: string[] = [];
     public stack!: Array<IMoveState>;
     public results: Array<APMoveResult> = [];
+    /** mid-move selection (render only, never saved) */
+    private selected?: string;
+    private stepDots: string[] = [];
+    private launchDots: string[] = [];
 
     /** Starting position: three nearest rows (5, 6, 7 spaces), sovereign mid back row, general mid front row. */
     public static initialBoard(): Map<string, Piece[]> {
@@ -150,6 +154,10 @@ export class PetraryGame extends GameBase {
         this.currplayer = state.currplayer;
         this.board = cloneState(state.board) as Map<string, Piece[]>;
         this.lastmove = state.lastmove;
+        this.results = [...state._results];
+        this.selected = undefined;
+        this.stepDots = [];
+        this.launchDots = [];
         return this;
     }
 
@@ -277,6 +285,7 @@ export class PetraryGame extends GameBase {
         if (m.length === 0) {
             result.valid = true;
             result.complete = -1;
+            result.canrender = true;
             result.message = real.length === 0 ?
                 i18next.t("apgames:validation.petrary.MUST_PASS") :
                 i18next.t("apgames:validation.petrary.INITIAL_INSTRUCTIONS");
@@ -319,6 +328,7 @@ export class PetraryGame extends GameBase {
         if (cells.length === 1) {
             result.valid = true;
             result.complete = -1;
+            result.canrender = true;
             result.message = i18next.t("apgames:validation.petrary.PARTIAL");
             return result;
         }
@@ -387,11 +397,19 @@ export class PetraryGame extends GameBase {
             }
         }
 
-        this.results = [];
-        if (partial) {
-            // a lone selected cell: nothing to apply, rendering highlights it
+        if (m.length === 0) {
             return this;
         }
+        if (partial && !m.includes("-") && !m.includes("x") && m !== "pass") {
+            // a lone selected piece: show it and where it can go, keeping the last-move arrows
+            this.selected = m;
+            const mine = this.realMoves(this.currplayer).filter(mv => mv.startsWith(m) && /[-x]/.test(mv[m.length]));
+            this.stepDots = mine.filter(mv => mv.includes("-")).map(mv => mv.split("-")[1]);
+            this.launchDots = mine.filter(mv => mv.includes("x")).map(mv => mv.split("x")[1]);
+            return this;
+        }
+
+        this.results = [];
 
         let sovereignHit = false;
         if (m === "pass") {
@@ -495,7 +513,7 @@ export class PetraryGame extends GameBase {
         return [
             base,
             {
-                name: type === "K" ? "crown" : "star-solid",
+                name: type === "K" ? "chess-king-outline-traditional" : "star-solid",
                 colour: {
                     func: "bestContrast",
                     bg: player,
@@ -504,6 +522,15 @@ export class PetraryGame extends GameBase {
                 scale: 0.6,
             },
         ];
+    }
+
+    private rowCol(cell: string): RowCol {
+        const [col, row] = this.graph.algebraic2coords(cell);
+        return {row, col};
+    }
+
+    private rowPoints(y: number): [RowCol, ...RowCol[]] {
+        return (this.graph.listCells(true) as string[][])[y].map(c => this.rowCol(c)) as [RowCol, ...RowCol[]];
     }
 
     public render(): APRenderRep {
@@ -526,29 +553,34 @@ export class PetraryGame extends GameBase {
                 minWidth: 5,
                 maxWidth: 9,
                 markers: [
-                    {type: "edge", edge: "N", colour: 1},
-                    {type: "edge", edge: "S", colour: 2},
+                    // each far row is tinted in the colour of the player racing to it
+                    {type: "flood", belowGrid: true, colour: 1, opacity: 0.3, points: this.rowPoints(0)},
+                    {type: "flood", belowGrid: true, colour: 2, opacity: 0.3, points: this.rowPoints(8)},
                 ],
             },
             legend,
             pieces: pstr as [string[][], ...string[][][]],
         };
 
-        if (this.results.length > 0) {
-            rep.annotations = [];
-            for (const r of this.results) {
-                if (r.type === "move") {
-                    const [fx, fy] = this.graph.algebraic2coords(r.from);
-                    const [tx, ty] = this.graph.algebraic2coords(r.to);
-                    rep.annotations.push({type: "move", targets: [{row: fy, col: fx}, {row: ty, col: tx}]});
-                } else if (r.type === "capture") {
-                    const [x, y] = this.graph.algebraic2coords(r.where!);
-                    rep.annotations.push({type: "exit", targets: [{row: y, col: x}]});
-                }
+        const annotations: AnnotationBasic[] = [];
+        for (const r of this.results) {
+            if (r.type === "move") {
+                annotations.push({type: "move", targets: [this.rowCol(r.from), this.rowCol(r.to)]});
+            } else if (r.type === "capture") {
+                annotations.push({type: "exit", targets: [this.rowCol(r.where!)]});
             }
-            if (rep.annotations.length === 0) {
-                delete rep.annotations;
-            }
+        }
+        if (this.selected !== undefined) {
+            annotations.push({type: "enter", targets: [this.rowCol(this.selected)]});
+        }
+        if (this.stepDots.length > 0) {
+            annotations.push({type: "dots", targets: this.stepDots.map(c => this.rowCol(c)) as [RowCol, ...RowCol[]]});
+        }
+        if (this.launchDots.length > 0) {
+            annotations.push({type: "dots", dotShape: "explosion", targets: this.launchDots.map(c => this.rowCol(c)) as [RowCol, ...RowCol[]]});
+        }
+        if (annotations.length > 0) {
+            rep.annotations = annotations;
         }
         return rep;
     }

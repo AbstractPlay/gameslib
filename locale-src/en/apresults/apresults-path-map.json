@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-02",
+  "generatedAt": "2026-12-08",
   "schemaVersion": 1,
   "entries": [
     {
@@ -5551,6 +5551,56 @@
       "newPath": "pente.CAPTURE.self",
       "newFullKey": "apresults:pente.CAPTURE.self",
       "english": "{{player}} captured {{count}} of their own pieces."
+    },
+    {
+      "oldPath": "EOG.petrary_farrow",
+      "oldFullKey": "apresults:EOG.petrary_farrow",
+      "uid": "petrary",
+      "resultType": "EOG",
+      "newLeaf": "farrow",
+      "newPath": "petrary.EOG.farrow",
+      "newFullKey": "apresults:petrary.EOG.farrow",
+      "english": "The game has ended because a sovereign began its turn on the far row."
+    },
+    {
+      "oldPath": "EOG.petrary_sovereign",
+      "oldFullKey": "apresults:EOG.petrary_sovereign",
+      "uid": "petrary",
+      "resultType": "EOG",
+      "newLeaf": "sovereign",
+      "newPath": "petrary.EOG.sovereign",
+      "newFullKey": "apresults:petrary.EOG.sovereign",
+      "english": "The game has ended because a sovereign was hit."
+    },
+    {
+      "oldPath": "LAUNCH.petrary",
+      "oldFullKey": "apresults:LAUNCH.petrary",
+      "uid": "petrary",
+      "resultType": "LAUNCH",
+      "newLeaf": "default",
+      "newPath": "petrary.LAUNCH.default",
+      "newFullKey": "apresults:petrary.LAUNCH.default",
+      "english": "{{player}} launched a soldier from {{from}} and hit the enemy {{what}} at {{to}}."
+    },
+    {
+      "oldPath": "STACK.petrary",
+      "oldFullKey": "apresults:STACK.petrary",
+      "uid": "petrary",
+      "resultType": "STACK",
+      "newLeaf": "default",
+      "newPath": "petrary.STACK.default",
+      "newFullKey": "apresults:petrary.STACK.default",
+      "english": "{{player}} stacked a {{what}} from {{from}} onto the soldier at {{to}}."
+    },
+    {
+      "oldPath": "STEP.petrary_stack",
+      "oldFullKey": "apresults:STEP.petrary_stack",
+      "uid": "petrary",
+      "resultType": "STEP",
+      "newLeaf": "stack",
+      "newPath": "petrary.STEP.stack",
+      "newFullKey": "apresults:petrary.STEP.stack",
+      "english": "{{player}} moved a stack from {{from}} to {{to}}."
     },
     {
       "oldPath": "MOVE.phutball",

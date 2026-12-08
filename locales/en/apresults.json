@@ -1358,6 +1358,21 @@
       "self": "{{player}} captured {{count}} of their own pieces."
     }
   },
+  "petrary": {
+    "STEP": {
+      "stack": "{{player}} moved a stack from {{from}} to {{to}}."
+    },
+    "STACK": {
+      "default": "{{player}} stacked a {{what}} from {{from}} onto the soldier at {{to}}."
+    },
+    "LAUNCH": {
+      "default": "{{player}} launched a soldier from {{from}} and hit the enemy {{what}} at {{to}}."
+    },
+    "EOG": {
+      "sovereign": "The game has ended because a sovereign was hit.",
+      "farrow": "The game has ended because a sovereign began its turn on the far row."
+    }
+  },
   "phutball": {
     "MOVE": {
       "default": "{{player}} moved the ball from {{from}} to {{to}},",

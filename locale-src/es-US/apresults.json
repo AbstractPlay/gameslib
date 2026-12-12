@@ -179,9 +179,25 @@
     "src": "The game has ended because the same position has occurred repeatedly by the same player.",
     "out": "La partida ha terminado porque la misma posición ha ocurrido repetidamente por parte del mismo jugador."
   },
+  "_general.EOG.repetition_one": {
+    "src": "The game has ended because the same position has occurred by the same player.",
+    "out": "La partida ha terminado porque se ha repetido la misma posición por el mismo jugador."
+  },
+  "_general.EOG.repetition_other": {
+    "src": "The game has ended because the same position has occurred {{count}} times by the same player.",
+    "out": "La partida ha terminado porque se ha repetido la misma posición {{count}} veces por el mismo jugador."
+  },
   "_general.EOG.repetition_positional": {
     "src": "The game has ended because the same position has occurred repeatedly.",
     "out": "La partida ha terminado porque la misma posición ha ocurrido repetidamente."
+  },
+  "_general.EOG.repetition_positional_one": {
+    "src": "The game has ended because the same position has occurred.",
+    "out": "La partida ha terminado porque se ha repetido la misma posición."
+  },
+  "_general.EOG.repetition_positionas_other": {
+    "src": "The game has ended because the same position has occurred {{count}} times.",
+    "out": "La partida ha terminado porque se ha repetido la misma posición {{count}} veces."
   },
   "_general.EOG.stalemate": {
     "src": "The game has ended because one player has run out of moves.",
@@ -608,8 +624,12 @@
     "out": "El juego ha terminado porque la misma posición ocurrió tres veces por el mismo jugador."
   },
   "bashni.EOG.stagnation": {
-    "src": "The game has ended in a draw because the piece count and composition were unchanged for fifteen consecutive moves.",
-    "out": "La partida ha terminado en empate porque la cantidad y composición de las piezas se mantuvieron sin cambios durante quince movimientos consecutivos."
+    "src": "The game has ended in a draw because the position stagnated.",
+    "out": "La partida ha terminado en empate porque la posición se estancó."
+  },
+  "bashni.EOG.stagnation_log": {
+    "src": "The game has ended in a draw because the piece count and composition were unchanged for {{count}} consecutive moves.",
+    "out": "La partida ha terminado en empate porque la cantidad y composición de las piezas no cambió durante {{count}} movimientos consecutivos."
   },
   "biscuit.ANNOUNCE.default": {
     "src": "The following cards were in opposing hands: {{cards}}.",
@@ -988,8 +1008,12 @@
     "out": "{{player}} devoró la especie rival {{prey}} ({{count}} piedras) en {{where}}."
   },
   "clearpath.EOG.cutoff": {
-    "src": "{{player}} wins — the opponent has no possible connection left. The dashed line shows one route that was still open.",
-    "out": "{{player}} gana: el oponente ya no tiene ninguna conexión posible. La línea punteada muestra una ruta que aún estaba abierta."
+    "src": "{{player}} wins by cut-off.",
+    "out": "{{player}} gana por corte."
+  },
+  "clearpath.EOG.cutoff_log": {
+    "src": "{{player}} no longer has any possible connection, so {{winner}} cannot be stopped. The dashed line shows one of the possible connections still open to {{winner}}.",
+    "out": "{{player}} ya no tiene ninguna conexión posible, por lo que nada puede detener a {{winner}}. La línea punteada muestra una de las conexiones posibles aún abiertas para {{winner}}."
   },
   "colorfield.CLAIM.cubes_one": {
     "src": "{{player}} claimed a volume of {{count}} cube with {{red}} red segments to {{blue}} blue.",
@@ -1168,8 +1192,8 @@
     "out": "{{player}} sacó a su Druida de {{from}}."
   },
   "druid.EOG.hex": {
-    "src": "The game has ended because {{player}} connected three edges of the board.",
-    "out": "La partida ha terminado porque {{player}} conectó tres bordes del tablero."
+    "src": "The game has ended because {{player}} connected the {{edges}} edges.",
+    "out": "La partida ha terminado porque {{player}} conectó los {{edges}} bordes."
   },
   "druid.HEX_EDGE.N": {
     "src": "north (N)",
@@ -1219,9 +1243,17 @@
     "src": "{{player}} wins with the most controlled pieces.",
     "out": "{{player}} gana con la mayor cantidad de piezas controladas."
   },
+  "dvonn.EOG.score_log": {
+    "src": "{{player}} wins with {{count}} controlled pieces.",
+    "out": "{{player}} gana con {{count}} piezas controladas."
+  },
   "dvonn.EOG.tie": {
     "src": "The game is a draw — both players control the same number of pieces.",
     "out": "La partida es un empate: ambos jugadores controlan la misma cantidad de piezas."
+  },
+  "dvonn.EOG.tie_log": {
+    "src": "The game is a draw with {{count}} controlled pieces each.",
+    "out": "La partida es un empate con {{count}} piezas controladas por cada jugador."
   },
   "dvonn.PASS.skipped": {
     "src": "{{player}} had no legal move and passed.",
@@ -1596,8 +1628,8 @@
     "out": "{{player}} pasó e intercambió manos."
   },
   "gonnect.EOG.cascading_subboard": {
-    "src": "{{player}} won on a smaller subboard after both players passed.",
-    "out": "{{player}} ganó en un subtablero más pequeño después de que ambos jugadores pasaron."
+    "src": "{{player}} won on the {{size}}x{{size}} subboard.",
+    "out": "{{player}} ganó en el subtablero de {{size}}x{{size}}."
   },
   "gonnect.EOG.direct_connection": {
     "src": "{{player}} won by direct connection.",
@@ -1862,6 +1894,10 @@
   "lyngk.EOG.score": {
     "src": "{{player}} wins with the most captured stacks.",
     "out": "{{player}} gana con la mayor cantidad de pilas capturadas."
+  },
+  "lyngk.EOG.score_log": {
+    "src": "{{player}} wins with {{count}} captured stacks.",
+    "out": "{{player}} gana con {{count}} pilas capturadas."
   },
   "lyngk.EOG.tiebreak": {
     "src": "{{player}} wins on tiebreak.",
@@ -3432,44 +3468,44 @@
     "out": "{{player}} capturó una canica {{colour}} en {{where}}."
   },
   "zertz.EOG.black": {
-    "src": "{{player}} wins by capturing six black marbles.",
-    "out": "{{player}} gana al capturar seis canicas negras."
+    "src": "{{player}} wins by capturing enough black marbles.",
+    "out": "{{player}} gana capturando suficientes canicas negras."
   },
-  "zertz.EOG.black_blitz": {
-    "src": "{{player}} wins by capturing five black marbles.",
-    "out": "{{player}} gana al capturar cinco canicas negras."
+  "zertz.EOG.black_log": {
+    "src": "{{player}} wins by capturing {{count}} black marbles.",
+    "out": "{{player}} gana capturando {{count}} canicas negras."
   },
   "zertz.EOG.each": {
-    "src": "{{player}} wins by capturing three of each colour.",
-    "out": "{{player}} gana al capturar tres de cada color."
+    "src": "{{player}} wins by capturing enough of each colour.",
+    "out": "{{player}} gana capturando suficientes de cada color."
   },
-  "zertz.EOG.each_blitz": {
-    "src": "{{player}} wins by capturing two of each colour.",
-    "out": "{{player}} gana al capturar dos de cada color."
+  "zertz.EOG.each_log": {
+    "src": "{{player}} wins by capturing {{count}} of each colour.",
+    "out": "{{player}} gana capturando {{count}} de cada color."
   },
   "zertz.EOG.full": {
     "src": "{{player}} wins — the board is full.",
     "out": "{{player}} gana — el tablero está lleno."
   },
   "zertz.EOG.grey": {
-    "src": "{{player}} wins by capturing five grey marbles.",
-    "out": "{{player}} gana al capturar cinco canicas grises."
+    "src": "{{player}} wins by capturing enough grey marbles.",
+    "out": "{{player}} gana capturando suficientes canicas grises."
   },
-  "zertz.EOG.grey_blitz": {
-    "src": "{{player}} wins by capturing four grey marbles.",
-    "out": "{{player}} gana al capturar cuatro canicas grises."
+  "zertz.EOG.grey_log": {
+    "src": "{{player}} wins by capturing {{count}} grey marbles.",
+    "out": "{{player}} gana capturando {{count}} canicas grises."
   },
   "zertz.EOG.repetition": {
     "src": "The game is drawn by repetition.",
     "out": "La partida termina en empate por repetición."
   },
   "zertz.EOG.white": {
-    "src": "{{player}} wins by capturing four white marbles.",
-    "out": "{{player}} gana al capturar cuatro canicas blancas."
+    "src": "{{player}} wins by capturing enough white marbles.",
+    "out": "{{player}} gana capturando suficientes canicas blancas."
   },
-  "zertz.EOG.white_blitz": {
-    "src": "{{player}} wins by capturing three white marbles.",
-    "out": "{{player}} gana al capturar tres canicas blancas."
+  "zertz.EOG.white_log": {
+    "src": "{{player}} wins by capturing {{count}} white marbles.",
+    "out": "{{player}} gana capturando {{count}} canicas blancas."
   },
   "zertz.MOVE.jump": {
     "src": "{{player}} jumped from {{from}} to {{to}}.",

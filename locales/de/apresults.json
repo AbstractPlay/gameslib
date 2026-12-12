@@ -76,7 +76,11 @@
       "breakthrough": "Das Spiel ist beendet, da ein Spieler bis zum Ziel durchgebrochen ist.",
       "material": "Das Spiel ist zu Ende, da beide Spieler ungenügendes Material haben.",
       "repetition": "Das Spiel ist beendet, da dieselbe Stellung wiederholt durch denselben Spieler aufgetreten ist.",
+      "repetition_one": "Das Spiel ist beendet, da dieselbe Stellung durch denselben Spieler eingetreten ist.",
+      "repetition_other": "Das Spiel ist beendet, da dieselbe Stellung {{count}}-mal durch denselben Spieler eingetreten ist.",
       "repetition_positional": "Das Spiel ist beendet, da dieselbe Stellung wiederholt aufgetreten ist.",
+      "repetition_positional_one": "Das Spiel ist beendet, da dieselbe Stellung eingetreten ist.",
+      "repetition_positionas_other": "Das Spiel ist beendet, da dieselbe Stellung {{count}}-mal eingetreten ist.",
       "stalemate": "Das Spiel ist zu Ende, da einem Spieler die Züge ausgegangen sind.",
       "stalemate_all": "Das Spiel ist zu Ende, da allen Spielern die Züge ausgegangen sind."
     },
@@ -316,7 +320,8 @@
   },
   "bashni": {
     "EOG": {
-      "stagnation": "Das Spiel endet unentschieden, da die Anzahl und Zusammensetzung der Steine für fünfzehn aufeinanderfolgende Züge unverändert geblieben sind.",
+      "stagnation": "Das Spiel endet unentschieden, da die Stellung stagnierte.",
+      "stagnation_log": "Das Spiel endet unentschieden, da die Anzahl und Zusammensetzung der Steine für {{count}} aufeinanderfolgende Züge unverändert blieb.",
       "repetition": "Das Spiel ist beendet, da dieselbe Stellung dreimal durch denselben Spieler entstanden ist."
     }
   },
@@ -550,7 +555,8 @@
   },
   "clearpath": {
     "EOG": {
-      "cutoff": "{{player}} gewinnt — der Gegner hat keine mögliche Verbindung mehr. Die gestrichelte Linie zeigt eine Route, die noch offen war."
+      "cutoff": "{{player}} gewinnt durch Abschneiden.",
+      "cutoff_log": "{{player}} hat keine mögliche Verbindung mehr, daher kann {{winner}} nicht mehr aufgehalten werden. Die gestrichelte Linie zeigt eine der für {{winner}} noch offenen Verbindungen."
     }
   },
   "colorfield": {
@@ -694,7 +700,7 @@
       "default": "{{player}} hat seinen Druiden von {{from}} ausgetragen."
     },
     "EOG": {
-      "hex": "Das Spiel ist beendet, da {{player}} drei Kanten des Spielbretts verbunden hat."
+      "hex": "Das Spiel ist beendet, da {{player}} die {{edges}} Kanten verbunden hat."
     },
     "MOVE": {
       "walk": "{{player}} hat den eigenen Druiden von {{from}} nach {{to}} gezogen."
@@ -715,7 +721,9 @@
     },
     "EOG": {
       "score": "{{player}} gewinnt mit den meisten kontrollierten Steinen.",
-      "tie": "Das Spiel endet unentschieden — beide Spieler kontrollieren gleich viele Steine."
+      "score_log": "{{player}} gewinnt mit {{count}} kontrollierten Steinen.",
+      "tie": "Das Spiel endet unentschieden — beide Spieler kontrollieren gleich viele Steine.",
+      "tie_log": "Das Spiel endet unentschieden mit jeweils {{count}} kontrollierten Steinen."
     }
   },
   "elOso": {
@@ -942,7 +950,7 @@
   },
   "gonnect": {
     "EOG": {
-      "cascading_subboard": "{{player}} hat auf einem kleineren Teilbrett gewonnen, nachdem beide Spieler gepasst haben.",
+      "cascading_subboard": "{{player}} hat auf dem {{size}}x{{size}}-Teilbrett gewonnen.",
       "direct_connection": "{{player}} hat durch direkte Verbindung gewonnen.",
       "repetition": "Das Spiel ist beendet, da sich dieselbe Brettstellung wiederholt hat.",
       "stalemate": "Das Spiel ist beendet, da ein Spieler keine legalen Züge mehr hat."
@@ -1131,6 +1139,7 @@
     },
     "EOG": {
       "score": "{{player}} gewinnt mit den meisten geschlagenen Stapeln.",
+      "score_log": "{{player}} gewinnt mit {{count}} eroberten Stapeln.",
       "tiebreak": "{{player}} gewinnt durch Feinwertung.",
       "draw": "Das Spiel endet unentschieden."
     }
@@ -2026,14 +2035,14 @@
       "isolation": "{{player}} isolierte und schlug {{colour}} auf {{where}}."
     },
     "EOG": {
-      "each": "{{player}} gewinnt durch das Schlagen von jeweils drei Murmeln jeder Farbe.",
-      "each_blitz": "{{player}} gewinnt durch das Schlagen von jeweils zwei Murmeln jeder Farbe.",
-      "white": "{{player}} gewinnt durch das Schlagen von vier weißen Murmeln.",
-      "white_blitz": "{{player}} gewinnt durch das Schlagen von drei weißen Murmeln.",
-      "grey": "{{player}} gewinnt durch das Schlagen von fünf grauen Murmeln.",
-      "grey_blitz": "{{player}} gewinnt durch das Schlagen von vier grauen Murmeln.",
-      "black": "{{player}} gewinnt durch das Schlagen von sechs schwarzen Murmeln.",
-      "black_blitz": "{{player}} gewinnt durch das Schlagen von fünf schwarzen Murmeln.",
+      "each": "{{player}} gewinnt durch das Schlagen von genügend Kugeln jeder Farbe.",
+      "each_log": "{{player}} gewinnt durch das Schlagen von jeweils {{count}} Kugeln jeder Farbe.",
+      "white": "{{player}} gewinnt durch das Schlagen von genügend weißen Kugeln.",
+      "white_log": "{{player}} gewinnt durch das Schlagen von {{count}} weißen Kugeln.",
+      "grey": "{{player}} gewinnt durch das Schlagen von genügend grauen Kugeln.",
+      "grey_log": "{{player}} gewinnt durch das Schlagen von {{count}} grauen Kugeln.",
+      "black": "{{player}} gewinnt durch das Schlagen von genügend schwarzen Kugeln.",
+      "black_log": "{{player}} gewinnt durch das Schlagen von {{count}} schwarzen Kugeln.",
       "full": "{{player}} gewinnt — das Spielbrett ist voll.",
       "repetition": "Das Spiel endet unentschieden durch Stellungswiederholung."
     }

@@ -31,7 +31,7 @@ export const gameApgamesEn = {
 };
 export const gameApresultsEn = {
     EOG: {
-        cascading_subboard: "{{player}} won on a smaller subboard after both players passed.",
+        cascading_subboard: "{{player}} won on the {{size}}x{{size}} subboard.",
         direct_connection: "{{player}} won by direct connection.",
         repetition: "The game has ended because the same board position was repeated.",
         stalemate: "The game has ended because a player has no legal moves.",
@@ -786,7 +786,7 @@ export class GonnectGame extends GameBase {
                 return {
                     actor: this.getChatActorRef(seat),
                     textKey: "apresults:gonnect.EOG.cascading_subboard",
-                    textParams: { player: chatPlayerToken(seat) },
+                    textParams: { player: chatPlayerToken(seat), size: this.cascadeWinSize },
                 };
             }
             return { actor: { kind: "none" }, textKey: "apresults:_general.EOG.consecutive_passes" };

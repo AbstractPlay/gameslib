@@ -112,19 +112,29 @@ export class AmoebaGame extends GameBase {
         const g = wider ? new HexTriGraph(6, 9) : new HexTriGraph(4, 7);
         const rows = g.listCells(true) as string[][];
         const board = new Map<string, [playerid, Piece][]>();
+        // Player 2 (top): outer row, kernel row, next row in
         for (const cell of rows[0]) {
-            board.set(cell, [[1, "piece"]]);
+            board.set(cell, [[2, "piece"]]);
         }
-        board.set(rows[1][Math.floor(rows[1].length / 2)], [[1, "kernel"]]);
+        const p2KernelRow = rows[1];
+        board.set(p2KernelRow[Math.floor(p2KernelRow.length / 2)], [[2, "kernel"]]);
         for (const cell of rows[2]) {
+            board.set(cell, [[2, "piece"]]);
+        }
+        // Player 1 (bottom)
+        for (const cell of rows[rows.length - 1]) {
             board.set(cell, [[1, "piece"]]);
         }
+        const p1KernelRow = rows[rows.length - 2];
+        board.set(p1KernelRow[Math.floor(p1KernelRow.length / 2)], [[1, "kernel"]]);
         for (const cell of rows[rows.length - 3]) {
-            board.set(cell, [[2, "piece"]]);
+            board.set(cell, [[1, "piece"]]);
         }
-        board.set(rows[rows.length - 2][Math.floor(rows[rows.length - 2].length / 2)], [[2, "kernel"]]);
-        for (const cell of rows[rows.length - 1]) {
-            board.set(cell, [[2, "piece"]]);
+        if (wider) {
+            board.set(p1KernelRow[0], [[1, "piece"]]);
+            board.set(p1KernelRow[p1KernelRow.length - 1], [[1, "piece"]]);
+            board.set(p2KernelRow[0], [[2, "piece"]]);
+            board.set(p2KernelRow[p2KernelRow.length - 1], [[2, "piece"]]);
         }
         return board;
     }

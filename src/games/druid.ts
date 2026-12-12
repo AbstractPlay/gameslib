@@ -75,7 +75,7 @@ export const gameApresultsEn = {
         default: "{{player}} bore their Druid off from {{from}}.",
     },
     EOG: {
-        hex: "The game has ended because {{player}} connected three edges of the board.",
+        hex: "The game has ended because {{player}} connected the {{edges}} edges.",
     },
     MOVE: {
         walk: "{{player}} moved their Druid from {{from}} to {{to}}.",
@@ -630,6 +630,17 @@ export class DruidGame extends GameBase {
             return undefined;
         }
         return parts as HexEdge[];
+    }
+
+    private hexEdgeListLabel(edges: HexEdge[]): string {
+        const labels = edges.map(e => i18next.t(`apresults:druid.HEX_EDGE.${e}`));
+        if (labels.length <= 1) {
+            return labels.join("");
+        }
+        if (labels.length === 2) {
+            return `${labels[0]} ${i18next.t("apresults:druid.HEX_EDGE.and")} ${labels[1]}`;
+        }
+        return `${labels.slice(0, -1).join(", ")}, ${i18next.t("apresults:druid.HEX_EDGE.and")} ${labels[labels.length - 1]}`;
     }
 
     private permute<T>(items: T[]): T[][] {
@@ -1835,7 +1846,9 @@ export class DruidGame extends GameBase {
                 if (winResult?.type === "winners" && winResult.players.length > 0) {
                     winnerSeat = winResult.players[0];
                 }
-                this.pushSeatChatLine(lines, winnerSeat, "apresults:druid.EOG.hex");
+                this.pushSeatChatLine(lines, winnerSeat, "apresults:druid.EOG.hex", {
+                    edges: this.hexEdgeListLabel(edges),
+                });
                 return true;
             }
             case "place":

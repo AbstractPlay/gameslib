@@ -76,7 +76,11 @@
       "breakthrough": "La partita è terminata perché un giocatore ha raggiunto l'obiettivo.",
       "material": "La partita è terminata perché entrambi i giocatori non hanno materiale sufficiente.",
       "repetition": "La partita è terminata perché la stessa posizione si è verificata ripetutamente da parte dello stesso giocatore.",
+      "repetition_one": "La partita è terminata perché la stessa posizione si è verificata dallo stesso giocatore.",
+      "repetition_other": "La partita è terminata perché la stessa posizione si è verificata {{count}} volte dallo stesso giocatore.",
       "repetition_positional": "La partita è terminata perché la stessa posizione si è verificata ripetutamente.",
+      "repetition_positional_one": "La partita è terminata perché si è verificata la stessa posizione.",
+      "repetition_positionas_other": "La partita è terminata perché la stessa posizione si è verificata {{count}} volte.",
       "stalemate": "La partita è terminata perché un giocatore ha finito le mosse a disposizione.",
       "stalemate_all": "La partita è terminata perché tutti i giocatori hanno finito le mosse a disposizione."
     },
@@ -316,7 +320,8 @@
   },
   "bashni": {
     "EOG": {
-      "stagnation": "La partita è terminata in parità perché il numero e la composizione dei pezzi sono rimasti invariati per quindici mosse consecutive.",
+      "stagnation": "La partita è terminata in parità perché la posizione è stagnata.",
+      "stagnation_log": "La partita è terminata in parità perché il numero e la composizione dei pezzi sono rimasti invariati per {{count}} mosse consecutive.",
       "repetition": "La partita è terminata perché la stessa posizione si è verificata tre volte dallo stesso giocatore."
     }
   },
@@ -550,7 +555,8 @@
   },
   "clearpath": {
     "EOG": {
-      "cutoff": "{{player}} vince — l'avversario non ha più alcuna connessione possibile. La linea tratteggiata mostra un percorso che era ancora aperto."
+      "cutoff": "{{player}} vince per cut-off.",
+      "cutoff_log": "{{player}} non ha più alcuna connessione possibile, quindi {{winner}} non può essere fermato. La linea tratteggiata mostra una delle possibili connessioni ancora aperte per {{winner}}."
     }
   },
   "colorfield": {
@@ -694,7 +700,7 @@
       "default": "{{player}} ha rimosso il proprio Druido da {{from}}."
     },
     "EOG": {
-      "hex": "La partita è terminata perché {{player}} ha collegato tre lati del tabellone."
+      "hex": "La partita è terminata perché {{player}} ha collegato i lati {{edges}}."
     },
     "MOVE": {
       "walk": "{{player}} ha mosso il proprio Druido da {{from}} a {{to}}."
@@ -715,7 +721,9 @@
     },
     "EOG": {
       "score": "{{player}} vince con il maggior numero di pezzi controllati.",
-      "tie": "La partita è terminata in parità — entrambi i giocatori controllano lo stesso numero di pezzi."
+      "score_log": "{{player}} vince con {{count}} pezzi controllati.",
+      "tie": "La partita è terminata in parità — entrambi i giocatori controllano lo stesso numero di pezzi.",
+      "tie_log": "La partita è patta con {{count}} pezzi controllati ciascuno."
     }
   },
   "elOso": {
@@ -942,7 +950,7 @@
   },
   "gonnect": {
     "EOG": {
-      "cascading_subboard": "{{player}} ha vinto su un sottotabellone più piccolo dopo che entrambi i giocatori hanno passato.",
+      "cascading_subboard": "{{player}} ha vinto sulla sotto-griglia {{size}}x{{size}}.",
       "direct_connection": "{{player}} ha vinto per connessione diretta.",
       "repetition": "La partita è terminata perché la stessa posizione sul tabellone è stata ripetuta.",
       "stalemate": "La partita è terminata perché un giocatore non ha mosse legali."
@@ -1131,6 +1139,7 @@
     },
     "EOG": {
       "score": "{{player}} vince con il maggior numero di pile catturate.",
+      "score_log": "{{player}} vince con {{count}} pile catturate.",
       "tiebreak": "{{player}} vince allo spareggio.",
       "draw": "La partita termina in parità."
     }
@@ -2026,14 +2035,14 @@
       "isolation": "{{player}} ha isolato e catturato {{colour}} in {{where}}."
     },
     "EOG": {
-      "each": "{{player}} vince catturando tre biglie di ciascun colore.",
-      "each_blitz": "{{player}} vince catturando due biglie di ciascun colore.",
-      "white": "{{player}} vince catturando quattro biglie bianche.",
-      "white_blitz": "{{player}} vince catturando tre biglie bianche.",
-      "grey": "{{player}} vince catturando cinque biglie grigie.",
-      "grey_blitz": "{{player}} vince catturando quattro biglie grigie.",
-      "black": "{{player}} vince catturando sei biglie nere.",
-      "black_blitz": "{{player}} vince catturando cinque biglie nere.",
+      "each": "{{player}} vince catturando abbastanza biglie di ciascun colore.",
+      "each_log": "{{player}} vince catturando {{count}} biglie di ciascun colore.",
+      "white": "{{player}} vince catturando abbastanza biglie bianche.",
+      "white_log": "{{player}} vince catturando {{count}} biglie bianche.",
+      "grey": "{{player}} vince catturando abbastanza biglie grigie.",
+      "grey_log": "{{player}} vince catturando {{count}} biglie grigie.",
+      "black": "{{player}} vince catturando abbastanza biglie nere.",
+      "black_log": "{{player}} vince catturando {{count}} biglie nere.",
       "full": "{{player}} vince — la plancia è piena.",
       "repetition": "La partita è patta per ripetizione."
     }

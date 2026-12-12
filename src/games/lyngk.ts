@@ -128,6 +128,7 @@ export const gameApresultsEn = {
     },
     EOG: {
         score: "{{player}} wins with the most captured stacks.",
+        score_log: "{{player}} wins with {{count}} captured stacks.",
         tiebreak: "{{player}} wins on tiebreak.",
         draw: "The game is a draw.",
     },
@@ -790,8 +791,11 @@ export class LyngkGame extends GameBase {
         }
         return {
             actor: this.getChatActorRef(winnerSeat),
-            textKey: "apresults:lyngk.EOG.score",
-            textParams: { player: chatPlayerToken(winnerSeat) },
+            textKey: "apresults:lyngk.EOG.score_log",
+            textParams: {
+                player: chatPlayerToken(winnerSeat),
+                count: this.captured[winnerSeat - 1],
+            },
         };
     }
 }

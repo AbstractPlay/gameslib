@@ -4,6 +4,7 @@ import {
   IIndividualState,
   IScores,
   IValidationResult,
+  chatPlayerToken,
   type ChatLogCollectContext,
   type ChatLogLine,
 } from "./_base.js";
@@ -104,7 +105,9 @@ export const gameApresultsEn = {
   },
   EOG: {
     score: "{{player}} wins with the most controlled pieces.",
+    score_log: "{{player}} wins with {{count}} controlled pieces.",
     tie: "The game is a draw — both players control the same number of pieces.",
+    tie_log: "The game is a draw with {{count}} controlled pieces each.",
   },
 };
 
@@ -681,12 +684,17 @@ export class DvonnGame extends GameBaseSequenced {
       return true;
     }
     if (r.type === "eog" && r.reason === "tie") {
-      this.pushNeutralChatLine(lines, "apresults:dvonn.EOG.tie");
+      const count = controlledPieceCount(this.board, 1);
+      this.pushNeutralChatLine(lines, "apresults:dvonn.EOG.tie_log", { count });
       return true;
     }
     if (r.type === "eog" && this.winner.length === 1) {
       const w = this.winner[0]!;
-      this.pushSeatChatLine(lines, w, "apresults:dvonn.EOG.score");
+      const count = controlledPieceCount(this.board, w);
+      this.pushSeatChatLine(lines, w, "apresults:dvonn.EOG.score_log", {
+        count,
+        player: chatPlayerToken(w),
+      });
       return true;
     }
     return false;

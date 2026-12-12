@@ -334,7 +334,7 @@ export class TzaarGame extends GameBase {
             { num: 12, default: TZAAR_P2_CHARIOT_INNER, explanation: "Player 2 Tzaar inner", player: 2 },
         ],
         categories: [
-            "goal>eliminate",
+            "goal>annihilate",
             "goal>immobilize",
             "mechanic>move",
             "mechanic>capture",

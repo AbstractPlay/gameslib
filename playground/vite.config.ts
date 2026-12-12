@@ -6,6 +6,9 @@ import { fileURLToPath } from "url";
 const playgroundDir = path.dirname(fileURLToPath(import.meta.url));
 const repoRoot = path.resolve(playgroundDir, "..");
 const localesDir = path.join(repoRoot, "locales");
+const rendererRoot = path.resolve(repoRoot, "../renderer");
+const localRendererEntry = path.join(rendererRoot, "build/index.js");
+const useLocalRenderer = existsSync(localRendererEntry);
 
 function serveLocalesMiddleware() {
     return (req, res, next) => {
@@ -37,7 +40,11 @@ export default defineConfig(({ mode }) => ({
     resolve: {
         alias: {
             "@abstractplay/gameslib": path.resolve(repoRoot, "src/index-browser.ts"),
+            ...(useLocalRenderer ? { "@abstractplay/renderer": localRendererEntry } : {}),
         },
+    },
+    optimizeDeps: {
+        exclude: useLocalRenderer ? ["@abstractplay/renderer"] : [],
     },
     define: {
         global: "globalThis",
@@ -47,7 +54,7 @@ export default defineConfig(({ mode }) => ({
         strictPort: true,
         open: false,
         fs: {
-            allow: [repoRoot],
+            allow: useLocalRenderer ? [repoRoot, rendererRoot] : [repoRoot],
         },
     },
     plugins: [

@@ -1600,6 +1600,18 @@
       "PARTIAL": "Sélectionnez une pièce adjacente orthogonalement à capturer (la vôtre ou celle de votre adversaire).",
       "SINGLE_GROUP": "Après votre capture, il ne doit y avoir qu'un seul groupe connecté orthogonalement contenant vos propres pions."
     },
+    "colorfield": {
+      "INITIAL_INSTRUCTIONS": "Cliquez près du milieu d'un segment pour le tracer. Une ligne pointillée noire indique un segment qu'il ne faut pas tracer.",
+      "CONNECTOR_INSTRUCTIONS": "Cliquez près du milieu d'un segment pour le tracer, ou cliquez sur un point pour former le connecteur à ce point. Les marques en pointillés noirs indiquent les segments qu'il ne faut pas tracer.",
+      "INVALID_SEGMENT": "{{move}} n'est pas un segment de ce plateau. Un segment s'écrit avec les noms des deux points qu'il relie, par exemple {{example}}.",
+      "ALREADY_DRAWN": "Le segment {{where}} a déjà été tracé.",
+      "SUBDIVIDE": "Vous ne pouvez pas tracer le segment {{where}}. Cela subdiviserait une région déjà encerclée.",
+      "EQUAL_REGION": "Vous ne pouvez pas tracer le segment {{where}}. Cela formerait une zone encerclée bordée par {{num}} segments rouges et {{num}} segments bleus (un nombre égal).",
+      "EQUAL_VOLUME": "Vous ne pouvez pas tracer le segment {{where}}. Cela encerclerait un volume avec {{num}} segments rouges et {{num}} segments bleus (un nombre égal).",
+      "NO_PASS": "Passer son tour n'est pas autorisé. Vous avez un coup disponible.",
+      "MUST_PASS": "Vous n'avez aucun coup possible. Votre tour est passé.",
+      "LABEL_BOARD": "Plateau {{num}}"
+    },
     "compart": {
       "INSTRUCTIONS_one": "Placez une pièce sur la dernière zone viable.",
       "INSTRUCTIONS_other": "Placez {{count}} pièces, une sur chaque zone viable alliée (groupes connectés de pièces alliées et de cases vides).",
@@ -3159,6 +3171,22 @@
       "WRONGDIR_run": "Les courses doivent se déplacer orthogonalement.",
       "WRONGDIR_slide": "Les glissements doivent se déplacer en diagonale."
     },
+    "punct": {
+      "LABEL_SELECTED": "Pièce sélectionnée",
+      "INITIAL_INSTRUCTIONS": "Placez une pièce de votre réserve, ou sélectionnez l'une de vos pièces sur le plateau pour la déplacer.",
+      "SELECT_STASH": "Sélectionnez une pièce dans votre réserve, faites-la pivoter si besoin, puis cliquez là où son PÜNCT doit aller.",
+      "SELECT_DEST": "Cliquez sur une destination pour le PÜNCT le long d'une ligne droite.",
+      "CENTER_FORBIDDEN": "Les nouvelles pièces ne peuvent pas être placées dans la zone centrale.",
+      "CENTER_FIRST_WHITE": "Les Blancs ne peuvent pas placer la première pièce dans la zone centrale.",
+      "NOT_PLAYABLE": "{{where}} n'est pas sur le plateau.",
+      "NOT_YOURS": "Cette pièce ne vous appartient pas.",
+      "PINNED": "Cette pièce est immobilisée et ne peut pas se déplacer.",
+      "BAD_LINE": "Le PÜNCT doit se déplacer en ligne droite.",
+      "BAD_ORIENT": "Cette orientation n'est pas valide pour la pièce.",
+      "NO_STASH": "Vous n'avez pas cette pièce dans votre réserve.",
+      "BAD_PLACE": "Ce placement n'est pas autorisé.",
+      "BAD_STACK": "Ce placement en empilement n'est pas autorisé."
+    },
     "pylon": {
       "ADJ_ONLY": "Les pièces ne peuvent se déplacer que vers des espaces adjacents orthogonalement.",
       "BAD_PASS": "Vous ne pouvez pas passer si des coups légaux sont disponibles.",
@@ -4466,6 +4494,7 @@
     "clearcut": "Reliez les côtés opposés du plateau. Les lignes de pièces peuvent se croiser dans certaines circonstances, ce qui entraîne le retrait de certaines pièces adverses.",
     "clearpath": "Un jeu de connexion orthogonale sur les points d'une grille carrée. Le joueur Rouge relie les bords supérieur et inférieur, et le joueur Bleu les bords gauche et droit, avec une chaîne de pierres orthogonalement adjacentes. À chaque tour, vous posez une pierre. Un point est vital pour un joueur si chacune de ses connexions possibles passe par ce point. Vous ne pouvez pas poser de pierre sur un point vital pour votre adversaire, sauf s'il est également vital pour vous ou si votre coup complète votre connexion. Les croisements sont autorisés. Un coup qui laisse votre adversaire sans aucune connexion possible gagne immédiatement, car votre adversaire ne pourra plus jamais se connecter.",
     "clusterfuss": "Capturez continuellement des pièces dans le but de détacher (et ainsi éliminer) des groupes de pièces adverses. Soyez le dernier survivant !",
+    "colorfield": "Un jeu de connexion de points et d'encerclement utilisant des segments de deux couleurs. Rouge et Bleu tracent à tour de rôle un segment de longueur unitaire de leur couleur sur une grille de points. Lorsqu'une région est encerclée, elle appartient au joueur qui possède le plus de segments bordant la zone encerclée ; il est interdit de former une zone encerclée bordée par un nombre égal de segments rouges et bleus. Le joueur qui contrôle le plus de territoire l'emporte. Colorfield peut également se jouer sur des grilles en 3D et 4D.",
     "compart": "Jouez sur chaque zone viable, mais soyez celui qui a le moins de pièces à la fin.",
     "complica": "Un jeu simple de Puissance 4 joué sur un terrain étroit où les colonnes ne se remplissent jamais.",
     "conect": "Un jeu de connexion joué sur la surface courbe d'un cône. Le but est de créer une boucle fermée allant du bord du joueur jusqu'au centre, ou de connecter un chemin jusqu'au centre. Le jeu peut être joué sur une projection, isomorphe au losange classique de Hex avec certaines cases se chevauchant ou supprimées.",
@@ -4612,6 +4641,7 @@
     "posit": "Essayez d'immobiliser l'adversaire en construisant des piles infranchissables.",
     "product": "Les joueurs marquent des points en multipliant leurs deux plus grands groupes. Le plus grand score gagne. En cas d'égalité, le second joueur gagne.",
     "prudh": "Prudh (\"prew\") est un jeu de pièces partagées où un joueur possède les cases claires et l'autre les cases sombres. Manipulez des piles de pièces pour gagner des points. Le score le plus élevé à la fin de la partie gagne.",
+    "punct": "Reliez les côtés opposés du plateau avec une chaîne de vos points. Les pièces de trois hexagones glissent, pivotent et s'empilent pour couper les connexions et immobiliser l'adversaire.",
     "pylon": "Le jeu se joue en deux phases : une phase de placement, au cours de laquelle toutes les pyramides sont placées sur le plateau, suivie d'une phase d'empilement, au cours de laquelle les pyramides sont rassemblées en piles. Contrôlez la majorité des pyramides pour gagner.",
     "qbf": "Rouge et Bleu font grandir un arbre de pions à partir du premier pion de Rouge, la racine. Chaque pion doit être placé de manière orthogonalement adjacente à exactement un pion. Lorsqu'il ne reste aucune case valide, les pions sont attribués depuis les feuilles vers l'intérieur : un pion appartient à sa propre couleur si tous ses enfants appartiennent à sa propre couleur, et sinon à l'autre couleur. Quiconque remporte la racine gagne.",
     "quagmire": "Une course pour rester à flot tandis que le sol se dérobe sous vos pieds. Marchez, courez et sautez sur le plateau pour gêner l'équipe adverse, mais veillez à laisser assez d'espace pour la vôtre !",
@@ -4779,6 +4809,7 @@
     "clearcut": "Halfcut",
     "clearpath": "Clear Path",
     "clusterfuss": "Clusterfuss",
+    "colorfield": "Colorfield",
     "compart": "Compart",
     "complica": "Complica",
     "conect": "Conect",
@@ -4925,6 +4956,7 @@
     "posit": "Posit",
     "product": "Product",
     "prudh": "Prudh",
+    "punct": "PÜNCT",
     "pylon": "Pylon",
     "qbf": "QBF",
     "quagmire": "Quagmire",
@@ -5268,6 +5300,12 @@
         "name": "Masquer les repères"
       }
     },
+    "colorfield": {
+      "stacked": {
+        "name": "Plateaux 4D empilés",
+        "description": "Sur le plateau 4D, afficher le Plateau 2 sous le Plateau 1 au lieu de le placer à côté. Adapté aux écrans étroits."
+      }
+    },
     "compart": {
       "show-viable-areas": {
         "description": "Mettre en surbrillance les zones viables où les placements sont requis.",
@@ -5572,6 +5610,15 @@
     "pontedd": {
       "vertex-board": {
         "name": "Jouer sur les intersections au lieu des cases"
+      }
+    },
+    "punct": {
+      "#projection": {
+        "name": "Vue isométrique"
+      },
+      "flat": {
+        "name": "Vue du dessus",
+        "description": "Vue du dessus montrant le point le plus élevé sur chaque case."
       }
     },
     "quax": {
@@ -5967,6 +6014,11 @@
         "description": "Au lieu de la règle du gâteau habituelle, le premier joueur ne peut pas tirer de flèche lors de son premier tour."
       }
     },
+    "amoeba": {
+      "wider": {
+        "name": "Plateau plus large"
+      }
+    },
     "anache": {
       "#board": {
         "name": "Plateau de taille 12",
@@ -6285,6 +6337,9 @@
       "#board": {
         "name": "Plateau par défaut (25 pierres bleues)"
       },
+      "size-7": {
+        "name": "Plateau moyen (30 pierres bleues)"
+      },
       "size-8": {
         "name": "Plateau plus grand (35 pierres bleues)"
       }
@@ -6594,6 +6649,36 @@
       },
       "#board": {
         "name": "Plateau par défaut (8x8)"
+      }
+    },
+    "colorfield": {
+      "#board": {
+        "name": "2D : 6x6",
+        "description": "Une grille de points de 6x6 délimitant 25 carrés."
+      },
+      "size-8": {
+        "name": "2D : 8x8",
+        "description": "Une grille de points de 8x8 délimitant 49 carrés."
+      },
+      "size-10": {
+        "name": "2D : 10x10",
+        "description": "Une grille de points de 10x10 délimitant 81 carrés."
+      },
+      "size-12": {
+        "name": "2D : 12x12",
+        "description": "Une grille de points de 12x12 délimitant 121 carrés."
+      },
+      "3d-4x4x2": {
+        "name": "3D : 4x4x2",
+        "description": "Une grille avant de 4x4 et une grille arrière de 4x4 délimitant 9 cubes."
+      },
+      "3d-6x6x2": {
+        "name": "3D : 6x6x2",
+        "description": "Une grille avant de 6x6 et une grille arrière de 6x6 délimitant 25 cubes."
+      },
+      "4d-4x4x2x2": {
+        "name": "4D : 4x4x2x2",
+        "description": "Deux plateaux 4x4x2 côte à côte, délimitant ensemble 9 unités."
       }
     },
     "compart": {
@@ -8488,6 +8573,16 @@
       "1-group": {
         "description": "Un seul groupe donne un score égal à sa taille.",
         "name": "Un groupe requis"
+      }
+    },
+    "punct": {
+      "#rules": {
+        "name": "Règles standard",
+        "description": "Les nouvelles pièces ne peuvent pas entrer dans la zone centrale. Départage par le contrôle du centre en l'absence de connexion."
+      },
+      "basic": {
+        "name": "Règles de base",
+        "description": "Seul le premier placement des Blancs évite le centre. Égalité en l'absence de connexion lorsque les pièces viennent à manquer."
       }
     },
     "pylon": {

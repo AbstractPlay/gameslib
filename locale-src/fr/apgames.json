@@ -1619,6 +1619,10 @@
     "src": "Continually capture pieces with the aim of detaching (and thereby eliminating) groups of opposing pieces. Be the last man standing!",
     "out": "Capturez continuellement des pièces dans le but de détacher (et ainsi éliminer) des groupes de pièces adverses. Soyez le dernier survivant !"
   },
+  "descriptions.colorfield": {
+    "src": "A dot connection and enclosure game with two colours of line segments. Red and Blue take turns drawing unit length segments of their own colour on a grid of dots. When a region is enclosed, it is owned by whoever has more segments bordering the enclosure, and an enclosure bordered by an equal number of red and blue segments must not be formed. Whoever owns the most territory wins. Colorfield can also be played on 3D and 4D grids.",
+    "out": "Un jeu de connexion de points et d'encerclement utilisant des segments de deux couleurs. Rouge et Bleu tracent à tour de rôle un segment de longueur unitaire de leur couleur sur une grille de points. Lorsqu'une région est encerclée, elle appartient au joueur qui possède le plus de segments bordant la zone encerclée ; il est interdit de former une zone encerclée bordée par un nombre égal de segments rouges et bleus. Le joueur qui contrôle le plus de territoire l'emporte. Colorfield peut également se jouer sur des grilles en 3D et 4D."
+  },
   "descriptions.compart": {
     "src": "Play on each viable area, but be the one with fewer pieces at the end.",
     "out": "Jouez sur chaque zone viable, mais soyez celui qui a le moins de pièces à la fin."
@@ -2203,6 +2207,10 @@
     "src": "Prudh (\"prew\") is a game of shared pieces where one player owns the light squares and the other owns the dark. Manipulate stacks of pieces to earn points. Highest score at the end of the game wins.",
     "out": "Prudh (\"prew\") est un jeu de pièces partagées où un joueur possède les cases claires et l'autre les cases sombres. Manipulez des piles de pièces pour gagner des points. Le score le plus élevé à la fin de la partie gagne."
   },
+  "descriptions.punct": {
+    "src": "Connect opposite sides of the board with a chain of your dots. Three-hex pieces slide, rotate, and stack to cut connections and pin the opponent.",
+    "out": "Reliez les côtés opposés du plateau avec une chaîne de vos points. Les pièces de trois hexagones glissent, pivotent et s'empilent pour couper les connexions et immobiliser l'adversaire."
+  },
   "descriptions.pylon": {
     "src": "The game is played in two phases: a placement phase, in which all the pyramids are placed onto the board, followed by a stacking phase, in which pyramids are collected into stacks. Control the majority of the pyramids to win.",
     "out": "Le jeu se joue en deux phases : une phase de placement, au cours de laquelle toutes les pyramides sont placées sur le plateau, suivie d'une phase d'empilement, au cours de laquelle les pyramides sont rassemblées en piles. Contrôlez la majorité des pyramides pour gagner."
@@ -2775,6 +2783,14 @@
     "src": "Hide markers",
     "out": "Masquer les repères"
   },
+  "displays.colorfield.stacked.description": {
+    "src": "On the 4D board, show Board 2 below Board 1 instead of beside it. This suits a narrow screen.",
+    "out": "Sur le plateau 4D, afficher le Plateau 2 sous le Plateau 1 au lieu de le placer à côté. Adapté aux écrans étroits."
+  },
+  "displays.colorfield.stacked.name": {
+    "src": "4D boards stacked",
+    "out": "Plateaux 4D empilés"
+  },
   "displays.compart.show-viable-areas.description": {
     "src": "Highlight viable areas where placements are required.",
     "out": "Mettre en surbrillance les zones viables où les placements sont requis."
@@ -3222,6 +3238,18 @@
   "displays.pontedd.vertex-board.name": {
     "src": "Play on intersections instead of squares",
     "out": "Jouer sur les intersections au lieu des cases"
+  },
+  "displays.punct.#projection.name": {
+    "src": "Isometric view",
+    "out": "Vue isométrique"
+  },
+  "displays.punct.flat.description": {
+    "src": "Top-down view showing the uppermost dot on each cell.",
+    "out": "Vue du dessus montrant le point le plus élevé sur chaque case."
+  },
+  "displays.punct.flat.name": {
+    "src": "Overhead view",
+    "out": "Vue du dessus"
   },
   "displays.quax.diamond-board.description": {
     "src": "Show diagonal connections as filled diamonds between stones on a squares-and-diamonds board.",
@@ -3827,6 +3855,10 @@
     "src": "Clusterfuss",
     "out": "Clusterfuss"
   },
+  "names.colorfield": {
+    "src": "Colorfield",
+    "out": "Colorfield"
+  },
   "names.compart": {
     "src": "Compart",
     "out": "Compart"
@@ -4410,6 +4442,10 @@
   "names.prudh": {
     "src": "Prudh",
     "out": "Prudh"
+  },
+  "names.punct": {
+    "src": "PÜNCT",
+    "out": "PÜNCT"
   },
   "names.pylon": {
     "src": "Pylon",
@@ -8514,6 +8550,46 @@
   "validation.clusterfuss.SINGLE_GROUP": {
     "src": "After your capture, there must be only one orthogonally connected group that contains your own checkers.",
     "out": "Après votre capture, il ne doit y avoir qu'un seul groupe connecté orthogonalement contenant vos propres pions."
+  },
+  "validation.colorfield.ALREADY_DRAWN": {
+    "src": "The segment {{where}} has already been drawn.",
+    "out": "Le segment {{where}} a déjà été tracé."
+  },
+  "validation.colorfield.CONNECTOR_INSTRUCTIONS": {
+    "src": "Click near the middle of a segment to draw it, or click a dot to form the connector at that dot. Black dotted marks show what you must not draw.",
+    "out": "Cliquez près du milieu d'un segment pour le tracer, ou cliquez sur un point pour former le connecteur à ce point. Les marques en pointillés noirs indiquent les segments qu'il ne faut pas tracer."
+  },
+  "validation.colorfield.EQUAL_REGION": {
+    "src": "You must not draw the segment {{where}}. It would form an enclosure bordered by {{num}} red segments and {{num}} blue segments - an equal number.",
+    "out": "Vous ne pouvez pas tracer le segment {{where}}. Cela formerait une zone encerclée bordée par {{num}} segments rouges et {{num}} segments bleus (un nombre égal)."
+  },
+  "validation.colorfield.EQUAL_VOLUME": {
+    "src": "You must not draw the segment {{where}}. It would enclose a volume with {{num}} red segments and {{num}} blue segments - an equal number.",
+    "out": "Vous ne pouvez pas tracer le segment {{where}}. Cela encerclerait un volume avec {{num}} segments rouges et {{num}} segments bleus (un nombre égal)."
+  },
+  "validation.colorfield.INITIAL_INSTRUCTIONS": {
+    "src": "Click near the middle of a segment to draw it. A black dotted line marks a segment you must not draw.",
+    "out": "Cliquez près du milieu d'un segment pour le tracer. Une ligne pointillée noire indique un segment qu'il ne faut pas tracer."
+  },
+  "validation.colorfield.INVALID_SEGMENT": {
+    "src": "{{move}} is not a segment of this board. A segment is written as the names of the two dots it connects, for example {{example}}.",
+    "out": "{{move}} n'est pas un segment de ce plateau. Un segment s'écrit avec les noms des deux points qu'il relie, par exemple {{example}}."
+  },
+  "validation.colorfield.LABEL_BOARD": {
+    "src": "Board {{num}}",
+    "out": "Plateau {{num}}"
+  },
+  "validation.colorfield.MUST_PASS": {
+    "src": "You have no available move. Your turn is skipped.",
+    "out": "Vous n'avez aucun coup possible. Votre tour est passé."
+  },
+  "validation.colorfield.NO_PASS": {
+    "src": "Passing is not allowed. You have an available move.",
+    "out": "Passer son tour n'est pas autorisé. Vous avez un coup disponible."
+  },
+  "validation.colorfield.SUBDIVIDE": {
+    "src": "You must not draw the segment {{where}}. It would subdivide an enclosed region.",
+    "out": "Vous ne pouvez pas tracer le segment {{where}}. Cela subdiviserait une région déjà encerclée."
   },
   "validation.compart.INSTRUCTIONS_ANY": {
     "src": "Place one piece on any empty cell.",
@@ -13535,6 +13611,62 @@
     "src": "Slides must move diagonally.",
     "out": "Les glissements doivent se déplacer en diagonale."
   },
+  "validation.punct.BAD_LINE": {
+    "src": "The PÜNCT must move in a straight line.",
+    "out": "Le PÜNCT doit se déplacer en ligne droite."
+  },
+  "validation.punct.BAD_ORIENT": {
+    "src": "That orientation is not valid for the piece.",
+    "out": "Cette orientation n'est pas valide pour la pièce."
+  },
+  "validation.punct.BAD_PLACE": {
+    "src": "That placement is not legal.",
+    "out": "Ce placement n'est pas autorisé."
+  },
+  "validation.punct.BAD_STACK": {
+    "src": "That stack placement is not legal.",
+    "out": "Ce placement en empilement n'est pas autorisé."
+  },
+  "validation.punct.CENTER_FIRST_WHITE": {
+    "src": "White may not place the first piece in the central zone.",
+    "out": "Les Blancs ne peuvent pas placer la première pièce dans la zone centrale."
+  },
+  "validation.punct.CENTER_FORBIDDEN": {
+    "src": "New pieces may not be placed in the central zone.",
+    "out": "Les nouvelles pièces ne peuvent pas être placées dans la zone centrale."
+  },
+  "validation.punct.INITIAL_INSTRUCTIONS": {
+    "src": "Place a piece from your stash, or select one of your pieces on the board to move.",
+    "out": "Placez une pièce de votre réserve, ou sélectionnez l'une de vos pièces sur le plateau pour la déplacer."
+  },
+  "validation.punct.LABEL_SELECTED": {
+    "src": "Selected piece",
+    "out": "Pièce sélectionnée"
+  },
+  "validation.punct.NOT_PLAYABLE": {
+    "src": "{{where}} is not on the board.",
+    "out": "{{where}} n'est pas sur le plateau."
+  },
+  "validation.punct.NOT_YOURS": {
+    "src": "That piece is not yours.",
+    "out": "Cette pièce ne vous appartient pas."
+  },
+  "validation.punct.NO_STASH": {
+    "src": "You do not have that piece in your stash.",
+    "out": "Vous n'avez pas cette pièce dans votre réserve."
+  },
+  "validation.punct.PINNED": {
+    "src": "That piece is pinned and cannot move.",
+    "out": "Cette pièce est immobilisée et ne peut pas se déplacer."
+  },
+  "validation.punct.SELECT_DEST": {
+    "src": "Click a destination for the PÜNCT along a straight line.",
+    "out": "Cliquez sur une destination pour le PÜNCT le long d'une ligne droite."
+  },
+  "validation.punct.SELECT_STASH": {
+    "src": "Select a piece from your stash, then rotate it if needed and click where its PÜNCT should go.",
+    "out": "Sélectionnez une pièce dans votre réserve, faites-la pivoter si besoin, puis cliquez là où son PÜNCT doit aller."
+  },
   "validation.pylon.ADJ_ONLY": {
     "src": "Pieces may only move to orthogonally adjacent spaces.",
     "out": "Les pièces ne peuvent se déplacer que vers des espaces adjacents orthogonalement."
@@ -17971,6 +18103,10 @@
     "src": "Scrambled",
     "out": "Mélangé"
   },
+  "variants.amoeba.wider.name": {
+    "src": "Wider board",
+    "out": "Plateau plus large"
+  },
   "variants.anache.#board.description": {
     "src": "12x12 board with 4 rows of 10 pieces per player.",
     "out": "Plateau 12x12 avec 4 rangées de 10 pièces par joueur."
@@ -18439,6 +18575,10 @@
     "src": "Default board (25 blue stones)",
     "out": "Plateau par défaut (25 pierres bleues)"
   },
+  "variants.bluestone.size-7.name": {
+    "src": "Medium board (30 blue stones)",
+    "out": "Plateau moyen (30 pierres bleues)"
+  },
   "variants.bluestone.size-8.name": {
     "src": "Larger board (35 blue stones)",
     "out": "Plateau plus grand (35 pierres bleues)"
@@ -18854,6 +18994,62 @@
   "variants.clusterfuss.10.name": {
     "src": "Larger board (10x10)",
     "out": "Grand plateau (10x10)"
+  },
+  "variants.colorfield.#board.description": {
+    "src": "A 6x6 grid of dots outlining 25 squares.",
+    "out": "Une grille de points de 6x6 délimitant 25 carrés."
+  },
+  "variants.colorfield.#board.name": {
+    "src": "2D: 6x6",
+    "out": "2D : 6x6"
+  },
+  "variants.colorfield.3d-4x4x2.description": {
+    "src": "A 4x4 front grid and a 4x4 back grid outlining 9 cubes.",
+    "out": "Une grille avant de 4x4 et une grille arrière de 4x4 délimitant 9 cubes."
+  },
+  "variants.colorfield.3d-4x4x2.name": {
+    "src": "3D: 4x4x2",
+    "out": "3D : 4x4x2"
+  },
+  "variants.colorfield.3d-6x6x2.description": {
+    "src": "A 6x6 front grid and a 6x6 back grid outlining 25 cubes.",
+    "out": "Une grille avant de 6x6 et une grille arrière de 6x6 délimitant 25 cubes."
+  },
+  "variants.colorfield.3d-6x6x2.name": {
+    "src": "3D: 6x6x2",
+    "out": "3D : 6x6x2"
+  },
+  "variants.colorfield.4d-4x4x2x2.description": {
+    "src": "Two 4x4x2 boards side by side, together outlining 9 units.",
+    "out": "Deux plateaux 4x4x2 côte à côte, délimitant ensemble 9 unités."
+  },
+  "variants.colorfield.4d-4x4x2x2.name": {
+    "src": "4D: 4x4x2x2",
+    "out": "4D : 4x4x2x2"
+  },
+  "variants.colorfield.size-10.description": {
+    "src": "A 10x10 grid of dots outlining 81 squares.",
+    "out": "Une grille de points de 10x10 délimitant 81 carrés."
+  },
+  "variants.colorfield.size-10.name": {
+    "src": "2D: 10x10",
+    "out": "2D : 10x10"
+  },
+  "variants.colorfield.size-12.description": {
+    "src": "A 12x12 grid of dots outlining 121 squares.",
+    "out": "Une grille de points de 12x12 délimitant 121 carrés."
+  },
+  "variants.colorfield.size-12.name": {
+    "src": "2D: 12x12",
+    "out": "2D : 12x12"
+  },
+  "variants.colorfield.size-8.description": {
+    "src": "An 8x8 grid of dots outlining 49 squares.",
+    "out": "Une grille de points de 8x8 délimitant 49 carrés."
+  },
+  "variants.colorfield.size-8.name": {
+    "src": "2D: 8x8",
+    "out": "2D : 8x8"
   },
   "variants.compart.#board.name": {
     "src": "9x9 board",
@@ -21630,6 +21826,22 @@
   "variants.product.size-7.name": {
     "src": "Hexagonal board (base-7)",
     "out": "Plateau hexagonal (base 7)"
+  },
+  "variants.punct.#rules.description": {
+    "src": "New pieces may not enter the central zone. Tie-break by central control if no connection.",
+    "out": "Les nouvelles pièces ne peuvent pas entrer dans la zone centrale. Départage par le contrôle du centre en l'absence de connexion."
+  },
+  "variants.punct.#rules.name": {
+    "src": "Standard rules",
+    "out": "Règles standard"
+  },
+  "variants.punct.basic.description": {
+    "src": "Only White's first placement avoids the center. Draw if no connection when pieces run out.",
+    "out": "Seul le premier placement des Blancs évite le centre. Égalité en l'absence de connexion lorsque les pièces viennent à manquer."
+  },
+  "variants.punct.basic.name": {
+    "src": "Basic rules",
+    "out": "Règles de base"
   },
   "variants.pylon.#setup.description": {
     "src": "The board starts empty, and the first half of the game is the players placing their pyramids.",

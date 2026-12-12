@@ -555,6 +555,28 @@
       "cutoff": "{{player}} n'a plus aucune connexion possible, donc {{winner}} ne peut plus être arrêté. La ligne en pointillés montre l'une des connexions encore ouvertes pour {{winner}}."
     }
   },
+  "colorfield": {
+    "PLACE": {
+      "segment": "{{player}} a tracé le segment {{where}}.",
+      "connector": "{{player}} a formé le connecteur {{where}}."
+    },
+    "CLAIM": {
+      "region_one": "{{player}} a revendiqué une région de {{count}} case, délimitée par {{red}} segments rouges et {{blue}} segments bleus.",
+      "region_other": "{{player}} a revendiqué une région de {{count}} cases, délimitée par {{red}} segments rouges et {{blue}} segments bleus.",
+      "cubes_one": "{{player}} a revendiqué un volume de {{count}} cube avec {{red}} segments rouges contre {{blue}} bleus.",
+      "cubes_other": "{{player}} a revendiqué un volume de {{count}} cubes avec {{red}} segments rouges contre {{blue}} bleus.",
+      "units_one": "{{player}} a revendiqué un volume de {{count}} unité avec {{red}} segments rouges contre {{blue}} bleus.",
+      "units_other": "{{player}} a revendiqué un volume de {{count}} unités avec {{red}} segments rouges contre {{blue}} bleus."
+    },
+    "PASS": {
+      "skipped": "{{player}} n'avait aucun coup disponible, le tour a donc été passé."
+    },
+    "EOG": {
+      "squares": "{{player}} possède plus de la moitié des cases.",
+      "cubes": "{{player}} possède plus de la moitié des cubes.",
+      "units": "{{player}} possède plus de la moitié des unités."
+    }
+  },
   "conhex": {
     "CLAIM": {
       "default": "{{player}} a réclamé l'emplacement en ({{where}})."
@@ -1391,6 +1413,19 @@
       "default": "{{player}} a semé des pions de {{from}} à {{to}}."
     }
   },
+  "punct": {
+    "PLACE": {
+      "default": "{{player}} a placé {{what}} en {{where}}."
+    },
+    "MOVE": {
+      "default": "{{player}} a déplacé {{what}}."
+    },
+    "EOG": {
+      "connect": "{{player}} a relié deux côtés opposés.",
+      "center": "{{player}} gagne en contrôlant davantage la zone centrale.",
+      "draw": "La partie est nulle."
+    }
+  },
   "qbf": {
     "PLACE": {
       "root": "{{player}} a placé la racine sur {{where}}."
@@ -1966,7 +2001,7 @@
       "ring": "{{player}} a retiré un anneau depuis {{where}}."
     },
     "EOG": {
-      "score": "{{player}} gagne avec {{count}} anneaux marqués.",
+      "score": "{{player}} gagne en marquant suffisamment d'anneaux.",
       "pool": "La réserve de marqueurs est vide ; {{player}} gagne avec plus d'anneaux marqués.",
       "draw": "La réserve de marqueurs est vide et le nombre d'anneaux marqués est égal ; la partie se termine par une égalité."
     }

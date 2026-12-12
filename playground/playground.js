@@ -114,10 +114,17 @@ function getRenderPerspective(game, gamename) {
 }
 
 function playgroundRenderOpts(game, gamename, base = {}) {
+    const merged = { ...base };
+    if (!Object.prototype.hasOwnProperty.call(merged, "hideLayer")) {
+        const saved = readPlaygroundHideLayer(gamename);
+        if (saved !== undefined) {
+            merged.hideLayer = saved;
+        }
+    }
     return mergeOmniscientRenderOpts(
         game,
         getRenderOptions({
-            ...base,
+            ...merged,
             perspective: getRenderPerspective(game, gamename),
         }),
     );
@@ -143,6 +150,35 @@ function getCommittedStateString() {
         return full;
     }
     return window.localStorage.getItem("state");
+}
+
+const playgroundHideLayerKey = (gamename) => `playgroundHideLayer:${gamename}`;
+
+function readPlaygroundHideLayer(gamename) {
+    if (!gamename) {
+        return undefined;
+    }
+    const raw = window.localStorage.getItem(playgroundHideLayerKey(gamename));
+    if (raw === null || raw === "") {
+        return undefined;
+    }
+    const n = parseInt(raw, 10);
+    return Number.isNaN(n) ? undefined : n;
+}
+
+function writePlaygroundHideLayer(gamename, hideLayer) {
+    if (!gamename) {
+        return;
+    }
+    if (hideLayer === undefined) {
+        window.localStorage.removeItem(playgroundHideLayerKey(gamename));
+    } else {
+        window.localStorage.setItem(playgroundHideLayerKey(gamename), String(hideLayer));
+    }
+}
+
+function clearPlaygroundHideLayer(gamename) {
+    writePlaygroundHideLayer(gamename, undefined);
 }
 
 function createEngineFromCommitted(gamename) {
@@ -592,6 +628,13 @@ function applyPlaygroundClickResult(game, gamename, result) {
         movebox.classList.add("move-incomplete");
     } else if (result.complete === 0) {
         movebox.classList.add("move-ready");
+    }
+    if (
+        result.valid &&
+        result.opts &&
+        Object.prototype.hasOwnProperty.call(result.opts, "hideLayer")
+    ) {
+        writePlaygroundHideLayer(gamename, result.opts.hideLayer);
     }
     if ( ( (result.hasOwnProperty("canrender")) && (result.canrender === true) ) || (result.complete >= 0) ) {
         // a click result's opts are meant for render(), as on the live site
@@ -3933,6 +3976,7 @@ document.addEventListener("DOMContentLoaded", function(event) {
                     saveToMove(submitResult.toMove);
                     if (submitResult.committed) {
                         persistCommittedState(game, gamename, game);
+                        clearPlaygroundHideLayer(gamename);
                         resetRoundBufferForNewPosition(
                             createEngineFromCommitted(gamename),
                         );
@@ -3960,6 +4004,7 @@ document.addEventListener("DOMContentLoaded", function(event) {
                             clearRoundBuffer();
                         }
                         persistCommittedState(game, gamename, game);
+                        clearPlaygroundHideLayer(gamename);
                         clearInterimRenderCache();
                     }
                 }

@@ -1600,6 +1600,18 @@
       "PARTIAL": "Wähle einen orthogonal angrenzenden Stein zum Schlagen (deinen eigenen oder den deines Gegners).",
       "SINGLE_GROUP": "Nach deinem Schlagzug darf es nur eine zusammenhängende Gruppe geben, die deine eigenen Spielsteine enthält."
     },
+    "colorfield": {
+      "INITIAL_INSTRUCTIONS": "Klicke nahe der Mitte eines Segments, um es zu zeichnen. Eine schwarz gestrichelte Linie markiert ein Segment, das du nicht zeichnen darfst.",
+      "CONNECTOR_INSTRUCTIONS": "Klicke nahe der Mitte eines Segments, um es zu zeichnen, oder klicke auf einen Punkt, um den Verbinder an diesem Punkt zu bilden. Schwarz gestrichelte Markierungen zeigen, was du nicht zeichnen darfst.",
+      "INVALID_SEGMENT": "{{move}} ist kein Segment dieses Spielfelds. Ein Segment wird als die Namen der zwei Punkte geschrieben, die es verbindet, zum Beispiel {{example}}.",
+      "ALREADY_DRAWN": "Das Segment {{where}} wurde bereits gezeichnet.",
+      "SUBDIVIDE": "Du darfst das Segment {{where}} nicht zeichnen. Es würde eine bereits eingeschlossene Region unterteilen.",
+      "EQUAL_REGION": "Du darfst das Segment {{where}} nicht zeichnen. Es würde eine Einschließung bilden, die an {{num}} rote Segmente und {{num}} blaue Segmente grenzt – eine gleiche Anzahl.",
+      "EQUAL_VOLUME": "Du darfst das Segment {{where}} nicht zeichnen. Es würde ein Volumen mit {{num}} roten Segmenten und {{num}} blauen Segmenten einschließen – eine gleiche Anzahl.",
+      "NO_PASS": "Passen ist nicht erlaubt. Du hast einen verfügbaren Zug.",
+      "MUST_PASS": "Du hast keinen möglichen Zug. Dein Zug wird übersprungen.",
+      "LABEL_BOARD": "Brett {{num}}"
+    },
     "compart": {
       "INSTRUCTIONS_one": "Platziere einen Stein auf dem letzten lebensfähigen Bereich.",
       "INSTRUCTIONS_other": "Platziere {{count}} Steine, jeweils einen auf jedem eigenen lebensfähigen Bereich (zusammenhängende Gruppen eigener Steine und leerer Felder).",
@@ -3159,6 +3171,22 @@
       "WRONGDIR_run": "Läufe müssen sich orthogonal bewegen.",
       "WRONGDIR_slide": "Gleitbewegungen müssen sich diagonal bewegen."
     },
+    "punct": {
+      "LABEL_SELECTED": "Ausgewählter Stein",
+      "INITIAL_INSTRUCTIONS": "Platziere einen Stein aus deinem Vorrat oder wähle einen deiner Steine auf dem Spielbrett aus, um ihn zu bewegen.",
+      "SELECT_STASH": "Wähle einen Stein aus deinem Vorrat, drehe ihn bei Bedarf und klicke auf das Feld, auf dem sich sein PÜNCT befinden soll.",
+      "SELECT_DEST": "Klicke auf ein Ziel für den PÜNCT entlang einer geraden Linie.",
+      "CENTER_FORBIDDEN": "Neue Steine dürfen nicht im zentralen Bereich platziert werden.",
+      "CENTER_FIRST_WHITE": "Weiß darf den ersten Stein nicht im zentralen Bereich platzieren.",
+      "NOT_PLAYABLE": "{{where}} liegt nicht auf dem Spielbrett.",
+      "NOT_YOURS": "Das ist nicht dein Stein.",
+      "PINNED": "Dieser Stein ist blockiert und kann nicht bewegt werden.",
+      "BAD_LINE": "Der PÜNCT muss sich in einer geraden Linie bewegen.",
+      "BAD_ORIENT": "Diese Ausrichtung ist für den Stein ungültig.",
+      "NO_STASH": "Du hast diesen Stein nicht in deinem Vorrat.",
+      "BAD_PLACE": "Diese Platzierung ist nicht zulässig.",
+      "BAD_STACK": "Diese Stapelplatzierung ist nicht zulässig."
+    },
     "pylon": {
       "ADJ_ONLY": "Figuren dürfen sich nur auf orthogonal benachbarte Felder bewegen.",
       "BAD_PASS": "Sie dürfen nicht passen, wenn legale Züge verfügbar sind.",
@@ -4466,6 +4494,7 @@
     "clearcut": "Verbinde gegenüberliegende Seiten des Bretts. Linien von Steinen können sich unter bestimmten Umständen kreuzen, was zur Entfernung einiger gegnerischer Steine führt.",
     "clearpath": "Ein orthogonales Verbindungsspiel auf den Punkten eines quadratischen Gitters. Rot verbindet den oberen und unteren Rand, Blau den linken und rechten Rand mit einer Kette von orthogonal angrenzenden Steinen. In jedem Zug setzt du einen Stein. Ein Punkt ist für einen Spieler vital, wenn jede seiner möglichen Verbindungen durch ihn verläuft. Du darfst nicht auf einen Punkt setzen, der für deinen Gegner vital ist, außer er ist auch für dich vital oder dein Zug vollendet deine Verbindung. Crosscuts sind erlaubt. Ein Zug, der deinen Gegner ohne jegliche mögliche Verbindung zurücklässt, gewinnt sofort, da der Gegner sich nie mehr verbinden kann.",
     "clusterfuss": "Schlage kontinuierlich Steine mit dem Ziel, Gruppen gegnerischer Steine abzutrennen (und dadurch zu eliminieren). Sei der Letzte, der noch steht!",
+    "colorfield": "Ein Punkte-Verbindungs- und Einschließungsspiel mit zwei Farben von Liniensegmenten. Rot und Blau zeichnen abwechselnd Segmente der Länge 1 in ihrer eigenen Farbe auf ein Punkteraster. Wenn eine Region eingeschlossen wird, gehört sie der Person, die mehr angrenzende Segmente an der Einschließung hat. Eine Einschließung mit einer gleichen Anzahl roter und blauer Segmente darf nicht gebildet werden. Wer das meiste Territorium besitzt, gewinnt. Colorfield kann auch auf 3D- und 4D-Rastern gespielt werden.",
     "compart": "Spiele auf jedem nutzbaren Bereich, aber sei derjenige mit weniger Steinen am Ende.",
     "complica": "Ein einfaches Vier-gewinnt-Spiel auf einem schmalen Feld, bei dem die Spalten nie voll werden.",
     "conect": "Ein Verbindungsspiel auf der gekrümmten Oberfläche eines Kegels. Das Ziel ist es, eine geschlossene Schleife vom Rand des Spielers zur Mitte zu bilden oder einen Pfad zur Mitte zu verbinden. Das Spiel kann auf einer Projektion gespielt werden, die isomorph zum üblichen Hex-Rhombus ist, wobei einige Zellen überlappen oder entfernt sind.",
@@ -4612,6 +4641,7 @@
     "posit": "Versuchen Sie, den Gegner zugunfähig zu machen, indem Sie unersteigbare Stapel bauen.",
     "product": "Spieler erzielen Punkte, indem sie ihre zwei größten Gruppen multiplizieren. Die höchste Punktzahl gewinnt. Bei Gleichstand gewinnt der zweite Spieler.",
     "prudh": "Prudh (\"prew\") ist ein Spiel mit gemeinsamen Steinen, bei dem ein Spieler die hellen Felder besitzt und der andere die dunklen. Manipulieren Sie Steinstapel, um Punkte zu erzielen. Die höchste Punktzahl am Ende des Spiels gewinnt.",
+    "punct": "Verbinde gegenüberliegende Seiten des Spielbretts mit einer Kette aus deinen Punkten. Spielsteine aus drei Hexfeldern gleiten, drehen und stapeln sich, um Verbindungen zu unterbrechen und den Gegner zu blockieren.",
     "pylon": "Das Spiel wird in zwei Phasen gespielt: einer Platzierungsphase, in der alle Pyramiden auf dem Brett platziert werden, gefolgt von einer Stapelphase, in der Pyramiden zu Stapeln gesammelt werden. Kontrollieren Sie die Mehrheit der Pyramiden, um zu gewinnen.",
     "qbf": "Rot und Blau lassen einen Baum aus Spielsteinen aus Rots erstem Stein, der Wurzel, wachsen. Jeder Spielstein muss orthogonal benachbart zu genau einem Spielstein platziert werden. Wenn kein solches Feld mehr übrig ist, werden die Spielsteine von den Blättern nach innen hin beansprucht: Ein Spielstein gehört seiner eigenen Farbe, wenn alle seine Kindsteine seiner eigenen Farbe gehören, und andernfalls der anderen Farbe. Wer die Wurzel beansprucht, gewinnt.",
     "quagmire": "Ein Wettlauf ums Überleben, während der Boden unter den Füßen nachgibt. Gehen, laufen und springen Sie über das Brett, um das andere Team zu behindern, aber achten Sie darauf, genügend Platz für Ihr eigenes Team zu lassen!",
@@ -4779,6 +4809,7 @@
     "clearcut": "Halfcut",
     "clearpath": "Clear Path",
     "clusterfuss": "Clusterfuss",
+    "colorfield": "Colorfield",
     "compart": "Compart",
     "complica": "Complica",
     "conect": "Conect",
@@ -4925,6 +4956,7 @@
     "posit": "Posit",
     "product": "Product",
     "prudh": "Prudh",
+    "punct": "PÜNCT",
     "pylon": "Pylon",
     "qbf": "QBF",
     "quagmire": "Quagmire",
@@ -5268,6 +5300,12 @@
         "name": "Markierungen ausblenden"
       }
     },
+    "colorfield": {
+      "stacked": {
+        "name": "4D-Bretter gestapelt",
+        "description": "Zeige auf dem 4D-Spielfeld Brett 2 unterhalb von Brett 1 anstatt daneben. Dies eignet sich für schmale Bildschirme."
+      }
+    },
     "compart": {
       "show-viable-areas": {
         "description": "Mögliche Bereiche hervorheben, in denen Platzierungen erforderlich sind.",
@@ -5572,6 +5610,15 @@
     "pontedd": {
       "vertex-board": {
         "name": "Auf Schnittpunkten statt Feldern spielen"
+      }
+    },
+    "punct": {
+      "#projection": {
+        "name": "Isometrische Ansicht"
+      },
+      "flat": {
+        "name": "Draufsicht",
+        "description": "Draufsicht, die den obersten Punkt auf jedem Feld anzeigt."
       }
     },
     "quax": {
@@ -5967,6 +6014,11 @@
         "description": "Anstelle der üblichen Pie-Regel darf der erste Spieler in seinem ersten Zug keinen Pfeil schießen."
       }
     },
+    "amoeba": {
+      "wider": {
+        "name": "Breiteres Spielbrett"
+      }
+    },
     "anache": {
       "#board": {
         "name": "Größe-12-Brett",
@@ -6285,6 +6337,9 @@
       "#board": {
         "name": "Standardbrett (25 blaue Steine)"
       },
+      "size-7": {
+        "name": "Mittleres Brett (30 blaue Steine)"
+      },
       "size-8": {
         "name": "Größeres Brett (35 blaue Steine)"
       }
@@ -6594,6 +6649,36 @@
       },
       "#board": {
         "name": "Standardbrett (8x8)"
+      }
+    },
+    "colorfield": {
+      "#board": {
+        "name": "2D: 6x6",
+        "description": "Ein 6x6-Punkteraster, das 25 Quadrate begrenzt."
+      },
+      "size-8": {
+        "name": "2D: 8x8",
+        "description": "Ein 8x8-Punkteraster, das 49 Quadrate begrenzt."
+      },
+      "size-10": {
+        "name": "2D: 10x10",
+        "description": "Ein 10x10-Punkteraster, das 81 Quadrate begrenzt."
+      },
+      "size-12": {
+        "name": "2D: 12x12",
+        "description": "Ein 12x12-Punkteraster, das 121 Quadrate begrenzt."
+      },
+      "3d-4x4x2": {
+        "name": "3D: 4x4x2",
+        "description": "Ein vorderes 4x4-Raster und ein hinteres 4x4-Raster, die 9 Würfel begrenzen."
+      },
+      "3d-6x6x2": {
+        "name": "3D: 6x6x2",
+        "description": "Ein vorderes 6x6-Raster und ein hinteres 6x6-Raster, die 25 Würfel begrenzen."
+      },
+      "4d-4x4x2x2": {
+        "name": "4D: 4x4x2x2",
+        "description": "Zwei 4x4x2-Spielfelder nebeneinander, die zusammen 9 Einheiten begrenzen."
       }
     },
     "compart": {
@@ -8488,6 +8573,16 @@
       "1-group": {
         "description": "Nur eine Gruppe führt zu einer Punktzahl in Höhe ihrer Größe.",
         "name": "Eine Gruppe erforderlich"
+      }
+    },
+    "punct": {
+      "#rules": {
+        "name": "Standardregeln",
+        "description": "Neue Steine dürfen nicht im zentralen Bereich platziert werden. Bei Gleichstand entscheidet die Kontrolle des Zentrums, falls keine Verbindung besteht."
+      },
+      "basic": {
+        "name": "Grundregeln",
+        "description": "Nur die erste Platzierung von Weiß meidet das Zentrum. Unentschieden, wenn keine Steine mehr da sind und keine Verbindung besteht."
       }
     },
     "pylon": {

@@ -85,7 +85,7 @@ export const gameApresultsEn = {
         ring: "{{player}} scored a ring from {{where}}.",
     },
     EOG: {
-        score: "{{player}} wins with {{count}} scored rings.",
+        score: "{{player}} wins by scoring enough rings.",
         pool: "The marker pool is empty; {{player}} wins with more scored rings.",
         draw: "The marker pool is empty with equal scored rings; the game is a draw.",
     },
@@ -104,9 +104,9 @@ export class YinshGame extends GameBaseSequenced {
             "Place rings, then each turn drop a marker into a ring and slide the ring along a line, flipping jumped markers. Form rows of five of your colour to remove markers and score a ring.",
         urls: [
             "https://www.gipf.com/yinsh/rules/rules.html",
-            "https://boardgamegeek.com/boardgame/434/ying-yang-yinsh",
+            "https://boardgamegeek.com/boardgame/7854/yinsh",
         ],
-        bggid: "434",
+        bggid: "7854",
         people: [
             {
                 type: "designer",
@@ -1215,10 +1215,7 @@ export class YinshGame extends GameBaseSequenced {
         return {
             actor: this.getChatActorRef(winnerSeat),
             textKey: key,
-            textParams: {
-                player: chatPlayerToken(winnerSeat),
-                count: this.score[winnerSeat - 1],
-            },
+            textParams: { player: chatPlayerToken(winnerSeat) },
         };
     }
 

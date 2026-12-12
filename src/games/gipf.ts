@@ -198,7 +198,7 @@ export class GipfGame extends GameBaseSequenced {
             },
         ],
         categories: [
-            "goal>eliminate",
+            "goal>annihilate",
             "mechanic>place",
             "mechanic>move",
             "mechanic>capture",

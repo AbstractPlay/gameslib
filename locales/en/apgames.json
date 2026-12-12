@@ -1600,6 +1600,18 @@
       "PARTIAL": "Select an orthogonally adjacent piece to capture (yours or your opponent's).",
       "SINGLE_GROUP": "After your capture, there must be only one orthogonally connected group that contains your own checkers."
     },
+    "colorfield": {
+      "INITIAL_INSTRUCTIONS": "Click near the middle of a segment to draw it. A black dotted line marks a segment you must not draw.",
+      "CONNECTOR_INSTRUCTIONS": "Click near the middle of a segment to draw it, or click a dot to form the connector at that dot. Black dotted marks show what you must not draw.",
+      "INVALID_SEGMENT": "{{move}} is not a segment of this board. A segment is written as the names of the two dots it connects, for example {{example}}.",
+      "ALREADY_DRAWN": "The segment {{where}} has already been drawn.",
+      "SUBDIVIDE": "You must not draw the segment {{where}}. It would subdivide an enclosed region.",
+      "EQUAL_REGION": "You must not draw the segment {{where}}. It would form an enclosure bordered by {{num}} red segments and {{num}} blue segments - an equal number.",
+      "EQUAL_VOLUME": "You must not draw the segment {{where}}. It would enclose a volume with {{num}} red segments and {{num}} blue segments - an equal number.",
+      "NO_PASS": "Passing is not allowed. You have an available move.",
+      "MUST_PASS": "You have no available move. Your turn is skipped.",
+      "LABEL_BOARD": "Board {{num}}"
+    },
     "compart": {
       "INSTRUCTIONS_one": "Place one piece on the last viable area.",
       "INSTRUCTIONS_other": "Place {{count}} pieces, one on each friendly viable area (connected groups of friendly pieces and empty cells).",
@@ -3159,6 +3171,22 @@
       "WRONGDIR_run": "Runs must move orthogonally.",
       "WRONGDIR_slide": "Slides must move diagonally."
     },
+    "punct": {
+      "LABEL_SELECTED": "Selected piece",
+      "INITIAL_INSTRUCTIONS": "Place a piece from your stash, or select one of your pieces on the board to move.",
+      "SELECT_STASH": "Select a piece from your stash, then rotate it if needed and click where its PÜNCT should go.",
+      "SELECT_DEST": "Click a destination for the PÜNCT along a straight line.",
+      "CENTER_FORBIDDEN": "New pieces may not be placed in the central zone.",
+      "CENTER_FIRST_WHITE": "White may not place the first piece in the central zone.",
+      "NOT_PLAYABLE": "{{where}} is not on the board.",
+      "NOT_YOURS": "That piece is not yours.",
+      "PINNED": "That piece is pinned and cannot move.",
+      "BAD_LINE": "The PÜNCT must move in a straight line.",
+      "BAD_ORIENT": "That orientation is not valid for the piece.",
+      "NO_STASH": "You do not have that piece in your stash.",
+      "BAD_PLACE": "That placement is not legal.",
+      "BAD_STACK": "That stack placement is not legal."
+    },
     "pylon": {
       "ADJ_ONLY": "Pieces may only move to orthogonally adjacent spaces.",
       "BAD_PASS": "You may not pass if legal moves are available.",
@@ -4466,6 +4494,7 @@
     "clearcut": "Connect opposite sides of the board. Lines of pieces may cross in some circumstances, and this results in the removal of some opposing pieces.",
     "clearpath": "An orthogonal connection game on the points of a square grid. Red connects the top and bottom edges, Blue the left and right edges, with a chain of orthogonally adjacent stones. Each turn you place one stone. A point is vital to a player if every possible connection of theirs passes through it. You may not place on a point vital to your opponent unless it is also vital to you, or your placement completes your connection. Crosscuts are allowed. A placement that leaves your opponent without any possible connection wins at once, since your opponent can never connect.",
     "clusterfuss": "Continually capture pieces with the aim of detaching (and thereby eliminating) groups of opposing pieces. Be the last man standing!",
+    "colorfield": "A dot connection and enclosure game with two colours of line segments. Red and Blue take turns drawing unit length segments of their own colour on a grid of dots. When a region is enclosed, it is owned by whoever has more segments bordering the enclosure, and an enclosure bordered by an equal number of red and blue segments must not be formed. Whoever owns the most territory wins. Colorfield can also be played on 3D and 4D grids.",
     "compart": "Play on each viable area, but be the one with fewer pieces at the end.",
     "complica": "A simple connect-4 game played on a narrow field where the columns never fill up.",
     "conect": "A connection game played on the curved surface of a cone. The goal is to create a closed loop from the player's edge to the centre, or to connect a path to the centre. The game can be played on a projection, which is isomorphic to the usual Hex rhombus with some cells overlapping or removed.",
@@ -4612,6 +4641,7 @@
     "posit": "Try to stalemate the adversary by building unscalable stacks.",
     "product": "Players score by multiplying their two largest groups. Largest score wins. If tied, the second player wins.",
     "prudh": "Prudh (\"prew\") is a game of shared pieces where one player owns the light squares and the other owns the dark. Manipulate stacks of pieces to earn points. Highest score at the end of the game wins.",
+    "punct": "Connect opposite sides of the board with a chain of your dots. Three-hex pieces slide, rotate, and stack to cut connections and pin the opponent.",
     "pylon": "The game is played in two phases: a placement phase, in which all the pyramids are placed onto the board, followed by a stacking phase, in which pyramids are collected into stacks. Control the majority of the pyramids to win.",
     "qbf": "Red and Blue grow a tree of checkers from Red's first checker, the root. Every checker must be placed orthogonally adjacent to exactly one checker. When no such square is left, the checkers are claimed from the leaves inward: a checker belongs to its own colour if all of its children belong to its own colour, and otherwise to the other colour. Whoever claims the root wins.",
     "quagmire": "A race to stay afloat as the land gives away underfoot. Walk, run, and jump around the board to hamper the other team, but make sure to leave enough room for your own!",
@@ -4779,6 +4809,7 @@
     "clearcut": "Halfcut",
     "clearpath": "Clear Path",
     "clusterfuss": "Clusterfuss",
+    "colorfield": "Colorfield",
     "compart": "Compart",
     "complica": "Complica",
     "conect": "Conect",
@@ -4925,6 +4956,7 @@
     "posit": "Posit",
     "product": "Product",
     "prudh": "Prudh",
+    "punct": "PÜNCT",
     "pylon": "Pylon",
     "qbf": "QBF",
     "quagmire": "Quagmire",
@@ -5268,6 +5300,12 @@
         "name": "Hide markers"
       }
     },
+    "colorfield": {
+      "stacked": {
+        "name": "4D boards stacked",
+        "description": "On the 4D board, show Board 2 below Board 1 instead of beside it. This suits a narrow screen."
+      }
+    },
     "compart": {
       "show-viable-areas": {
         "description": "Highlight viable areas where placements are required.",
@@ -5572,6 +5610,15 @@
     "pontedd": {
       "vertex-board": {
         "name": "Play on intersections instead of squares"
+      }
+    },
+    "punct": {
+      "#projection": {
+        "name": "Isometric view"
+      },
+      "flat": {
+        "name": "Overhead view",
+        "description": "Top-down view showing the uppermost dot on each cell."
       }
     },
     "quax": {
@@ -5967,6 +6014,11 @@
         "description": "Instead of the standard pie rule, the first player instead may not shoot an arrow on their first turn."
       }
     },
+    "amoeba": {
+      "wider": {
+        "name": "Wider board"
+      }
+    },
     "anache": {
       "#board": {
         "name": "Size-12 board",
@@ -6285,6 +6337,9 @@
       "#board": {
         "name": "Default board (25 blue stones)"
       },
+      "size-7": {
+        "name": "Medium board (30 blue stones)"
+      },
       "size-8": {
         "name": "Larger board (35 blue stones)"
       }
@@ -6594,6 +6649,36 @@
       },
       "#board": {
         "name": "Default board (8x8)"
+      }
+    },
+    "colorfield": {
+      "#board": {
+        "name": "2D: 6x6",
+        "description": "A 6x6 grid of dots outlining 25 squares."
+      },
+      "size-8": {
+        "name": "2D: 8x8",
+        "description": "An 8x8 grid of dots outlining 49 squares."
+      },
+      "size-10": {
+        "name": "2D: 10x10",
+        "description": "A 10x10 grid of dots outlining 81 squares."
+      },
+      "size-12": {
+        "name": "2D: 12x12",
+        "description": "A 12x12 grid of dots outlining 121 squares."
+      },
+      "3d-4x4x2": {
+        "name": "3D: 4x4x2",
+        "description": "A 4x4 front grid and a 4x4 back grid outlining 9 cubes."
+      },
+      "3d-6x6x2": {
+        "name": "3D: 6x6x2",
+        "description": "A 6x6 front grid and a 6x6 back grid outlining 25 cubes."
+      },
+      "4d-4x4x2x2": {
+        "name": "4D: 4x4x2x2",
+        "description": "Two 4x4x2 boards side by side, together outlining 9 units."
       }
     },
     "compart": {
@@ -8488,6 +8573,16 @@
       "1-group": {
         "description": "Only one group results in a score of its size.",
         "name": "One group needed"
+      }
+    },
+    "punct": {
+      "#rules": {
+        "name": "Standard rules",
+        "description": "New pieces may not enter the central zone. Tie-break by central control if no connection."
+      },
+      "basic": {
+        "name": "Basic rules",
+        "description": "Only White's first placement avoids the center. Draw if no connection when pieces run out."
       }
     },
     "pylon": {

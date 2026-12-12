@@ -1600,6 +1600,18 @@
       "PARTIAL": "Selecciona una pieza ortogonalmente adyacente para capturar (tuya o de tu oponente).",
       "SINGLE_GROUP": "Después de tu captura, solo debe haber un grupo ortogonalmente conectado que contenga tus propias fichas."
     },
+    "colorfield": {
+      "INITIAL_INSTRUCTIONS": "Haz clic cerca del centro de un segmento para dibujarlo. Una línea punteada negra marca un segmento que no debes dibujar.",
+      "CONNECTOR_INSTRUCTIONS": "Haz clic cerca del centro de un segmento para dibujarlo, o haz clic en un punto para formar el conector en ese punto. Las marcas punteadas en negro muestran lo que no debes dibujar.",
+      "INVALID_SEGMENT": "{{move}} no es un segmento de este tablero. Un segmento se escribe como los nombres de los dos puntos que conecta; por ejemplo, {{example}}.",
+      "ALREADY_DRAWN": "El segmento {{where}} ya ha sido dibujado.",
+      "SUBDIVIDE": "No debes dibujar el segmento {{where}}. Subdividiría una región encerrada.",
+      "EQUAL_REGION": "No debes dibujar el segmento {{where}}. Formaría un encierro bordeado por {{num}} segmentos rojos y {{num}} segmentos azules (una cantidad igual).",
+      "EQUAL_VOLUME": "No debes dibujar el segmento {{where}}. Encerraría un volumen con {{num}} segmentos rojos y {{num}} segmentos azules (una cantidad igual).",
+      "NO_PASS": "No se permite pasar. Tienes un movimiento disponible.",
+      "MUST_PASS": "No tienes movimientos disponibles. Se salta tu turno.",
+      "LABEL_BOARD": "Tablero {{num}}"
+    },
     "compart": {
       "INSTRUCTIONS_one": "Coloca una pieza en la última área viable.",
       "INSTRUCTIONS_other": "Coloca {{count}} piezas, una en cada área viable aliada (grupos conectados de piezas aliadas y casillas vacías).",
@@ -3159,6 +3171,22 @@
       "WRONGDIR_run": "Las carreras deben moverse ortogonalmente.",
       "WRONGDIR_slide": "Los deslizamientos deben moverse diagonalmente."
     },
+    "punct": {
+      "LABEL_SELECTED": "Pieza seleccionada",
+      "INITIAL_INSTRUCTIONS": "Coloca una pieza de tu reserva o selecciona una de tus piezas en el tablero para moverla.",
+      "SELECT_STASH": "Selecciona una pieza de tu reserva, gírala si es necesario y haz clic en donde deba ir su PÜNCT.",
+      "SELECT_DEST": "Haz clic en un destino para el PÜNCT a lo largo de una línea recta.",
+      "CENTER_FORBIDDEN": "No se pueden colocar piezas nuevas en la zona central.",
+      "CENTER_FIRST_WHITE": "Las blancas no pueden colocar la primera pieza en la zona central.",
+      "NOT_PLAYABLE": "{{where}} no está en el tablero.",
+      "NOT_YOURS": "Esa pieza no es tuya.",
+      "PINNED": "Esa pieza está inmovilizada y no se puede mover.",
+      "BAD_LINE": "El PÜNCT debe moverse en línea recta.",
+      "BAD_ORIENT": "Esa orientación no es válida para la pieza.",
+      "NO_STASH": "No tienes esa pieza en tu reserva.",
+      "BAD_PLACE": "Esa colocación no es legal.",
+      "BAD_STACK": "Esa colocación al apilar no es legal."
+    },
     "pylon": {
       "ADJ_ONLY": "Las piezas solo pueden moverse a espacios ortogonalmente adyacentes.",
       "BAD_PASS": "No puedes pasar si hay movimientos legales disponibles.",
@@ -4466,6 +4494,7 @@
     "clearcut": "Conecta lados opuestos del tablero. Las líneas de piezas pueden cruzarse en algunas circunstancias, lo que resulta en la eliminación de algunas piezas enemigas.",
     "clearpath": "Un juego de conexión ortogonal sobre los puntos de una cuadrícula cuadrada. El jugador Rojo conecta los bordes superior e inferior, y el Azul los bordes izquierdo y derecho, mediante una cadena de fichas ortogonalmente adyacentes. En cada turno colocas una ficha. Un punto es vital para un jugador si todas sus conexiones posibles pasan por él. No puedes colocar en un punto vital para tu oponente a menos que también sea vital para ti, o que tu jugada complete tu conexión. Se permiten los cortes cruzados. Una jugada que deje a tu oponente sin ninguna conexión posible gana de inmediato, ya que tu oponente ya nunca podrá conectarse.",
     "clusterfuss": "Captura piezas continuamente con el objetivo de separar (y por lo tanto eliminar) grupos de piezas enemigas. ¡Sé el último en quedar en pie!",
+    "colorfield": "Un juego de conectar puntos y encerrar regiones con segmentos de línea de dos colores. Rojo y Azul se turnan para dibujar segmentos de longitud unitaria de su propio color en una cuadrícula de puntos. Cuando una región se encierra, pertenece a quien tenga más segmentos bordeando el encierro, y no se debe formar un encierro bordeado por una cantidad igual de segmentos rojos y azules. Gana quien posea la mayor cantidad de territorio. Colorfield también se puede jugar en cuadrículas 3D y 4D.",
     "compart": "Juega en cada área viable, pero sé quien tenga menos piezas al final.",
     "complica": "Un juego sencillo tipo 4 en línea que se juega en un campo estrecho donde las columnas nunca se llenan.",
     "conect": "Un juego de conexión que se juega en la superficie curva de un cono. El objetivo es crear un bucle cerrado desde el borde del jugador hasta el centro, o conectar un camino hacia el centro. El juego se puede jugar sobre una proyección, que es isomórfica al rombo habitual de Hex con algunas celdas superpuestas o eliminadas.",
@@ -4612,6 +4641,7 @@
     "posit": "Intenta ahogar (dejar sin movimientos) al adversario construyendo pilas inescalables.",
     "product": "Los jugadores puntúan multiplicando sus dos grupos más grandes. La puntuación más alta gana. En caso de empate, gana el segundo jugador.",
     "prudh": "Prudh (\"pru\") es un juego de piezas compartidas en el que un jugador posee las casillas claras y el otro las oscuras. Manipula pilas de piezas para ganar puntos. La puntuación más alta al final del juego gana.",
+    "punct": "Conecta lados opuestos del tablero con una cadena de tus puntos. Las piezas de tres hexágonos se deslizan, rotan y apilan para cortar conexiones e inmovilizar al oponente.",
     "pylon": "El juego se juega en dos fases: una fase de colocación, en la que se colocan todas las pirámides en el tablero, seguida de una fase de apilamiento, en la que las pirámides se recogen en pilas. Controla la mayoría de las pirámides para ganar.",
     "qbf": "Rojo y Azul hacen crecer un árbol de fichas a partir de la primera ficha de Rojo, la raíz. Cada ficha debe colocarse ortogonalmente adyacente a exactamente una ficha. Cuando no quede ninguna casilla así, las fichas se reclaman desde las hojas hacia adentro: una ficha pertenece a su propio color si todos sus hijos pertenecen a su propio color, y de lo contrario al otro color. Quien reclame la raíz gana.",
     "quagmire": "Una carrera por mantenerse a flote mientras la tierra se cede bajo tus pies. ¡Camina, corre y salta por el tablero para obstaculizar al otro equipo, pero asegúrate de dejar suficiente espacio para el tuyo!",
@@ -4779,6 +4809,7 @@
     "clearcut": "Halfcut",
     "clearpath": "Clear Path",
     "clusterfuss": "Clusterfuss",
+    "colorfield": "Colorfield",
     "compart": "Compart",
     "complica": "Complica",
     "conect": "Conect",
@@ -4925,6 +4956,7 @@
     "posit": "Posit",
     "product": "Product",
     "prudh": "Prudh",
+    "punct": "PÜNCT",
     "pylon": "Pylon",
     "qbf": "QBF",
     "quagmire": "Quagmire",
@@ -5268,6 +5300,12 @@
         "name": "Ocultar marcadores"
       }
     },
+    "colorfield": {
+      "stacked": {
+        "name": "Tableros 4D apilados",
+        "description": "En el tablero 4D, muestra el Tablero 2 debajo del Tablero 1 en lugar de al lado. Esto se adapta mejor a una pantalla estrecha."
+      }
+    },
     "compart": {
       "show-viable-areas": {
         "description": "Resaltar áreas viables donde se requieren colocaciones.",
@@ -5572,6 +5610,15 @@
     "pontedd": {
       "vertex-board": {
         "name": "Jugar en intersecciones en lugar de casillas"
+      }
+    },
+    "punct": {
+      "#projection": {
+        "name": "Vista isométrica"
+      },
+      "flat": {
+        "name": "Vista superior",
+        "description": "Vista superior que muestra el punto más alto de cada casilla."
       }
     },
     "quax": {
@@ -5967,6 +6014,11 @@
         "description": "En lugar de la regla estándar del pastel, el primer jugador no puede disparar una flecha en su primer turno."
       }
     },
+    "amoeba": {
+      "wider": {
+        "name": "Tablero más ancho"
+      }
+    },
     "anache": {
       "#board": {
         "name": "Tablero de tamaño 12",
@@ -6285,6 +6337,9 @@
       "#board": {
         "name": "Tablero predeterminado (25 piedras azules)"
       },
+      "size-7": {
+        "name": "Tablero mediano (30 piedras azules)"
+      },
       "size-8": {
         "name": "Tablero más grande (35 piedras azules)"
       }
@@ -6594,6 +6649,36 @@
       },
       "#board": {
         "name": "Tablero predeterminado (8x8)"
+      }
+    },
+    "colorfield": {
+      "#board": {
+        "name": "2D: 6x6",
+        "description": "Una cuadrícula de puntos de 6x6 que delimita 25 cuadrados."
+      },
+      "size-8": {
+        "name": "2D: 8x8",
+        "description": "Una cuadrícula de puntos de 8x8 que delimita 49 cuadrados."
+      },
+      "size-10": {
+        "name": "2D: 10x10",
+        "description": "Una cuadrícula de puntos de 10x10 que delimita 81 cuadrados."
+      },
+      "size-12": {
+        "name": "2D: 12x12",
+        "description": "Una cuadrícula de puntos de 12x12 que delimita 121 cuadrados."
+      },
+      "3d-4x4x2": {
+        "name": "3D: 4x4x2",
+        "description": "Una cuadrícula frontal de 4x4 y una cuadrícula posterior de 4x4 que delimitan 9 cubos."
+      },
+      "3d-6x6x2": {
+        "name": "3D: 6x6x2",
+        "description": "Una cuadrícula frontal de 6x6 y una cuadrícula posterior de 6x6 que delimitan 25 cubos."
+      },
+      "4d-4x4x2x2": {
+        "name": "4D: 4x4x2x2",
+        "description": "Dos tableros de 4x4x2 uno al lado del otro, que juntos delimitan 9 unidades."
       }
     },
     "compart": {
@@ -8488,6 +8573,16 @@
       "1-group": {
         "description": "Un solo grupo otorga una puntuación equivalente a su tamaño.",
         "name": "Se necesita un solo grupo"
+      }
+    },
+    "punct": {
+      "#rules": {
+        "name": "Reglas estándar",
+        "description": "Las piezas nuevas no pueden entrar en la zona central. Desempate por control central si no hay conexión."
+      },
+      "basic": {
+        "name": "Reglas básicas",
+        "description": "Solo la primera colocación de las blancas evita el centro. Empate si no hay conexión cuando se agoten las piezas."
       }
     },
     "pylon": {

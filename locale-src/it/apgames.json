@@ -1619,6 +1619,10 @@
     "src": "Continually capture pieces with the aim of detaching (and thereby eliminating) groups of opposing pieces. Be the last man standing!",
     "out": "Cattura continuamente pezzi con l'obiettivo di staccare (ed eliminare) gruppi di pezzi avversari. Sii l'ultimo a rimanere in piedi!"
   },
+  "descriptions.colorfield": {
+    "src": "A dot connection and enclosure game with two colours of line segments. Red and Blue take turns drawing unit length segments of their own colour on a grid of dots. When a region is enclosed, it is owned by whoever has more segments bordering the enclosure, and an enclosure bordered by an equal number of red and blue segments must not be formed. Whoever owns the most territory wins. Colorfield can also be played on 3D and 4D grids.",
+    "out": "Un gioco di collegamento di punti e racchiudimento con segmenti di due colori. Rosso e Blu a turno tracciano segmenti di lunghezza unitaria del proprio colore su una griglia di punti. Quando una regione viene racchiusa, appartiene a chi possiede più segmenti che la delimitano, e non è possibile formare un racchiudimento delimitato da un numero uguale di segmenti rossi e blu. Chi possiede più territorio vince. Colorfield può essere giocato anche su griglie 3D e 4D."
+  },
   "descriptions.compart": {
     "src": "Play on each viable area, but be the one with fewer pieces at the end.",
     "out": "Gioca su ogni area praticabile, ma sii quello con meno pezzi alla fine."
@@ -2203,6 +2207,10 @@
     "src": "Prudh (\"prew\") is a game of shared pieces where one player owns the light squares and the other owns the dark. Manipulate stacks of pieces to earn points. Highest score at the end of the game wins.",
     "out": "Prudh (\"prew\") è un gioco a pezzi condivisi in cui un giocatore possiede le caselle chiare e l'altro quelle scure. Manipola le pile di pezzi per guadagnare punti. Il punteggio più alto alla fine della partita vince."
   },
+  "descriptions.punct": {
+    "src": "Connect opposite sides of the board with a chain of your dots. Three-hex pieces slide, rotate, and stack to cut connections and pin the opponent.",
+    "out": "Collega i lati opposti della plancia con una catena dei tuoi punti. I pezzi da tre esagoni scivolano, ruotano e si impilano per tagliare le connessioni e bloccare l'avversario."
+  },
   "descriptions.pylon": {
     "src": "The game is played in two phases: a placement phase, in which all the pyramids are placed onto the board, followed by a stacking phase, in which pyramids are collected into stacks. Control the majority of the pyramids to win.",
     "out": "Il gioco si svolge in due fasi: una fase di posizionamento, in cui tutte le piramidi vengono posizionate sul tabellone, seguita da una fase di impilamento, in cui le piramidi vengono raccolte in pile. Controlla la maggior parte delle piramidi per vincere."
@@ -2775,6 +2783,14 @@
     "src": "Hide markers",
     "out": "Nascondi indicatori"
   },
+  "displays.colorfield.stacked.description": {
+    "src": "On the 4D board, show Board 2 below Board 1 instead of beside it. This suits a narrow screen.",
+    "out": "Sulla plancia 4D, mostra la Plancia 2 sotto la Plancia 1 invece che a fianco. Questo si adatta meglio agli schermi stretti."
+  },
+  "displays.colorfield.stacked.name": {
+    "src": "4D boards stacked",
+    "out": "Plance 4D impilate"
+  },
   "displays.compart.show-viable-areas.description": {
     "src": "Highlight viable areas where placements are required.",
     "out": "Evidenzia le aree valide in cui è richiesto il posizionamento."
@@ -3222,6 +3238,18 @@
   "displays.pontedd.vertex-board.name": {
     "src": "Play on intersections instead of squares",
     "out": "Gioca sulle intersezioni invece che sulle caselle"
+  },
+  "displays.punct.#projection.name": {
+    "src": "Isometric view",
+    "out": "Vista isometrica"
+  },
+  "displays.punct.flat.description": {
+    "src": "Top-down view showing the uppermost dot on each cell.",
+    "out": "Vista dall'alto che mostra il punto più in alto su ciascuna casella."
+  },
+  "displays.punct.flat.name": {
+    "src": "Overhead view",
+    "out": "Vista dall'alto"
   },
   "displays.quax.diamond-board.description": {
     "src": "Show diagonal connections as filled diamonds between stones on a squares-and-diamonds board.",
@@ -3827,6 +3855,10 @@
     "src": "Clusterfuss",
     "out": "Clusterfuss"
   },
+  "names.colorfield": {
+    "src": "Colorfield",
+    "out": "Colorfield"
+  },
   "names.compart": {
     "src": "Compart",
     "out": "Compart"
@@ -4410,6 +4442,10 @@
   "names.prudh": {
     "src": "Prudh",
     "out": "Prudh"
+  },
+  "names.punct": {
+    "src": "PÜNCT",
+    "out": "PÜNCT"
   },
   "names.pylon": {
     "src": "Pylon",
@@ -8514,6 +8550,46 @@
   "validation.clusterfuss.SINGLE_GROUP": {
     "src": "After your capture, there must be only one orthogonally connected group that contains your own checkers.",
     "out": "Dopo la tua cattura, deve esserci un solo gruppo connesso ortogonalmente che contenga le tue pedine."
+  },
+  "validation.colorfield.ALREADY_DRAWN": {
+    "src": "The segment {{where}} has already been drawn.",
+    "out": "Il segmento {{where}} è già stato tracciato."
+  },
+  "validation.colorfield.CONNECTOR_INSTRUCTIONS": {
+    "src": "Click near the middle of a segment to draw it, or click a dot to form the connector at that dot. Black dotted marks show what you must not draw.",
+    "out": "Fai clic vicino al centro di un segmento per tracciarlo, oppure fai clic su un punto per formare il connettore in quel punto. I segni tratteggiati neri mostrano ciò che non devi tracciare."
+  },
+  "validation.colorfield.EQUAL_REGION": {
+    "src": "You must not draw the segment {{where}}. It would form an enclosure bordered by {{num}} red segments and {{num}} blue segments - an equal number.",
+    "out": "Non puoi tracciare il segmento {{where}}. Formerebbe un racchiudimento delimitato da {{num}} segmenti rossi e {{num}} segmenti blu - un numero uguale."
+  },
+  "validation.colorfield.EQUAL_VOLUME": {
+    "src": "You must not draw the segment {{where}}. It would enclose a volume with {{num}} red segments and {{num}} blue segments - an equal number.",
+    "out": "Non puoi tracciare il segmento {{where}}. Racchiuderebbe un volume con {{num}} segmenti rossi e {{num}} segmenti blu - un numero uguale."
+  },
+  "validation.colorfield.INITIAL_INSTRUCTIONS": {
+    "src": "Click near the middle of a segment to draw it. A black dotted line marks a segment you must not draw.",
+    "out": "Fai clic vicino al centro di un segmento per tracciarlo. Una linea tratteggiata nera indica un segmento che non devi tracciare."
+  },
+  "validation.colorfield.INVALID_SEGMENT": {
+    "src": "{{move}} is not a segment of this board. A segment is written as the names of the two dots it connects, for example {{example}}.",
+    "out": "{{move}} non è un segmento di questa plancia. Un segmento viene scritto indicando i nomi dei due punti che collega, ad esempio {{example}}."
+  },
+  "validation.colorfield.LABEL_BOARD": {
+    "src": "Board {{num}}",
+    "out": "Plancia {{num}}"
+  },
+  "validation.colorfield.MUST_PASS": {
+    "src": "You have no available move. Your turn is skipped.",
+    "out": "Non hai mosse disponibili. Il tuo turno viene saltato."
+  },
+  "validation.colorfield.NO_PASS": {
+    "src": "Passing is not allowed. You have an available move.",
+    "out": "Passare il turno non è consentito. Hai una mossa disponibile."
+  },
+  "validation.colorfield.SUBDIVIDE": {
+    "src": "You must not draw the segment {{where}}. It would subdivide an enclosed region.",
+    "out": "Non puoi tracciare il segmento {{where}}. Suddividerebbe una regione già racchiusa."
   },
   "validation.compart.INSTRUCTIONS_ANY": {
     "src": "Place one piece on any empty cell.",
@@ -13535,6 +13611,62 @@
     "src": "Slides must move diagonally.",
     "out": "Gli scivolamenti devono muoversi in diagonale."
   },
+  "validation.punct.BAD_LINE": {
+    "src": "The PÜNCT must move in a straight line.",
+    "out": "Il PÜNCT deve muoversi in linea retta."
+  },
+  "validation.punct.BAD_ORIENT": {
+    "src": "That orientation is not valid for the piece.",
+    "out": "Quell'orientamento non è valido per il pezzo."
+  },
+  "validation.punct.BAD_PLACE": {
+    "src": "That placement is not legal.",
+    "out": "Quel posizionamento non è valido."
+  },
+  "validation.punct.BAD_STACK": {
+    "src": "That stack placement is not legal.",
+    "out": "Quel posizionamento in pila non è valido."
+  },
+  "validation.punct.CENTER_FIRST_WHITE": {
+    "src": "White may not place the first piece in the central zone.",
+    "out": "Il Bianco non può posizionare il primo pezzo nella zona centrale."
+  },
+  "validation.punct.CENTER_FORBIDDEN": {
+    "src": "New pieces may not be placed in the central zone.",
+    "out": "I nuovi pezzi non possono essere posizionati nella zona centrale."
+  },
+  "validation.punct.INITIAL_INSTRUCTIONS": {
+    "src": "Place a piece from your stash, or select one of your pieces on the board to move.",
+    "out": "Posiziona un pezzo dalla tua riserva, oppure seleziona uno dei tuoi pezzi sulla plancia da muovere."
+  },
+  "validation.punct.LABEL_SELECTED": {
+    "src": "Selected piece",
+    "out": "Pedina selezionata"
+  },
+  "validation.punct.NOT_PLAYABLE": {
+    "src": "{{where}} is not on the board.",
+    "out": "{{where}} non è sulla plancia."
+  },
+  "validation.punct.NOT_YOURS": {
+    "src": "That piece is not yours.",
+    "out": "Quel pezzo non è tuo."
+  },
+  "validation.punct.NO_STASH": {
+    "src": "You do not have that piece in your stash.",
+    "out": "Non hai quel pezzo nella tua riserva."
+  },
+  "validation.punct.PINNED": {
+    "src": "That piece is pinned and cannot move.",
+    "out": "Quel pezzo è bloccato e non può muoversi."
+  },
+  "validation.punct.SELECT_DEST": {
+    "src": "Click a destination for the PÜNCT along a straight line.",
+    "out": "Fai clic su una destinazione per il PÜNCT lungo una linea retta."
+  },
+  "validation.punct.SELECT_STASH": {
+    "src": "Select a piece from your stash, then rotate it if needed and click where its PÜNCT should go.",
+    "out": "Seleziona un pezzo dalla tua riserva, poi ruotalo se necessario e fai clic dove posizionare il suo PÜNCT."
+  },
   "validation.pylon.ADJ_ONLY": {
     "src": "Pieces may only move to orthogonally adjacent spaces.",
     "out": "I pezzi possono muoversi solo su spazi ortogonalmente adiacenti."
@@ -17971,6 +18103,10 @@
     "src": "Scrambled",
     "out": "Mescolate"
   },
+  "variants.amoeba.wider.name": {
+    "src": "Wider board",
+    "out": "Scacchiera più larga"
+  },
   "variants.anache.#board.description": {
     "src": "12x12 board with 4 rows of 10 pieces per player.",
     "out": "Tavoliere 12x12 con 4 file di 10 pezzi per giocatore."
@@ -18439,6 +18575,10 @@
     "src": "Default board (25 blue stones)",
     "out": "Tavoliere predefinito (25 pedine blu)"
   },
+  "variants.bluestone.size-7.name": {
+    "src": "Medium board (30 blue stones)",
+    "out": "Tavoliere medio (30 pietre blu)"
+  },
   "variants.bluestone.size-8.name": {
     "src": "Larger board (35 blue stones)",
     "out": "Tavoliere più grande (35 pedine blu)"
@@ -18854,6 +18994,62 @@
   "variants.clusterfuss.10.name": {
     "src": "Larger board (10x10)",
     "out": "Tabellone più grande (10x10)"
+  },
+  "variants.colorfield.#board.description": {
+    "src": "A 6x6 grid of dots outlining 25 squares.",
+    "out": "Una griglia di punti 6x6 che delimita 25 quadrati."
+  },
+  "variants.colorfield.#board.name": {
+    "src": "2D: 6x6",
+    "out": "2D: 6x6"
+  },
+  "variants.colorfield.3d-4x4x2.description": {
+    "src": "A 4x4 front grid and a 4x4 back grid outlining 9 cubes.",
+    "out": "Una griglia frontale 4x4 e una griglia posteriore 4x4 che delimitano 9 cubi."
+  },
+  "variants.colorfield.3d-4x4x2.name": {
+    "src": "3D: 4x4x2",
+    "out": "3D: 4x4x2"
+  },
+  "variants.colorfield.3d-6x6x2.description": {
+    "src": "A 6x6 front grid and a 6x6 back grid outlining 25 cubes.",
+    "out": "Una griglia frontale 6x6 e una griglia posteriore 6x6 che delimitano 25 cubi."
+  },
+  "variants.colorfield.3d-6x6x2.name": {
+    "src": "3D: 6x6x2",
+    "out": "3D: 6x6x2"
+  },
+  "variants.colorfield.4d-4x4x2x2.description": {
+    "src": "Two 4x4x2 boards side by side, together outlining 9 units.",
+    "out": "Due plance 4x4x2 affiancate, che insieme delimitano 9 unità."
+  },
+  "variants.colorfield.4d-4x4x2x2.name": {
+    "src": "4D: 4x4x2x2",
+    "out": "4D: 4x4x2x2"
+  },
+  "variants.colorfield.size-10.description": {
+    "src": "A 10x10 grid of dots outlining 81 squares.",
+    "out": "Una griglia di punti 10x10 che delimita 81 quadrati."
+  },
+  "variants.colorfield.size-10.name": {
+    "src": "2D: 10x10",
+    "out": "2D: 10x10"
+  },
+  "variants.colorfield.size-12.description": {
+    "src": "A 12x12 grid of dots outlining 121 squares.",
+    "out": "Una griglia di punti 12x12 che delimita 121 quadrati."
+  },
+  "variants.colorfield.size-12.name": {
+    "src": "2D: 12x12",
+    "out": "2D: 12x12"
+  },
+  "variants.colorfield.size-8.description": {
+    "src": "An 8x8 grid of dots outlining 49 squares.",
+    "out": "Una griglia di punti 8x8 che delimita 49 quadrati."
+  },
+  "variants.colorfield.size-8.name": {
+    "src": "2D: 8x8",
+    "out": "2D: 8x8"
   },
   "variants.compart.#board.name": {
     "src": "9x9 board",
@@ -21630,6 +21826,22 @@
   "variants.product.size-7.name": {
     "src": "Hexagonal board (base-7)",
     "out": "Tabellone esagonale (base 7)"
+  },
+  "variants.punct.#rules.description": {
+    "src": "New pieces may not enter the central zone. Tie-break by central control if no connection.",
+    "out": "I nuovi pezzi non possono entrare nella zona centrale. Spareggio in base al controllo centrale se non c'è alcuna connessione."
+  },
+  "variants.punct.#rules.name": {
+    "src": "Standard rules",
+    "out": "Regole standard"
+  },
+  "variants.punct.basic.description": {
+    "src": "Only White's first placement avoids the center. Draw if no connection when pieces run out.",
+    "out": "Solo il primo posizionamento del Bianco evita il centro. Patta se non ci sono connessioni all'esaurimento dei pezzi."
+  },
+  "variants.punct.basic.name": {
+    "src": "Basic rules",
+    "out": "Regole base"
   },
   "variants.pylon.#setup.description": {
     "src": "The board starts empty, and the first half of the game is the players placing their pyramids.",

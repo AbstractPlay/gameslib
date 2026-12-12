@@ -75,10 +75,8 @@
       "elimination": "El juego ha terminado porque un jugador fue eliminado.",
       "breakthrough": "El juego ha terminado porque un jugador se abrió paso hasta la meta.",
       "material": "La partida ha terminado porque ambos jugadores tienen material insuficiente.",
-      "repetition_one": "La partida ha terminado porque se ha repetido la misma posición por el mismo jugador.",
-      "repetition_other": "La partida ha terminado porque la misma posición ocurrió {{count}} veces por el mismo jugador.",
-      "repetition_positional_one": "La partida ha terminado porque ocurrió la misma posición.",
-      "repetition_positionas_other": "La partida ha terminado porque la misma posición ocurrió {{count}} veces.",
+      "repetition": "La partida ha terminado porque la misma posición ha ocurrido repetidamente por parte del mismo jugador.",
+      "repetition_positional": "La partida ha terminado porque la misma posición ha ocurrido repetidamente.",
       "stalemate": "La partida ha terminado porque un jugador se quedó sin movimientos.",
       "stalemate_all": "La partida ha terminado porque todos los jugadores se quedaron sin movimientos."
     },
@@ -318,7 +316,7 @@
   },
   "bashni": {
     "EOG": {
-      "stagnation": "La partida ha terminado en empate porque la cantidad y composición de las piezas permanecieron sin cambios durante {{count}} movimientos consecutivos.",
+      "stagnation": "La partida ha terminado en empate porque la cantidad y composición de las piezas se mantuvieron sin cambios durante quince movimientos consecutivos.",
       "repetition": "El juego ha terminado porque la misma posición ocurrió tres veces por el mismo jugador."
     }
   },
@@ -552,7 +550,7 @@
   },
   "clearpath": {
     "EOG": {
-      "cutoff": "{{player}} ya no tiene ninguna conexión posible, por lo que no se puede detener a {{winner}}. La línea punteada muestra una de las posibles conexiones que aún tiene abiertas {{winner}}."
+      "cutoff": "{{player}} gana: el oponente ya no tiene ninguna conexión posible. La línea punteada muestra una ruta que aún estaba abierta."
     }
   },
   "colorfield": {
@@ -696,7 +694,7 @@
       "default": "{{player}} sacó a su Druida de {{from}}."
     },
     "EOG": {
-      "hex": "La partida ha terminado porque {{player}} conectó los bordes {{edges}}."
+      "hex": "La partida ha terminado porque {{player}} conectó tres bordes del tablero."
     },
     "MOVE": {
       "walk": "{{player}} movió a su Druida de {{from}} a {{to}}."
@@ -716,8 +714,8 @@
       "skipped": "{{player}} no tenía ningún movimiento legal y pasó."
     },
     "EOG": {
-      "score": "{{player}} gana con {{count}} fichas controladas.",
-      "tie": "La partida es un empate con {{count}} fichas controladas cada uno."
+      "score": "{{player}} gana con la mayor cantidad de piezas controladas.",
+      "tie": "La partida es un empate: ambos jugadores controlan la misma cantidad de piezas."
     }
   },
   "elOso": {
@@ -944,7 +942,7 @@
   },
   "gonnect": {
     "EOG": {
-      "cascading_subboard": "{{player}} ganó en el subtablero de {{size}}x{{size}}.",
+      "cascading_subboard": "{{player}} ganó en un subtablero más pequeño después de que ambos jugadores pasaron.",
       "direct_connection": "{{player}} ganó por conexión directa.",
       "repetition": "El juego ha terminado porque se repitió la misma posición en el tablero.",
       "stalemate": "El juego ha terminado porque un jugador no tiene movimientos legales."
@@ -1132,7 +1130,7 @@
       "default": "{{player}} capturó una pila en {{where}}."
     },
     "EOG": {
-      "score": "{{player}} gana con {{count}} pilas capturadas.",
+      "score": "{{player}} gana con la mayor cantidad de pilas capturadas.",
       "tiebreak": "{{player}} gana por desempate.",
       "draw": "La partida terminó en empate."
     }
@@ -2028,10 +2026,14 @@
       "isolation": "{{player}} aisló y capturó {{colour}} en {{where}}."
     },
     "EOG": {
-      "each": "{{player}} gana al capturar {{count}} de cada color.",
-      "white": "{{player}} gana al capturar {{count}} canicas blancas.",
-      "grey": "{{player}} gana al capturar {{count}} canicas grises.",
-      "black": "{{player}} gana al capturar {{count}} canicas negras.",
+      "each": "{{player}} gana al capturar tres de cada color.",
+      "each_blitz": "{{player}} gana al capturar dos de cada color.",
+      "white": "{{player}} gana al capturar cuatro canicas blancas.",
+      "white_blitz": "{{player}} gana al capturar tres canicas blancas.",
+      "grey": "{{player}} gana al capturar cinco canicas grises.",
+      "grey_blitz": "{{player}} gana al capturar cuatro canicas grises.",
+      "black": "{{player}} gana al capturar seis canicas negras.",
+      "black_blitz": "{{player}} gana al capturar cinco canicas negras.",
       "full": "{{player}} gana — el tablero está lleno.",
       "repetition": "La partida termina en empate por repetición."
     }

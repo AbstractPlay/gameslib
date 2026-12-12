@@ -175,21 +175,13 @@
     "src": "The game has ended because both players have insufficient material.",
     "out": "Das Spiel ist zu Ende, da beide Spieler ungenügendes Material haben."
   },
-  "_general.EOG.repetition_one": {
-    "src": "The game has ended because the same position has occurred by the same player.",
-    "out": "Das Spiel ist zu Ende, da dieselbe Stellung durch denselben Spieler aufgetreten ist."
+  "_general.EOG.repetition": {
+    "src": "The game has ended because the same position has occurred repeatedly by the same player.",
+    "out": "Das Spiel ist beendet, da dieselbe Stellung wiederholt durch denselben Spieler aufgetreten ist."
   },
-  "_general.EOG.repetition_other": {
-    "src": "The game has ended because the same position has occurred {{count}} times by the same player.",
-    "out": "Das Spiel ist zu Ende, da dieselbe Stellung {{count}}-mal durch denselben Spieler aufgetreten ist."
-  },
-  "_general.EOG.repetition_positional_one": {
-    "src": "The game has ended because the same position has occurred.",
-    "out": "Das Spiel ist zu Ende, da dieselbe Stellung aufgetreten ist."
-  },
-  "_general.EOG.repetition_positionas_other": {
-    "src": "The game has ended because the same position has occurred {{count}} times.",
-    "out": "Das Spiel ist zu Ende, da dieselbe Stellung {{count}}-mal aufgetreten ist."
+  "_general.EOG.repetition_positional": {
+    "src": "The game has ended because the same position has occurred repeatedly.",
+    "out": "Das Spiel ist beendet, da dieselbe Stellung wiederholt aufgetreten ist."
   },
   "_general.EOG.stalemate": {
     "src": "The game has ended because one player has run out of moves.",
@@ -616,8 +608,8 @@
     "out": "Das Spiel ist beendet, da dieselbe Stellung dreimal durch denselben Spieler entstanden ist."
   },
   "bashni.EOG.stagnation": {
-    "src": "The game has ended in a draw because the piece count and composition were unchanged for {{count}} consecutive moves.",
-    "out": "Das Spiel hat mit einem Unentschieden geendet, da die Anzahl und Zusammensetzung der Steine für {{count}} aufeinanderfolgende Züge unverändert blieb."
+    "src": "The game has ended in a draw because the piece count and composition were unchanged for fifteen consecutive moves.",
+    "out": "Das Spiel endet unentschieden, da die Anzahl und Zusammensetzung der Steine für fünfzehn aufeinanderfolgende Züge unverändert geblieben sind."
   },
   "biscuit.ANNOUNCE.default": {
     "src": "The following cards were in opposing hands: {{cards}}.",
@@ -996,8 +988,8 @@
     "out": "{{player}} hat die gegnerische Spezies {{prey}} ({{count}} Steine) auf {{where}} verschlungen."
   },
   "clearpath.EOG.cutoff": {
-    "src": "{{player}} no longer has any possible connection, so {{winner}} cannot be stopped. The dashed line shows one of the possible connections still open to {{winner}}.",
-    "out": "{{player}} hat keine mögliche Verbindung mehr, daher kann {{winner}} nicht mehr aufgehalten werden. Die gestrichelte Linie zeigt eine der für {{winner}} noch offenen Verbindungen."
+    "src": "{{player}} wins — the opponent has no possible connection left. The dashed line shows one route that was still open.",
+    "out": "{{player}} gewinnt — der Gegner hat keine mögliche Verbindung mehr. Die gestrichelte Linie zeigt eine Route, die noch offen war."
   },
   "colorfield.CLAIM.cubes_one": {
     "src": "{{player}} claimed a volume of {{count}} cube with {{red}} red segments to {{blue}} blue.",
@@ -1176,8 +1168,8 @@
     "out": "{{player}} hat seinen Druiden von {{from}} ausgetragen."
   },
   "druid.EOG.hex": {
-    "src": "The game has ended because {{player}} connected the {{edges}} edges.",
-    "out": "Das Spiel ist zu Ende, da {{player}} die {{edges}} Ränder verbunden hat."
+    "src": "The game has ended because {{player}} connected three edges of the board.",
+    "out": "Das Spiel ist beendet, da {{player}} drei Kanten des Spielbretts verbunden hat."
   },
   "druid.HEX_EDGE.N": {
     "src": "north (N)",
@@ -1224,12 +1216,12 @@
     "out": "{{player}} hat einen Sarsenstein bei {{where}} platziert."
   },
   "dvonn.EOG.score": {
-    "src": "{{player}} wins with {{count}} controlled pieces.",
-    "out": "{{player}} gewinnt mit {{count}} kontrollierten Steinen."
+    "src": "{{player}} wins with the most controlled pieces.",
+    "out": "{{player}} gewinnt mit den meisten kontrollierten Steinen."
   },
   "dvonn.EOG.tie": {
-    "src": "The game is a draw with {{count}} controlled pieces each.",
-    "out": "Das Spiel endet unentschieden mit jeweils {{count}} kontrollierten Steinen."
+    "src": "The game is a draw — both players control the same number of pieces.",
+    "out": "Das Spiel endet unentschieden — beide Spieler kontrollieren gleich viele Steine."
   },
   "dvonn.PASS.skipped": {
     "src": "{{player}} had no legal move and passed.",
@@ -1604,8 +1596,8 @@
     "out": "{{player}} hat gepasst und die Hände getauscht."
   },
   "gonnect.EOG.cascading_subboard": {
-    "src": "{{player}} won on the {{size}}x{{size}} subboard.",
-    "out": "{{player}} hat auf dem {{size}}x{{size}}-Teilbrett gewonnen."
+    "src": "{{player}} won on a smaller subboard after both players passed.",
+    "out": "{{player}} hat auf einem kleineren Teilbrett gewonnen, nachdem beide Spieler gepasst haben."
   },
   "gonnect.EOG.direct_connection": {
     "src": "{{player}} won by direct connection.",
@@ -1868,8 +1860,8 @@
     "out": "Das Spiel endet unentschieden."
   },
   "lyngk.EOG.score": {
-    "src": "{{player}} wins with {{count}} captured stacks.",
-    "out": "{{player}} gewinnt mit {{count}} geschlagenen Stapeln."
+    "src": "{{player}} wins with the most captured stacks.",
+    "out": "{{player}} gewinnt mit den meisten geschlagenen Stapeln."
   },
   "lyngk.EOG.tiebreak": {
     "src": "{{player}} wins on tiebreak.",
@@ -3440,28 +3432,44 @@
     "out": "{{player}} schlug eine {{colour}} Murmel auf {{where}}."
   },
   "zertz.EOG.black": {
-    "src": "{{player}} wins by capturing {{count}} black marbles.",
-    "out": "{{player}} gewinnt durch das Schlagen von {{count}} schwarzen Murmeln."
+    "src": "{{player}} wins by capturing six black marbles.",
+    "out": "{{player}} gewinnt durch das Schlagen von sechs schwarzen Murmeln."
+  },
+  "zertz.EOG.black_blitz": {
+    "src": "{{player}} wins by capturing five black marbles.",
+    "out": "{{player}} gewinnt durch das Schlagen von fünf schwarzen Murmeln."
   },
   "zertz.EOG.each": {
-    "src": "{{player}} wins by capturing {{count}} of each colour.",
-    "out": "{{player}} gewinnt durch das Schlagen von jeweils {{count}} Murmeln jeder Farbe."
+    "src": "{{player}} wins by capturing three of each colour.",
+    "out": "{{player}} gewinnt durch das Schlagen von jeweils drei Murmeln jeder Farbe."
+  },
+  "zertz.EOG.each_blitz": {
+    "src": "{{player}} wins by capturing two of each colour.",
+    "out": "{{player}} gewinnt durch das Schlagen von jeweils zwei Murmeln jeder Farbe."
   },
   "zertz.EOG.full": {
     "src": "{{player}} wins — the board is full.",
     "out": "{{player}} gewinnt — das Spielbrett ist voll."
   },
   "zertz.EOG.grey": {
-    "src": "{{player}} wins by capturing {{count}} grey marbles.",
-    "out": "{{player}} gewinnt durch das Schlagen von {{count}} grauen Murmeln."
+    "src": "{{player}} wins by capturing five grey marbles.",
+    "out": "{{player}} gewinnt durch das Schlagen von fünf grauen Murmeln."
+  },
+  "zertz.EOG.grey_blitz": {
+    "src": "{{player}} wins by capturing four grey marbles.",
+    "out": "{{player}} gewinnt durch das Schlagen von vier grauen Murmeln."
   },
   "zertz.EOG.repetition": {
     "src": "The game is drawn by repetition.",
     "out": "Das Spiel endet unentschieden durch Stellungswiederholung."
   },
   "zertz.EOG.white": {
-    "src": "{{player}} wins by capturing {{count}} white marbles.",
-    "out": "{{player}} gewinnt durch das Schlagen von {{count}} weißen Murmeln."
+    "src": "{{player}} wins by capturing four white marbles.",
+    "out": "{{player}} gewinnt durch das Schlagen von vier weißen Murmeln."
+  },
+  "zertz.EOG.white_blitz": {
+    "src": "{{player}} wins by capturing three white marbles.",
+    "out": "{{player}} gewinnt durch das Schlagen von drei weißen Murmeln."
   },
   "zertz.MOVE.jump": {
     "src": "{{player}} jumped from {{from}} to {{to}}.",

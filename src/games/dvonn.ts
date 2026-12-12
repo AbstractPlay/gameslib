@@ -4,7 +4,6 @@ import {
   IIndividualState,
   IScores,
   IValidationResult,
-  chatPlayerToken,
   type ChatLogCollectContext,
   type ChatLogLine,
 } from "./_base.js";
@@ -104,8 +103,8 @@ export const gameApresultsEn = {
     skipped: "{{player}} had no legal move and passed.",
   },
   EOG: {
-    score: "{{player}} wins with {{count}} controlled pieces.",
-    tie: "The game is a draw with {{count}} controlled pieces each.",
+    score: "{{player}} wins with the most controlled pieces.",
+    tie: "The game is a draw — both players control the same number of pieces.",
   },
 };
 
@@ -682,17 +681,12 @@ export class DvonnGame extends GameBaseSequenced {
       return true;
     }
     if (r.type === "eog" && r.reason === "tie") {
-      const count = controlledPieceCount(this.board, 1);
-      this.pushNeutralChatLine(lines, "apresults:dvonn.EOG.tie", { count });
+      this.pushNeutralChatLine(lines, "apresults:dvonn.EOG.tie");
       return true;
     }
     if (r.type === "eog" && this.winner.length === 1) {
       const w = this.winner[0]!;
-      const count = controlledPieceCount(this.board, w);
-      this.pushSeatChatLine(lines, w, "apresults:dvonn.EOG.score", {
-        count,
-        player: chatPlayerToken(w),
-      });
+      this.pushSeatChatLine(lines, w, "apresults:dvonn.EOG.score");
       return true;
     }
     return false;

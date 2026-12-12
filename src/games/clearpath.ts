@@ -1,4 +1,13 @@
-import { GameBase, IAPGameState, IClickResult, IIndividualState, IValidationResult, type ChatLogCollectContext, type ChatLogLine } from "./_base.js";
+import {
+    GameBase,
+    IAPGameState,
+    IClickResult,
+    IIndividualState,
+    IValidationResult,
+    chatPlayerToken,
+    type ChatLogCollectContext,
+    type ChatLogLine,
+} from "./_base.js";
 import { APGamesInformation } from "../schemas/gameinfo.js";
 import { APRenderRep, RowCol } from "@abstractplay/renderer/build/schemas/schema";
 import { APMoveResult } from "../schemas/moveresults.js";
@@ -37,7 +46,7 @@ export const gameApgamesEn = {
 
 export const gameApresultsEn = {
     EOG: {
-        cutoff: "{{player}} no longer has any possible connection, so {{winner}} cannot be stopped. The dashed line shows one of the possible connections still open to {{winner}}.",
+        cutoff: "{{player}} wins — the opponent has no possible connection left. The dashed line shows one route that was still open.",
     },
 };
 
@@ -626,12 +635,16 @@ export class ClearPathGame extends GameBase {
 
     protected eogChatLineOverride(r: Extract<APMoveResult, { type: "eog" }>, ctx: ChatLogCollectContext): ChatLogLine | undefined {
         if (r.reason === "cutoff") {
-            const loser = this.resolveChatPlayerName(ctx.currplayer, ctx.players);
-            const winner = this.resolveChatPlayerName(ctx.currplayer === 1 ? 2 : 1, ctx.players);
+            const winResult = ctx.results.find((x) => x.type === "winners");
+            const winnerSeat = (
+                winResult?.type === "winners" && winResult.players.length > 0
+                    ? winResult.players[0]
+                    : this.winner[0] ?? ctx.defaultSeat
+            ) as 1 | 2;
             return {
-                actor: { kind: "none" },
+                actor: this.getChatActorRef(winnerSeat),
                 textKey: "apresults:clearpath.EOG.cutoff",
-                textParams: { player: loser, winner },
+                textParams: { player: chatPlayerToken(winnerSeat) },
             };
         }
         return undefined;

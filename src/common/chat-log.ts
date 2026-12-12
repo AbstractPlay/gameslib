@@ -111,6 +111,9 @@ function eogKeyWithPluralParams(
     keyExists: (fullKey: string) => boolean,
 ): { textKey: string; textParams?: Record<string, ChatLogTextParamValue> } {
     if (leaf === "repetition" || leaf === "repetition_positional") {
+        if (keyExists(textKey)) {
+            return { textKey };
+        }
         if (keyExists(`${textKey}_one`) || keyExists(`${textKey}_other`)) {
             return { textKey, textParams: { count: 1 } };
         }

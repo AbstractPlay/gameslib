@@ -25,6 +25,7 @@ Since the `1.0.0-beta` release, the version in `package.json` has stayed at `1.0
 ### Fixed
 
 - **Bluestone:** perimeter blue-stone render row matches board size; endgame scoring clears prior winner state so ties resolve to a draw.
+- **EOG copy:** English `apresults` game-over strings no longer rely on `{{count}}`, `{{winner}}`, or other params besides `{{player}}` in completed-game summaries (DVONN, ZERTZ, LYNGK, Clear Path, Druid, Gonnect, Bashni, shared repetition).
 
 ## [1.0.0-ci] - 2026-11-29
 

@@ -17,7 +17,7 @@ export const gameApgamesEn = {
 };
 export const gameApresultsEn = {
     EOG: {
-        stagnation: "The game has ended in a draw because the piece count and composition were unchanged for {{count}} consecutive moves.",
+        stagnation: "The game has ended in a draw because the piece count and composition were unchanged for fifteen consecutive moves.",
         repetition: "The game has ended because the same position has occurred three times by the same player.",
     },
 };
@@ -830,7 +830,7 @@ export class BashniGame extends GameBase {
                 if (r.reason === "repetition") {
                     this.pushNeutralChatLine(lines, "apresults:bashni.EOG.repetition");
                 } else if (r.reason === "stagnation") {
-                    this.pushNeutralChatLine(lines, "apresults:bashni.EOG.stagnation", {count: STAGNATION_DRAW});
+                    this.pushNeutralChatLine(lines, "apresults:bashni.EOG.stagnation");
                 } else {
                     this.pushNeutralChatLine(lines, "apresults:_general.EOG.default");
                 }

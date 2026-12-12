@@ -10,6 +10,11 @@ export const gameApgamesEn = {
         INITIAL_INSTRUCTIONS: "Click a stack you control to move or sow it.",
         PARTIAL: "To move the stack, click directly on the target cell. To sow the stack, click the cell adjacent to the stack in the direction you wish to travel.",
     },
+    variants: {
+        wider: {
+            name: "Wider board",
+        },
+    },
 };
 export const gameApresultsEn = {
     UNFURL: {
@@ -57,6 +62,9 @@ export class AmoebaGame extends GameBase {
                 apid: "124dd3ce-b309-4d14-9c8e-856e56241dfe",
             },
         ],
+        variants: [
+            { uid: "wider", fans: true, experimental: true },
+        ],
         categories: ["goal>royal-capture", "goal>immobilize", "mechanic>move", "mechanic>coopt", "mechanic>stack", "mechanic>move>sow", "board>shape>hex", "board>connect>hex", "components>simple>1per"],
         flags: ["pie", "automove"]
     };
@@ -70,17 +78,13 @@ export class AmoebaGame extends GameBase {
     public stack!: Array<IMoveState>;
     public results: Array<APMoveResult> = [];
 
-    constructor(state?: IAmoebaState | string) {
+    constructor(state?: IAmoebaState | string, variants?: string[]) {
         super();
         if (state === undefined) {
-            const board = new Map<string, [playerid, Piece][]>([
-                ["g1", [[2, "piece"]]], ["g2", [[2, "piece"]]], ["g3", [[2, "piece"]]], ["g4", [[2, "piece"]]],
-                ["f3", [[2, "kernel"]]],
-                ["e1", [[2, "piece"]]], ["e2", [[2, "piece"]]], ["e3", [[2, "piece"]]], ["e4", [[2, "piece"]]], ["e5", [[2, "piece"]]], ["e6", [[2, "piece"]]],
-                ["c1", [[1, "piece"]]], ["c2", [[1, "piece"]]], ["c3", [[1, "piece"]]], ["c4", [[1, "piece"]]], ["c5", [[1, "piece"]]], ["c6", [[1, "piece"]]],
-                ["b3", [[1, "kernel"]]],
-                ["a1", [[1, "piece"]]], ["a2", [[1, "piece"]]], ["a3", [[1, "piece"]]], ["a4", [[1, "piece"]]],
-            ]);
+            if (variants !== undefined) {
+                this.variants = [...variants];
+            }
+            const board = AmoebaGame.initialBoard(this.variants.includes("wider"));
             const fresh: IMoveState = {
                 _version: AmoebaGame.gameinfo.version,
                 _results: [],
@@ -104,6 +108,31 @@ export class AmoebaGame extends GameBase {
         this.load();
     }
 
+    private static initialBoard(wider: boolean): Map<string, [playerid, Piece][]> {
+        const g = wider ? new HexTriGraph(6, 9) : new HexTriGraph(4, 7);
+        const rows = g.listCells(true) as string[][];
+        const board = new Map<string, [playerid, Piece][]>();
+        for (const cell of rows[0]) {
+            board.set(cell, [[1, "piece"]]);
+        }
+        board.set(rows[1][Math.floor(rows[1].length / 2)], [[1, "kernel"]]);
+        for (const cell of rows[2]) {
+            board.set(cell, [[1, "piece"]]);
+        }
+        for (const cell of rows[rows.length - 3]) {
+            board.set(cell, [[2, "piece"]]);
+        }
+        board.set(rows[rows.length - 2][Math.floor(rows[rows.length - 2].length / 2)], [[2, "kernel"]]);
+        for (const cell of rows[rows.length - 1]) {
+            board.set(cell, [[2, "piece"]]);
+        }
+        return board;
+    }
+
+    private get graph(): HexTriGraph {
+        return this.variants.includes("wider") ? new HexTriGraph(6, 9) : new HexTriGraph(4, 7);
+    }
+
     public load(idx = -1): AmoebaGame {
         if (idx < 0) {
             idx += this.stack.length;
@@ -124,7 +153,7 @@ export class AmoebaGame extends GameBase {
 
         const moves: string[] = [];
 
-        const g = new HexTriGraph(4, 7);
+        const g = this.graph;
         const mine = [...this.board.entries()].filter(([,stack]) => stack[stack.length - 1][0] === this.currplayer);
         for (const [from, stack] of mine) {
             const [fx, fy] = g.algebraic2coords(from);
@@ -144,7 +173,7 @@ export class AmoebaGame extends GameBase {
     }
 
     public handleClick(move: string, row: number, col: number, piece?: string): IClickResult {
-        const g = new HexTriGraph(4, 7);
+        const g = this.graph;
         try {
             const cell = g.coords2algebraic(col, row);
             let newmove: string;
@@ -211,7 +240,7 @@ export class AmoebaGame extends GameBase {
             return result;
         }
 
-        const g = new HexTriGraph(4, 7);
+        const g = this.graph;
         const allmoves = this.moves();
         const [from, to] = m.split(/[->]/);
 
@@ -290,7 +319,7 @@ export class AmoebaGame extends GameBase {
         }
 
         this.results = [];
-        const g = new HexTriGraph(4, 7);
+        const g = this.graph;
         const [from, to] = m.split(/[->]/);
         const fstack = this.board.get(from)!;
         // direct movement
@@ -388,7 +417,7 @@ export class AmoebaGame extends GameBase {
     }
 
     public render(): APRenderRep {
-        const g = new HexTriGraph(4, 7);
+        const g = this.graph;
         // Build piece string
         let pstr = "";
         for (const row of g.listCells(true) as string[][]) {
@@ -412,8 +441,8 @@ export class AmoebaGame extends GameBase {
             renderer: "stacking-offset",
             board: {
                 style: "hex-of-tri",
-                minWidth: 4,
-                maxWidth: 7,
+                minWidth: g.minwidth,
+                maxWidth: g.maxwidth,
             },
             legend: {
                 A: {

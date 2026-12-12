@@ -6014,6 +6014,11 @@
         "description": "Instead of the standard pie rule, the first player instead may not shoot an arrow on their first turn."
       }
     },
+    "amoeba": {
+      "wider": {
+        "name": "Wider board"
+      }
+    },
     "anache": {
       "#board": {
         "name": "Size-12 board",

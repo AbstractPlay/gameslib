@@ -15,6 +15,12 @@ Since the `1.0.0-beta` release, the version in `package.json` has stayed at `1.0
 
 - **New games (dev / experimental only):** Agents of MARS, Bagh Chal, Colorfield, DVONN, GIPF, Golomb's Game, Ice Palace, LYNGK, Polypods, PÜNCT, Skisma, Squares, TZAAR, YINSH, ZERTZ.
 
+## [1.0.0-ci] - 2026-12-12
+
+### Added
+
+- **Amoeba:** experimental community **Wider board** variant (hex-of-tri 6/9) with expanded starting rows; rules unchanged.
+
 ## [1.0.0-ci] - 2026-11-29
 
 ### Added

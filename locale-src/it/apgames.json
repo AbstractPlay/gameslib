@@ -18575,6 +18575,10 @@
     "src": "Default board (25 blue stones)",
     "out": "Tavoliere predefinito (25 pedine blu)"
   },
+  "variants.bluestone.size-7.name": {
+    "src": "Medium board (30 blue stones)",
+    "out": "Tavoliere medio (30 pietre blu)"
+  },
   "variants.bluestone.size-8.name": {
     "src": "Larger board (35 blue stones)",
     "out": "Tavoliere più grande (35 pedine blu)"

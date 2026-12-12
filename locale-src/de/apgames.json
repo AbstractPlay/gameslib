@@ -18575,6 +18575,10 @@
     "src": "Default board (25 blue stones)",
     "out": "Standardbrett (25 blaue Steine)"
   },
+  "variants.bluestone.size-7.name": {
+    "src": "Medium board (30 blue stones)",
+    "out": "Mittleres Brett (30 blaue Steine)"
+  },
   "variants.bluestone.size-8.name": {
     "src": "Larger board (35 blue stones)",
     "out": "Größeres Brett (35 blaue Steine)"

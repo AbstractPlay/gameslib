@@ -6337,6 +6337,9 @@
       "#board": {
         "name": "Tablero predeterminado (25 piedras azules)"
       },
+      "size-7": {
+        "name": "Tablero mediano (30 piedras azules)"
+      },
       "size-8": {
         "name": "Tablero más grande (35 piedras azules)"
       }

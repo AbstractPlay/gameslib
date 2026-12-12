@@ -20,6 +20,11 @@ Since the `1.0.0-beta` release, the version in `package.json` has stayed at `1.0
 ### Added
 
 - **Amoeba:** experimental community **Wider board** variant (hex-of-tri 6/9) with expanded starting rows; rules unchanged.
+- **Bluestone:** **Medium board** variant (30 blue perimeter stones; pentagonal size 7).
+
+### Fixed
+
+- **Bluestone:** perimeter blue-stone render row matches board size; endgame scoring clears prior winner state so ties resolve to a draw.
 
 ## [1.0.0-ci] - 2026-11-29
 

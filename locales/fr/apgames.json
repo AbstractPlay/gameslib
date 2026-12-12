@@ -6337,6 +6337,9 @@
       "#board": {
         "name": "Plateau par défaut (25 pierres bleues)"
       },
+      "size-7": {
+        "name": "Plateau moyen (30 pierres bleues)"
+      },
       "size-8": {
         "name": "Plateau plus grand (35 pierres bleues)"
       }

@@ -6337,6 +6337,9 @@
       "#board": {
         "name": "Tavoliere predefinito (25 pedine blu)"
       },
+      "size-7": {
+        "name": "Tavoliere medio (30 pietre blu)"
+      },
       "size-8": {
         "name": "Tavoliere più grande (35 pedine blu)"
       }

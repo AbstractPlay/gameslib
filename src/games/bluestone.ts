@@ -15,6 +15,9 @@ export const gameApgamesEn = {
         "#board": {
             name: "Default board (25 blue stones)",
         },
+        "size-7": {
+            name: "Medium board (30 blue stones)",
+        },
         "size-8": {
             name: "Larger board (35 blue stones)",
         },
@@ -71,6 +74,11 @@ export class BluestoneGame extends GameBase {
         categories: ["goal>score>eog", "mechanic>place",  "mechanic>capture", "board>shape>pent", "board>connect>hex"],
         flags: ["scores", "automove", "custom-colours"],
         variants: [{
+            uid: "size-7",
+            name: "Size 7",
+            group: "board",
+            description: "Medium board (30 blue stones) - draws are possible"
+        }, {
             uid: "size-8",
             name: "Size 8",
             group: "board",
@@ -559,6 +567,7 @@ export class BluestoneGame extends GameBase {
         if ((this.lastmove === "pass" && this.stack[this.stack.length - 1].lastmove === "pass")
                 || (this.getGraph().listCells() as string[]).filter(cell => !this.board.has(cell)).length === 0) {
             this.gameover = true;
+            this.winner = [];
             for (let i = 0; i < this.groupScores[0].length && i < this.groupScores[1].length; i++) {
                 if (this.groupScores[0][i] > this.groupScores[1][i]) {
                     this.winner = [1];
@@ -655,8 +664,8 @@ export class BluestoneGame extends GameBase {
             }
             pstr += pieces.join("");
         }
-        if (this.boardSize == 6) pstr += "\n-CCCCC-CCCCC-CCCCC-CCCCC-CCCCC";
-        else pstr += "\n-CCCCCCC-CCCCCCC-CCCCCCC-CCCCCCC-CCCCCCC";
+        const edgeRun = "C".repeat(this.boardSize - 1);
+        pstr += "\n-" + Array(5).fill(edgeRun).join("-");
 
         // Build rep
         const rep: APRenderRep =  {

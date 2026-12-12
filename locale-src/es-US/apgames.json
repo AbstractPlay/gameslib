@@ -18575,6 +18575,10 @@
     "src": "Default board (25 blue stones)",
     "out": "Tablero predeterminado (25 piedras azules)"
   },
+  "variants.bluestone.size-7.name": {
+    "src": "Medium board (30 blue stones)",
+    "out": "Tablero mediano (30 piedras azules)"
+  },
   "variants.bluestone.size-8.name": {
     "src": "Larger board (35 blue stones)",
     "out": "Tablero más grande (35 piedras azules)"

@@ -6337,6 +6337,9 @@
       "#board": {
         "name": "Standardbrett (25 blaue Steine)"
       },
+      "size-7": {
+        "name": "Mittleres Brett (30 blaue Steine)"
+      },
       "size-8": {
         "name": "Größeres Brett (35 blaue Steine)"
       }

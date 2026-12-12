@@ -18103,6 +18103,10 @@
     "src": "Scrambled",
     "out": "Mezclado"
   },
+  "variants.amoeba.wider.name": {
+    "src": "Wider board",
+    "out": "Tablero más ancho"
+  },
   "variants.anache.#board.description": {
     "src": "12x12 board with 4 rows of 10 pieces per player.",
     "out": "Tablero de 12x12 con 4 filas de 10 piezas por jugador."

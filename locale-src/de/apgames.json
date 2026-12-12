@@ -18103,6 +18103,10 @@
     "src": "Scrambled",
     "out": "Gemischt"
   },
+  "variants.amoeba.wider.name": {
+    "src": "Wider board",
+    "out": "Breiteres Spielbrett"
+  },
   "variants.anache.#board.description": {
     "src": "12x12 board with 4 rows of 10 pieces per player.",
     "out": "12x12-Brett mit 4 Reihen von 10 Steinen pro Spieler."

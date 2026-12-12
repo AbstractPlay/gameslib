@@ -6014,6 +6014,11 @@
         "description": "Au lieu de la règle du gâteau habituelle, le premier joueur ne peut pas tirer de flèche lors de son premier tour."
       }
     },
+    "amoeba": {
+      "wider": {
+        "name": "Plateau plus large"
+      }
+    },
     "anache": {
       "#board": {
         "name": "Plateau de taille 12",

@@ -6014,6 +6014,11 @@
         "description": "Al posto della pie rule standard, il primo giocatore non può scagliare una freccia durante il suo primo turno."
       }
     },
+    "amoeba": {
+      "wider": {
+        "name": "Scacchiera più larga"
+      }
+    },
     "anache": {
       "#board": {
         "name": "Tavoliere Dimensione 12",

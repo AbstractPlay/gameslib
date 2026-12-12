@@ -6014,6 +6014,11 @@
         "description": "En lugar de la regla estándar del pastel, el primer jugador no puede disparar una flecha en su primer turno."
       }
     },
+    "amoeba": {
+      "wider": {
+        "name": "Tablero más ancho"
+      }
+    },
     "anache": {
       "#board": {
         "name": "Tablero de tamaño 12",

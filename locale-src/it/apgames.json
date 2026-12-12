@@ -18103,6 +18103,10 @@
     "src": "Scrambled",
     "out": "Mescolate"
   },
+  "variants.amoeba.wider.name": {
+    "src": "Wider board",
+    "out": "Scacchiera più larga"
+  },
   "variants.anache.#board.description": {
     "src": "12x12 board with 4 rows of 10 pieces per player.",
     "out": "Tavoliere 12x12 con 4 file di 10 pezzi per giocatore."

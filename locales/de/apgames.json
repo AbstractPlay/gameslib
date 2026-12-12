@@ -6014,6 +6014,11 @@
         "description": "Anstelle der üblichen Pie-Regel darf der erste Spieler in seinem ersten Zug keinen Pfeil schießen."
       }
     },
+    "amoeba": {
+      "wider": {
+        "name": "Breiteres Spielbrett"
+      }
+    },
     "anache": {
       "#board": {
         "name": "Größe-12-Brett",

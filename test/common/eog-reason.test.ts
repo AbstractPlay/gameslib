@@ -36,6 +36,14 @@ describe("EOG reason helpers", () => {
         expect(resolved.textKey).to.equal("apresults:ataxx.EOG.repetition");
         expect(resolved.textParams).to.equal(undefined);
     });
+
+    it("resolveEogCatalogKey prefers plain _general repetition without count params", () => {
+        addResource("en");
+        const exists = (key: string) => i18next.exists(key);
+        const resolved = resolveEogCatalogKey("margo", "repetition", {}, exists);
+        expect(resolved.textKey).to.equal("apresults:_general.EOG.repetition");
+        expect(resolved.textParams).to.equal(undefined);
+    });
 });
 
 describe("formatEogSummary", () => {

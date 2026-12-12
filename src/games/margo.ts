@@ -951,7 +951,7 @@ export class MargoGame extends GameBase {
                 return true;
             case "eog":
                 if (r.reason === "repetition") {
-                this.pushNeutralChatLine(lines, "apresults:_general.EOG.repetition", { count: 1 });
+                this.pushNeutralChatLine(lines, "apresults:_general.EOG.repetition");
                 } else {
                 this.pushNeutralChatLine(lines, "apresults:_general.EOG.default");
                 }

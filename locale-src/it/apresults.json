@@ -175,21 +175,13 @@
     "src": "The game has ended because both players have insufficient material.",
     "out": "La partita è terminata perché entrambi i giocatori non hanno materiale sufficiente."
   },
-  "_general.EOG.repetition_one": {
-    "src": "The game has ended because the same position has occurred by the same player.",
-    "out": "La partita è terminata perché la stessa posizione si è verificata da parte dello stesso giocatore."
+  "_general.EOG.repetition": {
+    "src": "The game has ended because the same position has occurred repeatedly by the same player.",
+    "out": "La partita è terminata perché la stessa posizione si è verificata ripetutamente da parte dello stesso giocatore."
   },
-  "_general.EOG.repetition_other": {
-    "src": "The game has ended because the same position has occurred {{count}} times by the same player.",
-    "out": "La partita è terminata perché la stessa posizione si è verificata {{count}} volte da parte dello stesso giocatore."
-  },
-  "_general.EOG.repetition_positional_one": {
-    "src": "The game has ended because the same position has occurred.",
-    "out": "La partita è terminata perché si è verificata la stessa posizione."
-  },
-  "_general.EOG.repetition_positionas_other": {
-    "src": "The game has ended because the same position has occurred {{count}} times.",
-    "out": "La partita è terminata perché la stessa posizione si è verificata {{count}} volte."
+  "_general.EOG.repetition_positional": {
+    "src": "The game has ended because the same position has occurred repeatedly.",
+    "out": "La partita è terminata perché la stessa posizione si è verificata ripetutamente."
   },
   "_general.EOG.stalemate": {
     "src": "The game has ended because one player has run out of moves.",
@@ -616,8 +608,8 @@
     "out": "La partita è terminata perché la stessa posizione si è verificata tre volte dallo stesso giocatore."
   },
   "bashni.EOG.stagnation": {
-    "src": "The game has ended in a draw because the piece count and composition were unchanged for {{count}} consecutive moves.",
-    "out": "La partita è terminata con un pareggio perché il numero e la composizione dei pezzi sono rimasti invariati per {{count}} mosse consecutive."
+    "src": "The game has ended in a draw because the piece count and composition were unchanged for fifteen consecutive moves.",
+    "out": "La partita è terminata in parità perché il numero e la composizione dei pezzi sono rimasti invariati per quindici mosse consecutive."
   },
   "biscuit.ANNOUNCE.default": {
     "src": "The following cards were in opposing hands: {{cards}}.",
@@ -996,8 +988,8 @@
     "out": "{{player}} ha divorato la specie avversaria {{prey}} ({{count}} pietre) in {{where}}."
   },
   "clearpath.EOG.cutoff": {
-    "src": "{{player}} no longer has any possible connection, so {{winner}} cannot be stopped. The dashed line shows one of the possible connections still open to {{winner}}.",
-    "out": "{{player}} non ha più alcuna connessione possibile, quindi {{winner}} non può essere fermato. La linea tratteggiata mostra una delle possibili connessioni ancora aperte per {{winner}}."
+    "src": "{{player}} wins — the opponent has no possible connection left. The dashed line shows one route that was still open.",
+    "out": "{{player}} vince — l'avversario non ha più alcuna connessione possibile. La linea tratteggiata mostra un percorso che era ancora aperto."
   },
   "colorfield.CLAIM.cubes_one": {
     "src": "{{player}} claimed a volume of {{count}} cube with {{red}} red segments to {{blue}} blue.",
@@ -1176,8 +1168,8 @@
     "out": "{{player}} ha rimosso il proprio Druido da {{from}}."
   },
   "druid.EOG.hex": {
-    "src": "The game has ended because {{player}} connected the {{edges}} edges.",
-    "out": "La partita è terminata perché {{player}} ha collegato i bordi {{edges}}."
+    "src": "The game has ended because {{player}} connected three edges of the board.",
+    "out": "La partita è terminata perché {{player}} ha collegato tre lati del tabellone."
   },
   "druid.HEX_EDGE.N": {
     "src": "north (N)",
@@ -1224,12 +1216,12 @@
     "out": "{{player}} ha posizionato un sarsen in {{where}}."
   },
   "dvonn.EOG.score": {
-    "src": "{{player}} wins with {{count}} controlled pieces.",
-    "out": "{{player}} vince con {{count}} pezzi controllati."
+    "src": "{{player}} wins with the most controlled pieces.",
+    "out": "{{player}} vince con il maggior numero di pezzi controllati."
   },
   "dvonn.EOG.tie": {
-    "src": "The game is a draw with {{count}} controlled pieces each.",
-    "out": "La partita finisce in parità con {{count}} pezzi controllati ciascuno."
+    "src": "The game is a draw — both players control the same number of pieces.",
+    "out": "La partita è terminata in parità — entrambi i giocatori controllano lo stesso numero di pezzi."
   },
   "dvonn.PASS.skipped": {
     "src": "{{player}} had no legal move and passed.",
@@ -1604,8 +1596,8 @@
     "out": "{{player}} ha passato e scambiato le mani."
   },
   "gonnect.EOG.cascading_subboard": {
-    "src": "{{player}} won on the {{size}}x{{size}} subboard.",
-    "out": "{{player}} ha vinto sul sotto-tabellone {{size}}x{{size}}."
+    "src": "{{player}} won on a smaller subboard after both players passed.",
+    "out": "{{player}} ha vinto su un sottotabellone più piccolo dopo che entrambi i giocatori hanno passato."
   },
   "gonnect.EOG.direct_connection": {
     "src": "{{player}} won by direct connection.",
@@ -1868,8 +1860,8 @@
     "out": "La partita termina in parità."
   },
   "lyngk.EOG.score": {
-    "src": "{{player}} wins with {{count}} captured stacks.",
-    "out": "{{player}} vince con {{count}} pile catturate."
+    "src": "{{player}} wins with the most captured stacks.",
+    "out": "{{player}} vince con il maggior numero di pile catturate."
   },
   "lyngk.EOG.tiebreak": {
     "src": "{{player}} wins on tiebreak.",
@@ -3440,28 +3432,44 @@
     "out": "{{player}} ha catturato una biglia {{colour}} in {{where}}."
   },
   "zertz.EOG.black": {
-    "src": "{{player}} wins by capturing {{count}} black marbles.",
-    "out": "{{player}} vince catturando {{count}} biglie nere."
+    "src": "{{player}} wins by capturing six black marbles.",
+    "out": "{{player}} vince catturando sei biglie nere."
+  },
+  "zertz.EOG.black_blitz": {
+    "src": "{{player}} wins by capturing five black marbles.",
+    "out": "{{player}} vince catturando cinque biglie nere."
   },
   "zertz.EOG.each": {
-    "src": "{{player}} wins by capturing {{count}} of each colour.",
-    "out": "{{player}} vince catturando {{count}} biglie di ogni colore."
+    "src": "{{player}} wins by capturing three of each colour.",
+    "out": "{{player}} vince catturando tre biglie di ciascun colore."
+  },
+  "zertz.EOG.each_blitz": {
+    "src": "{{player}} wins by capturing two of each colour.",
+    "out": "{{player}} vince catturando due biglie di ciascun colore."
   },
   "zertz.EOG.full": {
     "src": "{{player}} wins — the board is full.",
     "out": "{{player}} vince — la plancia è piena."
   },
   "zertz.EOG.grey": {
-    "src": "{{player}} wins by capturing {{count}} grey marbles.",
-    "out": "{{player}} vince catturando {{count}} biglie grigie."
+    "src": "{{player}} wins by capturing five grey marbles.",
+    "out": "{{player}} vince catturando cinque biglie grigie."
+  },
+  "zertz.EOG.grey_blitz": {
+    "src": "{{player}} wins by capturing four grey marbles.",
+    "out": "{{player}} vince catturando quattro biglie grigie."
   },
   "zertz.EOG.repetition": {
     "src": "The game is drawn by repetition.",
     "out": "La partita è patta per ripetizione."
   },
   "zertz.EOG.white": {
-    "src": "{{player}} wins by capturing {{count}} white marbles.",
-    "out": "{{player}} vince catturando {{count}} biglie bianche."
+    "src": "{{player}} wins by capturing four white marbles.",
+    "out": "{{player}} vince catturando quattro biglie bianche."
+  },
+  "zertz.EOG.white_blitz": {
+    "src": "{{player}} wins by capturing three white marbles.",
+    "out": "{{player}} vince catturando tre biglie bianche."
   },
   "zertz.MOVE.jump": {
     "src": "{{player}} jumped from {{from}} to {{to}}.",

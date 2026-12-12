@@ -48,11 +48,9 @@ import {
 } from "./zertz/notation.js";
 import {
     captureWinReason,
-    captureWinThreshold,
     decrementCapture,
     incrementCapture,
     playerWins,
-    type CaptureWinReason,
 } from "./zertz/win.js";
 
 export const gameApgamesEn = {
@@ -103,10 +101,14 @@ export const gameApresultsEn = {
         isolation: "{{player}} isolated and captured {{colour}} at {{where}}.",
     },
     EOG: {
-        each: "{{player}} wins by capturing {{count}} of each colour.",
-        white: "{{player}} wins by capturing {{count}} white marbles.",
-        grey: "{{player}} wins by capturing {{count}} grey marbles.",
-        black: "{{player}} wins by capturing {{count}} black marbles.",
+        each: "{{player}} wins by capturing three of each colour.",
+        each_blitz: "{{player}} wins by capturing two of each colour.",
+        white: "{{player}} wins by capturing four white marbles.",
+        white_blitz: "{{player}} wins by capturing three white marbles.",
+        grey: "{{player}} wins by capturing five grey marbles.",
+        grey_blitz: "{{player}} wins by capturing four grey marbles.",
+        black: "{{player}} wins by capturing six black marbles.",
+        black_blitz: "{{player}} wins by capturing five black marbles.",
         full: "{{player}} wins — the board is full.",
         repetition: "The game is drawn by repetition.",
     },
@@ -948,16 +950,15 @@ export class ZertzGame extends GameBase {
             };
         }
         const winnerSeat = this.zertzEogWinnerSeat(ctx);
-        const params: Record<string, string | number> = {
-            player: chatPlayerToken(winnerSeat),
-        };
-        if (r.reason === "each" || r.reason === "white" || r.reason === "grey" || r.reason === "black") {
-            params.count = captureWinThreshold(r.reason as CaptureWinReason, this.isBlitz);
+        const captureReasons = new Set(["each", "white", "grey", "black"]);
+        let leaf = r.reason ?? "full";
+        if (captureReasons.has(leaf) && this.isBlitz) {
+            leaf = `${leaf}_blitz`;
         }
         return {
             actor: this.getChatActorRef(winnerSeat),
-            textKey: `apresults:zertz.EOG.${r.reason ?? "full"}`,
-            textParams: params,
+            textKey: `apresults:zertz.EOG.${leaf}`,
+            textParams: { player: chatPlayerToken(winnerSeat) },
         };
     }
 

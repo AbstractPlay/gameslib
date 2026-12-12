@@ -337,10 +337,10 @@ describe("Clear Path", () => {
                 "apresults:clearpath.EOG.cutoff",
                 "apresults:_general.WINNERS",
             ]);
-            expect(last.lines[1].textParams).to.deep.equal({player: "Blue player", winner: "Red player"});
+            expect(last.lines[1].textParams).to.deep.equal({player: "Player 1"});
             const formatted = g.chatLog(names);
             const lastFormatted = formatted[formatted.length - 1];
-            expect(lastFormatted).to.include("Blue player no longer has any possible connection, so Red player cannot be stopped. The dashed line shows one of the possible connections still open to Red player.");
+            expect(lastFormatted).to.include("Red player wins — the opponent has no possible connection left. The dashed line shows one route that was still open.");
             assertChatLogParity(g, names);
         });
 

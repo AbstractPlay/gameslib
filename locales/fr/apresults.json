@@ -76,7 +76,11 @@
       "breakthrough": "La partie est terminée car un joueur a réussi une percée jusqu'à l'objectif.",
       "material": "La partie est terminée car le matériel de chaque joueur est insuffisant.",
       "repetition": "La partie est terminée car la même position s'est produite de manière répétée par le même joueur.",
+      "repetition_one": "La partie s'est terminée car la même position s'est produite par le même joueur.",
+      "repetition_other": "La partie s'est terminée car la même position s'est produite {{count}} fois par le même joueur.",
       "repetition_positional": "La partie est terminée car la même position s'est produite de manière répétée.",
+      "repetition_positional_one": "La partie s'est terminée car la même position s'est produite.",
+      "repetition_positionas_other": "La partie s'est terminée car la même position s'est produite {{count}} fois.",
       "stalemate": "La partie est terminée car un joueur n'a plus aucun coup disponible.",
       "stalemate_all": "La partie est terminée car aucun joueur n'a de coup disponible."
     },
@@ -316,7 +320,8 @@
   },
   "bashni": {
     "EOG": {
-      "stagnation": "La partie s'est terminée par une égalité car le nombre et la composition des pièces sont restés inchangés pendant quinze coups consécutifs.",
+      "stagnation": "La partie s'est terminée par une égalité car la position a stagné.",
+      "stagnation_log": "La partie s'est terminée par une égalité car le nombre et la composition des pièces sont restés inchangés pendant {{count}} coups consécutifs.",
       "repetition": "La partie est terminée car la même position s'est produite trois fois par le même joueur."
     }
   },
@@ -550,7 +555,8 @@
   },
   "clearpath": {
     "EOG": {
-      "cutoff": "{{player}} gagne — l'adversaire n'a plus aucune connexion possible. La ligne pointillée montre un itinéraire qui était encore ouvert."
+      "cutoff": "{{player}} gagne par coupure.",
+      "cutoff_log": "{{player}} n'a plus aucune connexion possible, {{winner}} ne peut donc plus être arrêté. La ligne discontinue montre l'une des connexions encore ouvertes pour {{winner}}."
     }
   },
   "colorfield": {
@@ -694,7 +700,7 @@
       "default": "{{player}} a sorti son Druide depuis {{from}}."
     },
     "EOG": {
-      "hex": "La partie est terminée car {{player}} a connecté trois bords du plateau."
+      "hex": "La partie s'est terminée car {{player}} a relié les bords {{edges}}."
     },
     "MOVE": {
       "walk": "{{player}} a déplacé son Druide de {{from}} vers {{to}}."
@@ -715,7 +721,9 @@
     },
     "EOG": {
       "score": "{{player}} gagne avec le plus grand nombre de pièces contrôlées.",
-      "tie": "La partie est nulle — les deux joueurs contrôlent le même nombre de pièces."
+      "score_log": "{{player}} gagne avec {{count}} pièces contrôlées.",
+      "tie": "La partie est nulle — les deux joueurs contrôlent le même nombre de pièces.",
+      "tie_log": "Match nul avec {{count}} pièces contrôlées chacun."
     }
   },
   "elOso": {
@@ -942,7 +950,7 @@
   },
   "gonnect": {
     "EOG": {
-      "cascading_subboard": "{{player}} a gagné sur un sous-plateau plus petit après que les deux joueurs ont passé.",
+      "cascading_subboard": "{{player}} a gagné sur le sous-plateau {{size}}x{{size}}.",
       "direct_connection": "{{player}} a gagné par connexion directe.",
       "repetition": "La partie est terminée car la même position sur le plateau a été répétée.",
       "stalemate": "La partie est terminée car un joueur n'a aucun coup légal."
@@ -1131,6 +1139,7 @@
     },
     "EOG": {
       "score": "{{player}} gagne avec le plus grand nombre de piles capturées.",
+      "score_log": "{{player}} gagne avec {{count}} piles capturées.",
       "tiebreak": "{{player}} gagne au départage.",
       "draw": "La partie est nulle."
     }
@@ -2026,14 +2035,14 @@
       "isolation": "{{player}} a isolé et capturé {{colour}} en {{where}}."
     },
     "EOG": {
-      "each": "{{player}} gagne en capturant trois billes de chaque couleur.",
-      "each_blitz": "{{player}} gagne en capturant deux billes de chaque couleur.",
-      "white": "{{player}} gagne en capturant quatre billes blanches.",
-      "white_blitz": "{{player}} gagne en capturant trois billes blanches.",
-      "grey": "{{player}} gagne en capturant cinq billes grises.",
-      "grey_blitz": "{{player}} gagne en capturant quatre billes grises.",
-      "black": "{{player}} gagne en capturant six billes noires.",
-      "black_blitz": "{{player}} gagne en capturant cinq billes noires.",
+      "each": "{{player}} gagne en capturant suffisamment de chaque couleur.",
+      "each_log": "{{player}} gagne en capturant {{count}} de chaque couleur.",
+      "white": "{{player}} gagne en capturant suffisamment de billes blanches.",
+      "white_log": "{{player}} gagne en capturant {{count}} billes blanches.",
+      "grey": "{{player}} gagne en capturant suffisamment de billes grises.",
+      "grey_log": "{{player}} gagne en capturant {{count}} billes grises.",
+      "black": "{{player}} gagne en capturant suffisamment de billes noires.",
+      "black_log": "{{player}} gagne en capturant {{count}} billes noires.",
       "full": "{{player}} gagne — le plateau est plein.",
       "repetition": "Partie nulle par répétition."
     }

@@ -44,6 +44,7 @@ describe("EOG reason helpers", () => {
         expect(resolved.textKey).to.equal("apresults:_general.EOG.repetition");
         expect(resolved.textParams).to.equal(undefined);
     });
+
 });
 
 describe("formatEogSummary", () => {

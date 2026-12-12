@@ -453,6 +453,26 @@
       "english": "The game has ended because the same position has occurred repeatedly by the same player."
     },
     {
+      "oldPath": "EOG.repetition_one",
+      "oldFullKey": "apresults:EOG.repetition_one",
+      "uid": "_general",
+      "resultType": "EOG",
+      "newLeaf": "repetition_one",
+      "newPath": "_general.EOG.repetition_one",
+      "newFullKey": "apresults:_general.EOG.repetition_one",
+      "english": "The game has ended because the same position has occurred by the same player."
+    },
+    {
+      "oldPath": "EOG.repetition_other",
+      "oldFullKey": "apresults:EOG.repetition_other",
+      "uid": "_general",
+      "resultType": "EOG",
+      "newLeaf": "repetition_other",
+      "newPath": "_general.EOG.repetition_other",
+      "newFullKey": "apresults:_general.EOG.repetition_other",
+      "english": "The game has ended because the same position has occurred {{count}} times by the same player."
+    },
+    {
       "oldPath": "EOG.repetition_positional",
       "oldFullKey": "apresults:EOG.repetition_positional",
       "uid": "_general",
@@ -461,6 +481,26 @@
       "newPath": "_general.EOG.repetition_positional",
       "newFullKey": "apresults:_general.EOG.repetition_positional",
       "english": "The game has ended because the same position has occurred repeatedly."
+    },
+    {
+      "oldPath": "EOG.repetition_positional_one",
+      "oldFullKey": "apresults:EOG.repetition_positional_one",
+      "uid": "_general",
+      "resultType": "EOG",
+      "newLeaf": "repetition_positional_one",
+      "newPath": "_general.EOG.repetition_positional_one",
+      "newFullKey": "apresults:_general.EOG.repetition_positional_one",
+      "english": "The game has ended because the same position has occurred."
+    },
+    {
+      "oldPath": "EOG.repetition_positionas_other",
+      "oldFullKey": "apresults:EOG.repetition_positionas_other",
+      "uid": "_general",
+      "resultType": "EOG",
+      "newLeaf": "repetition_positionas_other",
+      "newPath": "_general.EOG.repetition_positionas_other",
+      "newFullKey": "apresults:_general.EOG.repetition_positionas_other",
+      "english": "The game has ended because the same position has occurred {{count}} times."
     },
     {
       "oldPath": "EOG.stalemate",
@@ -1530,7 +1570,17 @@
       "newLeaf": "stagnation",
       "newPath": "bashni.EOG.stagnation",
       "newFullKey": "apresults:bashni.EOG.stagnation",
-      "english": "The game has ended in a draw because the piece count and composition were unchanged for fifteen consecutive moves."
+      "english": "The game has ended in a draw because the position stagnated."
+    },
+    {
+      "oldPath": "EOG.bashni_stagnation_log",
+      "oldFullKey": "apresults:EOG.bashni_stagnation_log",
+      "uid": "bashni",
+      "resultType": "EOG",
+      "newLeaf": "stagnation_log",
+      "newPath": "bashni.EOG.stagnation_log",
+      "newFullKey": "apresults:bashni.EOG.stagnation_log",
+      "english": "The game has ended in a draw because the piece count and composition were unchanged for {{count}} consecutive moves."
     },
     {
       "oldPath": "ANNOUNCE.biscuit",
@@ -2480,7 +2530,17 @@
       "newLeaf": "cutoff",
       "newPath": "clearpath.EOG.cutoff",
       "newFullKey": "apresults:clearpath.EOG.cutoff",
-      "english": "{{player}} wins — the opponent has no possible connection left. The dashed line shows one route that was still open."
+      "english": "{{player}} wins by cut-off."
+    },
+    {
+      "oldPath": "EOG.clearpath_cutoff_log",
+      "oldFullKey": "apresults:EOG.clearpath_cutoff_log",
+      "uid": "clearpath",
+      "resultType": "EOG",
+      "newLeaf": "cutoff_log",
+      "newPath": "clearpath.EOG.cutoff_log",
+      "newFullKey": "apresults:clearpath.EOG.cutoff_log",
+      "english": "{{player}} no longer has any possible connection, so {{winner}} cannot be stopped. The dashed line shows one of the possible connections still open to {{winner}}."
     },
     {
       "oldPath": "CLAIM.colorfield_cubes_one",
@@ -2930,7 +2990,7 @@
       "newLeaf": "hex",
       "newPath": "druid.EOG.hex",
       "newFullKey": "apresults:druid.EOG.hex",
-      "english": "The game has ended because {{player}} connected three edges of the board."
+      "english": "The game has ended because {{player}} connected the {{edges}} edges."
     },
     {
       "oldPath": "DRUID_HEX_EDGE.N",
@@ -3053,6 +3113,16 @@
       "english": "{{player}} wins with the most controlled pieces."
     },
     {
+      "oldPath": "EOG.dvonn_score_log",
+      "oldFullKey": "apresults:EOG.dvonn_score_log",
+      "uid": "dvonn",
+      "resultType": "EOG",
+      "newLeaf": "score_log",
+      "newPath": "dvonn.EOG.score_log",
+      "newFullKey": "apresults:dvonn.EOG.score_log",
+      "english": "{{player}} wins with {{count}} controlled pieces."
+    },
+    {
       "oldPath": "EOG.dvonn_tie",
       "oldFullKey": "apresults:EOG.dvonn_tie",
       "uid": "dvonn",
@@ -3061,6 +3131,16 @@
       "newPath": "dvonn.EOG.tie",
       "newFullKey": "apresults:dvonn.EOG.tie",
       "english": "The game is a draw — both players control the same number of pieces."
+    },
+    {
+      "oldPath": "EOG.dvonn_tie_log",
+      "oldFullKey": "apresults:EOG.dvonn_tie_log",
+      "uid": "dvonn",
+      "resultType": "EOG",
+      "newLeaf": "tie_log",
+      "newPath": "dvonn.EOG.tie_log",
+      "newFullKey": "apresults:dvonn.EOG.tie_log",
+      "english": "The game is a draw with {{count}} controlled pieces each."
     },
     {
       "oldPath": "PASS.dvonn_skipped",
@@ -4000,7 +4080,7 @@
       "newLeaf": "cascading_subboard",
       "newPath": "gonnect.EOG.cascading_subboard",
       "newFullKey": "apresults:gonnect.EOG.cascading_subboard",
-      "english": "{{player}} won on a smaller subboard after both players passed."
+      "english": "{{player}} won on the {{size}}x{{size}} subboard."
     },
     {
       "oldPath": "EOG.gonnect_direct_connection",
@@ -4661,6 +4741,16 @@
       "newPath": "lyngk.EOG.score",
       "newFullKey": "apresults:lyngk.EOG.score",
       "english": "{{player}} wins with the most captured stacks."
+    },
+    {
+      "oldPath": "EOG.lyngk_score_log",
+      "oldFullKey": "apresults:EOG.lyngk_score_log",
+      "uid": "lyngk",
+      "resultType": "EOG",
+      "newLeaf": "score_log",
+      "newPath": "lyngk.EOG.score_log",
+      "newFullKey": "apresults:lyngk.EOG.score_log",
+      "english": "{{player}} wins with {{count}} captured stacks."
     },
     {
       "oldPath": "EOG.lyngk_tiebreak",
@@ -8590,17 +8680,17 @@
       "newLeaf": "black",
       "newPath": "zertz.EOG.black",
       "newFullKey": "apresults:zertz.EOG.black",
-      "english": "{{player}} wins by capturing six black marbles."
+      "english": "{{player}} wins by capturing enough black marbles."
     },
     {
-      "oldPath": "EOG.zertz_black_blitz",
-      "oldFullKey": "apresults:EOG.zertz_black_blitz",
+      "oldPath": "EOG.zertz_black_log",
+      "oldFullKey": "apresults:EOG.zertz_black_log",
       "uid": "zertz",
       "resultType": "EOG",
-      "newLeaf": "black_blitz",
-      "newPath": "zertz.EOG.black_blitz",
-      "newFullKey": "apresults:zertz.EOG.black_blitz",
-      "english": "{{player}} wins by capturing five black marbles."
+      "newLeaf": "black_log",
+      "newPath": "zertz.EOG.black_log",
+      "newFullKey": "apresults:zertz.EOG.black_log",
+      "english": "{{player}} wins by capturing {{count}} black marbles."
     },
     {
       "oldPath": "EOG.zertz_each",
@@ -8610,17 +8700,17 @@
       "newLeaf": "each",
       "newPath": "zertz.EOG.each",
       "newFullKey": "apresults:zertz.EOG.each",
-      "english": "{{player}} wins by capturing three of each colour."
+      "english": "{{player}} wins by capturing enough of each colour."
     },
     {
-      "oldPath": "EOG.zertz_each_blitz",
-      "oldFullKey": "apresults:EOG.zertz_each_blitz",
+      "oldPath": "EOG.zertz_each_log",
+      "oldFullKey": "apresults:EOG.zertz_each_log",
       "uid": "zertz",
       "resultType": "EOG",
-      "newLeaf": "each_blitz",
-      "newPath": "zertz.EOG.each_blitz",
-      "newFullKey": "apresults:zertz.EOG.each_blitz",
-      "english": "{{player}} wins by capturing two of each colour."
+      "newLeaf": "each_log",
+      "newPath": "zertz.EOG.each_log",
+      "newFullKey": "apresults:zertz.EOG.each_log",
+      "english": "{{player}} wins by capturing {{count}} of each colour."
     },
     {
       "oldPath": "EOG.zertz_full",
@@ -8640,17 +8730,17 @@
       "newLeaf": "grey",
       "newPath": "zertz.EOG.grey",
       "newFullKey": "apresults:zertz.EOG.grey",
-      "english": "{{player}} wins by capturing five grey marbles."
+      "english": "{{player}} wins by capturing enough grey marbles."
     },
     {
-      "oldPath": "EOG.zertz_grey_blitz",
-      "oldFullKey": "apresults:EOG.zertz_grey_blitz",
+      "oldPath": "EOG.zertz_grey_log",
+      "oldFullKey": "apresults:EOG.zertz_grey_log",
       "uid": "zertz",
       "resultType": "EOG",
-      "newLeaf": "grey_blitz",
-      "newPath": "zertz.EOG.grey_blitz",
-      "newFullKey": "apresults:zertz.EOG.grey_blitz",
-      "english": "{{player}} wins by capturing four grey marbles."
+      "newLeaf": "grey_log",
+      "newPath": "zertz.EOG.grey_log",
+      "newFullKey": "apresults:zertz.EOG.grey_log",
+      "english": "{{player}} wins by capturing {{count}} grey marbles."
     },
     {
       "oldPath": "EOG.zertz_repetition",
@@ -8670,17 +8760,17 @@
       "newLeaf": "white",
       "newPath": "zertz.EOG.white",
       "newFullKey": "apresults:zertz.EOG.white",
-      "english": "{{player}} wins by capturing four white marbles."
+      "english": "{{player}} wins by capturing enough white marbles."
     },
     {
-      "oldPath": "EOG.zertz_white_blitz",
-      "oldFullKey": "apresults:EOG.zertz_white_blitz",
+      "oldPath": "EOG.zertz_white_log",
+      "oldFullKey": "apresults:EOG.zertz_white_log",
       "uid": "zertz",
       "resultType": "EOG",
-      "newLeaf": "white_blitz",
-      "newPath": "zertz.EOG.white_blitz",
-      "newFullKey": "apresults:zertz.EOG.white_blitz",
-      "english": "{{player}} wins by capturing three white marbles."
+      "newLeaf": "white_log",
+      "newPath": "zertz.EOG.white_log",
+      "newFullKey": "apresults:zertz.EOG.white_log",
+      "english": "{{player}} wins by capturing {{count}} white marbles."
     },
     {
       "oldPath": "MOVE.zertz_jump",

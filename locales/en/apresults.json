@@ -76,7 +76,11 @@
       "breakthrough": "The game has ended because a player broke through to the goal.",
       "material": "The game has ended because both players have insufficient material.",
       "repetition": "The game has ended because the same position has occurred repeatedly by the same player.",
+      "repetition_one": "The game has ended because the same position has occurred by the same player.",
+      "repetition_other": "The game has ended because the same position has occurred {{count}} times by the same player.",
       "repetition_positional": "The game has ended because the same position has occurred repeatedly.",
+      "repetition_positional_one": "The game has ended because the same position has occurred.",
+      "repetition_positionas_other": "The game has ended because the same position has occurred {{count}} times.",
       "stalemate": "The game has ended because one player has run out of moves.",
       "stalemate_all": "The game has ended because all players have run out of moves."
     },
@@ -316,7 +320,8 @@
   },
   "bashni": {
     "EOG": {
-      "stagnation": "The game has ended in a draw because the piece count and composition were unchanged for fifteen consecutive moves.",
+      "stagnation": "The game has ended in a draw because the position stagnated.",
+      "stagnation_log": "The game has ended in a draw because the piece count and composition were unchanged for {{count}} consecutive moves.",
       "repetition": "The game has ended because the same position has occurred three times by the same player."
     }
   },
@@ -550,7 +555,8 @@
   },
   "clearpath": {
     "EOG": {
-      "cutoff": "{{player}} wins — the opponent has no possible connection left. The dashed line shows one route that was still open."
+      "cutoff": "{{player}} wins by cut-off.",
+      "cutoff_log": "{{player}} no longer has any possible connection, so {{winner}} cannot be stopped. The dashed line shows one of the possible connections still open to {{winner}}."
     }
   },
   "colorfield": {
@@ -694,7 +700,7 @@
       "default": "{{player}} bore their Druid off from {{from}}."
     },
     "EOG": {
-      "hex": "The game has ended because {{player}} connected three edges of the board."
+      "hex": "The game has ended because {{player}} connected the {{edges}} edges."
     },
     "MOVE": {
       "walk": "{{player}} moved their Druid from {{from}} to {{to}}."
@@ -715,7 +721,9 @@
     },
     "EOG": {
       "score": "{{player}} wins with the most controlled pieces.",
-      "tie": "The game is a draw — both players control the same number of pieces."
+      "score_log": "{{player}} wins with {{count}} controlled pieces.",
+      "tie": "The game is a draw — both players control the same number of pieces.",
+      "tie_log": "The game is a draw with {{count}} controlled pieces each."
     }
   },
   "elOso": {
@@ -942,7 +950,7 @@
   },
   "gonnect": {
     "EOG": {
-      "cascading_subboard": "{{player}} won on a smaller subboard after both players passed.",
+      "cascading_subboard": "{{player}} won on the {{size}}x{{size}} subboard.",
       "direct_connection": "{{player}} won by direct connection.",
       "repetition": "The game has ended because the same board position was repeated.",
       "stalemate": "The game has ended because a player has no legal moves."
@@ -1131,6 +1139,7 @@
     },
     "EOG": {
       "score": "{{player}} wins with the most captured stacks.",
+      "score_log": "{{player}} wins with {{count}} captured stacks.",
       "tiebreak": "{{player}} wins on tiebreak.",
       "draw": "The game is a draw."
     }
@@ -2026,14 +2035,14 @@
       "isolation": "{{player}} isolated and captured {{colour}} at {{where}}."
     },
     "EOG": {
-      "each": "{{player}} wins by capturing three of each colour.",
-      "each_blitz": "{{player}} wins by capturing two of each colour.",
-      "white": "{{player}} wins by capturing four white marbles.",
-      "white_blitz": "{{player}} wins by capturing three white marbles.",
-      "grey": "{{player}} wins by capturing five grey marbles.",
-      "grey_blitz": "{{player}} wins by capturing four grey marbles.",
-      "black": "{{player}} wins by capturing six black marbles.",
-      "black_blitz": "{{player}} wins by capturing five black marbles.",
+      "each": "{{player}} wins by capturing enough of each colour.",
+      "each_log": "{{player}} wins by capturing {{count}} of each colour.",
+      "white": "{{player}} wins by capturing enough white marbles.",
+      "white_log": "{{player}} wins by capturing {{count}} white marbles.",
+      "grey": "{{player}} wins by capturing enough grey marbles.",
+      "grey_log": "{{player}} wins by capturing {{count}} grey marbles.",
+      "black": "{{player}} wins by capturing enough black marbles.",
+      "black_log": "{{player}} wins by capturing {{count}} black marbles.",
       "full": "{{player}} wins — the board is full.",
       "repetition": "The game is drawn by repetition."
     }

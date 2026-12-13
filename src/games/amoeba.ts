@@ -63,7 +63,7 @@ export class AmoebaGame extends GameBase {
             },
         ],
         variants: [
-            { uid: "wider", fans: true, experimental: true },
+            { uid: "wider", fans: true },
         ],
         categories: ["goal>royal-capture", "goal>immobilize", "mechanic>move", "mechanic>coopt", "mechanic>stack", "mechanic>move>sow", "board>shape>hex", "board>connect>hex", "components>simple>1per"],
         flags: ["pie", "automove"]

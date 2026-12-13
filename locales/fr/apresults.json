@@ -1498,6 +1498,15 @@
       "tentative_choose": "{{player}} a choisi la cinquième pierre en {{where}}."
     }
   },
+  "residuel": {
+    "PLACE": {
+      "default": "{{player}} a placé une pièce sur {{where}}."
+    },
+    "CLAIM": {
+      "default_one": "{{player}} a revendiqué une zone de {{count}} losange.",
+      "default_other": "{{player}} a revendiqué une zone de {{count}} losanges."
+    }
+  },
   "reversi": {
     "CAPTURE_one": "Une pièce est retournée.",
     "CAPTURE_other": "{{count}} pièces sont retournées."

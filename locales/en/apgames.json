@@ -4666,7 +4666,7 @@
     "razzle": "Razzle Dazzle, also called Knight Moves, is a fast-paced game, designed to recreate as much of the experience of Ultimate Frisbee as possible while keeping the rules and gameplay simple and elegant. Two players try to move their ball to the opposite side of the board, using their 5 pieces as passing instruments. A player may either pass the ball or move a piece like a knight in a game of Chess.",
     "realm": "Realm is played on a unique 12x12 board with only two types of mobile pieces. The goal is to capture more territory than your opponent by blocking and immobilizing their pieces. A few simple rules let you generate more pieces, which leads to ever-evolving tactics.",
     "renju": "An asymmetric five-in-a-row game where the first player is not allowed to create double open threes, double fours, or overlines. Competitive openings like Taraguchi-10 and Soosõrv-8 are implemented here.",
-    "residuel": "A territory game on a rhombille board: place hexagonal tiles over three diamonds, claim enclosed regions, and score by area.",
+    "residuel": "A territory game on a rhombille board: place hexagonal tiles over three diamonds, claim enclosed regions, and score by area size.",
     "resolve": "A square grid connection game. If a crosscut is formed, swap the placed piece until it is no longer part of a crosscut. If the board is full and there is no winner, choose one of your stones in a crosscut and resolve.",
     "reversi": "Reversi is a classic game where you try to capture your opponent's pieces by sandwiching them between your own.",
     "rincala": "A round Mancala-style sowing game where different coloured pieces have different values. Accumulate the highest score to win.",

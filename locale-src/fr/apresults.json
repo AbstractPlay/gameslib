@@ -2459,6 +2459,18 @@
     "src": "{{player}} chose the fifth stone at {{where}}.",
     "out": "{{player}} a choisi la cinquième pierre en {{where}}."
   },
+  "residuel.CLAIM.default_one": {
+    "src": "{{player}} claimed an area of {{count}} diamond.",
+    "out": "{{player}} a revendiqué une zone de {{count}} losange."
+  },
+  "residuel.CLAIM.default_other": {
+    "src": "{{player}} claimed an area of {{count}} diamonds.",
+    "out": "{{player}} a revendiqué une zone de {{count}} losanges."
+  },
+  "residuel.PLACE.default": {
+    "src": "{{player}} placed a piece on {{where}}.",
+    "out": "{{player}} a placé une pièce sur {{where}}."
+  },
   "reversi.CAPTURE_one": {
     "src": "A piece is flipped.",
     "out": "Une pièce est retournée."

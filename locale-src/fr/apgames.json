@@ -167,6 +167,10 @@
     "src": "Play second",
     "out": "Jouer en second"
   },
+  "buttons.residuel.swapColours": {
+    "src": "Swap colours",
+    "out": "Échanger les couleurs"
+  },
   "buttons.roll1": {
     "src": "Roll one die",
     "out": "Lancer un dé"
@@ -2254,6 +2258,10 @@
   "descriptions.renju": {
     "src": "An asymmetric five-in-a-row game where the first player is not allowed to create double open threes, double fours, or overlines. Competitive openings like Taraguchi-10 and Soosõrv-8 are implemented here.",
     "out": "Un jeu d'alignement de cinq pierres asymétrique où le premier joueur n'est pas autorisé à créer de doubles trois ouverts, de doubles quatres ou de suralignements. Des ouvertures compétitives comme Taraguchi-10 et Soosõrv-8 sont implémentées ici."
+  },
+  "descriptions.residuel": {
+    "src": "A territory game on a rhombille board: place hexagonal tiles over three diamonds, claim enclosed regions, and score by area size.",
+    "out": "Un jeu de territoire sur un plateau rhombille : placez des tuiles hexagonales sur trois losanges, revendiquez les régions encloses et marquez des points selon leur superficie."
   },
   "descriptions.resolve": {
     "src": "A square grid connection game. If a crosscut is formed, swap the placed piece until it is no longer part of a crosscut. If the board is full and there is no winner, choose one of your stones in a crosscut and resolve.",
@@ -14366,6 +14374,38 @@
   "validation.renju.YAMAGUCHI4_EXCESS": {
     "src": "You have too many items in your move.",
     "out": "Votre coup contient trop d'éléments."
+  },
+  "validation.residuel.BAD_HEX": {
+    "src": "Those diamonds do not form a legal hex.",
+    "out": "Ces losanges ne forment pas un hexagone valide."
+  },
+  "validation.residuel.INITIAL_INSTRUCTIONS": {
+    "src": "Select three adjacent diamonds that form a hex to place a piece.",
+    "out": "Sélectionnez trois losanges adjacents formant un hexagone pour placer une pièce."
+  },
+  "validation.residuel.INITIAL_INSTRUCTIONS_openP1": {
+    "src": "Select three adjacent diamonds that form a hex, then place your opening piece.",
+    "out": "Sélectionnez trois losanges adjacents formant un hexagone, puis placez votre pièce d'ouverture."
+  },
+  "validation.residuel.INITIAL_INSTRUCTIONS_openP2": {
+    "src": "Swap colours to take the first player's colour, or place the second piece by selecting three diamonds that form a hex.",
+    "out": "Échangez les couleurs pour prendre la couleur du premier joueur, ou placez la deuxième pièce en sélectionnant trois losanges formant un hexagone."
+  },
+  "validation.residuel.INVALID_PASS": {
+    "src": "You may not pass now.",
+    "out": "Vous ne pouvez pas passer maintenant."
+  },
+  "validation.residuel.NO_TILES": {
+    "src": "You have no tiles left to place.",
+    "out": "Vous n'avez plus de tuiles à placer."
+  },
+  "validation.residuel.OCCUPIED_SELECTION": {
+    "src": "The diamond {{where}} is already occupied.",
+    "out": "Le losange {{where}} est déjà occupé."
+  },
+  "validation.residuel.PARTIAL": {
+    "src": "Select diamonds that form a hex (three adjacent diamonds). Click a selected diamond to unselect it.",
+    "out": "Sélectionnez des losanges formant un hexagone (trois losanges adjacents). Cliquez sur un losange sélectionné pour le désélectionner."
   },
   "validation.resolve.CANNOT_SWAP": {
     "src": "The piece at {{where}} is not in a crosscut.",

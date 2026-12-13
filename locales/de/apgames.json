@@ -62,6 +62,9 @@
       "fire": "Laser abfeuern",
       "hit": "Die Nase schwingen"
     },
+    "residuel": {
+      "swapColours": "Farben wechseln"
+    },
     "squares": {
       "stand": "Standhalten",
       "retreatReserve": "In Reserve zurückziehen",
@@ -3383,6 +3386,16 @@
       "YAMAGUCHI4_EXCESS": "Ihr Zug enthält zu viele Elemente.",
       "YAMAGUCHI42": "Wählen Sie einen Schnittpunkt, um den sechsten Stein zu platzieren."
     },
+    "residuel": {
+      "INITIAL_INSTRUCTIONS_openP1": "Wähle drei benachbarte Rauten, die ein Sechseck bilden, und platziere dann deinen Eröffnungsstein.",
+      "INITIAL_INSTRUCTIONS_openP2": "Tausche die Farben, um die Farbe des ersten Spielers zu übernehmen, oder platziere den zweiten Stein, indem du drei Rauten wählst, die ein Sechseck bilden.",
+      "INITIAL_INSTRUCTIONS": "Wähle drei benachbarte Rauten, die ein Sechseck bilden, um einen Stein zu platzieren.",
+      "PARTIAL": "Wähle Rauten, die ein Sechseck bilden (drei benachbarte Rauten). Klicke auf eine ausgewählte Raute, um ihre Auswahl aufzuheben.",
+      "BAD_HEX": "Diese Rauten bilden kein regelkonformes Sechseck.",
+      "OCCUPIED_SELECTION": "Die Raute {{where}} ist bereits belegt.",
+      "NO_TILES": "Du hast keine Plättchen mehr zum Platzieren.",
+      "INVALID_PASS": "Du darfst jetzt nicht passen."
+    },
     "resolve": {
       "INITIAL_INSTRUCTIONS": "Wählen Sie einen Schnittpunkt, um einen Stein zu platzieren.",
       "INITIAL_INSTRUCTIONS_SWAP": "Wählen Sie einen Stein in einem Crosscut aus, um ihn zu tauschen.",
@@ -4653,6 +4666,7 @@
     "razzle": "Razzle Dazzle, auch Knight Moves genannt, ist ein schnelles Spiel, das entwickelt wurde, um so viel wie möglich vom Spielgefühl von Ultimate Frisbee nachzubilden, während die Regeln und das Gameplay einfach und elegant bleiben. Zwei Spieler versuchen, ihren Ball auf die gegenüberliegende Seite des Bretts zu bewegen, wobei sie ihre 5 Figuren als Passinstrumente nutzen. Ein Spieler kann entweder den Ball passen oder eine Figur wie einen Springer beim Schach bewegen.",
     "realm": "Realm wird auf einem einzigartigen 12x12-Brett mit nur zwei Arten beweglicher Figuren gespielt. Das Ziel ist es, mehr Territorium als der Gegner zu erobern, indem Sie dessen Figuren blockieren und bewegungsunfähig machen. Ein paar einfache Regeln erlauben es Ihnen, mehr Figuren zu erzeugen, was zu sich ständig weiterentwickelnden Taktiken führt.",
     "renju": "Ein asymmetrisches Fünf-in-einer-Reihe-Spiel, bei dem der erste Spieler keine doppelten offenen Dreier, doppelten Vierer oder Überlängen bilden darf. Turniereröffnungen wie Taraguchi-10 und Soosõrv-8 sind hier implementiert.",
+    "residuel": "Ein Gebietsspiel auf einem Rhombille-Brett: Platziere sechseckige Plättchen über drei Rauten, beanspruche umschlossene Regionen und erziele Punkte nach Gebietsgröße.",
     "resolve": "Ein Quadratgitter-Verbindungsspiel. Wenn ein Kreuzschnitt entsteht, tauschen Sie den platzierten Stein aus, bis er nicht mehr Teil eines Kreuzschnitts ist. Wenn das Brett voll ist und es keinen Gewinner gibt, wählen Sie einen Ihrer Steine in einem Kreuzschnitt und lösen Sie ihn auf.",
     "reversi": "Reversi ist ein Spielklassiker, bei dem Sie versuchen, gegnerische Steine zu schlagen, indem Sie sie zwischen Ihren eigenen Steinen einschließen.",
     "rincala": "Ein rundes Säspiel im Mancala-Stil, bei dem verschiedenfarbige Steine unterschiedliche Werte haben. Sammeln Sie die höchste Punktzahl, um zu gewinnen.",

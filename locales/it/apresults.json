@@ -1498,6 +1498,15 @@
       "tentative_choose": "{{player}} ha scelto la quinta pietra in {{where}}."
     }
   },
+  "residuel": {
+    "PLACE": {
+      "default": "{{player}} ha piazzato una pedina su {{where}}."
+    },
+    "CLAIM": {
+      "default_one": "{{player}} ha conquistato un'area di {{count}} rombo.",
+      "default_other": "{{player}} ha conquistato un'area di {{count}} rombi."
+    }
+  },
   "reversi": {
     "CAPTURE_one": "Un pezzo è stato capovolto.",
     "CAPTURE_other": "{{count}} pezzi sono stati capovolti."

@@ -62,6 +62,9 @@
       "fire": "Tirer au laser",
       "hit": "Bouger le museau"
     },
+    "residuel": {
+      "swapColours": "Échanger les couleurs"
+    },
     "squares": {
       "stand": "Tenir bon",
       "retreatReserve": "Battre en retraite vers la réserve",
@@ -3383,6 +3386,16 @@
       "YAMAGUCHI4_EXCESS": "Votre coup contient trop d'éléments.",
       "YAMAGUCHI42": "Sélectionnez une intersection pour placer la sixième pierre."
     },
+    "residuel": {
+      "INITIAL_INSTRUCTIONS_openP1": "Sélectionnez trois losanges adjacents formant un hexagone, puis placez votre pièce d'ouverture.",
+      "INITIAL_INSTRUCTIONS_openP2": "Échangez les couleurs pour prendre la couleur du premier joueur, ou placez la deuxième pièce en sélectionnant trois losanges formant un hexagone.",
+      "INITIAL_INSTRUCTIONS": "Sélectionnez trois losanges adjacents formant un hexagone pour placer une pièce.",
+      "PARTIAL": "Sélectionnez des losanges formant un hexagone (trois losanges adjacents). Cliquez sur un losange sélectionné pour le désélectionner.",
+      "BAD_HEX": "Ces losanges ne forment pas un hexagone valide.",
+      "OCCUPIED_SELECTION": "Le losange {{where}} est déjà occupé.",
+      "NO_TILES": "Vous n'avez plus de tuiles à placer.",
+      "INVALID_PASS": "Vous ne pouvez pas passer maintenant."
+    },
     "resolve": {
       "INITIAL_INSTRUCTIONS": "Sélectionnez une intersection pour placer une pièce.",
       "INITIAL_INSTRUCTIONS_SWAP": "Sélectionnez une pièce dans une coupe croisée pour l'échanger.",
@@ -4653,6 +4666,7 @@
     "razzle": "Razzle Dazzle, également appelé Knight Moves, est un jeu rapide conçu pour recréer l'expérience de l'Ultimate Frisbee tout en conservant des règles simples et élégantes. Deux joueurs tentent d'amener leur ballon du côté opposé du plateau en utilisant leurs 5 pièces comme relais de passe. Un joueur peut soit passer le ballon, soit déplacer une pièce comme un cavalier aux échecs.",
     "realm": "Realm se joue sur un plateau unique de 12x12 avec seulement deux types de pièces mobiles. Le but est de capturer plus de territoire que votre adversaire en bloquant et en immobilisant ses pièces. Quelques règles simples vous permettent de générer plus de pièces, ce qui donne lieu à des tactiques en constante évolution.",
     "renju": "Un jeu d'alignement de cinq pierres asymétrique où le premier joueur n'est pas autorisé à créer de doubles trois ouverts, de doubles quatres ou de suralignements. Des ouvertures compétitives comme Taraguchi-10 et Soosõrv-8 sont implémentées ici.",
+    "residuel": "Un jeu de territoire sur un plateau rhombille : placez des tuiles hexagonales sur trois losanges, revendiquez les régions encloses et marquez des points selon leur superficie.",
     "resolve": "Un jeu de connexion sur grille carrée. Si une coupe croisée est formée, échangez la pièce placée jusqu'à ce qu'elle ne fasse plus partie d'une coupe croisée. Si le plateau est plein et qu'il n'y a pas de gagnant, choisissez l'une de vos pierres dans une coupe croisée et résolvez.",
     "reversi": "Reversi est un jeu classique où vous tentez de capturer les pièces de votre adversaire en les prenant en sandwich entre les vôtres.",
     "rincala": "Un jeu de semailles circulaire de style Mancala où les pièces de différentes couleurs ont des valeurs différentes. Accumulez le score le plus élevé pour gagner.",

@@ -1498,6 +1498,15 @@
       "tentative_choose": "{{player}} eligió la quinta piedra en {{where}}."
     }
   },
+  "residuel": {
+    "PLACE": {
+      "default": "{{player}} colocó una pieza en {{where}}."
+    },
+    "CLAIM": {
+      "default_one": "{{player}} reclamó un área de {{count}} diamante.",
+      "default_other": "{{player}} reclamó un área de {{count}} diamantes."
+    }
+  },
   "reversi": {
     "CAPTURE_one": "Se voltea 1 pieza.",
     "CAPTURE_other": "Se voltean {{count}} piezas."

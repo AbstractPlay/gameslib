@@ -167,6 +167,10 @@
     "src": "Play second",
     "out": "Jugar segundo"
   },
+  "buttons.residuel.swapColours": {
+    "src": "Swap colours",
+    "out": "Cambiar colores"
+  },
   "buttons.roll1": {
     "src": "Roll one die",
     "out": "Lanzar un dado"
@@ -2254,6 +2258,10 @@
   "descriptions.renju": {
     "src": "An asymmetric five-in-a-row game where the first player is not allowed to create double open threes, double fours, or overlines. Competitive openings like Taraguchi-10 and Soosõrv-8 are implemented here.",
     "out": "Un juego asimétrico de cinco en fila en el que el primer jugador no tiene permitido crear tres dobles abiertos, cuatros dobles o líneas de más de cinco. Aperturas competitivas como Taraguchi-10 y Soosõrv-8 están implementadas aquí."
+  },
+  "descriptions.residuel": {
+    "src": "A territory game on a rhombille board: place hexagonal tiles over three diamonds, claim enclosed regions, and score by area size.",
+    "out": "Un juego de territorio en un tablero de rombos: coloca fichas hexagonales sobre tres rombos, reclama regiones encerradas y suma puntos según el tamaño del área."
   },
   "descriptions.resolve": {
     "src": "A square grid connection game. If a crosscut is formed, swap the placed piece until it is no longer part of a crosscut. If the board is full and there is no winner, choose one of your stones in a crosscut and resolve.",
@@ -14366,6 +14374,38 @@
   "validation.renju.YAMAGUCHI4_EXCESS": {
     "src": "You have too many items in your move.",
     "out": "Tienes demasiados elementos en tu movimiento."
+  },
+  "validation.residuel.BAD_HEX": {
+    "src": "Those diamonds do not form a legal hex.",
+    "out": "Esos rombos no forman un hexágono válido."
+  },
+  "validation.residuel.INITIAL_INSTRUCTIONS": {
+    "src": "Select three adjacent diamonds that form a hex to place a piece.",
+    "out": "Selecciona tres rombos adyacentes que formen un hexágono para colocar una pieza."
+  },
+  "validation.residuel.INITIAL_INSTRUCTIONS_openP1": {
+    "src": "Select three adjacent diamonds that form a hex, then place your opening piece.",
+    "out": "Selecciona tres rombos adyacentes que formen un hexágono y luego coloca tu pieza de apertura."
+  },
+  "validation.residuel.INITIAL_INSTRUCTIONS_openP2": {
+    "src": "Swap colours to take the first player's colour, or place the second piece by selecting three diamonds that form a hex.",
+    "out": "Intercambia colores para tomar el del primer jugador, o coloca la segunda pieza seleccionando tres rombos que formen un hexágono."
+  },
+  "validation.residuel.INVALID_PASS": {
+    "src": "You may not pass now.",
+    "out": "No puedes pasar ahora."
+  },
+  "validation.residuel.NO_TILES": {
+    "src": "You have no tiles left to place.",
+    "out": "No te quedan fichas por colocar."
+  },
+  "validation.residuel.OCCUPIED_SELECTION": {
+    "src": "The diamond {{where}} is already occupied.",
+    "out": "El rombo {{where}} ya está ocupado."
+  },
+  "validation.residuel.PARTIAL": {
+    "src": "Select diamonds that form a hex (three adjacent diamonds). Click a selected diamond to unselect it.",
+    "out": "Selecciona rombos que formen un hexágono (tres rombos adyacentes). Haz clic en un rombo seleccionado para desmarcarlo."
   },
   "validation.resolve.CANNOT_SWAP": {
     "src": "The piece at {{where}} is not in a crosscut.",

@@ -1498,6 +1498,15 @@
       "tentative_choose": "{{player}} hat den fünften Stein bei {{where}} gewählt."
     }
   },
+  "residuel": {
+    "PLACE": {
+      "default": "{{player}} hat eine Figur auf {{where}} platziert."
+    },
+    "CLAIM": {
+      "default_one": "{{player}} hat ein Gebiet von {{count}} Diamant beansprucht.",
+      "default_other": "{{player}} hat ein Gebiet von {{count}} Diamanten beansprucht."
+    }
+  },
   "reversi": {
     "CAPTURE_one": "Ein Stein wird gedreht.",
     "CAPTURE_other": "{{count}} Steine werden gedreht."

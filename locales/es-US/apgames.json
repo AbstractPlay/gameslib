@@ -62,6 +62,9 @@
       "fire": "Disparar láser",
       "hit": "Mover hocico"
     },
+    "residuel": {
+      "swapColours": "Cambiar colores"
+    },
     "squares": {
       "stand": "Mantener",
       "retreatReserve": "Retirarse a la reserva",
@@ -3383,6 +3386,16 @@
       "YAMAGUCHI4_EXCESS": "Tienes demasiados elementos en tu movimiento.",
       "YAMAGUCHI42": "Selecciona una intersección para colocar la sexta piedra."
     },
+    "residuel": {
+      "INITIAL_INSTRUCTIONS_openP1": "Selecciona tres rombos adyacentes que formen un hexágono y luego coloca tu pieza de apertura.",
+      "INITIAL_INSTRUCTIONS_openP2": "Intercambia colores para tomar el del primer jugador, o coloca la segunda pieza seleccionando tres rombos que formen un hexágono.",
+      "INITIAL_INSTRUCTIONS": "Selecciona tres rombos adyacentes que formen un hexágono para colocar una pieza.",
+      "PARTIAL": "Selecciona rombos que formen un hexágono (tres rombos adyacentes). Haz clic en un rombo seleccionado para desmarcarlo.",
+      "BAD_HEX": "Esos rombos no forman un hexágono válido.",
+      "OCCUPIED_SELECTION": "El rombo {{where}} ya está ocupado.",
+      "NO_TILES": "No te quedan fichas por colocar.",
+      "INVALID_PASS": "No puedes pasar ahora."
+    },
     "resolve": {
       "INITIAL_INSTRUCTIONS": "Selecciona una intersección para colocar una pieza.",
       "INITIAL_INSTRUCTIONS_SWAP": "Selecciona una pieza en un corte cruzado para intercambiar.",
@@ -4653,6 +4666,7 @@
     "razzle": "Razzle Dazzle, también llamado Knight Moves, es un juego dinámico diseñado para recrear al máximo la experiencia del Ultimate Frisbee manteniendo las reglas y la jugabilidad simples y elegantes. Dos jugadores intentan mover su balón al lado opuesto del tablero, usando sus 5 piezas como instrumentos de pase. Un jugador puede pasar el balón o mover una pieza como un caballo en el ajedrez.",
     "realm": "Realm se juega en un tablero único de 12x12 con solo dos tipos de piezas móviles. El objetivo es capturar más territorio que tu oponente bloqueando e inmovilizando sus piezas. Unas pocas reglas simples te permiten generar más piezas, lo que da lugar a tácticas en constante evolución.",
     "renju": "Un juego asimétrico de cinco en fila en el que el primer jugador no tiene permitido crear tres dobles abiertos, cuatros dobles o líneas de más de cinco. Aperturas competitivas como Taraguchi-10 y Soosõrv-8 están implementadas aquí.",
+    "residuel": "Un juego de territorio en un tablero de rombos: coloca fichas hexagonales sobre tres rombos, reclama regiones encerradas y suma puntos según el tamaño del área.",
     "resolve": "Un juego de conexión en cuadrícula cuadrada. Si se forma un corte cruzado (crosscut), intercambia la pieza colocada hasta que ya no forme parte de un corte cruzado. Si el tablero está lleno y no hay un ganador, elige una de tus fichas en un corte cruzado y resuelve.",
     "reversi": "Reversi es un juego clásico en el que intentas capturar las piezas de tu oponente atrapándolas entre las tuyas.",
     "rincala": "Un juego de siembra estilo Mancala por rondas donde las piezas de diferentes colores tienen diferentes valores. Acumula la puntuación más alta para ganar.",

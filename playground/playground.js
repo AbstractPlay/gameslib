@@ -2213,13 +2213,8 @@ function updateCustomButtons(game, gamename) {
         el.type = "button";
         el.textContent = formatCustomButtonLabel(btn.label);
         el.addEventListener("click", () => {
-            const gamename = window.localStorage.getItem("gamename");
-            const state = getCommittedStateString();
             const movebox = document.getElementById("moveEntry");
-            if (gamename && state && movebox && btn.move === "pass" && typeof game.handleClick === "function") {
-                const engine = APGames.GameFactory(gamename, state);
-                const result = engine.handleClick(movebox.value, -1, -1, "_btn_pass");
-                applyPlaygroundClickResult(engine, gamename, result);
+            if (!movebox) {
                 return;
             }
             movebox.value = btn.move;
@@ -2796,7 +2791,7 @@ function whenPlaygroundLocalesReady(inst, callback) {
 
 function applyInterimPreviewForMoveFragment(gamename, game, fragment) {
     const trimmed = (fragment ?? "").trim();
-    if (!trimmed || !gameIsSimultaneous(game, gamename)) {
+    if (!trimmed) {
         return false;
     }
     const result = validateMoveForPlayground(game, gamename, trimmed);
@@ -2806,11 +2801,18 @@ function applyInterimPreviewForMoveFragment(gamename, game, fragment) {
     if (!result.valid) {
         return false;
     }
+    if (result.complete === 1) {
+        return false;
+    }
     let renderOpts = playgroundRenderOpts(game, gamename);
     applyPlaygroundDisplayRenderOpts(renderOpts);
-    const seat = getPartialMoveSeat(game, getActiveSeat(game));
-    const masked = buildMaskedPartialMove(seat, trimmed, game.numplayers);
-    applyInterimPartialRender(gamename, masked, renderOpts);
+    if (gameIsSimultaneous(game, gamename)) {
+        const seat = getPartialMoveSeat(game, getActiveSeat(game));
+        const masked = buildMaskedPartialMove(seat, trimmed, game.numplayers);
+        applyInterimPartialRender(gamename, masked, renderOpts);
+    } else {
+        applyInterimPartialRender(gamename, trimmed, renderOpts);
+    }
     return true;
 }
 
@@ -2853,6 +2855,13 @@ function refreshClickStatusMessage() {
     }
     if (applyInterimPreviewForMoveFragment(gamename, game, moveStr)) {
         renderGame();
+    }
+    if (
+        result.valid &&
+        result.complete === 1 &&
+        document.getElementById("autoSubmit")?.checked
+    ) {
+        document.getElementById("moveBtn")?.click();
     }
 }
 

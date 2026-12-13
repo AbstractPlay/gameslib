@@ -1498,6 +1498,15 @@
       "tentative_choose": "{{player}} chose the fifth stone at {{where}}."
     }
   },
+  "residuel": {
+    "PLACE": {
+      "default": "{{player}} placed a piece on {{where}}."
+    },
+    "CLAIM": {
+      "default_one": "{{player}} claimed an area of {{count}} diamond.",
+      "default_other": "{{player}} claimed an area of {{count}} diamonds."
+    }
+  },
   "reversi": {
     "CAPTURE_one": "A piece is flipped.",
     "CAPTURE_other": "{{count}} pieces are flipped."

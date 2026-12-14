@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-13",
+  "generatedAt": "2026-12-14",
   "schemaVersion": 1,
   "entries": [
     {
@@ -6171,6 +6171,16 @@
       "newPath": "residuel.CLAIM.default_other",
       "newFullKey": "apresults:residuel.CLAIM.default_other",
       "english": "{{player}} claimed an area of {{count}} diamonds."
+    },
+    {
+      "oldPath": "CLAIM.residuel_final_placement_bonus",
+      "oldFullKey": "apresults:CLAIM.residuel_final_placement_bonus",
+      "uid": "residuel",
+      "resultType": "CLAIM",
+      "newLeaf": "final_placement_bonus",
+      "newPath": "residuel.CLAIM.final_placement_bonus",
+      "newFullKey": "apresults:residuel.CLAIM.final_placement_bonus",
+      "english": "{{player}} received one bonus point because {{lastPlayer}} placed the last piece as first player."
     },
     {
       "oldPath": "PLACE.residuel",

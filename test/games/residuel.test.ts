@@ -2,8 +2,10 @@ import { expect } from "chai";
 import { ResiduelGame } from "../../src/games/residuel.js";
 import { normalizeHexMove, RhombilleEvenGraph } from "../../src/common/graphs/rhombille-even.js";
 import { replacer, reviver } from "../../src/common/index.js";
+import { chatCollectFakePlayerNames } from "../fixtures/chat/collectFake.js";
 import { residuelMidgameMoves } from "../fixtures/residuel-midgame-moves.js";
 import type { APRenderRep } from "@abstractplay/renderer/build/schemas/schema";
+import type { ChatLogLine } from "../../src/games/_base.js";
 
 describe("Residuel", () => {
     const graph = new RhombilleEvenGraph();
@@ -14,6 +16,50 @@ describe("Residuel", () => {
             throw new Error("no legal footprint");
         }
         return mv;
+    }
+
+    function setTerritoryScore(g: ResiduelGame, seat: 1 | 2, diamonds: number): void {
+        if (diamonds <= 0) {
+            return;
+        }
+        const cells = Array.from({ length: diamonds }, (_, i) => `score${seat}x${i}`);
+        g.claims.set(cells.join(","), seat);
+    }
+
+    function finishOpening(g: ResiduelGame): void {
+        if (g.hexPlacements.length >= 2) {
+            return;
+        }
+        g.move(firstLegalFootprint(g));
+        g.move(firstLegalFootprint(g));
+    }
+
+    function runCheckEog(g: ResiduelGame): void {
+        (g as unknown as { checkEOG(): ResiduelGame }).checkEOG();
+    }
+
+    function endgameFrom(
+        opts: { lastOwner: 1 | 2; swapped: boolean; scores: [number, number] },
+    ): ResiduelGame {
+        const g = new ResiduelGame();
+        finishOpening(g);
+        g.swapped = opts.swapped;
+        g.claims = new Map();
+        setTerritoryScore(g, 1, opts.scores[0]);
+        setTerritoryScore(g, 2, opts.scores[1]);
+        const placements = [...g.hexPlacements];
+        placements[placements.length - 1] = {
+            ...placements[placements.length - 1]!,
+            owner: opts.lastOwner,
+        };
+        g.hexPlacements = placements;
+        g.tilesLeft = [0, 0];
+        g.currplayer = opts.lastOwner === 1 ? 2 : 1;
+        g.gameover = false;
+        g.winner = [];
+        g.results = [];
+        runCheckEog(g);
+        return g;
     }
 
     it("normalizes hex moves lexicographically", () => {
@@ -74,6 +120,23 @@ describe("Residuel", () => {
         const spaced = g.handleClick("h8, h9", rowH9, colH9, undefined);
         expect(spaced.valid).to.equal(true);
         expect(spaced.move).to.equal("h8");
+    });
+
+    it("rejects a second diamond that cannot complete a legal hex", () => {
+        const g = new ResiduelGame();
+        const fp = firstLegalFootprint(g);
+        const [first] = fp.split(",");
+        const neighbours = new Set(g.graph.neighbours(first!));
+        const cells = g.graph.listCells(false) as string[];
+        const disjoint = cells.find((c) => !neighbours.has(c) && !g.board.has(c));
+        expect(disjoint).to.not.equal(undefined);
+        const bad = g.validateMove(`${first},${disjoint}`);
+        expect(bad.valid).to.equal(false);
+
+        const [c0, c1] = fp.split(",");
+        const ok = g.validateMove(`${c0},${c1}`);
+        expect(ok.valid).to.equal(true);
+        expect(ok.complete).to.equal(-1);
     });
 
     it("invalid third diamond keeps prior partial selection for render", () => {
@@ -185,13 +248,77 @@ describe("Residuel", () => {
         expect(markers!.filter((m) => m.type === "flood")).to.not.have.length(0);
     });
 
-    it("sidebar shows claimed-area scores only", () => {
+    it("palette 2 receives +1 when palette 1 placed the last piece", () => {
+        const g = endgameFrom({ lastOwner: 1, swapped: false, scores: [3, 3] });
+        expect(g.gameover).to.equal(true);
+        expect(g.winner).to.deep.equal([2]);
+        expect(g.getPlayerScore(1)).to.equal(3);
+        expect(g.getPlayerScore(2)).to.equal(4);
+        expect(g.sidebarScores()[0]!.scores).to.deep.equal(["3", "4"]);
+        const bonus = g.results.find(
+            (r) => r.type === "claim" && "how" in r && r.how === "final_placement_bonus",
+        );
+        expect(bonus).to.not.equal(undefined);
+        expect((bonus as { who?: number }).who).to.equal(2);
+    });
+
+    it("no final bonus when palette 2 placed the last piece", () => {
+        const g = endgameFrom({ lastOwner: 2, swapped: false, scores: [3, 3] });
+        expect(g.winner).to.deep.equal([]);
+        expect(g.getPlayerScore(1)).to.equal(3);
+        expect(g.getPlayerScore(2)).to.equal(3);
+        expect(
+            g.results.some((r) => r.type === "claim" && "how" in r && r.how === "final_placement_bonus"),
+        ).to.equal(false);
+    });
+
+    it("final bonus respects colour swap (palette role, not seat number)", () => {
+        const g = endgameFrom({ lastOwner: 2, swapped: true, scores: [4, 4] });
+        expect(g.paletteRole(2)).to.equal(1);
+        expect(g.seatForPalette(2)).to.equal(1);
+        expect(g.winner).to.deep.equal([1]);
+        expect(g.getPlayerScore(1)).to.equal(5);
+        expect(g.getPlayerScore(2)).to.equal(4);
+        expect(g.sidebarScores()[0]!.scores).to.deep.equal(["5", "4"]);
+        const bonus = g.results.find(
+            (r) => r.type === "claim" && "how" in r && r.how === "final_placement_bonus",
+        ) as { who?: number } | undefined;
+        expect(bonus?.who).to.equal(1);
+    });
+
+    it("logs the final-placement bonus in the chat catalog", () => {
+        const g = new ResiduelGame();
+        const lines: ChatLogLine[] = [];
+        const ctx = { results: [], currplayer: 2, defaultSeat: 2 as const, players: chatCollectFakePlayerNames };
+        expect(
+            g.collectChatLogLine(
+                lines,
+                {
+                    type: "claim",
+                    who: 2,
+                    whose: 1,
+                    count: 1,
+                    how: "final_placement_bonus",
+                },
+                ctx,
+            ),
+        ).to.equal(true);
+        expect(lines[0]!.textKey).to.equal("apresults:residuel.CLAIM.final_placement_bonus");
+        expect(lines[0]!.textParams).to.deep.include({ player: "Bob", lastPlayer: "Alice" });
+    });
+
+    it("sidebar and getPlayerScore count claimed diamonds (no bonus before EOG)", () => {
         const g = new ResiduelGame();
         for (const mv of residuelMidgameMoves) {
             g.move(mv, { trusted: true });
         }
+        expect(g.gameover).to.equal(false);
         const scores = g.sidebarScores();
         expect(scores).to.have.length(1);
+        expect(scores[0]!.scores).to.deep.equal([
+            String(g.getPlayerScore(1)),
+            String(g.getPlayerScore(2)),
+        ]);
         expect(Number(scores[0]!.scores[0]) + Number(scores[0]!.scores[1])).to.be.greaterThan(0);
     });
 });

@@ -1504,7 +1504,8 @@
     },
     "CLAIM": {
       "default_one": "{{player}} reclamó un área de {{count}} diamante.",
-      "default_other": "{{player}} reclamó un área de {{count}} diamantes."
+      "default_other": "{{player}} reclamó un área de {{count}} diamantes.",
+      "final_placement_bonus": "{{player}} recibió un punto de bonificación porque {{lastPlayer}} colocó la última pieza como primer jugador."
     }
   },
   "reversi": {

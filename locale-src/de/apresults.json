@@ -2467,6 +2467,10 @@
     "src": "{{player}} claimed an area of {{count}} diamonds.",
     "out": "{{player}} hat ein Gebiet von {{count}} Diamanten beansprucht."
   },
+  "residuel.CLAIM.final_placement_bonus": {
+    "src": "{{player}} received one bonus point because {{lastPlayer}} placed the last piece as first player.",
+    "out": "{{player}} erhielt einen Bonuspunkt, weil {{lastPlayer}} als Startspieler den letzten Spielstein gesetzt hat."
+  },
   "residuel.PLACE.default": {
     "src": "{{player}} placed a piece on {{where}}.",
     "out": "{{player}} hat eine Figur auf {{where}} platziert."

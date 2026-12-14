@@ -1504,7 +1504,8 @@
     },
     "CLAIM": {
       "default_one": "{{player}} ha conquistato un'area di {{count}} rombo.",
-      "default_other": "{{player}} ha conquistato un'area di {{count}} rombi."
+      "default_other": "{{player}} ha conquistato un'area di {{count}} rombi.",
+      "final_placement_bonus": "{{player}} ha ricevuto un punto bonus perché {{lastPlayer}} ha piazzato l'ultimo pezzo come primo giocatore."
     }
   },
   "reversi": {

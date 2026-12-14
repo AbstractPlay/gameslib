@@ -1504,7 +1504,8 @@
     },
     "CLAIM": {
       "default_one": "{{player}} hat ein Gebiet von {{count}} Diamant beansprucht.",
-      "default_other": "{{player}} hat ein Gebiet von {{count}} Diamanten beansprucht."
+      "default_other": "{{player}} hat ein Gebiet von {{count}} Diamanten beansprucht.",
+      "final_placement_bonus": "{{player}} erhielt einen Bonuspunkt, weil {{lastPlayer}} als Startspieler den letzten Spielstein gesetzt hat."
     }
   },
   "reversi": {

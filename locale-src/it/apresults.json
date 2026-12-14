@@ -2467,6 +2467,10 @@
     "src": "{{player}} claimed an area of {{count}} diamonds.",
     "out": "{{player}} ha conquistato un'area di {{count}} rombi."
   },
+  "residuel.CLAIM.final_placement_bonus": {
+    "src": "{{player}} received one bonus point because {{lastPlayer}} placed the last piece as first player.",
+    "out": "{{player}} ha ricevuto un punto bonus perché {{lastPlayer}} ha piazzato l'ultimo pezzo come primo giocatore."
+  },
   "residuel.PLACE.default": {
     "src": "{{player}} placed a piece on {{where}}.",
     "out": "{{player}} ha piazzato una pedina su {{where}}."

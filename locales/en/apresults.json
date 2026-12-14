@@ -1504,7 +1504,8 @@
     },
     "CLAIM": {
       "default_one": "{{player}} claimed an area of {{count}} diamond.",
-      "default_other": "{{player}} claimed an area of {{count}} diamonds."
+      "default_other": "{{player}} claimed an area of {{count}} diamonds.",
+      "final_placement_bonus": "{{player}} received one bonus point because {{lastPlayer}} placed the last piece as first player."
     }
   },
   "reversi": {

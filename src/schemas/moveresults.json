@@ -637,6 +637,9 @@
                 "what": {
                     "type": "string"
                 },
+                "whose": {
+                    "type": "number"
+                },
                 "count": {
                     "type": "number"
                 }

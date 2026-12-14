@@ -55,6 +55,8 @@ export const gameApresultsEn = {
     CLAIM: {
         default_one: "{{player}} claimed an area of {{count}} diamond.",
         default_other: "{{player}} claimed an area of {{count}} diamonds.",
+        final_placement_bonus:
+            "{{player}} received one bonus point because {{lastPlayer}} placed the last piece as first player.",
     },
 };
 
@@ -307,6 +309,18 @@ export class ResiduelGame extends GameBase {
         return cells.every((c) => !this.board.has(c));
     }
 
+    /** Whether two selected diamonds can still complete to a legal hex for the current player. */
+    private pairAdmitsLegalHex(cells: string[]): boolean {
+        if (cells.length !== 2) {
+            return true;
+        }
+        const pair = new Set(cells);
+        return this.moves().some((fp) => {
+            const triple = this.graph.footprintCells(fp);
+            return triple.filter((c) => pair.has(c)).length === 2;
+        });
+    }
+
     public moves(player?: playerid): string[] {
         if (player === undefined) {
             player = this.currplayer;
@@ -458,7 +472,19 @@ export class ResiduelGame extends GameBase {
             }
         }
 
-        if (cells.length < 3) {
+        if (cells.length === 1) {
+            result.valid = true;
+            result.complete = -1;
+            result.canrender = true;
+            result.message = i18next.t("apgames:validation.residuel.PARTIAL");
+            return result;
+        }
+
+        if (cells.length === 2) {
+            if (!this.pairAdmitsLegalHex(cells)) {
+                result.message = i18next.t("apgames:validation.residuel.BAD_HEX");
+                return result;
+            }
             result.valid = true;
             result.complete = -1;
             result.canrender = true;
@@ -691,7 +717,7 @@ export class ResiduelGame extends GameBase {
         return this;
     }
 
-    private scoreForSeat(seat: playerid): number {
+    private territoryScoreForSeat(seat: playerid): number {
         let total = 0;
         for (const [key, owner] of this.claims) {
             if (owner === seat) {
@@ -701,11 +727,28 @@ export class ResiduelGame extends GameBase {
         return total;
     }
 
+    /** Palette-2 seat receives +1 when palette 1 placed the last hex (including after colour swap). */
+    private seatReceivingFinalPlacementBonus(): playerid | undefined {
+        const lastPlacer = this.hexPlacements.at(-1)?.owner;
+        if (lastPlacer === this.seatForPalette(1)) {
+            return this.seatForPalette(2);
+        }
+        return undefined;
+    }
+
+    public getPlayerScore(player: playerid): number {
+        let total = this.territoryScoreForSeat(player);
+        if (this.gameover && this.seatReceivingFinalPlacementBonus() === player) {
+            total++;
+        }
+        return total;
+    }
+
     public sidebarScores(): IScores[] {
         return [
             {
                 name: this.neutralAreaLabel("apgames:status.SCORES"),
-                scores: [String(this.scoreForSeat(1)), String(this.scoreForSeat(2))],
+                scores: [String(this.getPlayerScore(1)), String(this.getPlayerScore(2))],
             },
         ];
     }
@@ -717,12 +760,18 @@ export class ResiduelGame extends GameBase {
         const legal = this.moves();
         if (legal.length === 0 || legal.every((mv) => mv === "pass")) {
             this.gameover = true;
-            const scores: [number, number] = [this.scoreForSeat(1), this.scoreForSeat(2)];
-            const lastMover = this.currplayer === 1 ? 2 : 1;
-            if (lastMover === this.seatForPalette(1)) {
-                const bonusSeat = this.seatForPalette(2);
-                scores[bonusSeat - 1]++;
+            const bonusSeat = this.seatReceivingFinalPlacementBonus();
+            if (bonusSeat !== undefined) {
+                const lastPlacer = this.hexPlacements.at(-1)!.owner;
+                this.results.push({
+                    type: "claim",
+                    who: bonusSeat,
+                    whose: lastPlacer,
+                    count: 1,
+                    how: "final_placement_bonus",
+                });
             }
+            const scores: [number, number] = [this.getPlayerScore(1), this.getPlayerScore(2)];
             if (scores[0] > scores[1]) {
                 this.winner = [1];
             } else if (scores[1] > scores[0]) {
@@ -821,6 +870,14 @@ export class ResiduelGame extends GameBase {
                 return true;
             case "claim": {
                 const who = (typeof r.who === "number" ? r.who : ctx.defaultSeat) as playerid;
+                if (r.how === "final_placement_bonus") {
+                    const lastSeat = (typeof r.whose === "number" ? r.whose : this.seatForPalette(1)) as playerid;
+                    this.pushNeutralChatLine(lines, "apresults:residuel.CLAIM.final_placement_bonus", {
+                        player: this.resolveChatPlayerName(who, ctx.players),
+                        lastPlayer: this.resolveChatPlayerName(lastSeat, ctx.players),
+                    });
+                    return true;
+                }
                 this.pushNeutralChatLine(lines, "apresults:residuel.CLAIM.default", {
                     player: this.resolveChatPlayerName(who, ctx.players),
                     count: r.count ?? 0,

@@ -217,6 +217,7 @@ export type APMoveResult =
       where?: string;
       who?: number;
       what?: string;
+      whose?: number;
       count?: number;
     }
   | {

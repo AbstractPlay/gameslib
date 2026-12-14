@@ -67,6 +67,14 @@ describe("Residuel", () => {
         expect(normalizeHexMove(cells)).to.equal("a1,b2,c1");
     });
 
+    it("sameMove compares normalized hex footprints and pass", () => {
+        const g = new ResiduelGame();
+        expect(g.sameMove("j8, j9, k4", "k4,j8,j9")).to.equal(true);
+        expect(g.sameMove("j8", "j8")).to.equal(true);
+        expect(g.sameMove("j8,j9,k4", "i4,j7,j8")).to.equal(false);
+        expect(g.sameMove("pass", "pass")).to.equal(true);
+    });
+
     it("P1 opens, P2 places second — main play starts with P1", () => {
         const g = new ResiduelGame();
         const m1 = firstLegalFootprint(g);

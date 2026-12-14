@@ -295,6 +295,22 @@ export class ResiduelGame extends GameBase {
         return m.toLowerCase().replace(/\s+/g, "");
     }
 
+    /** Canonical wire form for comparison (hex diamonds sorted, pass literal). */
+    private canonicalMoveWire(m: string): string {
+        m = this.cleanMoveInput(m);
+        if (m === "pass") {
+            return "pass";
+        }
+        if (m.length === 0) {
+            return "";
+        }
+        return normalizeHexMove(this.parsePartial(m));
+    }
+
+    public sameMove(move1: string, move2: string): boolean {
+        return this.canonicalMoveWire(move1) === this.canonicalMoveWire(move2);
+    }
+
     private flipOwners(): void {
         for (const [cell, who] of this.board) {
             this.board.set(cell, who === 1 ? 2 : 1);

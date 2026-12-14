@@ -122,6 +122,23 @@ describe("Residuel", () => {
         expect(spaced.move).to.equal("h8");
     });
 
+    it("autocompletes when two diamonds determine a unique legal hex", () => {
+        const g = new ResiduelGame();
+        const fp = "h8,h9,i5";
+        expect(g.graph.isFootprint(fp.split(","))).to.equal(true);
+        expect(g.moves()).to.include(fp);
+        const partial = "h8,h9";
+        const v = g.validateMove(partial);
+        expect(v.valid).to.equal(true);
+        expect(v.autocomplete).to.equal(fp);
+
+        const [col, row] = g.algebraic2coords("h9");
+        const click = g.handleClick("h8", row, col, undefined);
+        expect(click.valid).to.equal(true);
+        expect(click.move).to.equal(fp);
+        expect(click.complete).to.equal(1);
+    });
+
     it("rejects a second diamond that cannot complete a legal hex", () => {
         const g = new ResiduelGame();
         const fp = firstLegalFootprint(g);

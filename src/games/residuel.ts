@@ -309,16 +309,29 @@ export class ResiduelGame extends GameBase {
         return cells.every((c) => !this.board.has(c));
     }
 
-    /** Whether two selected diamonds can still complete to a legal hex for the current player. */
-    private pairAdmitsLegalHex(cells: string[]): boolean {
+    /** Legal hex placements (for current player) that use both selected diamonds. */
+    private legalFootprintsForPair(cells: string[]): string[] {
         if (cells.length !== 2) {
-            return true;
+            return [];
         }
         const pair = new Set(cells);
-        return this.moves().some((fp) => {
+        return this.moves().filter((fp) => {
             const triple = this.graph.footprintCells(fp);
             return triple.filter((c) => pair.has(c)).length === 2;
         });
+    }
+
+    private validateMoveResolvingAutocomplete(m: string): IClickResult {
+        let newmove = m;
+        let result = this.validateMove(m) as IClickResult;
+        if (result.valid && result.autocomplete !== undefined) {
+            newmove = result.autocomplete;
+            result = this.validateMove(newmove) as IClickResult;
+        }
+        if (result.valid) {
+            result.move = newmove;
+        }
+        return result;
     }
 
     public moves(player?: playerid): string[] {
@@ -397,7 +410,7 @@ export class ResiduelGame extends GameBase {
             } else {
                 newmove = [...selected, cell].join(",");
             }
-            const result = this.validateMove(newmove) as IClickResult;
+            const result = this.validateMoveResolvingAutocomplete(newmove);
             if (!result.valid && newmove !== move) {
                 const prior = this.validateMove(move);
                 if (prior.valid && prior.canrender) {
@@ -407,7 +420,7 @@ export class ResiduelGame extends GameBase {
                 } else {
                     result.move = move;
                 }
-            } else {
+            } else if (!result.valid || result.move === undefined) {
                 result.move = result.valid ? newmove : move;
             }
             return result;
@@ -481,7 +494,8 @@ export class ResiduelGame extends GameBase {
         }
 
         if (cells.length === 2) {
-            if (!this.pairAdmitsLegalHex(cells)) {
+            const completions = this.legalFootprintsForPair(cells);
+            if (completions.length === 0) {
                 result.message = i18next.t("apgames:validation.residuel.BAD_HEX");
                 return result;
             }
@@ -489,6 +503,9 @@ export class ResiduelGame extends GameBase {
             result.complete = -1;
             result.canrender = true;
             result.message = i18next.t("apgames:validation.residuel.PARTIAL");
+            if (completions.length === 1) {
+                result.autocomplete = completions[0];
+            }
             return result;
         }
 

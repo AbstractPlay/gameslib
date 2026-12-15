@@ -153,6 +153,9 @@ export class AkimboGame extends GameBase {
         this.load();
         this.lines = this.getLines();
         this.ruleset = this.getRuleset();
+        if (this.gameover && this.winner.length === 1) {
+            this.refreshConnPath(this.winner[0]);
+        }
     }
 
     public load(idx = -1): AkimboGame {
@@ -172,6 +175,9 @@ export class AkimboGame extends GameBase {
         this.results = [...state._results];
         this.nakedDiagonalP1 = [...state.nakedDiagonalP1];
         this.nakedDiagonalP2 = [...state.nakedDiagonalP2];
+        if (this.gameover && this.winner.length === 1 && this.lines !== undefined) {
+            this.refreshConnPath(this.winner[0]);
+        }
         return this;
     }
 
@@ -497,24 +503,40 @@ export class AkimboGame extends GameBase {
         return graph;
     }
 
+    /** Shortest orthogonal path between occupied cells on opposite edges (for display). */
+    private shortestConnPath(graph: UndirectedGraph, player: playerid): string[] | null {
+        const [sources, targets] = this.lines[player - 1];
+        let best: string[] | null = null;
+        for (const source of sources) {
+            if (!graph.hasNode(source)) { continue; }
+            for (const target of targets) {
+                if (!graph.hasNode(target)) { continue; }
+                const path = bidirectional(graph, source, target);
+                if (path !== null && (best === null || path.length < best.length)) {
+                    best = path;
+                }
+            }
+        }
+        return best;
+    }
+
+    private refreshConnPath(winner: playerid): void {
+        const graph = this.buildGraph(winner);
+        const path = this.shortestConnPath(graph, winner);
+        if (path !== null) {
+            this.connPath = [...path];
+        }
+    }
+
     protected checkEOG(): AkimboGame {
         const prevplayer = this.currplayer % 2 + 1 as playerid;
         const graph = this.buildGraph(prevplayer);
-        const [sources, targets] = this.lines[prevplayer - 1];
+        const path = this.shortestConnPath(graph, prevplayer);
 
-        for (const source of sources) {
-            for (const target of targets) {
-                if ( (graph.hasNode(source)) && (graph.hasNode(target)) ) {
-                    const path = bidirectional(graph, source, target);
-                    if (path !== null) {
-                        this.gameover = true;
-                        this.winner = [prevplayer];
-                        this.connPath = [...path];
-                        break;
-                    }
-                }
-            }
-            if (this.gameover) { break; }
+        if (path !== null) {
+            this.gameover = true;
+            this.winner = [prevplayer];
+            this.connPath = [...path];
         }
 
         if (this.gameover) {

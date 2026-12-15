@@ -38,6 +38,13 @@ export {
     starBuildConnPathForWin,
 } from "./star.js";
 export { FracturedFlatGraph, type FracturedFlatNodeData } from "./fractured-flat.js";
+export {
+    RhombilleEvenGraph,
+    RESIDUEL_CARVED_BLOCKED,
+    RESIDUEL_HEX_WIDTH,
+    RESIDUEL_HEX_HEIGHT,
+    normalizeHexMove,
+} from "./rhombille-even.js";
 
 export type { IGraph, IGraph3D };
 export { Square3DGraph, SquareGraph, SquareDirectedGraph,

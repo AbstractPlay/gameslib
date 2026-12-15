@@ -62,6 +62,9 @@
       "fire": "Spara laser",
       "hit": "Colpisci con il grugno"
     },
+    "residuel": {
+      "swapColours": "Scambia colori"
+    },
     "squares": {
       "stand": "Resisti",
       "retreatReserve": "Ritirati in riserva",
@@ -3383,6 +3386,16 @@
       "YAMAGUCHI4_EXCESS": "Ci sono troppi elementi nella tua mossa.",
       "YAMAGUCHI42": "Seleziona un'intersezione per posizionare la sesta pietra."
     },
+    "residuel": {
+      "INITIAL_INSTRUCTIONS_openP1": "Seleziona tre rombi adiacenti che formano un esagono, quindi posiziona il tuo pezzo di apertura.",
+      "INITIAL_INSTRUCTIONS_openP2": "Scambia i colori per prendere il colore del primo giocatore, oppure posiziona il secondo pezzo selezionando tre rombi che formano un esagono.",
+      "INITIAL_INSTRUCTIONS": "Seleziona tre rombi adiacenti che formano un esagono per posizionare un pezzo.",
+      "PARTIAL": "Seleziona i rombi che formano un esagono (tre rombi adiacenti). Fai clic su un rombo selezionato per deselezionarlo.",
+      "BAD_HEX": "Questi rombi non formano un esagono valido.",
+      "OCCUPIED_SELECTION": "Il rombo {{where}} è già occupato.",
+      "NO_TILES": "Non hai più tessere da posizionare.",
+      "INVALID_PASS": "Non puoi passare ora."
+    },
     "resolve": {
       "INITIAL_INSTRUCTIONS": "Seleziona un'intersezione per posizionare un pezzo.",
       "INITIAL_INSTRUCTIONS_SWAP": "Seleziona un pezzo in un crosscut da scambiare.",
@@ -4653,6 +4666,7 @@
     "razzle": "Razzle Dazzle, chiamato anche Knight Moves, è un gioco dal ritmo incalzante, progettato per ricreare gran parte dell'esperienza dell'Ultimate Frisbee mantenendo le regole e il gameplay semplici ed eleganti. Due giocatori cercano di portare la propria palla sul lato opposto del tabellone, usando i loro 5 pezzi come strumenti di passaggio. Un giocatore può passare la palla o muovere un pezzo come un cavallo negli scacchi.",
     "realm": "Realm si gioca su un tabellone unico 12x12 con soli due tipi di pezzi mobili. L'obiettivo è catturare più territorio del tuo avversario bloccando e immobilizzando i suoi pezzi. Alcune semplici regole ti consentono di generare più pezzi, portando a tattiche in continua evoluzione.",
     "renju": "Un gioco asimmetrico cinque-in-fila in cui al primo giocatore non è consentito creare doppi tre aperti, doppi quattro o sovrallinee. Aperture competitive come Taraguchi-10 e Soosõrv-8 sono implementate qui.",
+    "residuel": "Un gioco di controllo del territorio su un tabellone rombille: posiziona tessere esagonali su tre rombi, rivendica le regioni racchiuse e ottieni punti in base alle dimensioni dell'area.",
     "resolve": "Un gioco di connessione su griglia quadrata. Se si forma un crosscut, scambia il pezzo posizionato finché non fa più parte di un crosscut. Se il tabellone è pieno e non c'è un vincitore, scegli una delle tue pietre in un crosscut e risolvi.",
     "reversi": "Reversi è un gioco classico in cui cerchi di catturare i pezzi del tuo avversario imprigionandoli tra i tuoi.",
     "rincala": "Un gioco di semina circolare in stile Mancala in cui pezzi di colore diverso hanno valori diversi. Accumula il punteggio più alto per vincere.",
@@ -4968,6 +4982,7 @@
     "razzle": "Razzle Dazzle",
     "realm": "Realm",
     "renju": "Renju",
+    "residuel": "Residuel",
     "resolve": "Resolve",
     "reversi": "Reversi",
     "rincala": "Rincala",
@@ -5375,6 +5390,12 @@
       "flat": {
         "description": "Vista dall'alto con l'altezza delle pile indicata su ciascuna casella.",
         "name": "Vista dall'alto"
+      }
+    },
+    "dvonn": {
+      "stack-height": {
+        "name": "Altezza della pila",
+        "description": "Mostra l'altezza della pila come numero sul disco superiore quando la pila è più alta di uno."
       }
     },
     "elOso": {

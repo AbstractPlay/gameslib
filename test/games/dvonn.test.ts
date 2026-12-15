@@ -203,6 +203,37 @@ describe("DvonnGame", () => {
     expect(rep.board?.rotate).to.equal(undefined);
   });
 
+  it("exposes stack-height alternative display", () => {
+    expect(DvonnGame.gameinfo.displays?.some((d) => d.uid === "stack-height")).to.equal(true);
+  });
+
+  it("stack-height display labels only stacks taller than one with bestContrast text", () => {
+    const g = new DvonnGame();
+    g.phase = "play";
+    g.board.set("d4", { owner: 1, pieces: [2, 1, 1] });
+    const defaultRep = g.render();
+    expect(JSON.stringify(defaultRep.pieces)).to.not.include("h3");
+
+    const rep = g.render({ altDisplays: ["stack-height"] });
+    expect(rep.renderer).to.equal("stacking-offset");
+    expect(JSON.stringify(rep.pieces)).to.include("Wh3");
+    const layered = rep.legend!["Wh3"];
+    expect(layered).to.be.an("array");
+    const text = (layered as [{ text?: string }, { text?: string; scale?: number; colour?: unknown }])[1];
+    expect(text.text).to.equal("3");
+    expect(text.scale).to.equal(0.65);
+    expect(text.colour).to.deep.equal({
+      func: "bestContrast",
+      bg: { func: "custom", default: "#ffffff", palette: 1 },
+      fg: ["#000", "#fff"],
+    });
+
+    g.board.set("a1", { owner: 2, pieces: [2] });
+    const solo = g.render({ altDisplays: ["stack-height"] });
+    expect(JSON.stringify(solo.pieces)).to.include('"X"');
+    expect(JSON.stringify(solo.pieces)).to.not.match(/Xh1/);
+  });
+
   it("scores ties by equal controlled disc counts", () => {
     const board = new Map<string, CellStack>([
       ["a1", { owner: 1, pieces: [1, 1] }],

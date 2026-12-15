@@ -7,8 +7,18 @@ const playgroundDir = path.dirname(fileURLToPath(import.meta.url));
 const repoRoot = path.resolve(playgroundDir, "..");
 const localesDir = path.join(repoRoot, "locales");
 const rendererRoot = path.resolve(repoRoot, "../renderer");
-const localRendererEntry = path.join(rendererRoot, "build/index.js");
+const rendererBuild = path.join(rendererRoot, "build");
+const localRendererEntry = path.join(rendererBuild, "index.js");
 const useLocalRenderer = existsSync(localRendererEntry);
+
+const resolveAlias = useLocalRenderer
+    ? [
+          { find: "@abstractplay/gameslib", replacement: path.resolve(repoRoot, "src/index-browser.ts") },
+          { find: "@abstractplay/renderer", replacement: localRendererEntry },
+          // Subpath imports (e.g. build/schemas/schema) must not resolve to stale node_modules.
+          { find: /^@abstractplay\/renderer\/(.+)$/, replacement: `${rendererBuild}/$1` },
+      ]
+    : [{ find: "@abstractplay/gameslib", replacement: path.resolve(repoRoot, "src/index-browser.ts") }];
 
 function serveLocalesMiddleware() {
     return (req, res, next) => {
@@ -38,10 +48,8 @@ function serveLocalesMiddleware() {
 export default defineConfig(({ mode }) => ({
     root: playgroundDir,
     resolve: {
-        alias: {
-            "@abstractplay/gameslib": path.resolve(repoRoot, "src/index-browser.ts"),
-            ...(useLocalRenderer ? { "@abstractplay/renderer": localRendererEntry } : {}),
-        },
+        alias: resolveAlias,
+        dedupe: useLocalRenderer ? ["@abstractplay/renderer"] : [],
     },
     optimizeDeps: {
         exclude: useLocalRenderer ? ["@abstractplay/renderer"] : [],
@@ -58,6 +66,22 @@ export default defineConfig(({ mode }) => ({
         },
     },
     plugins: [
+        ...(useLocalRenderer
+            ? [{
+                name: "gameslib-local-renderer",
+                enforce: "pre" as const,
+                resolveId(source: string) {
+                    if (source === "@abstractplay/renderer") {
+                        return localRendererEntry;
+                    }
+                    const sub = /^@abstractplay\/renderer\/(.+)$/.exec(source);
+                    if (sub) {
+                        return path.join(rendererBuild, sub[1]!);
+                    }
+                    return undefined;
+                },
+            }]
+            : []),
         {
             name: "gameslib-locales",
             configureServer(server) {

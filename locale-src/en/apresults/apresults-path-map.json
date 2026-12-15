@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-12",
+  "generatedAt": "2026-12-15",
   "schemaVersion": 1,
   "entries": [
     {
@@ -6151,6 +6151,46 @@
       "newPath": "renju.PLACE.tentative_choose",
       "newFullKey": "apresults:renju.PLACE.tentative_choose",
       "english": "{{player}} chose the fifth stone at {{where}}."
+    },
+    {
+      "oldPath": "CLAIM.residuel_default_one",
+      "oldFullKey": "apresults:CLAIM.residuel_default_one",
+      "uid": "residuel",
+      "resultType": "CLAIM",
+      "newLeaf": "default_one",
+      "newPath": "residuel.CLAIM.default_one",
+      "newFullKey": "apresults:residuel.CLAIM.default_one",
+      "english": "{{player}} claimed an area of {{count}} diamond."
+    },
+    {
+      "oldPath": "CLAIM.residuel_default_other",
+      "oldFullKey": "apresults:CLAIM.residuel_default_other",
+      "uid": "residuel",
+      "resultType": "CLAIM",
+      "newLeaf": "default_other",
+      "newPath": "residuel.CLAIM.default_other",
+      "newFullKey": "apresults:residuel.CLAIM.default_other",
+      "english": "{{player}} claimed an area of {{count}} diamonds."
+    },
+    {
+      "oldPath": "CLAIM.residuel_final_placement_bonus",
+      "oldFullKey": "apresults:CLAIM.residuel_final_placement_bonus",
+      "uid": "residuel",
+      "resultType": "CLAIM",
+      "newLeaf": "final_placement_bonus",
+      "newPath": "residuel.CLAIM.final_placement_bonus",
+      "newFullKey": "apresults:residuel.CLAIM.final_placement_bonus",
+      "english": "{{player}} received one bonus point because {{lastPlayer}} placed the last piece as first player."
+    },
+    {
+      "oldPath": "PLACE.residuel",
+      "oldFullKey": "apresults:PLACE.residuel",
+      "uid": "residuel",
+      "resultType": "PLACE",
+      "newLeaf": "default",
+      "newPath": "residuel.PLACE.default",
+      "newFullKey": "apresults:residuel.PLACE.default",
+      "english": "{{player}} placed a piece on {{where}}."
     },
     {
       "oldPath": "CAPTURE.reversi_one",

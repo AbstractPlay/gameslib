@@ -167,6 +167,10 @@
     "src": "Play second",
     "out": "Gioca per secondo"
   },
+  "buttons.residuel.swapColours": {
+    "src": "Swap colours",
+    "out": "Scambia colori"
+  },
   "buttons.roll1": {
     "src": "Roll one die",
     "out": "Lancia un dado"
@@ -2255,6 +2259,10 @@
     "src": "An asymmetric five-in-a-row game where the first player is not allowed to create double open threes, double fours, or overlines. Competitive openings like Taraguchi-10 and Soosõrv-8 are implemented here.",
     "out": "Un gioco asimmetrico cinque-in-fila in cui al primo giocatore non è consentito creare doppi tre aperti, doppi quattro o sovrallinee. Aperture competitive come Taraguchi-10 e Soosõrv-8 sono implementate qui."
   },
+  "descriptions.residuel": {
+    "src": "A territory game on a rhombille board: place hexagonal tiles over three diamonds, claim enclosed regions, and score by area size.",
+    "out": "Un gioco di controllo del territorio su un tabellone rombille: posiziona tessere esagonali su tre rombi, rivendica le regioni racchiuse e ottieni punti in base alle dimensioni dell'area."
+  },
   "descriptions.resolve": {
     "src": "A square grid connection game. If a crosscut is formed, swap the placed piece until it is no longer part of a crosscut. If the board is full and there is no winner, choose one of your stones in a crosscut and resolve.",
     "out": "Un gioco di connessione su griglia quadrata. Se si forma un crosscut, scambia il pezzo posizionato finché non fa più parte di un crosscut. Se il tabellone è pieno e non c'è un vincitore, scegli una delle tue pietre in un crosscut e risolvi."
@@ -2898,6 +2906,14 @@
   "displays.druid.flat.name": {
     "src": "Overhead view",
     "out": "Vista dall'alto"
+  },
+  "displays.dvonn.stack-height.description": {
+    "src": "Show the stack height as a numeral on the top disc when the stack is taller than one.",
+    "out": "Mostra l'altezza della pila come numero sul disco superiore quando la pila è più alta di uno."
+  },
+  "displays.dvonn.stack-height.name": {
+    "src": "Stack height",
+    "out": "Altezza della pila"
   },
   "displays.elOso.#stack.name": {
     "src": "Stack pieces",
@@ -4490,6 +4506,10 @@
   "names.renju": {
     "src": "Renju",
     "out": "Renju"
+  },
+  "names.residuel": {
+    "src": "Residuel",
+    "out": "Residuel"
   },
   "names.resolve": {
     "src": "Resolve",
@@ -14362,6 +14382,38 @@
   "validation.renju.YAMAGUCHI4_EXCESS": {
     "src": "You have too many items in your move.",
     "out": "Ci sono troppi elementi nella tua mossa."
+  },
+  "validation.residuel.BAD_HEX": {
+    "src": "Those diamonds do not form a legal hex.",
+    "out": "Questi rombi non formano un esagono valido."
+  },
+  "validation.residuel.INITIAL_INSTRUCTIONS": {
+    "src": "Select three adjacent diamonds that form a hex to place a piece.",
+    "out": "Seleziona tre rombi adiacenti che formano un esagono per posizionare un pezzo."
+  },
+  "validation.residuel.INITIAL_INSTRUCTIONS_openP1": {
+    "src": "Select three adjacent diamonds that form a hex, then place your opening piece.",
+    "out": "Seleziona tre rombi adiacenti che formano un esagono, quindi posiziona il tuo pezzo di apertura."
+  },
+  "validation.residuel.INITIAL_INSTRUCTIONS_openP2": {
+    "src": "Swap colours to take the first player's colour, or place the second piece by selecting three diamonds that form a hex.",
+    "out": "Scambia i colori per prendere il colore del primo giocatore, oppure posiziona il secondo pezzo selezionando tre rombi che formano un esagono."
+  },
+  "validation.residuel.INVALID_PASS": {
+    "src": "You may not pass now.",
+    "out": "Non puoi passare ora."
+  },
+  "validation.residuel.NO_TILES": {
+    "src": "You have no tiles left to place.",
+    "out": "Non hai più tessere da posizionare."
+  },
+  "validation.residuel.OCCUPIED_SELECTION": {
+    "src": "The diamond {{where}} is already occupied.",
+    "out": "Il rombo {{where}} è già occupato."
+  },
+  "validation.residuel.PARTIAL": {
+    "src": "Select diamonds that form a hex (three adjacent diamonds). Click a selected diamond to unselect it.",
+    "out": "Seleziona i rombi che formano un esagono (tre rombi adiacenti). Fai clic su un rombo selezionato per deselezionarlo."
   },
   "validation.resolve.CANNOT_SWAP": {
     "src": "The piece at {{where}} is not in a crosscut.",

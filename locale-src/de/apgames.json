@@ -167,6 +167,10 @@
     "src": "Play second",
     "out": "Als zweiter spielen"
   },
+  "buttons.residuel.swapColours": {
+    "src": "Swap colours",
+    "out": "Farben wechseln"
+  },
   "buttons.roll1": {
     "src": "Roll one die",
     "out": "Einen Würfel werfen"
@@ -2255,6 +2259,10 @@
     "src": "An asymmetric five-in-a-row game where the first player is not allowed to create double open threes, double fours, or overlines. Competitive openings like Taraguchi-10 and Soosõrv-8 are implemented here.",
     "out": "Ein asymmetrisches Fünf-in-einer-Reihe-Spiel, bei dem der erste Spieler keine doppelten offenen Dreier, doppelten Vierer oder Überlängen bilden darf. Turniereröffnungen wie Taraguchi-10 und Soosõrv-8 sind hier implementiert."
   },
+  "descriptions.residuel": {
+    "src": "A territory game on a rhombille board: place hexagonal tiles over three diamonds, claim enclosed regions, and score by area size.",
+    "out": "Ein Gebietsspiel auf einem Rhombille-Brett: Platziere sechseckige Plättchen über drei Rauten, beanspruche umschlossene Regionen und erziele Punkte nach Gebietsgröße."
+  },
   "descriptions.resolve": {
     "src": "A square grid connection game. If a crosscut is formed, swap the placed piece until it is no longer part of a crosscut. If the board is full and there is no winner, choose one of your stones in a crosscut and resolve.",
     "out": "Ein Quadratgitter-Verbindungsspiel. Wenn ein Kreuzschnitt entsteht, tauschen Sie den platzierten Stein aus, bis er nicht mehr Teil eines Kreuzschnitts ist. Wenn das Brett voll ist und es keinen Gewinner gibt, wählen Sie einen Ihrer Steine in einem Kreuzschnitt und lösen Sie ihn auf."
@@ -2898,6 +2906,14 @@
   "displays.druid.flat.name": {
     "src": "Overhead view",
     "out": "Draufsicht"
+  },
+  "displays.dvonn.stack-height.description": {
+    "src": "Show the stack height as a numeral on the top disc when the stack is taller than one.",
+    "out": "Zeigt die Stapelhöhe als Zahl auf der obersten Scheibe an, wenn der Stapel höher als eins ist."
+  },
+  "displays.dvonn.stack-height.name": {
+    "src": "Stack height",
+    "out": "Stapelhöhe"
   },
   "displays.elOso.#stack.name": {
     "src": "Stack pieces",
@@ -4490,6 +4506,10 @@
   "names.renju": {
     "src": "Renju",
     "out": "Renju"
+  },
+  "names.residuel": {
+    "src": "Residuel",
+    "out": "Residuel"
   },
   "names.resolve": {
     "src": "Resolve",
@@ -14362,6 +14382,38 @@
   "validation.renju.YAMAGUCHI4_EXCESS": {
     "src": "You have too many items in your move.",
     "out": "Ihr Zug enthält zu viele Elemente."
+  },
+  "validation.residuel.BAD_HEX": {
+    "src": "Those diamonds do not form a legal hex.",
+    "out": "Diese Rauten bilden kein regelkonformes Sechseck."
+  },
+  "validation.residuel.INITIAL_INSTRUCTIONS": {
+    "src": "Select three adjacent diamonds that form a hex to place a piece.",
+    "out": "Wähle drei benachbarte Rauten, die ein Sechseck bilden, um einen Stein zu platzieren."
+  },
+  "validation.residuel.INITIAL_INSTRUCTIONS_openP1": {
+    "src": "Select three adjacent diamonds that form a hex, then place your opening piece.",
+    "out": "Wähle drei benachbarte Rauten, die ein Sechseck bilden, und platziere dann deinen Eröffnungsstein."
+  },
+  "validation.residuel.INITIAL_INSTRUCTIONS_openP2": {
+    "src": "Swap colours to take the first player's colour, or place the second piece by selecting three diamonds that form a hex.",
+    "out": "Tausche die Farben, um die Farbe des ersten Spielers zu übernehmen, oder platziere den zweiten Stein, indem du drei Rauten wählst, die ein Sechseck bilden."
+  },
+  "validation.residuel.INVALID_PASS": {
+    "src": "You may not pass now.",
+    "out": "Du darfst jetzt nicht passen."
+  },
+  "validation.residuel.NO_TILES": {
+    "src": "You have no tiles left to place.",
+    "out": "Du hast keine Plättchen mehr zum Platzieren."
+  },
+  "validation.residuel.OCCUPIED_SELECTION": {
+    "src": "The diamond {{where}} is already occupied.",
+    "out": "Die Raute {{where}} ist bereits belegt."
+  },
+  "validation.residuel.PARTIAL": {
+    "src": "Select diamonds that form a hex (three adjacent diamonds). Click a selected diamond to unselect it.",
+    "out": "Wähle Rauten, die ein Sechseck bilden (drei benachbarte Rauten). Klicke auf eine ausgewählte Raute, um ihre Auswahl aufzuheben."
   },
   "validation.resolve.CANNOT_SWAP": {
     "src": "The piece at {{where}} is not in a crosscut.",

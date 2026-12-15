@@ -7,6 +7,7 @@ import {
   chatPlayerToken,
   type ChatLogCollectContext,
   type ChatLogLine,
+  type IRenderOpts,
 } from "./_base.js";
 import { GameBaseSequenced } from "./_turn-sequenced.js";
 import type { APGamesInformation } from "../schemas/gameinfo.js";
@@ -51,6 +52,10 @@ import {
 import { bothImmobilized, controlledPieceCount, resolveWinner } from "./dvonn/win.js";
 
 type PieceBorderPalette = 3 | 4 | 6;
+type DvonnLegend = NonNullable<APRenderRep["legend"]>;
+
+/** Smaller than the usual stack-height numeral scale (e.g. TZAAR flat view uses 0.75). */
+const STACK_HEIGHT_TEXT_SCALE = 0.65;
 
 function pieceBorder(palette: PieceBorderPalette): Colourfuncs {
   return { func: "custom", default: DVONN_PIECE_BORDER, palette };
@@ -67,8 +72,74 @@ function discGlyph(disc: StackDisc): string {
   return disc === 1 ? "W" : "X";
 }
 
-function stackGlyphs(pieces: StackDisc[]): string[] {
-  return pieces.map((d) => discGlyph(d));
+function discFillAndBorder(
+  disc: StackDisc,
+  p1: Colourfuncs,
+  p2: Colourfuncs,
+  dv: Colourfuncs,
+): { fill: Colourfuncs; border: PieceBorderPalette } {
+  if (isDvonnDisc(disc)) {
+    return { fill: dv, border: 6 };
+  }
+  if (disc === 1) {
+    return { fill: p1, border: 3 };
+  }
+  return { fill: p2, border: 4 };
+}
+
+function stackHeightTextColour(fill: Colourfuncs): Colourfuncs {
+  return { func: "bestContrast", bg: fill, fg: ["#000", "#fff"] };
+}
+
+function registerStackHeightLegendKey(
+  legend: DvonnLegend,
+  base: string,
+  topDisc: StackDisc,
+  height: number,
+  p1: Colourfuncs,
+  p2: Colourfuncs,
+  dv: Colourfuncs,
+): string {
+  const key = `${base}h${height}`;
+  if (legend[key] !== undefined) {
+    return key;
+  }
+  const { fill, border } = discFillAndBorder(topDisc, p1, p2, dv);
+  legend[key] = [
+    plainPieceGlyph(fill, border),
+    {
+      text: String(height),
+      scale: STACK_HEIGHT_TEXT_SCALE,
+      colour: stackHeightTextColour(fill),
+    },
+  ];
+  return key;
+}
+
+function stackGlyphs(
+  pieces: StackDisc[],
+  opts: IRenderOpts | undefined,
+  legend: DvonnLegend,
+  p1: Colourfuncs,
+  p2: Colourfuncs,
+  dv: Colourfuncs,
+  hasHeightLabels: boolean,
+): string[] {
+  const glyphs = pieces.map((d) => discGlyph(d));
+  if (!hasHeightLabels || pieces.length <= 1) {
+    return glyphs;
+  }
+  const top = pieces[pieces.length - 1]!;
+  glyphs[glyphs.length - 1] = registerStackHeightLegendKey(
+    legend,
+    discGlyph(top),
+    top,
+    pieces.length,
+    p1,
+    p2,
+    dv,
+  );
+  return glyphs;
 }
 
 export const gameApgamesEn = {
@@ -91,6 +162,13 @@ export const gameApgamesEn = {
     quickstart: {
       name: "Quick start",
       description: "The full setup is dealt at random; player 1 moves first.",
+    },
+  },
+  displays: {
+    "stack-height": {
+      name: "Stack height",
+      description:
+        "Show the stack height as a numeral on the top disc when the stack is taller than one.",
     },
   },
 };
@@ -154,6 +232,7 @@ export class DvonnGame extends GameBaseSequenced {
       },
     ],
     variants: [{ uid: "quickstart" }],
+    displays: [{ uid: "stack-height" }],
     customizations: [
       { num: 1, default: DVONN_P1, explanation: "Player 1 basic piece fill", player: 1 },
       { num: 2, default: DVONN_P2_FILL, explanation: "Player 2 basic piece fill", player: 2 },
@@ -585,10 +664,16 @@ export class DvonnGame extends GameBaseSequenced {
     ];
   }
 
-  public render(): APRenderRep {
+  public render(opts?: IRenderOpts): APRenderRep {
     const p1 = this.getPlayerColour(1);
     const p2 = this.getPlayerColour(2);
     const dv = this.dvonnColour();
+    const heightLabels = this.hasDisplay(opts, "stack-height");
+    const legend: DvonnLegend = {
+      W: plainPieceGlyph(p1, 3),
+      X: plainPieceGlyph(p2, 4),
+      D: plainPieceGlyph(dv, 6),
+    };
     const cells = this.graph.listCells(true) as string[][];
     const pstr: string[][][] = [];
     for (const row of cells) {
@@ -598,7 +683,7 @@ export class DvonnGame extends GameBaseSequenced {
         if (stack === undefined) {
           line.push([]);
         } else {
-          line.push(stackGlyphs(stack.pieces));
+          line.push(stackGlyphs(stack.pieces, opts, legend, p1, p2, dv, heightLabels));
         }
       }
       pstr.push(line);
@@ -611,11 +696,7 @@ export class DvonnGame extends GameBaseSequenced {
         minWidth: 9,
         maxWidth: 11,
       },
-      legend: {
-        W: plainPieceGlyph(p1, 3),
-        X: plainPieceGlyph(p2, 4),
-        D: plainPieceGlyph(dv, 6),
-      },
+      legend,
       pieces: pstr as [string[][], ...string[][][]],
     };
 

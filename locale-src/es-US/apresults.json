@@ -2459,6 +2459,22 @@
     "src": "{{player}} chose the fifth stone at {{where}}.",
     "out": "{{player}} eligió la quinta piedra en {{where}}."
   },
+  "residuel.CLAIM.default_one": {
+    "src": "{{player}} claimed an area of {{count}} diamond.",
+    "out": "{{player}} reclamó un área de {{count}} diamante."
+  },
+  "residuel.CLAIM.default_other": {
+    "src": "{{player}} claimed an area of {{count}} diamonds.",
+    "out": "{{player}} reclamó un área de {{count}} diamantes."
+  },
+  "residuel.CLAIM.final_placement_bonus": {
+    "src": "{{player}} received one bonus point because {{lastPlayer}} placed the last piece as first player.",
+    "out": "{{player}} recibió un punto de bonificación porque {{lastPlayer}} colocó la última pieza como primer jugador."
+  },
+  "residuel.PLACE.default": {
+    "src": "{{player}} placed a piece on {{where}}.",
+    "out": "{{player}} colocó una pieza en {{where}}."
+  },
   "reversi.CAPTURE_one": {
     "src": "A piece is flipped.",
     "out": "Se voltea 1 pieza."

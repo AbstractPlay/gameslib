@@ -62,6 +62,9 @@
       "fire": "Fire laser",
       "hit": "Swing snout"
     },
+    "residuel": {
+      "swapColours": "Swap colours"
+    },
     "squares": {
       "stand": "Stand",
       "retreatReserve": "Retreat to reserve",
@@ -3383,6 +3386,16 @@
       "YAMAGUCHI4_EXCESS": "You have too many items in your move.",
       "YAMAGUCHI42": "Select an intersection to place the sixth stone."
     },
+    "residuel": {
+      "INITIAL_INSTRUCTIONS_openP1": "Select three adjacent diamonds that form a hex, then place your opening piece.",
+      "INITIAL_INSTRUCTIONS_openP2": "Swap colours to take the first player's colour, or place the second piece by selecting three diamonds that form a hex.",
+      "INITIAL_INSTRUCTIONS": "Select three adjacent diamonds that form a hex to place a piece.",
+      "PARTIAL": "Select diamonds that form a hex (three adjacent diamonds). Click a selected diamond to unselect it.",
+      "BAD_HEX": "Those diamonds do not form a legal hex.",
+      "OCCUPIED_SELECTION": "The diamond {{where}} is already occupied.",
+      "NO_TILES": "You have no tiles left to place.",
+      "INVALID_PASS": "You may not pass now."
+    },
     "resolve": {
       "INITIAL_INSTRUCTIONS": "Select an intersection to place a piece.",
       "INITIAL_INSTRUCTIONS_SWAP": "Select a piece in a crosscut to swap.",
@@ -4653,6 +4666,7 @@
     "razzle": "Razzle Dazzle, also called Knight Moves, is a fast-paced game, designed to recreate as much of the experience of Ultimate Frisbee as possible while keeping the rules and gameplay simple and elegant. Two players try to move their ball to the opposite side of the board, using their 5 pieces as passing instruments. A player may either pass the ball or move a piece like a knight in a game of Chess.",
     "realm": "Realm is played on a unique 12x12 board with only two types of mobile pieces. The goal is to capture more territory than your opponent by blocking and immobilizing their pieces. A few simple rules let you generate more pieces, which leads to ever-evolving tactics.",
     "renju": "An asymmetric five-in-a-row game where the first player is not allowed to create double open threes, double fours, or overlines. Competitive openings like Taraguchi-10 and Soosõrv-8 are implemented here.",
+    "residuel": "A territory game on a rhombille board: place hexagonal tiles over three diamonds, claim enclosed regions, and score by area size.",
     "resolve": "A square grid connection game. If a crosscut is formed, swap the placed piece until it is no longer part of a crosscut. If the board is full and there is no winner, choose one of your stones in a crosscut and resolve.",
     "reversi": "Reversi is a classic game where you try to capture your opponent's pieces by sandwiching them between your own.",
     "rincala": "A round Mancala-style sowing game where different coloured pieces have different values. Accumulate the highest score to win.",
@@ -4968,6 +4982,7 @@
     "razzle": "Razzle Dazzle",
     "realm": "Realm",
     "renju": "Renju",
+    "residuel": "Residuel",
     "resolve": "Resolve",
     "reversi": "Reversi",
     "rincala": "Rincala",
@@ -5375,6 +5390,12 @@
       "flat": {
         "description": "Overhead view with stack heights labelled on each cell.",
         "name": "Overhead view"
+      }
+    },
+    "dvonn": {
+      "stack-height": {
+        "name": "Stack height",
+        "description": "Show the stack height as a numeral on the top disc when the stack is taller than one."
       }
     },
     "elOso": {

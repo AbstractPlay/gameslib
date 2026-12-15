@@ -2907,6 +2907,14 @@
     "src": "Overhead view",
     "out": "Vista superior"
   },
+  "displays.dvonn.stack-height.description": {
+    "src": "Show the stack height as a numeral on the top disc when the stack is taller than one.",
+    "out": "Muestra la altura de la pila como un número en el disco superior cuando la pila sea mayor a uno."
+  },
+  "displays.dvonn.stack-height.name": {
+    "src": "Stack height",
+    "out": "Altura de la pila"
+  },
   "displays.elOso.#stack.name": {
     "src": "Stack pieces",
     "out": "Apilar piezas"

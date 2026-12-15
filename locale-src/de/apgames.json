@@ -2907,6 +2907,14 @@
     "src": "Overhead view",
     "out": "Draufsicht"
   },
+  "displays.dvonn.stack-height.description": {
+    "src": "Show the stack height as a numeral on the top disc when the stack is taller than one.",
+    "out": "Zeigt die Stapelhöhe als Zahl auf der obersten Scheibe an, wenn der Stapel höher als eins ist."
+  },
+  "displays.dvonn.stack-height.name": {
+    "src": "Stack height",
+    "out": "Stapelhöhe"
+  },
   "displays.elOso.#stack.name": {
     "src": "Stack pieces",
     "out": "Steine stapeln"

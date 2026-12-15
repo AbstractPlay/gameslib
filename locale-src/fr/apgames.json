@@ -2907,6 +2907,14 @@
     "src": "Overhead view",
     "out": "Vue du dessus"
   },
+  "displays.dvonn.stack-height.description": {
+    "src": "Show the stack height as a numeral on the top disc when the stack is taller than one.",
+    "out": "Afficher la hauteur de la pile sous forme de chiffre sur le disque supérieur lorsque la pile contient plus d'une pièce."
+  },
+  "displays.dvonn.stack-height.name": {
+    "src": "Stack height",
+    "out": "Hauteur de pile"
+  },
   "displays.elOso.#stack.name": {
     "src": "Stack pieces",
     "out": "Empiler les pièces"

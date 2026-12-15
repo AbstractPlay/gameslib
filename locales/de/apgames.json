@@ -5392,6 +5392,12 @@
         "name": "Draufsicht"
       }
     },
+    "dvonn": {
+      "stack-height": {
+        "name": "Stapelhöhe",
+        "description": "Zeigt die Stapelhöhe als Zahl auf der obersten Scheibe an, wenn der Stapel höher als eins ist."
+      }
+    },
     "elOso": {
       "#stack": {
         "name": "Steine stapeln"

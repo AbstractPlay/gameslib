@@ -205,6 +205,17 @@ describe("Ordo rules", () => {
             const dots = preview.render().annotations?.find((a) => a.type === "dots");
             expect(dots).to.not.equal(undefined);
         });
+
+        it("partial move syncs dots when validation runs (lab exploration path)", () => {
+            const g = fixture([
+                ["e3", 1],
+                ["d5", 2], ["e5", 2], ["f5", 2],
+            ], 1);
+            const preview = new OrdoGame(g.serialize());
+            preview.move("e3", { partial: true });
+            const dots = preview.render().annotations?.find((a) => a.type === "dots");
+            expect(dots).to.not.equal(undefined);
+        });
     });
 
     describe("randomMove", () => {

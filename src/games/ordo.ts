@@ -2188,9 +2188,7 @@ export class OrdoGame extends GameBase {
         if (partial) {
             const previewApply = this.partialPreviewBoardApply(m);
             this.results = [];
-            if (trusted) {
-                this.syncDestinationHighlights(m);
-            }
+            this.syncDestinationHighlights(m);
             if (previewApply === "none") {
                 return this;
             }

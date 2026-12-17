@@ -58,10 +58,6 @@ export const gameApgamesEn = {
             description: "Directly attacked feet leave permanent remains.",
             name: "Polypods Base Game"
         },
-        "stoney-footed": {
-            description: "All removed feet leave permanent remains.",
-            name: "Stoney-footed Polypods"
-        },
         "energized": {
             description: "Eating remains gives a double move.",
             name: "Energized Polypods"
@@ -148,10 +144,6 @@ export class PolypodsGame extends GameBase {
                 group: "size"
             },
             { uid: "#variant" },
-            {
-                uid: "stoney-footed",
-                group: "variant",
-            },
             {
                 uid: "energized",
                 group: "variant",
@@ -353,16 +345,15 @@ export class PolypodsGame extends GameBase {
             }
         });
 
-        if (this.variants.includes("stoney-footed") || this.variants.includes("energized")) {
-            /* In these variants all removed feet (including downgraded cores from the same turn)
+        if (this.variants.includes("energized")) {
+            /* In this variant all removed feet (including downgraded cores from the same turn)
             get turned into remains */
             for (const cell of captured) {
                 if (capturedFeet.has(cell)){
                     newRemains.add(cell);
                 }
             }
-        }
-        if (this.variants.includes("energized")) {
+
             /* "When a polypod dies, remains must also be added to the dying core locations
             that are adjacent to the feet that were initially attacked." */
             for (const attackedFoot of attacked) {

@@ -109,19 +109,6 @@ describe("Polypods", () => {
         expect(g.remains).to.deep.equal(expectRemains)
     })
 
-    it("stoney-footed markers", () => {
-        const ppod = ['c5', 'c6', 'd6', 'd7', 'e6', 'e7'];
-        const g = state(
-            ['b4', 'c4'],
-            ppod,
-            [],
-            ['stoney-footed'],
-        );
-        g.move('d4')
-        const expectRemains = new Set(['c5', 'c6', 'e7']);
-        expect(g.remains).to.deep.equal(expectRemains)
-    })
-
     it("energized markers", () => {
         const ppod = ['c5', 'c6', 'd6', 'd7', 'e6', 'e7'];
         const g = state(

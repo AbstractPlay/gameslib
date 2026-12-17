@@ -26,10 +26,10 @@ describe("cloneState", () => {
 });
 
 describe("cloneState spike games", () => {
-    it("OrdoGame.moves() uses cloneState for connectivity checks", () => {
+    it("OrdoGame legality search uses cloneState for connectivity checks", () => {
         const game = new OrdoGame();
-        const moves = game.moves();
-        expect(moves.length).to.be.greaterThan(0);
+        expect(game.moves()).to.deep.equal([]);
+        expect(game.findOneLegalMove()).to.be.a("string");
     });
 
     it("BideGame.clone() isolates board from the original", () => {

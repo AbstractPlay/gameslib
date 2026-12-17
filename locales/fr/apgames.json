@@ -2909,9 +2909,16 @@
       "INITIAL_INSTRUCTIONS": "Sélectionnez l'une de vos pièces pour vous déplacer ou démarrer un ordo.",
       "INVALID_ORDO": "L'ordo « {{ordo}} » n'est pas valide. Les ordos sont des groupes de pièces connectées en ligne droite orthogonale.",
       "INVALID_ORDO_MOVE": "L'ordo « {{ordo}} » ne peut pas se déplacer vers {{destination}}. Cela est généralement dû à une obstruction.",
+      "NEED_FORWARD": "Ce coup latéral doit être suivi d'un coup vers l'avant au cours du même tour.",
+      "INVALID_SPLIT_CHOICE": "Vous devez choisir une pièce adverse dans le groupe que vous souhaitez retirer.",
       "NO_ORDO_CAPTURE": "Un coup d'ordo ne peut pas être une capture.",
       "PARTIAL": "Sélectionnez une destination ou sélectionnez une deuxième pièce pour former un ordo.",
-      "WRONG_DIRECTION": "Vous ne pouvez vous déplacer que vers l'avant ou latéralement, sauf si vos pièces sont déconnectées."
+      "REDUNDANT_SPLIT_SUFFIX": "Cette capture ne nécessite pas de choisir quel groupe adverse retirer.",
+      "SPLIT_CHOICE": "Choisissez une pièce adverse dans le groupe que vous souhaitez retirer.",
+      "WRONG_DIRECTION": "Vous ne pouvez vous déplacer que vers l'avant ou latéralement, sauf si vos pièces sont déconnectées.",
+      "WRONG_DIRECTION_X": "Vous ne pouvez vous déplacer que vers l'avant ou latéralement ; les coups vers l'arrière sont interdits.",
+      "ORDO_IMMOBILE": "Cet ordo ne peut se déplacer nulle part depuis cette position.",
+      "NO_LEGAL_MOVE_FROM": "Cette pièce n'a aucun coup ou ordo légal depuis cette case."
     },
     "oust": {
       "ALREADY_WON": "Il n'y a plus de pièces ennemies à capturer. Vous avez déjà gagné.",
@@ -4628,7 +4635,7 @@
     "onyx": "Un jeu de connexion sur un plateau carré adouci modifié avec une règle de capture.",
     "oonpia": "Un jeu de type Go hexagonal où les pièces existent en deux types. Seules les pièces de type opposé sont connectées, et un arc de 4 pièces du même type (quelle que soit leur couleur) est interdit.",
     "orb": "Generatorb est un jeu pour 2 joueurs joué sur un échiquier standard. Les joueurs commencent dans des coins opposés et tentent d'atteindre le cœur du générateur adverse ou d'occuper la majorité des cases sur la ligne de front. Pendant le jeu, vous pouvez empiler jusqu'à trois pions sur une case. Les piles de hauteurs différentes se comportent différemment, offrant des options stratégiques captivantes.",
-    "ordo": "Ordo est un jeu du type « atteignez la rangée de départ adverse » dans lequel vous devez toujours garder vos pièces connectées. Les pièces peuvent se déplacer individuellement ainsi qu'en groupe dans certaines situations. Vous pouvez également gagner en divisant le groupe adverse de telle sorte qu'il ne puisse plus se reconnecter.",
+    "ordo": "Ordo est un jeu de connexion et de percée sur un plateau de 10×8 : atteignez la rangée de départ adverse tout en maintenant vos pièces connectées. Les règles par défaut sont celles d'Ordo Classic (2009). Sélectionnez la variante expérimentale Ordo X pour les règles standards actuelles de Dieter Stein sur spielstein.com.",
     "oust": "Oust est le jeu d'« exnihilation » classique où la partie commence avec un plateau vide et le but est d'éliminer toutes les pièces de votre adversaire. À votre tour, vous pouvez effectuer plusieurs placements avec capture si possible, mais vous devez terminer votre tour par un placement sans capture. Vous devez passer si vous ne pouvez effectuer aucun placement.",
     "outbound": "Un jeu asymétrique sur un goban. Le Défenseur agrandit des groupes de pierres, une pierre par groupe et par tour, et gagne en amenant le groupe couronné jusqu'au bord ; le Chasseur fait glisser des pierres sur le plateau et retourne les pierres isolées du Défenseur pour le piéger.",
     "oware": "Un jeu de semailles traditionnel d'Afrique de l'Ouest où vous tentez de capturer le plus de pièces.",
@@ -8295,6 +8302,16 @@
       "noglobes": {
         "description": "Aucun des deux joueurs ne commence avec des globes.",
         "name": "Sans globes de départ"
+      }
+    },
+    "ordo": {
+      "#rules": {
+        "name": "Ordo Classic",
+        "description": "Règles originales de 2009 : un coup par tour, ordos orthogonaux uniquement, se reconnecter ou perdre en cas de séparation par capture."
+      },
+      "ordox": {
+        "name": "Ordo X",
+        "description": "Règles standards : coup latéral puis coup vers l'avant obligatoire, ordos diagonaux, retrait automatique des plus petits groupes séparés."
       }
     },
     "oust": {

@@ -15,7 +15,7 @@ Since the `1.0.0-beta` release, the version in `package.json` has stayed at `1.0
 
 - **New games (dev / experimental only):** Agents of MARS, Bagh Chal, Colorfield, DVONN, GIPF, Golomb's Game, Ice Palace, LYNGK, Polypods, PÜNCT, Residuel, Skisma, Squares, TZAAR, YINSH, ZERTZ.
 
-## [1.0.0-ci] - 2026-12-15
+## [1.0.0-ci] - 2026-12-17
 
 ### Changed
 
@@ -23,6 +23,7 @@ Since the `1.0.0-beta` release, the version in `package.json` has stayed at `1.0
 
 ### Added
 
+- **Ordo:** experimental **Ordo X** rules variant (`ordox`) — compound sideways-then-forward turns, expanded ordo movement (including single-file slides and diagonal forward ordos), split-group removal with capture tie-break notation; Classic remains the default `#rules` variant.
 - **Amoeba:** experimental community **Wider board** variant (hex-of-tri 6/9) with expanded starting rows; rules unchanged.
 - **Bluestone:** **Medium board** variant (30 blue perimeter stones; pentagonal size 7).
 

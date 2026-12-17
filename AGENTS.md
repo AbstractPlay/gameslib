@@ -93,6 +93,7 @@ Do **not** `git commit`, `git push`, or amend commits unless the human explicitl
 3. New games: flag `experimental` in `gameinfo` until production-ready.
 4. **Scaffold `test/games/<uid>.test.ts` from the game’s rules** (sources cited in `gameinfo` / design notes) **before or alongside** the first implementation pass — see **Tests → New games** below.
 5. Guide: [docs/creating-games.md](docs/creating-games.md).
+6. **`validateMove` / `complete`:** `1` = turn done; `0` = legal finished move but **optional** extra input; `-1` = **not** submittable, **required** input still missing. Do not use `0` for mandatory multi-step turns. See [docs/game-object.md](docs/game-object.md#validatemove-and-complete).
 
 ## Commands
 

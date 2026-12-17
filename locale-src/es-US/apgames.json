@@ -2108,8 +2108,8 @@
     "out": "Generatorb es un juego para 2 jugadores que se juega en un tablero de ajedrez estándar. Los jugadores comienzan en esquinas opuestas e intentan llegar al núcleo generador de su oponente u ocupar la mayoría de las casillas de la línea del frente. Durante la partida, puedes apilar hasta tres fichas en una casilla. Las pilas de diferentes alturas se comportan de manera distinta, lo que ofrece opciones estratégicas apasionantes."
   },
   "descriptions.ordo": {
-    "src": "Ordo is a \"get to your opponent's home row\" game in which you must always keep your pieces connected. Pieces can move singly and also as a group in certain situations. You can also win by breaking up your opponent's group in such a way that they can't reconnect it.",
-    "out": "Ordo es un juego de \"llegar a la fila inicial de tu oponente\" en el que siempre debes mantener tus piezas conectadas. Las piezas pueden moverse individualmente y también en grupo en ciertas situaciones. También puedes ganar dividiendo el grupo de tu oponente de tal manera que no puedan volver a conectarlo."
+    "src": "Ordo is a breakthrough connection game on a 10×8 board: reach the opponent's home row while keeping your own pieces connected. The default rules are Ordo Classic (2009). Select the experimental Ordo X variant for Dieter Stein's current standard rules on spielstein.com.",
+    "out": "Ordo es un juego de conexión y avance en un tablero de 10×8: llega a la fila inicial de tu oponente manteniendo tus piezas conectadas. Las reglas predeterminadas son Ordo Classic (2009). Selecciona la variante experimental Ordo X para ver las reglas estándar actuales de Dieter Stein en spielstein.com."
   },
   "descriptions.oust": {
     "src": "Oust is the classic \"exnihilation\" game where the game starts with an empty board and the goal is to eliminate all of your opponent's pieces. On your turn, you may make multiple capturing placements if available, but you must end it with a non-capturing placement. You must pass if you are not able to make any placements.",
@@ -12775,17 +12775,45 @@
     "src": "The ordo '{{ordo}}' cannot move to {{destination}}. This is usually because of an obstruction.",
     "out": "El ordo '{{ordo}}' no se puede mover a {{destination}}. Esto suele deberse a una obstrucción."
   },
+  "validation.ordo.INVALID_SPLIT_CHOICE": {
+    "src": "You must choose an opponent piece in the group you want to remove.",
+    "out": "Debes elegir una pieza del oponente en el grupo que quieres eliminar."
+  },
+  "validation.ordo.NEED_FORWARD": {
+    "src": "That sideways move must be followed by a forward move in the same turn.",
+    "out": "Ese movimiento lateral debe ser seguido por un movimiento hacia adelante en el mismo turno."
+  },
+  "validation.ordo.NO_LEGAL_MOVE_FROM": {
+    "src": "That piece has no legal move or ordo from here.",
+    "out": "Esa pieza no tiene ningún movimiento u ordo legal desde aquí."
+  },
   "validation.ordo.NO_ORDO_CAPTURE": {
     "src": "An ordo move cannot be a capture.",
     "out": "Un movimiento de ordo no puede ser una captura."
+  },
+  "validation.ordo.ORDO_IMMOBILE": {
+    "src": "That ordo cannot move anywhere from here.",
+    "out": "Ese ordo no puede moverse a ningún lado desde aquí."
   },
   "validation.ordo.PARTIAL": {
     "src": "Select a destination or select a second piece to form an ordo.",
     "out": "Selecciona un destino o selecciona una segunda pieza para formar un ordo."
   },
+  "validation.ordo.REDUNDANT_SPLIT_SUFFIX": {
+    "src": "That capture does not require choosing which opponent group to remove.",
+    "out": "Esa captura no requiere elegir qué grupo del oponente eliminar."
+  },
+  "validation.ordo.SPLIT_CHOICE": {
+    "src": "Choose an opponent piece in the group you want to remove.",
+    "out": "Elige una pieza del oponente en el grupo que quieres eliminar."
+  },
   "validation.ordo.WRONG_DIRECTION": {
     "src": "You may only move forward or side-to-side unless your pieces are disconnected.",
     "out": "Solo puedes moverte hacia adelante o hacia los lados a menos que tus piezas estén desconectadas."
+  },
+  "validation.ordo.WRONG_DIRECTION_X": {
+    "src": "You may only move forward or side-to-side; backward moves are not allowed.",
+    "out": "Solo puedes moverte hacia adelante o hacia los lados; no se permiten movimientos hacia atrás."
   },
   "validation.oust.ALREADY_WON": {
     "src": "There are no more enemy pieces to capture. You have already won.",
@@ -21442,6 +21470,22 @@
   "variants.orb.noglobes.name": {
     "src": "No Starting Globes",
     "out": "Sin globos iniciales"
+  },
+  "variants.ordo.#rules.description": {
+    "src": "Original 2009 rules: one move per turn, orthogonal ordos only, reconnect or lose when split by capture.",
+    "out": "Reglas originales de 2009: un movimiento por turno, solo ordos ortogonales, reconéctate o pierde al ser dividido por una captura."
+  },
+  "variants.ordo.#rules.name": {
+    "src": "Ordo Classic",
+    "out": "Ordo Classic"
+  },
+  "variants.ordo.ordox.description": {
+    "src": "Standard rules: sideways then mandatory forward, diagonal ordos, smaller split groups removed automatically.",
+    "out": "Reglas estándar: movimiento lateral seguido de avance obligatorio, ordos diagonales, los grupos divididos más pequeños se eliminan automáticamente."
+  },
+  "variants.ordo.ordox.name": {
+    "src": "Ordo X",
+    "out": "Ordo X"
   },
   "variants.oust.#board.name": {
     "src": "size-7 hex",

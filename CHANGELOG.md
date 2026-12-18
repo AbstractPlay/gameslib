@@ -15,7 +15,7 @@ Since the `1.0.0-beta` release, the version in `package.json` has stayed at `1.0
 
 - **New games (dev / experimental only):** Agents of MARS, Bagh Chal, Colorfield, DVONN, GIPF, Golomb's Game, Ice Palace, LYNGK, Polypods, PÜNCT, Residuel, Skisma, Squares, TZAAR, YINSH, ZERTZ.
 
-## [1.0.0-ci] - 2026-12-17
+## [1.0.0-ci] - 2026-12-18
 
 ### Changed
 
@@ -29,6 +29,7 @@ Since the `1.0.0-beta` release, the version in `package.json` has stayed at `1.0
 
 ### Fixed
 
+- **Guerrilla Checkers:** security capture move generation is much faster on dense insurgent boards (memoized search, legal-move cache); still enumerates all quiet and capture branches.
 - **Akimbo:** winning connection highlight uses the shortest edge-to-edge path instead of the first edge pair found.
 - **Bluestone:** perimeter blue-stone render row matches board size; endgame scoring clears prior winner state so ties resolve to a draw.
 - **EOG reason copy:** Wire `eog.reason` catalog leaves (`EOG.<reason>`) use only `{{player}}` for completed-game “How ended” labels; rich move-log lines use separate `*_log` keys where needed (DVONN, ZERTZ, LYNGK, Clear Path, Bashni, shared `_general` repetition).

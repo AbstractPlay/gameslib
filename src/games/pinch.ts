@@ -2,7 +2,7 @@ import { GameBase, IAPGameState, IClickResult, IIndividualState, IValidationResu
 import type { APGamesInformation } from "../schemas/gameinfo.js";
 import { APRenderRep, MarkerEdge } from "@abstractplay/renderer/build/schemas/schema";
 import type { APMoveResult } from "../schemas/moveresults.js";
-import { Direction, RectGrid, reviver, UserFacingError, SquareOrthGraph } from "../common/index.js";
+import { Direction, RectGrid, reviver, shuffle, UserFacingError, SquareOrthGraph } from "../common/index.js";
 import { UndirectedGraph } from "graphology";
 import { bidirectional } from "graphology-shortest-path/unweighted.js";
 import i18next from "i18next";
@@ -109,7 +109,7 @@ export class PinchGame extends GameBase {
             { uid: "original", group: "ruleset" },
         ],
         categories: ["goal>connect", "mechanic>place", "mechanic>capture", "board>shape>rect", "board>connect>rect", "components>simple>1per"],
-        flags: ["pie", "no-moves"]
+        flags: ["pie", "no-moves", "custom-randomization"]
     };
 
     public coords2algebraic(x: number, y: number): string {
@@ -131,6 +131,8 @@ export class PinchGame extends GameBase {
     private boardSize = 0;
     private lines: [PlayerLines, PlayerLines];
     private ruleset: "default" | "original";
+    /** Stack index `load()` last applied; used with tip detection in `render()`. */
+    private viewStackIdx = 0;
 
     constructor(state?: IPinchState | string, variants?: string[]) {
         super();
@@ -180,7 +182,138 @@ export class PinchGame extends GameBase {
         this.lastmove = state.lastmove;
         this.connPath = [...state.connPath];
         this.boardSize = this.getBoardSize();
+        this.viewStackIdx = idx;
         return this;
+    }
+
+    private boardsMatch(a: Map<string, playerid>, b: Map<string, playerid>): boolean {
+        if (a.size !== b.size) {
+            return false;
+        }
+        for (const [cell, owner] of a) {
+            if (b.get(cell) !== owner) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    /** Stack entry whose board/results `render()` should derive step frames from. */
+    private viewedStackIndex(): number {
+        const tip = this.stack.length - 1;
+        if (tip >= 0 && this.boardsMatch(this.board, this.stack[tip]!.board)) {
+            return tip;
+        }
+        return this.viewStackIdx;
+    }
+
+    private boardBeforeStackIndex(idx: number): Map<string, playerid> | undefined {
+        if (idx <= 0) {
+            return undefined;
+        }
+        return new Map(this.stack[idx - 1]!.board);
+    }
+
+    private moverForStackIndex(idx: number): playerid {
+        // `currplayer` on the entry is already advanced after the ply completed.
+        return (3 - this.stack[idx]!.currplayer) as playerid;
+    }
+
+    private turnActionResults(results: APMoveResult[]): APMoveResult[] {
+        return results.filter((r) => r.type === "place" || r.type === "capture");
+    }
+
+    private simulateTurnForRender(
+        boardBefore: Map<string, playerid>,
+        lastmove: string,
+        mover: playerid,
+    ): Array<{ board: Map<string, playerid>; resultCount: number }> {
+        const steps: Array<{ board: Map<string, playerid>; resultCount: number }> = [];
+        let resultCount = 0;
+        const pushStep = (board: Map<string, playerid>): void => {
+            steps.push({ board: new Map(board), resultCount });
+        };
+
+        lastmove = lastmove.toLowerCase().replace(/\s+/g, "");
+
+        if (this.ruleset === "original") {
+            const board = new Map(boardBefore);
+            const queue: string[] = [lastmove];
+            while (queue.length > 0) {
+                const cell = queue.shift()!;
+                board.set(cell, mover);
+                resultCount++;
+                pushStep(board);
+                for (const capture of this.getCaptures(cell, mover, board)) {
+                    queue.push(capture);
+                }
+            }
+            return steps;
+        }
+
+        const board = new Map(boardBefore);
+        const queue: [playerid, string][] = [];
+        const [firstMove, ...rest] = lastmove.split(",");
+
+        for (const capture of this.getCaptures(firstMove, mover, board)) {
+            board.delete(capture);
+            resultCount++;
+            queue.push([(mover % 2 + 1) as playerid, capture]);
+        }
+        board.set(firstMove, mover);
+        resultCount++;
+        pushStep(board);
+
+        for (const move of rest) {
+            const queued = queue.shift();
+            if (queued === undefined) {
+                return [];
+            }
+            const [p] = queued;
+            for (const capture of this.getCaptures(move, p, board)) {
+                board.delete(capture);
+                resultCount++;
+                queue.push([(p % 2 + 1) as playerid, capture]);
+            }
+            board.set(move, p);
+            resultCount++;
+            pushStep(board);
+        }
+
+        return steps;
+    }
+
+    private deriveRenderSteps(): Array<{ board: Map<string, playerid>; resultCount: number }> {
+        const idx = this.viewedStackIndex();
+        const entry = this.stack[idx];
+        if (entry === undefined || idx === 0 || entry.lastmove === undefined || entry.lastmove.length === 0) {
+            return [];
+        }
+        const actions = this.turnActionResults(this.results);
+        if (actions.length === 0) {
+            return [];
+        }
+
+        const boardBefore = this.boardBeforeStackIndex(idx);
+        if (boardBefore === undefined) {
+            return [];
+        }
+
+        const mover = this.moverForStackIndex(idx);
+        const steps = this.simulateTurnForRender(boardBefore, entry.lastmove, mover);
+        if (steps.length < 2) {
+            return [];
+        }
+
+        const last = steps[steps.length - 1]!;
+        if (!this.boardsMatch(last.board, this.board)) {
+            return [];
+        }
+        if (last.resultCount !== actions.length) {
+            return [];
+        }
+
+        return steps;
     }
 
     private getBoardSize(): number {
@@ -227,6 +360,83 @@ export class PinchGame extends GameBase {
 
     public moves(): string[] {
         return []; // too many moves to list
+    }
+
+    private emptyBoardCells(): string[] {
+        const cells: string[] = [];
+        for (let row = 0; row < this.boardSize; row++) {
+            for (let col = 0; col < this.boardSize; col++) {
+                const cell = this.coords2algebraic(col, row);
+                if (!this.board.has(cell)) {
+                    cells.push(cell);
+                }
+            }
+        }
+        return cells;
+    }
+
+    /** Extend a partial default-ruleset ply with random relocation cells until validation completes. */
+    private completeRandomMovePrefix(prefix: string): string | undefined {
+        let m = prefix;
+        const maxSteps = this.boardSize * this.boardSize;
+        for (let step = 0; step < maxSteps; step++) {
+            const result = this.validateMove(m);
+            if (!result.valid) {
+                return undefined;
+            }
+            if (result.complete === 1) {
+                return m;
+            }
+            const used = new Set(m.split(","));
+            const candidates = shuffle(this.emptyBoardCells().filter((c) => !used.has(c)));
+            let extended = false;
+            for (const next of candidates) {
+                const trial = `${m},${next}`;
+                const trialResult = this.validateMove(trial);
+                if (trialResult.valid) {
+                    m = trial;
+                    extended = true;
+                    if (trialResult.complete === 1) {
+                        return m;
+                    }
+                    break;
+                }
+            }
+            if (!extended) {
+                return undefined;
+            }
+        }
+        return undefined;
+    }
+
+    public randomMove(): string {
+        if (this.gameover) {
+            throw new Error("Cannot choose a random move after game over.");
+        }
+        const empties = this.emptyBoardCells();
+        if (empties.length === 0) {
+            throw new Error("No legal moves.");
+        }
+
+        if (this.ruleset === "original") {
+            for (const cell of shuffle(empties)) {
+                const result = this.validateMove(cell);
+                if (result.valid && result.complete === 1) {
+                    return cell;
+                }
+            }
+            throw new Error("No legal moves.");
+        }
+
+        const maxAttempts = Math.max(200, empties.length * 4);
+        for (let attempt = 0; attempt < maxAttempts; attempt++) {
+            const start = empties[Math.floor(Math.random() * empties.length)]!;
+            const completed = this.completeRandomMovePrefix(start);
+            if (completed !== undefined) {
+                return completed;
+            }
+        }
+        throw new Error("No legal moves.");
     }
 
     public handleClick(move: string, row: number, col: number, piece?: string): IClickResult {
@@ -595,8 +805,33 @@ export class PinchGame extends GameBase {
         };
     }
 
-    public render(): APRenderRep {
-        // Build piece string
+    /**
+     * A turn of two or more steps is returned as frames derived from the stack:
+     * each step's board with only that step's place/capture markers, then the
+     * whole turn on the final board (default). Single-step turns render as one board.
+     */
+    public render(): APRenderRep | APRenderRep[] {
+        const actions = this.turnActionResults(this.results);
+        const live = this.renderBoard(this.board, this.results, this.connPath);
+        const steps = this.deriveRenderSteps();
+        if (steps.length < 2) {
+            return live;
+        }
+        const reps: APRenderRep[] = [];
+        let start = 0;
+        for (const step of steps) {
+            reps.push(this.renderBoard(step.board, actions.slice(start, step.resultCount), []));
+            start = step.resultCount;
+        }
+        reps.push(live);
+        return reps;
+    }
+
+    private renderBoard(
+        board: Map<string, playerid>,
+        results: APMoveResult[],
+        connPath: string[],
+    ): APRenderRep {
         let pstr = "";
         for (let row = 0; row < this.boardSize; row++) {
             if (pstr.length > 0) {
@@ -605,8 +840,8 @@ export class PinchGame extends GameBase {
             const pieces: string[] = [];
             for (let col = 0; col < this.boardSize; col++) {
                 const cell = this.coords2algebraic(col, row);
-                if (this.board.has(cell)) {
-                    const contents = this.board.get(cell)!;
+                if (board.has(cell)) {
+                    const contents = board.get(cell)!;
                     if (contents === 1) {
                         pieces.push("A");
                     } else {
@@ -627,7 +862,6 @@ export class PinchGame extends GameBase {
             { type:"edge", edge: "W", colour: 2 },
         ];
 
-        // Build rep
         const rep: APRenderRep =  {
             board: {
                 style: "vertex",
@@ -642,26 +876,23 @@ export class PinchGame extends GameBase {
             pieces: pstr
         };
 
-        // Add annotations
         rep.annotations = [];
-        if ( this.results.length > 0 ) {
-            for (const move of this.results) {
-                if (move.type === "place") {
-                    const [x, y] = this.algebraic2coords(move.where!);
-                    rep.annotations.push({type: "enter", targets: [{row: y, col: x}]});
-                }
-                if (move.type === "capture") {
-                    const [x, y] = this.algebraic2coords(move.where!);
-                    rep.annotations.push({type: "exit", targets: [{row: y, col: x}]});
-                }
+        for (const move of results) {
+            if (move.type === "place") {
+                const [x, y] = this.algebraic2coords(move.where!);
+                rep.annotations.push({type: "enter", targets: [{row: y, col: x}]});
+            }
+            if (move.type === "capture") {
+                const [x, y] = this.algebraic2coords(move.where!);
+                rep.annotations.push({type: "exit", targets: [{row: y, col: x}]});
             }
         }
-        if ( this.connPath.length > 0 ) {
+        if (connPath.length > 0) {
             type RowCol = {row: number; col: number;};
             const targets: RowCol[] = [];
-            for (const cell of this.connPath) {
+            for (const cell of connPath) {
                 const [x,y] = this.algebraic2coords(cell);
-                targets.push({row: y, col: x})                ;
+                targets.push({row: y, col: x});
             }
             rep.annotations.push({type: "line", targets: targets as [RowCol, ...RowCol[]], arrow: false});
         }

@@ -1,3 +1,15 @@
+/** Okimba 9×9 after …g6, h8; player 2 to move — e5 replaces the sole naked diagonal (prod bug). */
+export const okimboReplaceNakedDiagonalState = {
+    variants: ["size-9", "okimba"] as string[],
+    currplayer: 2 as const,
+    board: new Map<string, 1 | 2>([
+        ["b2", 1], ["d5", 2], ["f5", 1], ["e4", 2], ["f4", 1],
+        ["f2", 2], ["h2", 1], ["f6", 2], ["h6", 1], ["g6", 2], ["h8", 1],
+    ]),
+    nakedDiagonalP1: [] as string[],
+    nakedDiagonalP2: ["e4", "d5"],
+};
+
 /** Player 2 east–west win on 9×9; legacy connPath extended along the full east column. */
 export const player2EastWestWinBoard: Array<[string, 1 | 2]> = [
     ["a5", 1], ["b6", 2], ["a6", 1], ["a4", 2], ["d5", 1], ["b4", 2], ["d4", 1],

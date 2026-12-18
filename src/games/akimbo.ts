@@ -330,6 +330,53 @@ export class AkimboGame extends GameBase {
         return [];
     }
 
+    /** Naked-diagonal state after placing at `cell` (stone already on board), including crosscut removal. */
+    private resolveNakedDiagonalsAfterPlace(cell: string): { nakedP1: string[]; nakedP2: string[]; removed?: string; } {
+        let nakedP1 = [...this.nakedDiagonalP1];
+        let nakedP2 = [...this.nakedDiagonalP2];
+        const player = this.currplayer;
+        const prevNaked = player === 1 ? nakedP1 : nakedP2;
+        let isNaked = prevNaked.length > 0;
+
+        if ( isNaked ) {
+            if ( this.numNakedDiagonals(prevNaked[0]!) === 0 ) {
+                isNaked = this.numNakedDiagonals(cell) > 0;
+            }
+        }
+
+        if ( !isNaked ) {
+            if ( player === 1 ) {
+                nakedP1 = [];
+            } else {
+                nakedP2 = [];
+            }
+        }
+
+        if ( this.numNakedDiagonals(cell) > 0 ) {
+            const pair = this.pairNakedDiagonal(cell);
+            if ( player === 1 ) {
+                nakedP1 = [cell, pair];
+            } else {
+                nakedP2 = [cell, pair];
+            }
+        }
+
+        let removed: string | undefined;
+        if ( this.isCrosscut(cell) ) {
+            const toDelete = this.pairNakedDiagonal(cell);
+            this.board.delete(toDelete);
+            removed = toDelete;
+            const afterRemoval = this.checkCrossCutRemoval(toDelete);
+            if ( player === 1 ) {
+                nakedP1 = afterRemoval;
+            } else {
+                nakedP2 = afterRemoval;
+            }
+        }
+
+        return { nakedP1, nakedP2, removed };
+    }
+
     public handleClick(move: string, row: number, col: number, piece?: string): IClickResult {
         try {
             const cell = this.coords2algebraic(col, row);
@@ -398,8 +445,13 @@ export class AkimboGame extends GameBase {
         }
 
         if (this.ruleset === "okimba") {
-            const existNaked = this.nakedDiagonalP1.length > 0 || this.nakedDiagonalP2.length > 0;
-            if (existNaked && newNakeds > 0) {
+            const boardBackup = new Map(this.board);
+            this.board.set(m, this.currplayer);
+            const { nakedP1, nakedP2 } = this.resolveNakedDiagonalsAfterPlace(m);
+            this.board = boardBackup;
+
+            const nakedCount = (nakedP1.length > 0 ? 1 : 0) + (nakedP2.length > 0 ? 1 : 0);
+            if (nakedCount > 1) {
                 result.valid = false;
                 result.message = i18next.t("apgames:validation.akimbo.EXCESS_NAKED_DIAGONALS");
                 return result;
@@ -435,43 +487,11 @@ export class AkimboGame extends GameBase {
             this.board.set(m, this.currplayer);
             this.results.push( {type: "place", where: m} );
 
-            const prevNaked = this.currplayer === 1 ? this.nakedDiagonalP1 : this.nakedDiagonalP2;
-            let isNaked = prevNaked.length > 0;
-
-            if ( isNaked ) { // a naked diagonal existed
-                if ( this.numNakedDiagonals(prevNaked[0]) === 0 ) { // but not anymore
-                    isNaked = this.numNakedDiagonals(m) > 0; // check if 'm' created a new naked diagonal
-                }
-            }
-
-            if ( !isNaked ) { // remove naked diagonal
-                if ( this.currplayer === 1 ) {
-                    this.nakedDiagonalP1 = [];
-                } else {
-                    this.nakedDiagonalP2 = [];
-                }
-            }
-
-            if ( this.numNakedDiagonals(m) > 0 ) {
-                if ( this.currplayer === 1 ) {
-                    this.nakedDiagonalP1 = [m, this.pairNakedDiagonal(m)];
-                } else {
-                    this.nakedDiagonalP2 = [m, this.pairNakedDiagonal(m)];
-                }
-            }
-
-            if ( this.isCrosscut(m) ) {
-                const toDelete = this.pairNakedDiagonal(m);
-                this.board.delete(toDelete);
-                this.results.push( {type: "remove", where: toDelete} );
-                // m and its pair are the one and only naked diagonal of current player
-                // so the naked diagonal disappears, since its pair is about to be removed
-                // now check if the removal created a new naked diagonal at its adjacent pieces
-                if ( this.currplayer === 1 ) {
-                    this.nakedDiagonalP1 = this.checkCrossCutRemoval(toDelete);
-                } else {
-                    this.nakedDiagonalP2 = this.checkCrossCutRemoval(toDelete);
-                }
+            const { nakedP1, nakedP2, removed } = this.resolveNakedDiagonalsAfterPlace(m);
+            this.nakedDiagonalP1 = nakedP1;
+            this.nakedDiagonalP2 = nakedP2;
+            if ( removed !== undefined ) {
+                this.results.push( {type: "remove", where: removed} );
             }
         }
 

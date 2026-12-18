@@ -3055,6 +3055,14 @@
     "src": "Hide diagonals",
     "out": "Diagonalen ausblenden"
   },
+  "displays.intermedium.stack-height.description": {
+    "src": "Show each stack as a flat disk with its height as a numeral.",
+    "out": "Zeige jeden Stapel als flache Scheibe mit seiner Höhe als Zahl an."
+  },
+  "displays.intermedium.stack-height.name": {
+    "src": "Stack height",
+    "out": "Stapelhöhe"
+  },
   "displays.irensei.hide-restrictions.description": {
     "src": "Don't show intersections where a player would lose by overline.",
     "out": "Schnittpunkte nicht anzeigen, an denen ein Spieler durch eine Überlänge verlieren würde."
@@ -5610,6 +5618,10 @@
   "status.icepalace.STOCK": {
     "src": "Pyramids from the Yard, to be built into the Palace",
     "out": "Pyramiden aus dem Yard, die in den Palast eingebaut werden sollen"
+  },
+  "status.intermedium.DISCS_ON_BOARD": {
+    "src": "Discs on board",
+    "out": "Steine auf dem Brett"
   },
   "status.killallgo.ATTACKER": {
     "src": "Attacker",

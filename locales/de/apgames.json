@@ -684,6 +684,9 @@
       "STOCK": "Pyramiden aus dem Yard, die in den Palast eingebaut werden sollen",
       "IN_POOL": "Pyramiden im Pool"
     },
+    "intermedium": {
+      "DISCS_ON_BOARD": "Steine auf dem Brett"
+    },
     "killallgo": {
       "ATTACKER": "Angreifer",
       "DEFENDER": "Verteidiger",
@@ -5498,6 +5501,10 @@
       "hide-diagonals": {
         "description": "Diagonale Linien ausblenden.",
         "name": "Diagonalen ausblenden"
+      },
+      "stack-height": {
+        "name": "Stapelhöhe",
+        "description": "Zeige jeden Stapel als flache Scheibe mit seiner Höhe als Zahl an."
       }
     },
     "irensei": {

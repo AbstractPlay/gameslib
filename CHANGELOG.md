@@ -27,6 +27,7 @@ Since the `1.0.0-beta` release, the version in `package.json` has stayed at `1.0
 - **Amoeba:** community **Wider board** variant (hex-of-tri 6/9) with expanded starting rows; rules unchanged.
 - **Bluestone:** **Medium board** variant (30 blue perimeter stones; pentagonal size 7).
 - **Spora:** **Stack height** alternative display — flat disks with stack height as a numeral (black or white via `bestContrast`).
+- **Intermedium:** **Stack height** alternative display and sidebar **Discs on board** (total discs per player, not stack count).
 
 ### Fixed
 

@@ -1,6 +1,6 @@
-import { GameBase, IAPGameState, IClickResult, IIndividualState, IRenderOpts, IValidationResult } from "./_base.js";
+import { GameBase, IAPGameState, IClickResult, IIndividualState, IRenderOpts, IScores, IValidationResult } from "./_base.js";
 import type { APGamesInformation } from "../schemas/gameinfo.js";
-import { APRenderRep } from "@abstractplay/renderer/build/schemas/schema";
+import { APRenderRep, Colourfuncs, Glyph } from "@abstractplay/renderer/build/schemas/schema";
 import type { APMoveResult } from "../schemas/moveresults.js";
 import { reviver, SquareOrthGraph, UserFacingError } from "../common/index.js";
 import i18next from "i18next";
@@ -17,12 +17,52 @@ export const gameApgamesEn = {
             description: "Don't show diagonal lines.",
             name: "Hide diagonals",
         },
+        "stack-height": {
+            name: "Stack height",
+            description: "Show each stack as a flat disk with its height as a numeral.",
+        },
+    },
+    status: {
+        DISCS_ON_BOARD: "Discs on board",
     },
 };
 
 
 type playerid = 1 | 2;
 export type cellcontents = [playerid, number];
+
+type IntermediumLegend = NonNullable<APRenderRep["legend"]>;
+
+const STACK_HEIGHT_TEXT_SCALE = 0.65;
+
+function playerPieceKey(owner: playerid): "A" | "B" {
+    return owner === 1 ? "A" : "B";
+}
+
+function stackHeightTextColour(bg: number): Colourfuncs {
+    return { func: "bestContrast", bg, fg: ["#000", "#fff"] };
+}
+
+function playerPieceGlyph(colour: number): Glyph {
+    return { name: "piece", colour };
+}
+
+function flatStackLegendKey(legend: IntermediumLegend, owner: playerid, height: number): string {
+    const base = playerPieceKey(owner);
+    const key = `${base}h${height}`;
+    if (legend[key] !== undefined) {
+        return key;
+    }
+    legend[key] = [
+        playerPieceGlyph(owner),
+        {
+            text: String(height),
+            scale: STACK_HEIGHT_TEXT_SCALE,
+            colour: stackHeightTextColour(owner),
+        },
+    ];
+    return key;
+}
 
 const BOARD_ROWS = 10;
 const BOARD_COLS = 7;
@@ -67,7 +107,7 @@ export class IntermediumGame extends GameBase {
         ],
         categories: ["goal>royal-capture", "goal>cripple", "mechanic>move>sow", "mechanic>capture", "mechanic>stack", "mechanic>enclose","board>shape>rect", "board>connect>rect", "components>simple>1per"],
         flags: ["no-moves"],
-        displays: [{uid: "hide-diagonals"}],
+        displays: [{uid: "hide-diagonals"}, { uid: "stack-height" }],
     };
 
     public coords2algebraic(x: number, y: number): string {
@@ -458,41 +498,8 @@ export class IntermediumGame extends GameBase {
         return this;
     }
 
-    public render(opts?: IRenderOpts): APRenderRep {
-        const showDiagonals = !this.hasDisplay(opts, "hide-diagonals");
-        // Build piece string
-        let pstr = "";
-        for (let row = 0; row < BOARD_ROWS; row++) {
-            if (pstr.length > 0) { pstr += "\n"; }
-            const pieces: string[] = [];
-            for (let col = 0; col < BOARD_COLS; col++) {
-                const cell = this.coords2algebraic(col, row);
-                if (this.board.has(cell)) {
-                    const contents = this.board.get(cell)!;
-                    let idxSelected: null|number = null;
-                    if (this._selected !== null && this._selected[0] === cell) {
-                        idxSelected = contents[1] - this._selected[1];
-                    }
-                    let str = "";
-                    for (let i = 0; i < contents[1]; i++) {
-                        if (idxSelected !== null && i === idxSelected) {
-                            str += "X";
-                        }
-                        if (contents[0] === 1) {
-                            str += "A";
-                        } else {
-                            str += "B";
-                        }
-                    }
-                    pieces.push(str);
-                } else {
-                    pieces.push("-");
-                }
-            }
-            pstr += pieces.join(",");
-        }
-        pstr = pstr.replace(/-{9}/g, "_");
-
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    private boardMarkers(showDiagonals: boolean): Array<any> {
         // eslint-disable-next-line @typescript-eslint/no-explicit-any
         const markers: Array<any> = [
             {
@@ -577,14 +584,122 @@ export class IntermediumGame extends GameBase {
             }
         }
 
-        // Build rep
+        return markers;
+    }
+
+    private appendRenderAnnotations(rep: APRenderRep): void {
+        rep.annotations = [];
+
+        if ( this.results.length > 0 ) {
+            for (const move of this.results) {
+                if (move.type === "move") {
+                    const [fromX, fromY] = this.algebraic2coords(move.from);
+                    const [toX, toY] = this.algebraic2coords(move.to);
+                    rep.annotations.push({type: "move", targets: [{row: fromY, col: fromX}, {row: toY, col: toX}]});
+                } else if (move.type === "capture") {
+                    for (const cell of move.where!.split(",")) {
+                        const [x, y] = this.algebraic2coords(cell);
+                        rep.annotations.push({type: "exit", targets: [{row: y, col: x}]});
+                    }
+                }
+            }
+        }
+    }
+
+    private renderFlatStackHeight(opts?: IRenderOpts): APRenderRep {
+        const showDiagonals = !this.hasDisplay(opts, "hide-diagonals");
+        const legend: IntermediumLegend = {
+            A: playerPieceGlyph(1),
+            B: playerPieceGlyph(2),
+            Center1: {
+                name: "chess-king-solid-millenia",
+                colour: 1,
+                opacity: 0.8,
+                scale: 0.85,
+            },
+            Center2: {
+                name: "chess-king-solid-millenia",
+                colour: 2,
+                opacity: 0.8,
+                scale: 0.85,
+            },
+        };
+        let pstr = "";
+        for (let row = 0; row < BOARD_ROWS; row++) {
+            if (pstr.length > 0) {
+                pstr += "\n";
+            }
+            const pieces: string[] = [];
+            for (let col = 0; col < BOARD_COLS; col++) {
+                const cell = this.coords2algebraic(col, row);
+                const contents = this.board.get(cell);
+                if (contents === undefined) {
+                    pieces.push("-");
+                } else {
+                    const [owner, height] = contents;
+                    pieces.push(flatStackLegendKey(legend, owner, height));
+                }
+            }
+            pstr += pieces.join(",");
+        }
+        pstr = pstr.replace(/-{9}/g, "_");
+
+        const rep: APRenderRep = {
+            board: {
+                style: showDiagonals ? "squares" : "squares-checkered",
+                width: BOARD_COLS,
+                height: BOARD_ROWS,
+                markers: this.boardMarkers(showDiagonals),
+                strokeOpacity: showDiagonals ? 0 : 1,
+            },
+            legend,
+            pieces: pstr,
+        };
+        this.appendRenderAnnotations(rep);
+        return rep;
+    }
+
+    private renderOffsetStack(opts?: IRenderOpts): APRenderRep {
+        const showDiagonals = !this.hasDisplay(opts, "hide-diagonals");
+        let pstr = "";
+        for (let row = 0; row < BOARD_ROWS; row++) {
+            if (pstr.length > 0) { pstr += "\n"; }
+            const pieces: string[] = [];
+            for (let col = 0; col < BOARD_COLS; col++) {
+                const cell = this.coords2algebraic(col, row);
+                if (this.board.has(cell)) {
+                    const contents = this.board.get(cell)!;
+                    let idxSelected: null|number = null;
+                    if (this._selected !== null && this._selected[0] === cell) {
+                        idxSelected = contents[1] - this._selected[1];
+                    }
+                    let str = "";
+                    for (let i = 0; i < contents[1]; i++) {
+                        if (idxSelected !== null && i === idxSelected) {
+                            str += "X";
+                        }
+                        if (contents[0] === 1) {
+                            str += "A";
+                        } else {
+                            str += "B";
+                        }
+                    }
+                    pieces.push(str);
+                } else {
+                    pieces.push("-");
+                }
+            }
+            pstr += pieces.join(",");
+        }
+        pstr = pstr.replace(/-{9}/g, "_");
+
         const rep: APRenderRep =  {
             renderer: "stacking-offset",
             board: {
                 style: showDiagonals ? "squares" : "squares-checkered",
                 width: BOARD_COLS,
                 height: BOARD_ROWS,
-                markers,
+                markers: this.boardMarkers(showDiagonals),
                 strokeOpacity: showDiagonals ? 0 : 1,
             },
             legend: {
@@ -607,24 +722,34 @@ export class IntermediumGame extends GameBase {
             pieces: pstr,
         };
 
-        rep.annotations = [];
+        this.appendRenderAnnotations(rep);
+        return rep;
+    }
 
-        if ( this.results.length > 0 ) {
-            for (const move of this.results) {
-                if (move.type === "move") {
-                    const [fromX, fromY] = this.algebraic2coords(move.from);
-                    const [toX, toY] = this.algebraic2coords(move.to);
-                    rep.annotations.push({type: "move", targets: [{row: fromY, col: fromX}, {row: toY, col: toX}]});
-                } else if (move.type === "capture") {
-                    for (const cell of move.where!.split(",")) {
-                        const [x, y] = this.algebraic2coords(cell);
-                        rep.annotations.push({type: "exit", targets: [{row: y, col: x}]});
-                    }
-                }
+    public render(opts?: IRenderOpts): APRenderRep {
+        if (this.hasDisplay(opts, "stack-height")) {
+            return this.renderFlatStackHeight(opts);
+        }
+        return this.renderOffsetStack(opts);
+    }
+
+    private discCountOnBoard(player: playerid): number {
+        let total = 0;
+        for (const [, contents] of this.board) {
+            if (contents[0] === player) {
+                total += contents[1];
             }
         }
+        return total;
+    }
 
-        return rep;
+    public sidebarScores(): IScores[] {
+        return [
+            {
+                name: this.neutralAreaLabel("apgames:status.intermedium.DISCS_ON_BOARD"),
+                scores: [this.discCountOnBoard(1), this.discCountOnBoard(2)],
+            },
+        ];
     }
 
     // return all `player` pieces

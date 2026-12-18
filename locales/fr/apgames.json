@@ -684,6 +684,9 @@
       "STOCK": "Pyramides de la Cour, à intégrer au Palais",
       "IN_POOL": "Pyramides dans le Pool"
     },
+    "intermedium": {
+      "DISCS_ON_BOARD": "Disques sur le plateau"
+    },
     "killallgo": {
       "ATTACKER": "Attaquant",
       "DEFENDER": "Défenseur",
@@ -5498,6 +5501,10 @@
       "hide-diagonals": {
         "description": "Ne pas afficher les lignes diagonales.",
         "name": "Masquer les diagonales"
+      },
+      "stack-height": {
+        "name": "Hauteur de pile",
+        "description": "Afficher chaque pile sous la forme d'un disque plat avec sa hauteur sous forme de chiffre."
       }
     },
     "irensei": {

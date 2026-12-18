@@ -684,6 +684,9 @@
       "STOCK": "Pyramids from the Yard, to be built into the Palace",
       "IN_POOL": "Pyramids in the Pool"
     },
+    "intermedium": {
+      "DISCS_ON_BOARD": "Discs on board"
+    },
     "killallgo": {
       "ATTACKER": "Attacker",
       "DEFENDER": "Defender",
@@ -5498,6 +5501,10 @@
       "hide-diagonals": {
         "description": "Don't show diagonal lines.",
         "name": "Hide diagonals"
+      },
+      "stack-height": {
+        "name": "Stack height",
+        "description": "Show each stack as a flat disk with its height as a numeral."
       }
     },
     "irensei": {

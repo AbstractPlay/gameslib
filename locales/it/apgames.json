@@ -684,6 +684,9 @@
       "STOCK": "Piramidi dal Yard, da costruire nel Palazzo",
       "IN_POOL": "Piramidi nella Riserva"
     },
+    "intermedium": {
+      "DISCS_ON_BOARD": "Dischi sulla plancia"
+    },
     "killallgo": {
       "ATTACKER": "Attaccante",
       "DEFENDER": "Difensore",
@@ -5498,6 +5501,10 @@
       "hide-diagonals": {
         "description": "Non mostrare le linee diagonali.",
         "name": "Nascondi diagonali"
+      },
+      "stack-height": {
+        "name": "Altezza della pila",
+        "description": "Mostra ciascuna pila come un disco piatto con la relativa altezza indicata da un numero."
       }
     },
     "irensei": {

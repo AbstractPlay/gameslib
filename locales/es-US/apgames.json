@@ -684,6 +684,9 @@
       "STOCK": "Pirámides del Patio, para construir en el Palacio",
       "IN_POOL": "Pirámides en la Reserva"
     },
+    "intermedium": {
+      "DISCS_ON_BOARD": "Fichas en el tablero"
+    },
     "killallgo": {
       "ATTACKER": "Atacante",
       "DEFENDER": "Defensor",
@@ -5498,6 +5501,10 @@
       "hide-diagonals": {
         "description": "No mostrar líneas diagonales.",
         "name": "Ocultar diagonales"
+      },
+      "stack-height": {
+        "name": "Altura de la pila",
+        "description": "Muestra cada pila como un disco plano con su altura como un número."
       }
     },
     "irensei": {

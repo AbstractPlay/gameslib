@@ -5715,6 +5715,12 @@
         "name": "3D-Kugeln"
       }
     },
+    "spora": {
+      "stack-height": {
+        "name": "Stapelhöhe",
+        "description": "Zeige jeden Stapel als flache Scheibe mit seiner Höhe als Zahl an."
+      }
+    },
     "spree": {
       "orb-3d": {
         "description": "Schlichte 3D-Kugeltexturen verwenden.",

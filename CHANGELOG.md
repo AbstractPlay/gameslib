@@ -24,8 +24,9 @@ Since the `1.0.0-beta` release, the version in `package.json` has stayed at `1.0
 ### Added
 
 - **Ordo:** experimental **Ordo X** rules variant (`ordox`) — compound sideways-then-forward turns, expanded ordo movement (including single-file slides and diagonal forward ordos), split-group removal with capture tie-break notation; Classic remains the default `#rules` variant.
-- **Amoeba:** experimental community **Wider board** variant (hex-of-tri 6/9) with expanded starting rows; rules unchanged.
+- **Amoeba:** community **Wider board** variant (hex-of-tri 6/9) with expanded starting rows; rules unchanged.
 - **Bluestone:** **Medium board** variant (30 blue perimeter stones; pentagonal size 7).
+- **Spora:** **Stack height** alternative display — flat disks with stack height as a numeral (black or white via `bestContrast`).
 
 ### Fixed
 

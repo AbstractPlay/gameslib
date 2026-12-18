@@ -5715,6 +5715,12 @@
         "name": "3D orbs"
       }
     },
+    "spora": {
+      "stack-height": {
+        "name": "Stack height",
+        "description": "Show each stack as a flat disk with its height as a numeral."
+      }
+    },
     "spree": {
       "orb-3d": {
         "description": "Use plain 3D orb textures.",

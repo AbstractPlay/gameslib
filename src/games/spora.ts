@@ -1,6 +1,6 @@
-import {  GameBase, IAPGameState, IClickResult, ICustomButton, IIndividualState, IScores, IValidationResult, type ChatLogCollectContext, type ChatLogLine } from "./_base.js";
+import {  GameBase, IAPGameState, IClickResult, ICustomButton, IIndividualState, IRenderOpts, IScores, IValidationResult, type ChatLogCollectContext, type ChatLogLine } from "./_base.js";
 import type { APGamesInformation } from "../schemas/gameinfo.js";
-import { APRenderRep, BoardBasic, MarkerDots, RowCol } from "@abstractplay/renderer/build/schemas/schema";
+import { APRenderRep, BoardBasic, Colourfuncs, Glyph, MarkerDots, RowCol } from "@abstractplay/renderer/build/schemas/schema";
 import type { APMoveResult } from "../schemas/moveresults.js";
 import { reviver, SquareOrthGraph, UserFacingError } from "../common/index.js";
 import { connectedComponents } from "graphology-components";
@@ -43,6 +43,12 @@ export const gameApgamesEn = {
             name: "25x25 board (365 pieces)",
         },
     },
+    displays: {
+        "stack-height": {
+            name: "Stack height",
+            description: "Show each stack as a flat disk with its height as a numeral.",
+        },
+    },
 };
 export const gameApresultsEn = {
     CAPTURE: {
@@ -63,6 +69,39 @@ export const gameApresultsEn = {
 
 type playerid = 1 | 2;
 export type cellcontents = [playerid, number];
+
+type SporaLegend = NonNullable<APRenderRep["legend"]>;
+
+const STACK_HEIGHT_TEXT_SCALE = 0.65;
+
+function playerPieceKey(owner: playerid): "A" | "B" {
+    return owner === 1 ? "A" : "B";
+}
+
+function stackHeightTextColour(bg: number | string): Colourfuncs {
+    return { func: "bestContrast", bg, fg: ["#000", "#fff"] };
+}
+
+function playerPieceGlyph(fill: number | string): Glyph {
+    return { name: "piece", colour: fill };
+}
+
+function flatStackLegendKey(legend: SporaLegend, owner: playerid, height: number, fill: number | string): string {
+    const base = playerPieceKey(owner);
+    const key = `${base}h${height}`;
+    if (legend[key] !== undefined) {
+        return key;
+    }
+    legend[key] = [
+        playerPieceGlyph(fill),
+        {
+            text: String(height),
+            scale: STACK_HEIGHT_TEXT_SCALE,
+            colour: stackHeightTextColour(fill),
+        },
+    ];
+    return key;
+}
 
 type Territory = {
     cells: string[];
@@ -119,6 +158,7 @@ export class SporaGame extends GameBase {
             { uid: "size-19", group: "board" },
             { uid: "size-25", group: "board" }
         ],
+        displays: [{ uid: "stack-height" }],
         categories: ["goal>area", "mechanic>place", "mechanic>move>sow", "mechanic>capture", "mechanic>stack", "mechanic>enclose", "board>shape>rect", "board>connect>rect", "components>simple>2c"],
         flags: ["scores", "no-moves", "custom-buttons", "custom-colours"],
     };
@@ -956,7 +996,47 @@ export class SporaGame extends GameBase {
         };
     }
 
-    public render(): APRenderRep {
+    private renderFlatStackHeight(): APRenderRep {
+        const legend: SporaLegend = {
+            A: playerPieceGlyph(this.getPlayerColour(1)),
+            B: playerPieceGlyph(this.getPlayerColour(2)),
+        };
+        let pstr = "";
+        for (let row = 0; row < this.getBoardSize(); row++) {
+            if (pstr.length > 0) {
+                pstr += "\n";
+            }
+            const pieces: string[] = [];
+            for (let col = 0; col < this.getBoardSize(); col++) {
+                const cell = this.coords2algebraic(col, row);
+                const contents = this.board.get(cell);
+                if (contents === undefined) {
+                    pieces.push("-");
+                } else {
+                    const [owner, height] = contents;
+                    const fill = this.getPlayerColour(owner);
+                    pieces.push(flatStackLegendKey(legend, owner, height, fill));
+                }
+            }
+            pstr += pieces.join(",");
+        }
+        pstr = pstr.replace(/-{9}/g, "_");
+
+        const rep: APRenderRep = {
+            board: {
+                style: "vertex",
+                width: this.boardSize,
+                height: this.boardSize,
+            },
+            legend,
+            pieces: pstr,
+        };
+        this.appendRenderAnnotations(rep);
+        this.appendTerritoryMarkers(rep);
+        return rep;
+    }
+
+    private renderOffsetStack(): APRenderRep {
         let pstr = "";
         for (let row = 0; row < this.getBoardSize(); row++) {
             if (pstr.length > 0) {
@@ -991,7 +1071,6 @@ export class SporaGame extends GameBase {
         }
         pstr = pstr.replace(/-{9}/g, "_");
 
-        // Build rep
         const rep: APRenderRep =  {
             renderer: "stacking-offset",
             board: {
@@ -1006,7 +1085,12 @@ export class SporaGame extends GameBase {
             },
             pieces: pstr,
         };
+        this.appendRenderAnnotations(rep);
+        this.appendTerritoryMarkers(rep);
+        return rep;
+    }
 
+    private appendRenderAnnotations(rep: APRenderRep): void {
         rep.annotations = [];
 
         if ( this.results.length > 0 ) {
@@ -1026,8 +1110,12 @@ export class SporaGame extends GameBase {
                 }
             }
         }
+        if (rep.annotations.length === 0) {
+            delete rep.annotations;
+        }
+    }
 
-        // add territory dots
+    private appendTerritoryMarkers(rep: APRenderRep): void {
         if (this.maxGroups[0] > 0 && this.maxGroups[1] > 0) {
             const territories = this.getTerritories();
             const markers: Array<MarkerDots> = []
@@ -1045,8 +1133,13 @@ export class SporaGame extends GameBase {
                 (rep.board as BoardBasic).markers = markers;
             }
         }
+    }
 
-        return rep;
+    public render(opts?: IRenderOpts): APRenderRep {
+        if (this.hasDisplay(opts, "stack-height")) {
+            return this.renderFlatStackHeight();
+        }
+        return this.renderOffsetStack();
     }
 
     public getPlayerScore(player: playerid): number {

@@ -19,6 +19,7 @@ Since the `1.0.0-beta` release, the version in `package.json` has stayed at `1.0
 
 ### Changed
 
+- **Pinch:** multi-step turns (pinch captures and relocations) render as animation frames derived on demand; single-step turns still use one board; **`custom-randomization`** with `randomMove()` that picks a random empty cell and completes relocations via validation.
 - **Playground (local dev):** Vite resolves a sibling `../renderer/build` checkout for all `@abstractplay/renderer` imports when present, so multicell boundary-walk fixes are visible before the published renderer dep is bumped.
 
 ### Added

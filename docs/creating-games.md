@@ -159,6 +159,20 @@ On the **fresh-game** constructor path, assign variants with `this.applyVariantC
 
 Full field reference, examples ([LOA](https://play.abstractplay.com/games/loa), [Druid](https://play.abstractplay.com/games/druid)), and consumer APIs: **[Variants](/gameslib/variants/)**.
 
+## `validateMove` and `complete`
+
+Implement `validateMove` when the UI needs live feedback beyond `handleClick`. Return `IValidationResult`; when `valid` is true, set `complete` so the front end knows whether to auto-commit.
+
+| `complete` | Use when |
+|------------|----------|
+| **`1`** | Full turn; no further human input. |
+| **`0`** | `move(m)` would succeed now, but rules **optionally** allow more input before commit. |
+| **`-1`** | String is **not** submittable; rules **require** more input (partial placement, mandatory compound leg, mandatory encoded choice, etc.). |
+
+**`-1` vs `0`:** `-1` means the move cannot be accepted as complete in any sense. `0` means the move **is** complete for the engine but the player may **optionally** do more. Mandatory multi-step turns stay at **`-1`** until the full notation is present — never **`0`** just because a second click is required.
+
+Full detail and UI contract: **[Game object — `validateMove` and `complete`](/gameslib/game-object/#validatemove-and-complete)**.
+
 ## Implementation checklist
 
 - [ ] `static readonly gameinfo: APGamesInformation` (flag `experimental` must be set for all new games)

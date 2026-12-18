@@ -1,7 +1,10 @@
 /* eslint-disable @typescript-eslint/no-unused-expressions */
 import "mocha";
 import { expect } from "chai";
+import { performance } from "node:perf_hooks";
 import { GuerrillaGame, IGuerrillaState, IMoveState, playerid } from "../../src/games/guerrilla";
+import { guerrillaMidgameDenseSecurity } from "../fixtures/guerrilla";
+import midgameSecurityMoves from "../fixtures/guerrilla-midgame-security-moves.json" with { type: "json" };
 
 type BoardCell = [string, playerid];
 
@@ -458,6 +461,35 @@ describe("Guerrilla", () => {
             const securityColour = Array.isArray(securityGlyph) ? securityGlyph[0].colour : securityGlyph.colour;
             expect(insurgentColour).to.equal(2);
             expect(securityColour).to.equal(1);
+        });
+    });
+
+    describe("dense security capture enumeration (midgame fixture)", () => {
+        it("matches the golden move list", () => {
+            const g = guerrillaMidgameDenseSecurity();
+            expect(g.moves()).to.deep.equal(midgameSecurityMoves);
+        });
+
+        it("allows a quiet move when captures exist", () => {
+            const g = guerrillaMidgameDenseSecurity();
+            const legal = g.moves();
+            expect(legal.some(m => m.includes("x"))).to.be.true;
+            expect(legal).to.include("f4-e5");
+        });
+
+        it("logs move-generation timing", function () {
+            this.timeout(120_000);
+            const g = guerrillaMidgameDenseSecurity();
+            g.moves();
+            const t0 = performance.now();
+            const mv = g.moves();
+            const ms = performance.now() - t0;
+            expect(mv.length).to.equal(midgameSecurityMoves.length);
+            // eslint-disable-next-line no-console -- intentional bench output for GUERRILLA_BENCH runs
+            console.info(`[guerrilla midgame security] moves=${mv.length} cacheHit=${ms.toFixed(2)}ms`);
+            if (process.env.GUERRILLA_BENCH === "1") {
+                expect(ms).to.be.lessThan(5);
+            }
         });
     });
 });

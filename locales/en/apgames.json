@@ -2909,9 +2909,16 @@
       "INITIAL_INSTRUCTIONS": "Select one of your pieces to move or start an ordo.",
       "INVALID_ORDO": "The ordo '{{ordo}}' is not valid. Ordos are groups of pieces connected in a straight, orthogonal line.",
       "INVALID_ORDO_MOVE": "The ordo '{{ordo}}' cannot move to {{destination}}. This is usually because of an obstruction.",
+      "NEED_FORWARD": "That sideways move must be followed by a forward move in the same turn.",
+      "INVALID_SPLIT_CHOICE": "You must choose an opponent piece in the group you want to remove.",
       "NO_ORDO_CAPTURE": "An ordo move cannot be a capture.",
       "PARTIAL": "Select a destination or select a second piece to form an ordo.",
-      "WRONG_DIRECTION": "You may only move forward or side-to-side unless your pieces are disconnected."
+      "REDUNDANT_SPLIT_SUFFIX": "That capture does not require choosing which opponent group to remove.",
+      "SPLIT_CHOICE": "Choose an opponent piece in the group you want to remove.",
+      "WRONG_DIRECTION": "You may only move forward or side-to-side unless your pieces are disconnected.",
+      "WRONG_DIRECTION_X": "You may only move forward or side-to-side; backward moves are not allowed.",
+      "ORDO_IMMOBILE": "That ordo cannot move anywhere from here.",
+      "NO_LEGAL_MOVE_FROM": "That piece has no legal move or ordo from here."
     },
     "oust": {
       "ALREADY_WON": "There are no more enemy pieces to capture. You have already won.",
@@ -4628,7 +4635,7 @@
     "onyx": "A connection game on a modified snub-square board with a capture rule.",
     "oonpia": "A hexagonal go-like where pieces come in two types. Only pieces of opposite type are connected, and a 4-arc of pieces of the same type (regardless of colour) is forbidden.",
     "orb": "Generatorb is 2-player game played on a standard chess board. Players start in opposite corners and attempt to reach their opponent's generator core or occupy the majority of cells on the front line. During play, you can stack up to three checkers in a space. Stacks of different heights behave differently, leading to engaging strategic options.",
-    "ordo": "Ordo is a \"get to your opponent's home row\" game in which you must always keep your pieces connected. Pieces can move singly and also as a group in certain situations. You can also win by breaking up your opponent's group in such a way that they can't reconnect it.",
+    "ordo": "Ordo is a breakthrough connection game on a 10×8 board: reach the opponent's home row while keeping your own pieces connected. The default rules are Ordo Classic (2009). Select the experimental Ordo X variant for Dieter Stein's current standard rules on spielstein.com.",
     "oust": "Oust is the classic \"exnihilation\" game where the game starts with an empty board and the goal is to eliminate all of your opponent's pieces. On your turn, you may make multiple capturing placements if available, but you must end it with a non-capturing placement. You must pass if you are not able to make any placements.",
     "outbound": "An asymmetric game on a Go board. The Defender grows groups of stones, one stone per group per turn, and wins by bringing the crowned group to the edge; the Hunter slides stones around the board and flips lone Defender stones to trap it.",
     "oware": "A traditional West African sowing game where you try to capture the most pieces.",
@@ -8295,6 +8302,16 @@
       "noglobes": {
         "description": "Neither player starts with any globes.",
         "name": "No Starting Globes"
+      }
+    },
+    "ordo": {
+      "#rules": {
+        "name": "Ordo Classic",
+        "description": "Original 2009 rules: one move per turn, orthogonal ordos only, reconnect or lose when split by capture."
+      },
+      "ordox": {
+        "name": "Ordo X",
+        "description": "Standard rules: sideways then mandatory forward, diagonal ordos, smaller split groups removed automatically."
       }
     },
     "oust": {

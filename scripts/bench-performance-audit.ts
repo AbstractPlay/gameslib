@@ -22,6 +22,8 @@ import { CanoeGame } from "../src/games/canoe.js";
 import { SquaresGame } from "../src/games/squares.js";
 import { ACityGame } from "../src/games/acity.js";
 import { BaoGame } from "../src/games/bao.js";
+import { GuerrillaGame } from "../src/games/guerrilla.js";
+import { midgameDenseSecurityTurn } from "../test/fixtures/guerrilla-midgame-security.js";
 
 interface Sample {
     game: string;
@@ -275,6 +277,32 @@ function main(): void {
         bench("stiletto", "moves() start (partial list)", iterations, () => {
             new StilettoGame().moves();
         }, `|moves|=${new StilettoGame().moves().length}`),
+    );
+
+    const guerrillaDenseSecurity = (): GuerrillaGame => {
+        const t = midgameDenseSecurityTurn;
+        return new GuerrillaGame({
+            game: "guerrilla",
+            numplayers: 2,
+            variants: ["match"],
+            gameover: false,
+            winner: [],
+            stack: [{
+                _version: "20260807",
+                _results: [],
+                _timestamp: new Date(),
+                currplayer: t.currplayer,
+                board: new Map(t.board),
+                insurgents: t.insurgents,
+                rolesSwapped: t.rolesSwapped,
+                g1insurgentScore: t.g1insurgentScore,
+            }],
+        });
+    };
+    rows.push(
+        bench("guerrilla", "moves() dense security captures", Math.min(iterations, 5), () => {
+            guerrillaDenseSecurity().moves();
+        }, `|moves|=${guerrillaDenseSecurity().moves().length}`),
     );
 
     // Thue-Morse Go: busy board from thuemorsego.test.ts (weak-eyes + superko)

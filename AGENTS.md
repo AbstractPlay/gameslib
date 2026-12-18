@@ -2,8 +2,6 @@
 
 TypeScript game rules engine for Abstract Play. Published as `@abstractplay/gameslib`; consumed by the front-end, node-backend, and designer. Human docs: [docs.abstractplay.com/gameslib/](https://docs.abstractplay.com/gameslib/).
 
-Cursor users: [`.cursor/rules/`](.cursor/rules/) mirrors the **Tests** section below for `test/**/*.ts`.
-
 ## Abstract Play (wide)
 
 Org-wide policy for AP repos. Other repos link here instead of duplicating this block.
@@ -43,10 +41,10 @@ Cursor: [`.cursor/rules/changelog-monthly.mdc`](.cursor/rules/changelog-monthly.
 
 ### Internationalization
 
-- **English `apgames` / `apresults`:** author sources under `locale-src/en/**` and `gameApgamesEn` / `gameApresultsEn` in `src/games/<uid>.ts`; run [`npm run locale-en -- merge --write`](package.json) and commit [`locales/en/apgames.json`](locales/en/apgames.json) / [`locales/en/apresults.json`](locales/en/apresults.json). **Never hand-edit** merged JSON — bare [`npm run locale-en`](package.json) (check both) fails CI when output drifts; [`npm run locale-en -- keys --warn --strict`](package.json) (via `npm run lint`) enforces full-registry catalog ↔ source coverage. See [`docs/i18n.md`](docs/i18n.md). Cursor: [`.cursor/rules/apgames-en-sources.mdc`](.cursor/rules/apgames-en-sources.mdc), [`.cursor/rules/apresults-en-sources.mdc`](.cursor/rules/apresults-en-sources.mdc).
-- Do not hand-edit other `locales/*` languages or `locale-src/{de,fr,it,es-US}/` tracking files.
+- **English `apgames` / `apresults`:** author sources under `locale-src/en/**` and `gameApgamesEn` / `gameApresultsEn` in `src/games/<uid>.ts`; run [`npm run locale-en -- merge --write`](package.json) and commit merged [`locales/en/apgames.json`](locales/en/apgames.json) / [`locales/en/apresults.json`](locales/en/apresults.json). **Never hand-edit** merged JSON. See [`docs/i18n.md`](docs/i18n.md) and `.cursor/rules/apgames-en-sources.mdc` / `apresults-en-sources.mdc`.
+- Do not hand-edit other `locales/*` languages or gameslib `locale-src/{de,fr,it,es-US}/` tracking files.
+- **Nested locale JSON (all AP repos):** for dotted i18next paths (`t("Foo.bar")`), use **nested objects** in JSON (`"Foo": { "bar": "…" }`). Do **not** use a single key whose name contains a dot (`"Foo.bar": "…"`). Flat keys break front `scripts/translate.mjs` (managed `public/locales` never update; only `locale-src` sidecars drift).
 - No optional-parenthesis plurals (`piece(s)`). Use i18next pairs: `KEY_one`, `KEY_other`.
-- Details: [docs/i18n.md](docs/i18n.md).
 
 ### Documentation (vendor-synced repos)
 
@@ -93,6 +91,7 @@ Do **not** `git commit`, `git push`, or amend commits unless the human explicitl
 3. New games: flag `experimental` in `gameinfo` until production-ready.
 4. **Scaffold `test/games/<uid>.test.ts` from the game’s rules** (sources cited in `gameinfo` / design notes) **before or alongside** the first implementation pass — see **Tests → New games** below.
 5. Guide: [docs/creating-games.md](docs/creating-games.md).
+6. **`validateMove` / `complete`:** see [docs/game-object.md](docs/game-object.md#validatemove-and-complete) (`1` done, `0` optional extra input, `-1` required input missing).
 
 ## Commands
 
@@ -139,11 +138,11 @@ After editing `src/schemas/*.json`, run `npm run json2ts`. Generated headers sho
 
 ## Documentation
 
-Published: [docs.abstractplay.com/gameslib/](https://docs.abstractplay.com/gameslib/). See **Documentation (vendor-synced repos)** above for link and nav rules (shared across AP repos).
+Published: [docs.abstractplay.com/gameslib/](https://docs.abstractplay.com/gameslib/). See **Documentation (vendor-synced repos)** above for link/nav rules.
 
-- Changing **`GameBase`**, **`gameinfo.json`**, or public API surface → update **`docs/`** in the same PR ([`docs/index.md`](docs/index.md) lists main entry points).
+- Changing **`GameBase`**, **`gameinfo.json`**, or public API → update **`docs/`** in the same PR.
 - **Catalog pages** (`meta-games.md`, `categories.md`) are generated — run `npm run gen-docs-catalog` or let `docs:check` regenerate them; do not hand-edit gitignored outputs.
-- **After `docs/` edits:** `npm run docs:check` (requires clone of [AbstractPlay/docs](https://github.com/AbstractPlay/docs) as `../docs`). Fix every **`ERROR:`** line (especially `Broken doc link in vendor/gameslib/...`). PR CI runs the same check.
+- After `docs/` edits: `npm run docs:check` (sibling `../docs`); fix every **`ERROR:`** (broken `vendor/gameslib` links).
 
 ## Contact
 

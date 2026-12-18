@@ -5715,6 +5715,12 @@
         "name": "Sphères 3D"
       }
     },
+    "spora": {
+      "stack-height": {
+        "name": "Hauteur de pile",
+        "description": "Afficher chaque pile sous la forme d'un disque plat avec sa hauteur sous forme de chiffre."
+      }
+    },
     "spree": {
       "orb-3d": {
         "description": "Utiliser des textures de sphères 3D simples.",

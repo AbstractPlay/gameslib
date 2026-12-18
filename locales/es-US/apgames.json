@@ -5715,6 +5715,12 @@
         "name": "Orbes en 3D"
       }
     },
+    "spora": {
+      "stack-height": {
+        "name": "Altura de la pila",
+        "description": "Muestra cada pila como un disco plano con su altura como un número."
+      }
+    },
     "spree": {
       "orb-3d": {
         "description": "Usar texturas simples de orbes en 3D.",

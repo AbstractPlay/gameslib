@@ -3355,6 +3355,14 @@
     "src": "3D orbs",
     "out": "3D-Kugeln"
   },
+  "displays.spora.stack-height.description": {
+    "src": "Show each stack as a flat disk with its height as a numeral.",
+    "out": "Zeige jeden Stapel als flache Scheibe mit seiner Höhe als Zahl an."
+  },
+  "displays.spora.stack-height.name": {
+    "src": "Stack height",
+    "out": "Stapelhöhe"
+  },
   "displays.spree.orb-3d.description": {
     "src": "Use plain 3D orb textures.",
     "out": "Schlichte 3D-Kugeltexturen verwenden."

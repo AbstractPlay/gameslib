@@ -3355,6 +3355,14 @@
     "src": "3D orbs",
     "out": "Orbes en 3D"
   },
+  "displays.spora.stack-height.description": {
+    "src": "Show each stack as a flat disk with its height as a numeral.",
+    "out": "Muestra cada pila como un disco plano con su altura como un número."
+  },
+  "displays.spora.stack-height.name": {
+    "src": "Stack height",
+    "out": "Altura de la pila"
+  },
   "displays.spree.orb-3d.description": {
     "src": "Use plain 3D orb textures.",
     "out": "Usar texturas simples de orbes en 3D."

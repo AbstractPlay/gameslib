@@ -15,20 +15,26 @@ Since the `1.0.0-beta` release, the version in `package.json` has stayed at `1.0
 
 - **New games (dev / experimental only):** Agents of MARS, Bagh Chal, Colorfield, DVONN, GIPF, Golomb's Game, Ice Palace, LYNGK, Polypods, PÜNCT, Residuel, Skisma, Squares, TZAAR, YINSH, ZERTZ.
 
-## [1.0.0-ci] - 2026-12-15
+## [1.0.0-ci] - 2026-12-18
 
 ### Changed
 
+- **Pinch:** multi-step turns (pinch captures and relocations) render as animation frames derived on demand; single-step turns still use one board; **`custom-randomization`** with `randomMove()` that picks a random empty cell and completes relocations via validation.
 - **Playground (local dev):** Vite resolves a sibling `../renderer/build` checkout for all `@abstractplay/renderer` imports when present, so multicell boundary-walk fixes are visible before the published renderer dep is bumped.
 
 ### Added
 
-- **Amoeba:** experimental community **Wider board** variant (hex-of-tri 6/9) with expanded starting rows; rules unchanged.
+- **Ordo:** experimental **Ordo X** rules variant (`ordox`) — compound sideways-then-forward turns, expanded ordo movement (including single-file slides and diagonal forward ordos), split-group removal with capture tie-break notation; Classic remains the default `#rules` variant.
+- **Amoeba:** community **Wider board** variant (hex-of-tri 6/9) with expanded starting rows; rules unchanged.
 - **Bluestone:** **Medium board** variant (30 blue perimeter stones; pentagonal size 7).
+- **Spora:** **Stack height** alternative display — flat disks with stack height as a numeral (black or white via `bestContrast`).
+- **Intermedium:** **Stack height** alternative display and sidebar **Discs on board** (total discs per player, not stack count).
 
 ### Fixed
 
+- **Guerrilla Checkers:** security capture move generation is much faster on dense insurgent boards (memoized search, legal-move cache); still enumerates all quiet and capture branches.
 - **Akimbo:** winning connection highlight uses the shortest edge-to-edge path instead of the first edge pair found.
+- **Akimbo (Okimba):** legal moves that replace the board’s sole naked diagonal are accepted again (validation matches crosscut/removal resolution).
 - **Bluestone:** perimeter blue-stone render row matches board size; endgame scoring clears prior winner state so ties resolve to a draw.
 - **EOG reason copy:** Wire `eog.reason` catalog leaves (`EOG.<reason>`) use only `{{player}}` for completed-game “How ended” labels; rich move-log lines use separate `*_log` keys where needed (DVONN, ZERTZ, LYNGK, Clear Path, Bashni, shared `_general` repetition).
 

@@ -247,16 +247,22 @@ export interface IHandleClickUi {
  * valid: A simple boolean that tells you whether the move to this point is valid, even if only partially so.
  * See `message` for details.
  * message: A localized message that explains the state of the move at this point.
- * complete?: This describes how the game engine currently views the returned move's completeness:
- * It is only present if `valid` is true.
- * - 1 means the move is a fully legal finished move with no meaningful extension; the frontend
- * typically auto-commits. Implies `canrender`.
- * - -1 means the move is definitively incomplete and would be rejected if submitted as is.
- * - 0 means the move string is itself a fully legal finished move (would be accepted by `move()`
- * without partial mode), but the frontend should not treat it as final — either because optional
- * in-game extension remains (e.g. Jacynth influence after placement), or because auto-commit
- * should be deferred (e.g. Canoe setup rearrangement). Do not use 0 for prefixes that would be
- * rejected as finished moves.
+ * complete?: Only present when `valid` is true. Tells the UI whether the move string is a finished
+ * turn and whether more human input is expected. See contributor docs:
+ * `/gameslib/game-object/#validatemove-and-complete`.
+ *
+ * - **1** — The turn is complete. No further human input is possible or required. The front end
+ *   typically auto-commits. Implies `canrender`.
+ * - **0** — The move string is already a **legal finished move** (`move(m)` succeeds without
+ *   `partial`), but the game **optionally** allows extra human input before commit (player may stop
+ *   or extend). Use only when extension is truly optional, not mandatory. Examples: optional influence
+ *   after placement (Jacynth), defer auto-commit during setup rearrangement (Canoe). Implies `canrender`.
+ * - **-1** — The string is **not** acceptable as a finished move in any sense: `move(m)` without
+ *   `partial` must fail. More **required** input is needed before submit (partial selections, mandatory
+ *   second leg of a compound turn, mandatory choice encoded in the move string, etc.). Do **not** use
+ *   `-1` for “finished but waiting” optional steps — that is **`0`**. Do **not** use **`0`** when the
+ *   player must continue before the turn can end — that is **`-1`**.
+ *
  * canrender?: A simple boolean that will only ever be present if `valid` is true. It asserts that
  * the move to this point would be accepted by the game engine as partial and would result in an
  * updated `APRenderRep` that may be helpful to the user. Game logic must not rely on this flag.
@@ -267,7 +273,7 @@ export interface IHandleClickUi {
  export interface IValidationResult {
     valid: boolean;
     message: string;
-    complete?: -1|0|1;   // 0 or 1 implies canrender
+    complete?: -1|0|1;   // -1 = not submittable; 0|1 = legal finished move for move() without partial
     canrender?: boolean; // implies valid
     // in some cases it's the validator that can autocomplete a move
     // if present, the caller can safely replace the validated move

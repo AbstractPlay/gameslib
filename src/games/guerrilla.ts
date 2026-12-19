@@ -64,6 +64,9 @@ export class GuerrillaGame extends GameBase {
     private static readonly SECURITY_WIN_SCORE = 67;
     private static readonly squareGraph = new SquareDiagGraph(GuerrillaGame.BOARD_SIZE, GuerrillaGame.BOARD_SIZE);
     private static readonly diamondGraph = new SquareOrthGraph(GuerrillaGame.DIAMOND_SIZE, GuerrillaGame.DIAMOND_SIZE);
+    private static readonly boardGraph = new SquareDiamondsDirectedGraph(GuerrillaGame.BOARD_SIZE, GuerrillaGame.BOARD_SIZE);
+    private static _diamondIds: string[] | undefined;
+    private static _diamondIndex: Map<string, number> | undefined;
 
     public static readonly gameinfo: APGamesInformation = {
         name: "Guerrilla Checkers",
@@ -112,6 +115,8 @@ export class GuerrillaGame extends GameBase {
     public g1insurgentScore?: number;
     private dots: string[] = [];
     private partialPlacement?: string;
+    /** Invalidated when the board or turn changes (`load` / completed `move`). */
+    private _legalMovesCache: string[] | undefined;
 
     constructor(state?: IGuerrillaState | string, variants?: string[]) {
         super();
@@ -159,7 +164,22 @@ export class GuerrillaGame extends GameBase {
         this.g1insurgentScore = state.g1insurgentScore;
         this.dots = [];
         this.partialPlacement = undefined;
+        this.invalidateLegalMovesCache();
         return this;
+    }
+
+    private invalidateLegalMovesCache(): void {
+        this._legalMovesCache = undefined;
+    }
+
+    private computeMoves(): string[] {
+        if (this.gameover) {
+            return [];
+        }
+        if (this.isInsurgentTurn()) {
+            return this.movesP1();
+        }
+        return this.movesP2();
     }
 
     public isMatch(): boolean {
@@ -212,7 +232,78 @@ export class GuerrillaGame extends GameBase {
     }
 
     public get graph(): SquareDiamondsDirectedGraph {
-        return new SquareDiamondsDirectedGraph(GuerrillaGame.BOARD_SIZE, GuerrillaGame.BOARD_SIZE);
+        return GuerrillaGame.boardGraph;
+    }
+
+    private static diamondIds(): string[] {
+        if (GuerrillaGame._diamondIds === undefined) {
+            GuerrillaGame._diamondIds = GuerrillaGame.allDiamonds();
+            GuerrillaGame._diamondIndex = new Map();
+            for (let i = 0; i < GuerrillaGame._diamondIds.length; i++) {
+                GuerrillaGame._diamondIndex.set(GuerrillaGame._diamondIds[i]!, i);
+            }
+        }
+        return GuerrillaGame._diamondIds;
+    }
+
+    private static squareIndex(col: number, row: number): number {
+        return row * GuerrillaGame.BOARD_SIZE + col;
+    }
+
+    private static insurgentBitsFromBoard(board: Map<string, playerid>): bigint {
+        GuerrillaGame.diamondIds();
+        let bits = BigInt(0);
+        for (const [cell, owner] of board) {
+            if (owner !== 1 || !GuerrillaGame.isDiamond(cell)) {
+                continue;
+            }
+            const idx = GuerrillaGame._diamondIndex!.get(cell);
+            if (idx !== undefined) {
+                bits |= BigInt(1) << BigInt(idx);
+            }
+        }
+        return bits;
+    }
+
+    private static securityMaskFromBoard(board: Map<string, playerid>): bigint {
+        let mask = BigInt(0);
+        const g = GuerrillaGame.squareGraph;
+        for (const [cell, owner] of board) {
+            if (owner === 2 && !GuerrillaGame.isDiamond(cell)) {
+                const [x, y] = g.algebraic2coords(cell);
+                mask |= BigInt(1) << BigInt(GuerrillaGame.squareIndex(x, y));
+            }
+        }
+        return mask;
+    }
+
+    private static securityOnSquare(secMask: bigint, square: string): boolean {
+        const [x, y] = GuerrillaGame.squareGraph.algebraic2coords(square);
+        const idx = GuerrillaGame.squareIndex(x, y);
+        return ((secMask >> BigInt(idx)) & BigInt(1)) !== BigInt(0);
+    }
+
+    private static insurgentOnDiamond(insurgentBits: bigint, diamond: string): boolean {
+        GuerrillaGame.diamondIds();
+        const idx = GuerrillaGame._diamondIndex!.get(diamond);
+        if (idx === undefined) {
+            return false;
+        }
+        return ((insurgentBits >> BigInt(idx)) & BigInt(1)) !== BigInt(0);
+    }
+
+    private static clearInsurgentDiamond(insurgentBits: bigint, diamond: string): bigint {
+        const idx = GuerrillaGame._diamondIndex!.get(diamond)!;
+        return insurgentBits & ~(BigInt(1) << BigInt(idx));
+    }
+
+    private static moveSecurityOnMask(secMask: bigint, from: string, to: string): bigint {
+        const g = GuerrillaGame.squareGraph;
+        const [fx, fy] = g.algebraic2coords(from);
+        const [tx, ty] = g.algebraic2coords(to);
+        const fi = GuerrillaGame.squareIndex(fx, fy);
+        const ti = GuerrillaGame.squareIndex(tx, ty);
+        return (secMask & ~(BigInt(1) << BigInt(fi))) | (BigInt(1) << BigInt(ti));
     }
 
     /** Internal diamond at orth-grid (col, row) → `{topLeft}|{bottomRight}` square ids. */
@@ -393,47 +484,69 @@ export class GuerrillaGame extends GameBase {
         return moves;
     }
 
-    private capturesForP2(cell: string, board: Map<string, playerid>): string[] {
-        return this.movesForP2(cell, board).filter(mv => mv.includes("x"));
-    }
+    private p2CaptureTargets(cell: string, insurgentBits: bigint, secMask: bigint): string[] {
+        const g = GuerrillaGame.squareGraph;
+        const targets: string[] = [];
+        const [fx, fy] = g.algebraic2coords(cell);
 
-    private static applyP2Move(mv: string, board: Map<string, playerid>): Map<string, playerid> {
-        const next = new Map(board);
-        const parts = mv.split(/[-x]/);
-        for (let i = 1; i < parts.length; i++) {
-            const from = parts[i - 1]!;
-            const to = parts[i]!;
-            const diamond = GuerrillaGame.crossedDiamond(from, to);
-            if (diamond !== undefined) {
-                next.delete(diamond);
+        for (const dir of diagDirections) {
+            const dest = g.move(fx, fy, dir);
+            if (dest === undefined) {
+                continue;
             }
-            next.delete(from);
-            next.set(to, 2);
+            const to = g.coords2algebraic(...dest);
+            if (GuerrillaGame.securityOnSquare(secMask, to)) {
+                continue;
+            }
+            const diamond = GuerrillaGame.crossedDiamond(cell, to);
+            if (diamond === undefined) {
+                continue;
+            }
+            if (GuerrillaGame.insurgentOnDiamond(insurgentBits, diamond)) {
+                targets.push(to);
+            }
         }
-        return next;
+        return targets;
     }
 
-    private recurseCaps(stubs: string[], complete: string[], board: Map<string, playerid>): void {
-        const toVisit = [...stubs];
-        while (toVisit.length > 0) {
-            const mv = toVisit.shift()!;
-            const after = GuerrillaGame.applyP2Move(mv, board);
-            const last = mv.split("x").pop()!;
-            const more = this.capturesForP2(last, after);
-            if (more.length === 0) {
-                complete.push(mv);
-            } else {
-                for (const m of more) {
-                    const [, next] = m.split("x");
-                    toVisit.push(`${mv}x${next}`);
+    private enumerateCaptureTails(
+        last: string,
+        insurgentBits: bigint,
+        secMask: bigint,
+        memo: Map<string, string[]>,
+    ): string[] {
+        const key = `${last}:${insurgentBits}:${secMask}`;
+        const cached = memo.get(key);
+        if (cached !== undefined) {
+            return cached;
+        }
+
+        const caps = this.p2CaptureTargets(last, insurgentBits, secMask);
+        const tails: string[] = [];
+        if (caps.length === 0) {
+            tails.push("");
+        } else {
+            for (const to of caps) {
+                const diamond = GuerrillaGame.crossedDiamond(last, to)!;
+                const bits2 = GuerrillaGame.clearInsurgentDiamond(insurgentBits, diamond);
+                const sec2 = GuerrillaGame.moveSecurityOnMask(secMask, last, to);
+                for (const sub of this.enumerateCaptureTails(to, bits2, sec2, memo)) {
+                    tails.push(`x${to}${sub}`);
                 }
             }
         }
+        memo.set(key, tails);
+        return tails;
     }
 
     private movesP2(): string[] {
         const board = this.board;
-        const pieces = [...board.entries()].filter(([, owner]) => owner === 2).map(([cell]) => cell);
+        const pieces = [...board.entries()]
+            .filter(([cell, owner]) => owner === 2 && !GuerrillaGame.isDiamond(cell))
+            .map(([cell]) => cell);
+        const insurgentBits = GuerrillaGame.insurgentBitsFromBoard(board);
+        const secMask = GuerrillaGame.securityMaskFromBoard(board);
+        const memo = new Map<string, string[]>();
         const moves: string[] = [];
 
         for (const cell of pieces) {
@@ -442,7 +555,13 @@ export class GuerrillaGame extends GameBase {
                 if (mv.includes("-")) {
                     moves.push(mv);
                 } else {
-                    this.recurseCaps([mv], moves, board);
+                    const to = mv.split("x")[1]!;
+                    const diamond = GuerrillaGame.crossedDiamond(cell, to)!;
+                    const bits2 = GuerrillaGame.clearInsurgentDiamond(insurgentBits, diamond);
+                    const sec2 = GuerrillaGame.moveSecurityOnMask(secMask, cell, to);
+                    for (const tail of this.enumerateCaptureTails(to, bits2, sec2, memo)) {
+                        moves.push(`${mv}${tail}`);
+                    }
                 }
             }
         }
@@ -451,12 +570,10 @@ export class GuerrillaGame extends GameBase {
     }
 
     public moves(): string[] {
-        if (this.gameover) { return []; }
-
-        if (this.isInsurgentTurn()) {
-            return this.movesP1();
+        if (this._legalMovesCache === undefined) {
+            this._legalMovesCache = this.computeMoves();
         }
-        return this.movesP2();
+        return this._legalMovesCache;
     }
 
     private matchingMoves(m: string, allMoves: string[]): string[] {
@@ -466,8 +583,8 @@ export class GuerrillaGame extends GameBase {
         return allMoves.filter(mv => mv.startsWith(m) && (mv.length === m.length || "-x".includes(mv[m.length]!)));
     }
 
-    private findPoints(partial: string): string[] {
-        const moves = this.matchingMoves(partial, this.moves());
+    private findPoints(partial: string, legalIn?: string[]): string[] {
+        const moves = this.matchingMoves(partial, legalIn ?? this.moves());
         if (this.isInsurgentTurn()) {
             return [...new Set(moves.map(mv => mv.split(",")[1]!))];
         }
@@ -489,8 +606,8 @@ export class GuerrillaGame extends GameBase {
         return [...new Set(points)];
     }
 
-    private extendPartialMove(partial: string, cell: string): string | undefined {
-        for (const mv of this.matchingMoves(partial, this.moves())) {
+    private extendPartialMove(partial: string, cell: string, legalIn?: string[]): string | undefined {
+        for (const mv of this.matchingMoves(partial, legalIn ?? this.moves())) {
             if (mv.length <= partial.length) {
                 continue;
             }
@@ -510,6 +627,7 @@ export class GuerrillaGame extends GameBase {
         try {
             const g = this.graph;
             const cell = g.coords2algebraic(col, row);
+            const legal = this.moves();
             let newmove = "";
 
             if (this.isInsurgentTurn()) {
@@ -526,20 +644,20 @@ export class GuerrillaGame extends GameBase {
                         newmove = cell;
                     }
                 } else if (this.board.get(cell) === 2) {
-                    const extended = this.extendPartialMove(move, cell);
+                    const extended = this.extendPartialMove(move, cell, legal);
                     newmove = extended ?? cell;
                 } else {
-                    const extended = this.extendPartialMove(move, cell);
+                    const extended = this.extendPartialMove(move, cell, legal);
                     newmove = extended ?? move;
                 }
             }
 
-            const matches = this.matchingMoves(newmove, this.moves());
+            const matches = this.matchingMoves(newmove, legal);
             if (matches.length === 1) {
                 newmove = matches[0]!;
             }
 
-            const result = this.validateMove(newmove) as IClickResult;
+            const result = this.validateMove(newmove, {legal}) as IClickResult;
             if (!result.valid) {
                 result.move = move;
             } else {
@@ -555,7 +673,7 @@ export class GuerrillaGame extends GameBase {
         }
     }
 
-    public validateMove(m: string): IValidationResult {
+    public validateMove(m: string, {legal: legalIn}: {legal?: string[]} = {}): IValidationResult {
         const result: IValidationResult = {valid: false, message: i18next.t("apgames:validation._general.DEFAULT_HANDLER")};
 
         m = m.toLowerCase();
@@ -570,7 +688,7 @@ export class GuerrillaGame extends GameBase {
             return result;
         }
 
-        const allMoves = this.moves();
+        const allMoves = legalIn ?? this.moves();
         if (allMoves.includes(m)) {
             result.valid = true;
             result.complete = 1;
@@ -606,7 +724,7 @@ export class GuerrillaGame extends GameBase {
         m = m.replace(/\s+/g, "");
         const allMoves = this.moves();
         if (!trusted) {
-            const result = this.validateMove(m);
+            const result = this.validateMove(m, {legal: allMoves});
             if (!result.valid) {
                 throw new UserFacingError("VALIDATION_GENERAL", result.message)
             }
@@ -620,7 +738,7 @@ export class GuerrillaGame extends GameBase {
         this.partialPlacement = undefined;
 
         if (partial) {
-            this.dots = this.findPoints(m);
+            this.dots = this.findPoints(m, allMoves);
             if (this.isInsurgentTurn() && !m.includes(",")) {
                 this.partialPlacement = m;
             }
@@ -658,6 +776,7 @@ export class GuerrillaGame extends GameBase {
             newplayer = 1;
         }
         this.currplayer = newplayer as playerid;
+        this.invalidateLegalMovesCache();
 
         if (!this.checkEOG()) {
             this.saveState();
@@ -679,7 +798,7 @@ export class GuerrillaGame extends GameBase {
         } else if (securityPieces === 0) {
             gameWinner = this.insurgentSeat();
             insurgentsWon = true;
-        } else if (this.isInsurgentTurn() && this.movesP1().length === 0) {
+        } else if (this.isInsurgentTurn() && this.moves().length === 0) {
             gameWinner = this.securitySeat();
             insurgentsWon = false;
         }

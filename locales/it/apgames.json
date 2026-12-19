@@ -684,6 +684,9 @@
       "STOCK": "Piramidi dal Yard, da costruire nel Palazzo",
       "IN_POOL": "Piramidi nella Riserva"
     },
+    "intermedium": {
+      "DISCS_ON_BOARD": "Dischi sulla plancia"
+    },
     "killallgo": {
       "ATTACKER": "Attaccante",
       "DEFENDER": "Difensore",
@@ -2909,9 +2912,16 @@
       "INITIAL_INSTRUCTIONS": "Seleziona uno dei tuoi pezzi per muoverlo o iniziare un ordo.",
       "INVALID_ORDO": "L'ordo '{{ordo}}' non è valido. Gli ordo sono gruppi di pezzi collegati in una linea retta e ortogonale.",
       "INVALID_ORDO_MOVE": "L'ordo '{{ordo}}' non può muoversi verso {{destination}}. Di solito questo è dovuto a un'ostruzione.",
+      "NEED_FORWARD": "Quella mossa laterale deve essere seguita da una mossa in avanti nello stesso turno.",
+      "INVALID_SPLIT_CHOICE": "Devi scegliere una pedina avversaria nel gruppo che vuoi rimuovere.",
       "NO_ORDO_CAPTURE": "Una mossa di ordo non può essere una cattura.",
       "PARTIAL": "Seleziona una destinazione o seleziona un secondo pezzo per formare un ordo.",
-      "WRONG_DIRECTION": "Puoi muoverti solo in avanti o lateralmente, a meno che i tuoi pezzi non siano scollegati."
+      "REDUNDANT_SPLIT_SUFFIX": "Quella cattura non richiede di scegliere quale gruppo avversario rimuovere.",
+      "SPLIT_CHOICE": "Scegli una pedina avversaria nel gruppo che vuoi rimuovere.",
+      "WRONG_DIRECTION": "Puoi muoverti solo in avanti o lateralmente, a meno che i tuoi pezzi non siano scollegati.",
+      "WRONG_DIRECTION_X": "Puoi muoverti solo in avanti o lateralmente; le mosse all'indietro non sono consentite.",
+      "ORDO_IMMOBILE": "Quell'ordo non può muoversi da qui.",
+      "NO_LEGAL_MOVE_FROM": "Quella pedina non ha mosse o ordo legali da questa posizione."
     },
     "oust": {
       "ALREADY_WON": "Non ci sono più pezzi nemici da catturare. Hai già vinto.",
@@ -4628,7 +4638,7 @@
     "onyx": "Un gioco di connessione su una plancia a quadretti smussati modificata con una regola di cattura.",
     "oonpia": "Un gioco simile al Go su griglia esagonale in cui i pezzi sono di due tipi. Solo i pezzi di tipo opposto sono connessi, e un arco di 4 pezzi dello stesso tipo (indipendentemente dal colore) è proibito.",
     "orb": "Generatorb è un gioco per 2 giocatori giocato su una scacchiera standard. I giocatori iniziano negli angoli opposti e tentano di raggiungere il nucleo generatore dell'avversario o di occupare la maggior parte delle caselle sulla prima linea. Durante il gioco, puoi impilare fino a tre pedine in uno spazio. Pile di altezze diverse si comportano diversamente, offrendo opzioni strategiche avvincenti.",
-    "ordo": "Ordo è un gioco del tipo \"raggiungi la riga di partenza dell'avversario\" in cui devi mantenere sempre i tuoi pezzi connessi. I pezzi possono muoversi singolarmente e anche come gruppo in determinate situazioni. Puoi vincere anche dividendo il gruppo dell'avversario in modo tale che non possa ricongiungerlo.",
+    "ordo": "Ordo è un gioco di connessione e sfondamento su una scacchiera 10×8: raggiungi la riga di partenza dell'avversario mantenendo connesse le tue pedine. Le regole predefinite sono quelle di Ordo Classic (2009). Seleziona la variante sperimentale Ordo X per le regole standard attuali di Dieter Stein su spielstein.com.",
     "oust": "Oust è il classico gioco di \"annientamento\" in cui la partita inizia con un tabellone vuoto e l'obiettivo è eliminare tutti i pezzi del tuo avversario. Nel tuo turno, puoi effettuare più posizionamenti di cattura se disponibili, ma devi terminare con un posizionamento senza cattura. Devi passare se non sei in grado di effettuare alcun posizionamento.",
     "outbound": "Un gioco asimmetrico su un tavoliere da Go. Il Difensore fa crescere gruppi di pedine, una pedina per gruppo a turno, e vince portando il gruppo incoronato al bordo; il Cacciatore fa scivolare le pedine sul tavoliere e converte le pedine singole del Difensore per intrappolarlo.",
     "oware": "Un gioco di semina tradizionale dell'Africa occidentale in cui cerchi di catturare il maggior numero di pezzi.",
@@ -5491,6 +5501,10 @@
       "hide-diagonals": {
         "description": "Non mostrare le linee diagonali.",
         "name": "Nascondi diagonali"
+      },
+      "stack-height": {
+        "name": "Altezza della pila",
+        "description": "Mostra ciascuna pila come un disco piatto con la relativa altezza indicata da un numero."
       }
     },
     "irensei": {
@@ -5706,6 +5720,12 @@
       "orb-3d": {
         "description": "Usa texture di sfere 3D semplici.",
         "name": "Sfere 3D"
+      }
+    },
+    "spora": {
+      "stack-height": {
+        "name": "Altezza della pila",
+        "description": "Mostra ciascuna pila come un disco piatto con la relativa altezza indicata da un numero."
       }
     },
     "spree": {
@@ -8295,6 +8315,16 @@
       "noglobes": {
         "description": "Nessun giocatore inizia con dei globi.",
         "name": "Senza globi iniziali"
+      }
+    },
+    "ordo": {
+      "#rules": {
+        "name": "Ordo Classic",
+        "description": "Regole originali del 2009: una mossa per turno, solo ordo ortogonali, riconnetti o perdi quando vieni separato da una cattura."
+      },
+      "ordox": {
+        "name": "Ordo X",
+        "description": "Regole standard: mossa laterale seguita da una obbligatoria in avanti, ordo diagonali, i gruppi separati più piccoli vengono rimossi automaticamente."
       }
     },
     "oust": {

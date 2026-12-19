@@ -684,6 +684,9 @@
       "STOCK": "Pyramiden aus dem Yard, die in den Palast eingebaut werden sollen",
       "IN_POOL": "Pyramiden im Pool"
     },
+    "intermedium": {
+      "DISCS_ON_BOARD": "Steine auf dem Brett"
+    },
     "killallgo": {
       "ATTACKER": "Angreifer",
       "DEFENDER": "Verteidiger",
@@ -2909,9 +2912,16 @@
       "INITIAL_INSTRUCTIONS": "Wähle einen deiner Steine aus, um zu ziehen oder einen Ordo zu starten.",
       "INVALID_ORDO": "Der Ordo '{{ordo}}' ist ungültig. Ordos sind Gruppen von Steinen, die in einer geraden, orthogonalen Linie verbunden sind.",
       "INVALID_ORDO_MOVE": "Der Ordo '{{ordo}}' kann sich nicht nach {{destination}} bewegen. Dies liegt gewöhnlich an einer Blockade.",
+      "NEED_FORWARD": "Auf diesen Seitwärtszug muss im selben Zug ein Vorwärtszug folgen.",
+      "INVALID_SPLIT_CHOICE": "Du musst einen gegnerischen Stein aus der Gruppe auswählen, die du entfernen möchtest.",
       "NO_ORDO_CAPTURE": "Ein Ordo-Zug kann kein Schlagzug sein.",
       "PARTIAL": "Wähle ein Ziel oder wähle einen zweiten Stein, um einen Ordo zu bilden.",
-      "WRONG_DIRECTION": "Du darfst dich nur vorwärts oder seitwärts bewegen, es sei denn, deine Steine sind unverbunden."
+      "REDUNDANT_SPLIT_SUFFIX": "Bei diesem Schlagen muss keine auszuwählende gegnerische Gruppe entfernt werden.",
+      "SPLIT_CHOICE": "Wähle einen gegnerischen Stein in der Gruppe aus, die du entfernen möchtest.",
+      "WRONG_DIRECTION": "Du darfst dich nur vorwärts oder seitwärts bewegen, es sei denn, deine Steine sind unverbunden.",
+      "WRONG_DIRECTION_X": "Du darfst dich nur vorwärts oder seitwärts bewegen; Rückwärtszüge sind nicht erlaubt.",
+      "ORDO_IMMOBILE": "Dieses Ordo kann von hier aus keinen Zug ausführen.",
+      "NO_LEGAL_MOVE_FROM": "Dieser Stein hat von hier aus keinen regelkonformen Zug oder Ordo."
     },
     "oust": {
       "ALREADY_WON": "Es gibt keine gegnerischen Steine mehr zu schlagen. Du hast bereits gewonnen.",
@@ -4628,7 +4638,7 @@
     "onyx": "Ein Verbindungsspiel auf einem modifizierten Snub-Square-Brett mit Schlagregel.",
     "oonpia": "Ein hexagonales Go-ähnliches Spiel, bei dem Steine in zwei Arten vorkommen. Nur Steine entgegengesetzter Art sind verbunden, und ein 4er-Bogen aus Steinen derselben Art (unabhängig von der Farbe) ist verboten.",
     "orb": "Generatorb ist ein Spiel für 2 Spieler auf einem Standard-Schachbrett. Die Spieler beginnen in gegenüberliegenden Ecken und versuchen, den Generatorkern ihres Gegners zu erreichen oder die Mehrheit der Felder in der Frontlinie zu besetzen. Während des Spiels können Sie bis zu drei Spielsteine auf einem Feld stapeln. Stapel unterschiedlicher Höhe verhalten sich anders, was zu fesselnden strategischen Optionen führt.",
-    "ordo": "Ordo ist ein \"Erreiche die gegnerische Grundlinie\"-Spiel, bei dem Sie Ihre Steine immer zusammenhängend halten müssen. Steine können sich einzeln und in bestimmten Situationen auch als Gruppe bewegen. Sie können auch gewinnen, indem Sie die gegnerische Gruppe so trennen, dass sie nicht wieder verbunden werden kann.",
+    "ordo": "Ordo ist ein Durchbruch- und Verbindungsspiel auf einem 10×8-Spielbrett: Erreiche die gegnerische Grundlinie, während deine eigenen Steine miteinander verbunden bleiben. Die Standardregeln entsprechen Ordo Classic (2009). Wähle die experimentelle Variante Ordo X für Dieter Steins aktuelle Standardregeln auf spielstein.com.",
     "oust": "Oust ist das klassische \"Exnihilation\"-Spiel, bei dem das Spiel mit einem leeren Brett beginnt und das Ziel darin besteht, alle gegnerischen Steine zu eliminieren. In Ihrem Zug können Sie mehrere Schlag-Platzierungen vornehmen, falls verfügbar, müssen diesen jedoch mit einer Nicht-Schlag-Platzierung beenden. Sie müssen passen, wenn Sie keine Platzierungen vornehmen können.",
     "outbound": "Ein asymmetrisches Spiel auf einem Go-Brett. Der Verteidiger lässt Steingruppen wachsen – ein Stein pro Gruppe pro Zug – und gewinnt, indem er die gekrönte Gruppe an den Rand bringt; der Jäger schiebt Steine über das Brett und dreht einzelne Verteidigersteine um, um ihn einzuschließen.",
     "oware": "Ein traditionelles westafrikanisches Mancala-Spiel (Säspiel), bei dem Sie versuchen, die meisten Steine zu schlagen.",
@@ -5491,6 +5501,10 @@
       "hide-diagonals": {
         "description": "Diagonale Linien ausblenden.",
         "name": "Diagonalen ausblenden"
+      },
+      "stack-height": {
+        "name": "Stapelhöhe",
+        "description": "Zeige jeden Stapel als flache Scheibe mit seiner Höhe als Zahl an."
       }
     },
     "irensei": {
@@ -5706,6 +5720,12 @@
       "orb-3d": {
         "description": "Schlichte 3D-Kugeltexturen verwenden.",
         "name": "3D-Kugeln"
+      }
+    },
+    "spora": {
+      "stack-height": {
+        "name": "Stapelhöhe",
+        "description": "Zeige jeden Stapel als flache Scheibe mit seiner Höhe als Zahl an."
       }
     },
     "spree": {
@@ -8295,6 +8315,16 @@
       "noglobes": {
         "description": "Keiner der Spieler beginnt mit Kugeln.",
         "name": "Keine Startkugeln"
+      }
+    },
+    "ordo": {
+      "#rules": {
+        "name": "Ordo Classic",
+        "description": "Ursprüngliche Regeln von 2009: ein Zug pro Spielzug, nur orthogonale Ordos, Wiederverbindung oder Niederlage bei Trennung durch Schlagen."
+      },
+      "ordox": {
+        "name": "Ordo X",
+        "description": "Standardregeln: Seitwärts, dann zwingend vorwärts, diagonale Ordos, kleinere getrennte Gruppen werden automatisch entfernt."
       }
     },
     "oust": {

@@ -2108,8 +2108,8 @@
     "out": "Generatorb ist ein Spiel für 2 Spieler auf einem Standard-Schachbrett. Die Spieler beginnen in gegenüberliegenden Ecken und versuchen, den Generatorkern ihres Gegners zu erreichen oder die Mehrheit der Felder in der Frontlinie zu besetzen. Während des Spiels können Sie bis zu drei Spielsteine auf einem Feld stapeln. Stapel unterschiedlicher Höhe verhalten sich anders, was zu fesselnden strategischen Optionen führt."
   },
   "descriptions.ordo": {
-    "src": "Ordo is a \"get to your opponent's home row\" game in which you must always keep your pieces connected. Pieces can move singly and also as a group in certain situations. You can also win by breaking up your opponent's group in such a way that they can't reconnect it.",
-    "out": "Ordo ist ein \"Erreiche die gegnerische Grundlinie\"-Spiel, bei dem Sie Ihre Steine immer zusammenhängend halten müssen. Steine können sich einzeln und in bestimmten Situationen auch als Gruppe bewegen. Sie können auch gewinnen, indem Sie die gegnerische Gruppe so trennen, dass sie nicht wieder verbunden werden kann."
+    "src": "Ordo is a breakthrough connection game on a 10×8 board: reach the opponent's home row while keeping your own pieces connected. The default rules are Ordo Classic (2009). Select the experimental Ordo X variant for Dieter Stein's current standard rules on spielstein.com.",
+    "out": "Ordo ist ein Durchbruch- und Verbindungsspiel auf einem 10×8-Spielbrett: Erreiche die gegnerische Grundlinie, während deine eigenen Steine miteinander verbunden bleiben. Die Standardregeln entsprechen Ordo Classic (2009). Wähle die experimentelle Variante Ordo X für Dieter Steins aktuelle Standardregeln auf spielstein.com."
   },
   "descriptions.oust": {
     "src": "Oust is the classic \"exnihilation\" game where the game starts with an empty board and the goal is to eliminate all of your opponent's pieces. On your turn, you may make multiple capturing placements if available, but you must end it with a non-capturing placement. You must pass if you are not able to make any placements.",
@@ -3055,6 +3055,14 @@
     "src": "Hide diagonals",
     "out": "Diagonalen ausblenden"
   },
+  "displays.intermedium.stack-height.description": {
+    "src": "Show each stack as a flat disk with its height as a numeral.",
+    "out": "Zeige jeden Stapel als flache Scheibe mit seiner Höhe als Zahl an."
+  },
+  "displays.intermedium.stack-height.name": {
+    "src": "Stack height",
+    "out": "Stapelhöhe"
+  },
   "displays.irensei.hide-restrictions.description": {
     "src": "Don't show intersections where a player would lose by overline.",
     "out": "Schnittpunkte nicht anzeigen, an denen ein Spieler durch eine Überlänge verlieren würde."
@@ -3354,6 +3362,14 @@
   "displays.spook.orb-3d.name": {
     "src": "3D orbs",
     "out": "3D-Kugeln"
+  },
+  "displays.spora.stack-height.description": {
+    "src": "Show each stack as a flat disk with its height as a numeral.",
+    "out": "Zeige jeden Stapel als flache Scheibe mit seiner Höhe als Zahl an."
+  },
+  "displays.spora.stack-height.name": {
+    "src": "Stack height",
+    "out": "Stapelhöhe"
   },
   "displays.spree.orb-3d.description": {
     "src": "Use plain 3D orb textures.",
@@ -5602,6 +5618,10 @@
   "status.icepalace.STOCK": {
     "src": "Pyramids from the Yard, to be built into the Palace",
     "out": "Pyramiden aus dem Yard, die in den Palast eingebaut werden sollen"
+  },
+  "status.intermedium.DISCS_ON_BOARD": {
+    "src": "Discs on board",
+    "out": "Steine auf dem Brett"
   },
   "status.killallgo.ATTACKER": {
     "src": "Attacker",
@@ -12775,17 +12795,45 @@
     "src": "The ordo '{{ordo}}' cannot move to {{destination}}. This is usually because of an obstruction.",
     "out": "Der Ordo '{{ordo}}' kann sich nicht nach {{destination}} bewegen. Dies liegt gewöhnlich an einer Blockade."
   },
+  "validation.ordo.INVALID_SPLIT_CHOICE": {
+    "src": "You must choose an opponent piece in the group you want to remove.",
+    "out": "Du musst einen gegnerischen Stein aus der Gruppe auswählen, die du entfernen möchtest."
+  },
+  "validation.ordo.NEED_FORWARD": {
+    "src": "That sideways move must be followed by a forward move in the same turn.",
+    "out": "Auf diesen Seitwärtszug muss im selben Zug ein Vorwärtszug folgen."
+  },
+  "validation.ordo.NO_LEGAL_MOVE_FROM": {
+    "src": "That piece has no legal move or ordo from here.",
+    "out": "Dieser Stein hat von hier aus keinen regelkonformen Zug oder Ordo."
+  },
   "validation.ordo.NO_ORDO_CAPTURE": {
     "src": "An ordo move cannot be a capture.",
     "out": "Ein Ordo-Zug kann kein Schlagzug sein."
+  },
+  "validation.ordo.ORDO_IMMOBILE": {
+    "src": "That ordo cannot move anywhere from here.",
+    "out": "Dieses Ordo kann von hier aus keinen Zug ausführen."
   },
   "validation.ordo.PARTIAL": {
     "src": "Select a destination or select a second piece to form an ordo.",
     "out": "Wähle ein Ziel oder wähle einen zweiten Stein, um einen Ordo zu bilden."
   },
+  "validation.ordo.REDUNDANT_SPLIT_SUFFIX": {
+    "src": "That capture does not require choosing which opponent group to remove.",
+    "out": "Bei diesem Schlagen muss keine auszuwählende gegnerische Gruppe entfernt werden."
+  },
+  "validation.ordo.SPLIT_CHOICE": {
+    "src": "Choose an opponent piece in the group you want to remove.",
+    "out": "Wähle einen gegnerischen Stein in der Gruppe aus, die du entfernen möchtest."
+  },
   "validation.ordo.WRONG_DIRECTION": {
     "src": "You may only move forward or side-to-side unless your pieces are disconnected.",
     "out": "Du darfst dich nur vorwärts oder seitwärts bewegen, es sei denn, deine Steine sind unverbunden."
+  },
+  "validation.ordo.WRONG_DIRECTION_X": {
+    "src": "You may only move forward or side-to-side; backward moves are not allowed.",
+    "out": "Du darfst dich nur vorwärts oder seitwärts bewegen; Rückwärtszüge sind nicht erlaubt."
   },
   "validation.oust.ALREADY_WON": {
     "src": "There are no more enemy pieces to capture. You have already won.",
@@ -21442,6 +21490,22 @@
   "variants.orb.noglobes.name": {
     "src": "No Starting Globes",
     "out": "Keine Startkugeln"
+  },
+  "variants.ordo.#rules.description": {
+    "src": "Original 2009 rules: one move per turn, orthogonal ordos only, reconnect or lose when split by capture.",
+    "out": "Ursprüngliche Regeln von 2009: ein Zug pro Spielzug, nur orthogonale Ordos, Wiederverbindung oder Niederlage bei Trennung durch Schlagen."
+  },
+  "variants.ordo.#rules.name": {
+    "src": "Ordo Classic",
+    "out": "Ordo Classic"
+  },
+  "variants.ordo.ordox.description": {
+    "src": "Standard rules: sideways then mandatory forward, diagonal ordos, smaller split groups removed automatically.",
+    "out": "Standardregeln: Seitwärts, dann zwingend vorwärts, diagonale Ordos, kleinere getrennte Gruppen werden automatisch entfernt."
+  },
+  "variants.ordo.ordox.name": {
+    "src": "Ordo X",
+    "out": "Ordo X"
   },
   "variants.oust.#board.name": {
     "src": "size-7 hex",

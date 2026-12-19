@@ -200,7 +200,32 @@ Area and board `label` fields may be plain strings or structured `RenderLabel` o
 
 ## `IClickResult`
 
-Returned by `handleClick`: `valid`, `message`, `move`, optional `complete` and `canrender`.
+Returned by `handleClick`: `valid`, `message`, `move`, optional `complete` and `canrender`. Same `complete` semantics as `validateMove` (below).
+
+## `validateMove` and `complete`
+
+`validateMove(m)` returns `IValidationResult`. When `valid` is true, `complete` tells the UI whether the move box holds a submittable turn and whether more clicks are expected.
+
+| `complete` | Meaning for players / UI | `move(m)` without `partial` |
+|------------|---------------------------|-----------------------------|
+| **`1`** | Turn is finished. No further human input is possible or required. Auto-commit is appropriate. | Must succeed (subject to failsafe / `moves()` checks). |
+| **`0`** | The string is already a **legal finished move**, but the game **optionally** allows more input before commit (player may stop or extend). | Must succeed. |
+| **`-1`** | **Not** a finished move. More **required** input before submit. | Must fail. |
+
+### Required vs optional continuation
+
+The common mistake is treating **`-1`** and **`0`** as “incomplete vs complete.” Both can describe in-progress building in the move box; the distinction is whether the current string is already a **legal full turn**:
+
+- **Mandatory** follow-up (compound turn with required second leg, mandatory suffix on the move string, half-built ordo, and similar) → **`complete: -1`** until the canonical string is complete, then **`1`**.
+- **Optional** follow-up (player may submit now or add an optional extra step that the rules allow them to skip) → **`complete: 0`** when the base move is legal; **`1`** only after they decline or finish the optional step, per game design.
+
+Do **not** use **`0`** for prefixes that `move()` would reject. Do **not** use **`-1`** when `move(m)` would already accept the string and the only remaining input is optional.
+
+### `canrender` and `partial`
+
+Setting `canrender: true` (or `complete` **`0`** / **`1`**, which imply it) signals that `move(m, { partial: true })` may update the board for previews. For **`complete: -1`**, games may still set `canrender` when a partial apply helps the UI; game logic must not depend on the flag.
+
+Contract source: [`IValidationResult` in `_base.ts`](/gameslib/src/games/_base.ts) JSDoc.
 
 ## Example games
 

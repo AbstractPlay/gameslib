@@ -287,6 +287,26 @@ describe("Ordo rules", () => {
             expect(v.valid).to.equal(false);
         });
 
+        it("after sideways e3-g3, clicking g3 selects forward anchor (not reset)", () => {
+            const boardPieces: Array<[string, 1 | 2]> = [
+                ["c1", 1], ["d1", 1], ["g1", 1], ["a2", 1], ["b2", 1], ["c2", 1], ["d2", 1], ["e2", 1], ["f2", 1], ["g2", 1],
+                ["i2", 1], ["j2", 1], ["a3", 1], ["b3", 1], ["e3", 1], ["i3", 1], ["j3", 1],
+                ["h5", 1], ["h4", 1], ["h3", 1],
+                ["c8", 2], ["d8", 2], ["g8", 2], ["h8", 2], ["a7", 2], ["b7", 2], ["c7", 2], ["d7", 2], ["f7", 2], ["g7", 2],
+                ["h7", 2], ["i7", 2], ["j7", 2], ["a6", 2], ["b6", 2], ["e6", 2], ["f6", 2], ["i6", 2], ["j6", 2], ["d6", 2],
+            ];
+            const g = fixture(boardPieces, 1, x);
+            const sel = clickCell(g, "", "e3");
+            assert.equal(sel.valid, true, sel.message);
+            const side = clickCell(fixture(boardPieces, 1, x), sel.move, "g3");
+            assert.equal(side.valid, true, side.message);
+            expect(side.move).to.equal("e3-g3");
+            const anchor = clickCell(fixture(boardPieces, 1, x), side.move, "g3");
+            assert.equal(anchor.valid, true, anchor.message);
+            expect(anchor.move).to.equal("e3-g3,g3");
+            expect(anchor.move).to.not.equal("");
+        });
+
         it("sideways-only partial shows no dots until forward anchor is chosen", () => {
             const boardPieces: Array<[string, 1 | 2]> = [
                 ["g1", 1], ["h1", 1], ["a2", 1], ["b2", 1], ["c2", 1], ["f2", 1], ["g2", 1], ["h2", 1], ["i2", 1], ["j2", 1],

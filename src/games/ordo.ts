@@ -446,7 +446,13 @@ export class OrdoGame extends GameBase {
 
     /** After a completed sideways leg, the next click only selects the forward leg anchor (no destination dots yet). */
     private buildForwardLegStartFromSideways(sidewaysLeg: string, cell: string): string | undefined {
-        if (!this.board.has(cell) || this.board.get(cell) !== this.currplayer) {
+        const { body, dropKey } = this.parseLegToken(sidewaysLeg);
+        const token = dropKey === undefined ? body : `${body}:${dropKey}`;
+        const sim = this.cloneForSim();
+        if (sim.applyLegBody(token, sim.currplayer) !== "ok") {
+            return undefined;
+        }
+        if (!sim.board.has(cell) || sim.board.get(cell) !== sim.currplayer) {
             return undefined;
         }
         return `${sidewaysLeg},${cell}`;
@@ -1480,7 +1486,7 @@ export class OrdoGame extends GameBase {
             let ordoxClick = false;
             if (this.isOrdoX && move.length > 0) {
                 const built = this.buildOrdoXClickMove(move, cell);
-                if (built !== undefined) {
+                if (built !== undefined && built !== "") {
                     newmove = built;
                     ordoxClick = true;
                 }
@@ -1538,6 +1544,18 @@ export class OrdoGame extends GameBase {
             if (this.isOrdoX && move.length > 0 && !ordoxClick && this.turnAwaitingSplitDrop(move)
                 && this.board.has(cell) && this.board.get(cell) !== this.currplayer) {
                 newmove = this.appendSplitChoice(move, cell);
+            }
+            if (newmove === "" && move.length > 0) {
+                const pending = this.validateMove(move);
+                if (pending.valid && pending.complete === -1) {
+                    const kept = this.normalizeTurnMove(move);
+                    this.syncDestinationHighlights(kept);
+                    return {
+                        ...pending,
+                        move: kept,
+                        canrender: true,
+                    } as IClickResult;
+                }
             }
             const result = this.validateMove(newmove) as IClickResult;
             if (! result.valid) {

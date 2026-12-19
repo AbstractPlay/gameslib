@@ -2275,6 +2275,30 @@
     "src": "{{player}} captured {{count}} of their own pieces.",
     "out": "{{player}} hat {{count}} der eigenen Steine geschlagen."
   },
+  "petrary.EOG.consecutive_passes": {
+    "src": "The game has ended in a draw because both players passed in a row.",
+    "out": "Das Spiel endet unentschieden, da beide Spieler nacheinander gepasst haben."
+  },
+  "petrary.EOG.farrow": {
+    "src": "The game has ended because a sovereign began its turn on the far row.",
+    "out": "Das Spiel ist beendet, da ein Herrscher seinen Zug auf der hintersten Reihe begonnen hat."
+  },
+  "petrary.EOG.sovereign": {
+    "src": "The game has ended because a sovereign was hit.",
+    "out": "Das Spiel ist beendet, da ein Herrscher getroffen wurde."
+  },
+  "petrary.LAUNCH.default": {
+    "src": "{{player}} launched a soldier from {{from}} and hit the enemy {{what}} at {{to}}.",
+    "out": "{{player}} katapultierte einen Soldaten von {{from}} und traf den gegnerischen {{what}} auf {{to}}."
+  },
+  "petrary.STACK.default": {
+    "src": "{{player}} stacked a {{what}} from {{from}} onto the soldier at {{to}}.",
+    "out": "{{player}} stapelte {{what}} von {{from}} auf den Soldaten auf {{to}}."
+  },
+  "petrary.STEP.stack": {
+    "src": "{{player}} moved a stack from {{from}} to {{to}}.",
+    "out": "{{player}} bewegte einen Stapel von {{from}} nach {{to}}."
+  },
   "phutball.MOVE.default": {
     "src": "{{player}} moved the ball from {{from}} to {{to}},",
     "out": "{{player}} hat den Ball von {{from}} nach {{to}} bewegt,"

@@ -5693,6 +5693,16 @@
       "english": "{{player}} captured {{count}} of their own pieces."
     },
     {
+      "oldPath": "EOG.petrary_consecutive_passes",
+      "oldFullKey": "apresults:EOG.petrary_consecutive_passes",
+      "uid": "petrary",
+      "resultType": "EOG",
+      "newLeaf": "consecutive_passes",
+      "newPath": "petrary.EOG.consecutive_passes",
+      "newFullKey": "apresults:petrary.EOG.consecutive_passes",
+      "english": "The game has ended in a draw because both players passed in a row."
+    },
+    {
       "oldPath": "EOG.petrary_farrow",
       "oldFullKey": "apresults:EOG.petrary_farrow",
       "uid": "petrary",

@@ -1382,6 +1382,22 @@
       "self": "{{player}} hat {{count}} der eigenen Steine geschlagen."
     }
   },
+  "petrary": {
+    "STEP": {
+      "stack": "{{player}} bewegte einen Stapel von {{from}} nach {{to}}."
+    },
+    "STACK": {
+      "default": "{{player}} stapelte {{what}} von {{from}} auf den Soldaten auf {{to}}."
+    },
+    "LAUNCH": {
+      "default": "{{player}} katapultierte einen Soldaten von {{from}} und traf den gegnerischen {{what}} auf {{to}}."
+    },
+    "EOG": {
+      "sovereign": "Das Spiel ist beendet, da ein Herrscher getroffen wurde.",
+      "farrow": "Das Spiel ist beendet, da ein Herrscher seinen Zug auf der hintersten Reihe begonnen hat.",
+      "consecutive_passes": "Das Spiel endet unentschieden, da beide Spieler nacheinander gepasst haben."
+    }
+  },
   "phutball": {
     "MOVE": {
       "default": "{{player}} hat den Ball von {{from}} nach {{to}} bewegt,",

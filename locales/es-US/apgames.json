@@ -3007,6 +3007,20 @@
     "pente": {
       "OVERLINE_FORBIDDEN": "En esta variante, no puedes realizar una colocación que cree una sobrelínea."
     },
+    "petrary": {
+      "INITIAL_INSTRUCTIONS": "Selecciona una de tus piezas o pilas para moverla, o una pila para lanzar su soldado inferior.",
+      "MUST_PASS": "No tienes movimientos legales y debes pasar.",
+      "PARTIAL": "Selecciona una casilla vacía o un soldado aliado individual para dar un paso, o una pieza enemiga en línea recta a la cual lanzar (solo pilas).",
+      "NOT_YOURS": "Solo puedes mover tus propias piezas.",
+      "BACKWARD": "Las piezas y pilas solo pueden avanzar hacia adelante o hacia los lados, nunca hacia atrás.",
+      "NOT_ADJACENT": "Los pasos son solo hacia una casilla adyacente.",
+      "BAD_STACK": "Solo puedes apilar una pieza individual sobre un soldado aliado individual adyacente.",
+      "LAUNCH_LONE": "Solo se puede lanzar el soldado inferior de una pila.",
+      "LAUNCH_LINE": "Un lanzamiento debe viajar en línea recta sobre casillas vacías.",
+      "LAUNCH_TARGET": "Un lanzamiento debe caer en una pieza enemiga.",
+      "LAUNCH_GENERAL": "Un general, y cualquier pila coronada por un general, no pueden ser impactados.",
+      "CANNOT_PASS": "Solo puedes pasar cuando no tengas otro movimiento legal."
+    },
     "phutball": {
       "BAD_DIRECTION": "Solo puedes saltar ortogonal o diagonalmente. El salto de {{from}} a {{to}} no es válido.",
       "CAN_JUMP": "Selecciona el destino de tu salto.",
@@ -4655,6 +4669,7 @@
     "paintbucket": "Un juego de eliminación en el que volteas grupos de piezas enemigas hasta que solo queden las tuyas.",
     "penguin": "Es una verdad universalmente aceptada que a todo el mundo le encanta ver a los pingüinos deslizarse por el hielo. Y el fútbol es el juego del mundo, ¿verdad? Así que toma unas lindas familias de pingüinos, dales un campo de fútbol helado y un balón, y contempla la resbaladiza diversión resultante.",
     "pente": "En Pente, los jugadores se turnan para colocar fichas en las intersecciones del tablero. El primer jugador en conseguir cinco en fila o capturar diez fichas gana.",
+    "petrary": "Los soldados, el general y el soberano de cada bando avanzan a través de un tablero hexagonal. Empareja soldados en pilas y lanza el soldado inferior de una pila contra una pieza enemiga en línea recta, eliminando a ambos. Impacta al soberano enemigo o comienza tu turno con tu propio soberano en la fila más lejana para ganar.",
     "phutball": "Phutball (abreviatura del fútbol de los filósofos) es un juego de tablero clásico para dos jugadores de estilo futbolístico con piezas compartidas, donde intentas llevar el balón tras la línea de meta del oponente.",
     "pigs": "Esta es la versión con reglas básicas de Robo Battle Pigs, un juego de combate entre robots donde programas una serie de movimientos en un intento de destruir a todos los cerdos oponentes. Esta implementación admite de 2 a 4 jugadores, y cada jugador programa cinco movimientos por turno.",
     "pigs2": "Esta es la versión con retroalimentación continua de Robo Battle Pigs, un juego de combate entre robots donde programas una serie de movimientos en un intento de destruir a todos los cerdos oponentes. Esta implementación admite de 2 a 8 jugadores, y cada jugador programa solo un movimiento por turno.",
@@ -4972,6 +4987,7 @@
     "paintbucket": "Paintbucket",
     "penguin": "Penguin Soccer",
     "pente": "Pente",
+    "petrary": "Petrary",
     "phutball": "Phutball",
     "pigs": "Robo Battle Pigs",
     "pigs2": "Robo Battle Pigs (Continuous)",
@@ -5154,6 +5170,7 @@
     "outbound": "El Defensor comienza con una piedra en el centro, la cual lleva la corona. El rey es el grupo del Defensor que contiene la corona. El Cazador comienza con piedras colocadas a lo largo del perímetro: los jugadores se turnan para añadir piedras del Cazador hasta que uno de ellos, en lugar de colocar una piedra, declara que puede detener al Defensor y realiza el primer movimiento del Cazador.\n\nEn el turno del Cazador, una piedra del Cazador se desliza en línea recta, ortogonal o diagonalmente, sobre casillas vacías o del Cazador hasta una casilla vacía. Si la piedra movida y otra piedra del Cazador flanquean a una sola piedra del Defensor, ortogonal o diagonalmente, esa piedra cambia de bando. Un movimiento puede voltear varias piedras, pero la piedra que lleva la corona nunca se voltea. El Cazador debe pasar si no hay ningún movimiento legal.\n\nEn el turno del Defensor, cada grupo del Defensor con libertades debe crecer una vez mediante una piedra colocada ortogonalmente junto a él. Una colocación agota el crecimiento de cada grupo que toca, por lo que hacer crecer otro grupo puede fusionar grupos que ya hayan crecido. Al final del turno, la corona se mueve a la piedra del rey colocada más recientemente.\n\nEl Defensor gana si el rey llega al borde. El Cazador gana si el rey no tiene libertades.",
     "oware": "Esta implementación sigue la regla común de torneo de que se permiten los movimientos de gran slam, pero no se capturan piezas. Representar los cambios de estado en los juegos de siembra es un desafío. El pozo inicial elegido está marcado, al igual que cualquier captura. Aparecen números pequeños para mostrar el cambio en la cantidad de piedras en cada pozo. Si crees que has encontrado un error, por favor avísanos en Discord.",
     "pacru": "Esta implementación se adhiere al cambio de reglas de 2011 que requiere que al menos un oponente tenga al menos nueve fichas en el tablero antes de que se activen las reuniones.",
+    "petrary": "Las rojas mueven primero. Hacia adelante significa las dos direcciones hacia el borde lejano; hacia los lados significa a lo largo de la fila. Notación: `c3-d3` da un paso (o se apila sobre un soldado aliado), `c3xf6` lanza el soldado inferior de la pila en c3 contra la pieza enemiga en f6. Si no tienes ninguna acción legal debes pasar; si ambos jugadores pasan de forma consecutiva, la partida es un empate.",
     "pigs": "A diferencia de la antigua implementación de Super Duper Games, esta implementa el reglamento principal. Cada jugador ingresa sus cinco movimientos y se resuelven de una sola vez.\n\nEl movimiento se resuelve antes de aplicar el daño.",
     "pigs2": "Esto es igual que en el antiguo Super Duper Games. El juego comienza programando tres movimientos, pero solo se resuelve y agrega un movimiento por turno.\n\nEl movimiento se resuelve antes de aplicar el daño. A diferencia de la mayoría de los demás juegos de AP, si los jugadores se rinden o se agota su tiempo, la partida no termina de inmediato. En su lugar, son eliminados y su robot pasa a estar inactivo, pero los demás jugadores pueden seguir jugando.",
     "pinch": "Pinch es un rediseño de 2026 de un concepto original de 2019, que propone una nueva perspectiva al género de conexión ortogonal. En su núcleo está la **captura por pellizco** (pinch capture): cuando dos piedras propias flanquean a una pieza enemiga en ángulo recto, la piedra capturada se recoloca en lugar de eliminarse. Esta mecánica puede desencadenar una cascada de más recolocaciones, creando una reacción en cadena que expande una sola captura local a cambios en múltiples secciones del tablero.",

@@ -2151,6 +2151,10 @@
     "src": "In Pente, players take turns placing stones on the intersections of the board. The first player to get five in a row or capture ten stones wins.",
     "out": "Au Pente, les joueurs placent à tour de rôle des pierres sur les intersections du plateau. Le premier joueur à aligner cinq pierres ou à en capturer dix gagne."
   },
+  "descriptions.petrary": {
+    "src": "Each side's soldiers, general and sovereign advance across a hexagonal board. Pair soldiers into stacks and launch the bottom soldier of a stack at an enemy piece in a straight line, removing both. Hit the enemy sovereign, or begin your turn with your own sovereign on the far row, to win.",
+    "out": "Les soldats, le général et le souverain de chaque camp progressent sur un plateau hexagonal. Associez deux soldats pour former une pile et lancez le soldat du bas d'une pile en ligne droite sur une pièce ennemie pour éliminer les deux. Touchez le souverain ennemi, ou commencez votre tour avec votre propre souverain sur la rangée opposée, pour gagner."
+  },
   "descriptions.phutball": {
     "src": "Phutball (short for philosopher's football) is a classic two-player soccer-esque board game of shared pieces where you attempt to get the ball across your opponent's goal line.",
     "out": "Phutball (court pour football des philosophes) est un jeu de plateau classique pour deux joueurs de style football avec des pièces partagées où vous tentez de faire franchir le ballon à la ligne de but adverse."
@@ -4419,6 +4423,10 @@
     "src": "Pente",
     "out": "Pente"
   },
+  "names.petrary": {
+    "src": "Petrary",
+    "out": "Petrary"
+  },
   "names.phutball": {
     "src": "Phutball",
     "out": "Phutball"
@@ -5138,6 +5146,10 @@
   "notes.pacru": {
     "src": "This implementation adheres to the 2011 rule change that requires at least one opponent to have at least nine tiles on the board before meetings will trigger.",
     "out": "Cette implémentation respecte la modification de règle de 2011 qui exige qu'au moins un adversaire possède au moins neuf tuiles sur le plateau avant que les rencontres (« meetings ») ne se déclenchent."
+  },
+  "notes.petrary": {
+    "src": "Red moves first. Forward means the two directions toward the far edge; sideways means along the row. Notation: `c3-d3` steps (or stacks onto a friendly soldier), `c3xf6` launches the bottom soldier of the stack on c3 at the enemy piece on f6. If you have no legal action you must pass; if both players pass in a row, the game is a draw.",
+    "out": "Les Rouges jouent en premier. « Vers l'avant » désigne les deux directions vers le bord opposé ; « latéralement » désigne le déplacement le long de la rangée. Notation : `c3-d3` déplace une pièce (ou s'empile sur un soldat allié), `c3xf6` lance le soldat du bas de la pile en c3 sur la pièce ennemie en f6. Si vous n'avez aucun coup légal, vous devez passer ; si les deux joueurs passent d'affilée, la partie est nulle."
   },
   "notes.pigs": {
     "src": "Unlike the old Super Duper Games implementation, this one implements the core rule set. Each player enters all five moves, and they are resolved at once.\n\nMovement is resolved before damage is applied.",
@@ -13102,6 +13114,54 @@
   "validation.pente.OVERLINE_FORBIDDEN": {
     "src": "In this variant, you may not make a placement that creates an overline.",
     "out": "Dans cette variante, vous ne pouvez pas effectuer de placement qui crée un suralignement."
+  },
+  "validation.petrary.BACKWARD": {
+    "src": "Pieces and stacks can only step forward or sideways, never backward.",
+    "out": "Les pièces et les piles ne peuvent se déplacer que vers l'avant ou latéralement, jamais vers l'arrière."
+  },
+  "validation.petrary.BAD_STACK": {
+    "src": "You can only stack a lone piece onto an adjacent lone friendly soldier.",
+    "out": "Vous ne pouvez empiler une pièce isolée que sur un soldat allié isolé adjacent."
+  },
+  "validation.petrary.CANNOT_PASS": {
+    "src": "You may only pass when you have no other legal move.",
+    "out": "Vous ne pouvez passer que lorsque vous n'avez aucun autre coup légal."
+  },
+  "validation.petrary.INITIAL_INSTRUCTIONS": {
+    "src": "Select one of your pieces or stacks to move it, or a stack to launch its bottom soldier.",
+    "out": "Sélectionnez l'une de vos pièces ou piles pour la déplacer, ou une pile pour en lancer le soldat du bas."
+  },
+  "validation.petrary.LAUNCH_GENERAL": {
+    "src": "A general, and any stack topped by a general, cannot be hit.",
+    "out": "Un général, ainsi que toute pile surmontée d'un général, ne peut pas être touché."
+  },
+  "validation.petrary.LAUNCH_LINE": {
+    "src": "A launch must travel in a straight line over empty spaces.",
+    "out": "Un lancer doit s'effectuer en ligne droite à travers des cases vides."
+  },
+  "validation.petrary.LAUNCH_LONE": {
+    "src": "Only the bottom soldier of a stack can be launched.",
+    "out": "Seul le soldat du bas d'une pile peut être lancé."
+  },
+  "validation.petrary.LAUNCH_TARGET": {
+    "src": "A launch must land on an enemy piece.",
+    "out": "Un lancer doit atteindre une pièce ennemie."
+  },
+  "validation.petrary.MUST_PASS": {
+    "src": "You have no legal moves and must pass.",
+    "out": "Vous n'avez aucun coup légal et devez passer."
+  },
+  "validation.petrary.NOT_ADJACENT": {
+    "src": "Steps are to an adjacent space only.",
+    "out": "Les déplacements se font uniquement vers une case adjacente."
+  },
+  "validation.petrary.NOT_YOURS": {
+    "src": "You can only move your own pieces.",
+    "out": "Vous ne pouvez déplacer que vos propres pièces."
+  },
+  "validation.petrary.PARTIAL": {
+    "src": "Select an empty space or a friendly lone soldier to step to, or an enemy piece in a straight line to launch at (stacks only).",
+    "out": "Sélectionnez une case vide ou un soldat allié isolé vers lequel vous déplacer, ou une pièce ennemie en ligne droite à viser pour un lancer (piles uniquement)."
   },
   "validation.phutball.BAD_DIRECTION": {
     "src": "You can only jump orthogonally or diagonally. The jump from {{from}} to {{to}} is invalid.",

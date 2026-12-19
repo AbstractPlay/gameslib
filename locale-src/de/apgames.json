@@ -2151,6 +2151,10 @@
     "src": "In Pente, players take turns placing stones on the intersections of the board. The first player to get five in a row or capture ten stones wins.",
     "out": "In Pente platzieren die Spieler abwechselnd Steine auf den Schnittpunkten des Bretts. Der erste Spieler, der fünf in eine Reihe bringt oder zehn Steine schlägt, gewinnt."
   },
+  "descriptions.petrary": {
+    "src": "Each side's soldiers, general and sovereign advance across a hexagonal board. Pair soldiers into stacks and launch the bottom soldier of a stack at an enemy piece in a straight line, removing both. Hit the enemy sovereign, or begin your turn with your own sovereign on the far row, to win.",
+    "out": "Die Soldaten, der General und der Herrscher beider Seiten rücken auf einem sechseckigen Spielbrett vor. Verbinde Soldaten zu Stapeln und katapultiere den untersten Soldaten eines Stapels in gerader Linie auf eine feindliche Figur, wodurch beide entfernt werden. Triff den feindlichen Herrscher oder beginne deinen Zug mit deinem eigenen Herrscher auf der gegenüberliegenden Reihe, um zu gewinnen."
+  },
   "descriptions.phutball": {
     "src": "Phutball (short for philosopher's football) is a classic two-player soccer-esque board game of shared pieces where you attempt to get the ball across your opponent's goal line.",
     "out": "Phutball (kurz für Philosopher's Football) ist ein klassisches fußballähnliches Brettspiel für zwei Spieler mit gemeinsamen Steinen, bei dem Sie versuchen, den Ball über die gegnerische Torlinie zu bringen."
@@ -4419,6 +4423,10 @@
     "src": "Pente",
     "out": "Pente"
   },
+  "names.petrary": {
+    "src": "Petrary",
+    "out": "Petrary"
+  },
   "names.phutball": {
     "src": "Phutball",
     "out": "Phutball"
@@ -5138,6 +5146,10 @@
   "notes.pacru": {
     "src": "This implementation adheres to the 2011 rule change that requires at least one opponent to have at least nine tiles on the board before meetings will trigger.",
     "out": "Diese Implementierung hält sich an die Regeländerung von 2011, die erfordert, dass mindestens ein Gegner mindestens neun Plättchen auf dem Brett hat, bevor Begegnungen (Meetings) ausgelöst werden."
+  },
+  "notes.petrary": {
+    "src": "Red moves first. Forward means the two directions toward the far edge; sideways means along the row. Notation: `c3-d3` steps (or stacks onto a friendly soldier), `c3xf6` launches the bottom soldier of the stack on c3 at the enemy piece on f6. If you have no legal action you must pass; if both players pass in a row, the game is a draw.",
+    "out": "Rot beginnt. Vorwärts bedeutet die zwei Richtungen zur gegenüberliegenden Kante; seitwärts bedeutet entlang der Reihe. Notation: `c3-d3` zieht (oder stapelt sich auf einen eigenen Soldaten), `c3xf6` katapultiert den untersten Soldaten des Stapels auf c3 auf die feindliche Figur auf f6. Wenn du keinen legalen Zug hast, musst du passen; wenn beide Spieler nacheinander passen, endet das Spiel unentschieden."
   },
   "notes.pigs": {
     "src": "Unlike the old Super Duper Games implementation, this one implements the core rule set. Each player enters all five moves, and they are resolved at once.\n\nMovement is resolved before damage is applied.",
@@ -13102,6 +13114,54 @@
   "validation.pente.OVERLINE_FORBIDDEN": {
     "src": "In this variant, you may not make a placement that creates an overline.",
     "out": "In dieser Variante darfst du keine Steine so platzieren, dass eine Überlänge entsteht."
+  },
+  "validation.petrary.BACKWARD": {
+    "src": "Pieces and stacks can only step forward or sideways, never backward.",
+    "out": "Figuren und Stapel können nur vorwärts oder seitwärts ziehen, niemals rückwärts."
+  },
+  "validation.petrary.BAD_STACK": {
+    "src": "You can only stack a lone piece onto an adjacent lone friendly soldier.",
+    "out": "Du kannst nur eine einzelne Figur auf einen angrenzenden einzelnen eigenen Soldaten stapeln."
+  },
+  "validation.petrary.CANNOT_PASS": {
+    "src": "You may only pass when you have no other legal move.",
+    "out": "Du darfst nur passen, wenn du keinen anderen legalen Zug hast."
+  },
+  "validation.petrary.INITIAL_INSTRUCTIONS": {
+    "src": "Select one of your pieces or stacks to move it, or a stack to launch its bottom soldier.",
+    "out": "Wähle eine deiner Figuren oder einen deiner Stapel zum Ziehen aus, oder einen Stapel, um dessen untersten Soldaten zu katapultieren."
+  },
+  "validation.petrary.LAUNCH_GENERAL": {
+    "src": "A general, and any stack topped by a general, cannot be hit.",
+    "out": "Ein General sowie jeder Stapel, der von einem General angeführt wird, kann nicht getroffen werden."
+  },
+  "validation.petrary.LAUNCH_LINE": {
+    "src": "A launch must travel in a straight line over empty spaces.",
+    "out": "Ein Katapultschuss muss in gerader Linie über freie Felder erfolgen."
+  },
+  "validation.petrary.LAUNCH_LONE": {
+    "src": "Only the bottom soldier of a stack can be launched.",
+    "out": "Nur der unterste Soldat eines Stapels kann katapultiert werden."
+  },
+  "validation.petrary.LAUNCH_TARGET": {
+    "src": "A launch must land on an enemy piece.",
+    "out": "Ein Katapultschuss muss auf einer feindlichen Figur landen."
+  },
+  "validation.petrary.MUST_PASS": {
+    "src": "You have no legal moves and must pass.",
+    "out": "Du hast keine legalen Züge und musst passen."
+  },
+  "validation.petrary.NOT_ADJACENT": {
+    "src": "Steps are to an adjacent space only.",
+    "out": "Schritte sind nur auf ein angrenzendes Feld möglich."
+  },
+  "validation.petrary.NOT_YOURS": {
+    "src": "You can only move your own pieces.",
+    "out": "Du kannst nur deine eigenen Figuren ziehen."
+  },
+  "validation.petrary.PARTIAL": {
+    "src": "Select an empty space or a friendly lone soldier to step to, or an enemy piece in a straight line to launch at (stacks only).",
+    "out": "Wähle ein leeres Feld oder einen eigenen einzelnen Soldaten, um dorthin zu ziehen, oder eine feindliche Figur in gerader Linie, um darauf zu katapultieren (nur Stapel)."
   },
   "validation.phutball.BAD_DIRECTION": {
     "src": "You can only jump orthogonally or diagonally. The jump from {{from}} to {{to}} is invalid.",

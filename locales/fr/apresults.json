@@ -1382,6 +1382,22 @@
       "self": "{{player}} a capturé {{count}} de ses propres pièces."
     }
   },
+  "petrary": {
+    "STEP": {
+      "stack": "{{player}} a déplacé une pile de {{from}} vers {{to}}."
+    },
+    "STACK": {
+      "default": "{{player}} a empilé un {{what}} depuis {{from}} sur le soldat en {{to}}."
+    },
+    "LAUNCH": {
+      "default": "{{player}} a lancé un soldat depuis {{from}} et a touché le {{what}} ennemi en {{to}}."
+    },
+    "EOG": {
+      "sovereign": "La partie s'est terminée car un souverain a été touché.",
+      "farrow": "La partie s'est terminée car un souverain a commencé son tour sur la rangée opposée.",
+      "consecutive_passes": "La partie s'est terminée par un match nul car les deux joueurs ont passé leur tour consécutivement."
+    }
+  },
   "phutball": {
     "MOVE": {
       "default": "{{player}} a déplacé la bille de {{from}} vers {{to}},",

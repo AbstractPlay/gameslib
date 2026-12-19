@@ -3007,6 +3007,20 @@
     "pente": {
       "OVERLINE_FORBIDDEN": "In dieser Variante darfst du keine Steine so platzieren, dass eine Überlänge entsteht."
     },
+    "petrary": {
+      "INITIAL_INSTRUCTIONS": "Wähle eine deiner Figuren oder einen deiner Stapel zum Ziehen aus, oder einen Stapel, um dessen untersten Soldaten zu katapultieren.",
+      "MUST_PASS": "Du hast keine legalen Züge und musst passen.",
+      "PARTIAL": "Wähle ein leeres Feld oder einen eigenen einzelnen Soldaten, um dorthin zu ziehen, oder eine feindliche Figur in gerader Linie, um darauf zu katapultieren (nur Stapel).",
+      "NOT_YOURS": "Du kannst nur deine eigenen Figuren ziehen.",
+      "BACKWARD": "Figuren und Stapel können nur vorwärts oder seitwärts ziehen, niemals rückwärts.",
+      "NOT_ADJACENT": "Schritte sind nur auf ein angrenzendes Feld möglich.",
+      "BAD_STACK": "Du kannst nur eine einzelne Figur auf einen angrenzenden einzelnen eigenen Soldaten stapeln.",
+      "LAUNCH_LONE": "Nur der unterste Soldat eines Stapels kann katapultiert werden.",
+      "LAUNCH_LINE": "Ein Katapultschuss muss in gerader Linie über freie Felder erfolgen.",
+      "LAUNCH_TARGET": "Ein Katapultschuss muss auf einer feindlichen Figur landen.",
+      "LAUNCH_GENERAL": "Ein General sowie jeder Stapel, der von einem General angeführt wird, kann nicht getroffen werden.",
+      "CANNOT_PASS": "Du darfst nur passen, wenn du keinen anderen legalen Zug hast."
+    },
     "phutball": {
       "BAD_DIRECTION": "Du kannst nur orthogonal oder diagonal springen. Der Sprung von {{from}} nach {{to}} ist ungültig.",
       "CAN_JUMP": "Wähle das Ziel deines Sprungs.",
@@ -4655,6 +4669,7 @@
     "paintbucket": "Ein Eliminationsspiel, bei dem Sie Gruppen gegnerischer Steine umdrehen, bis nur noch Ihre eigenen übrig bleiben.",
     "penguin": "Es ist eine allgemein anerkannte Wahrheit, dass jeder gerne Pinguine über das Eis rutschen sieht. Und Fußball ist der Weltsport, oder? Nehmen Sie also ein paar niedliche Pinguinfamilien, geben Sie ihnen ein eisiges Fußballfeld und einen Ball, und schauen Sie zu, was für ein rutschiger Spaß entsteht.",
     "pente": "In Pente platzieren die Spieler abwechselnd Steine auf den Schnittpunkten des Bretts. Der erste Spieler, der fünf in eine Reihe bringt oder zehn Steine schlägt, gewinnt.",
+    "petrary": "Die Soldaten, der General und der Herrscher beider Seiten rücken auf einem sechseckigen Spielbrett vor. Verbinde Soldaten zu Stapeln und katapultiere den untersten Soldaten eines Stapels in gerader Linie auf eine feindliche Figur, wodurch beide entfernt werden. Triff den feindlichen Herrscher oder beginne deinen Zug mit deinem eigenen Herrscher auf der gegenüberliegenden Reihe, um zu gewinnen.",
     "phutball": "Phutball (kurz für Philosopher's Football) ist ein klassisches fußballähnliches Brettspiel für zwei Spieler mit gemeinsamen Steinen, bei dem Sie versuchen, den Ball über die gegnerische Torlinie zu bringen.",
     "pigs": "Dies ist die Grundregeln-Version von Robo Battle Pigs, einem Roboter-Kampfspiel, bei dem Sie eine Reihe von Zügen programmieren, um alle gegnerischen Schweine zu zerstören. Diese Umsetzung unterstützt 2–4 Spieler, und jeder Spieler programmiert pro Zug fünf Aktionen.",
     "pigs2": "Dies ist die Continuous-Feedback-Version von Robo Battle Pigs, einem Roboter-Kampfspiel, bei dem Sie eine Reihe von Zügen programmieren, um alle gegnerischen Schweine zu zerstören. Diese Umsetzung unterstützt 2–8 Spieler, und jeder Spieler programmiert nur eine Aktion pro Zug.",
@@ -4972,6 +4987,7 @@
     "paintbucket": "Paintbucket",
     "penguin": "Penguin Soccer",
     "pente": "Pente",
+    "petrary": "Petrary",
     "phutball": "Phutball",
     "pigs": "Robo Battle Pigs",
     "pigs2": "Robo Battle Pigs (Continuous)",
@@ -5154,6 +5170,7 @@
     "outbound": "Der Verteidiger beginnt mit einem Stein in der Mitte, der die Krone trägt. Der König ist die Verteidigergruppe, welche die Krone enthält. Der Jäger beginnt mit Steinen, die entlang des Randes platziert werden: Die Spieler setzen abwechselnd Jägersteine, bis einer von ihnen, anstatt zu setzen, erklärt, dass er den Verteidiger aufhalten kann, und den ersten Jägerzug macht.\n\nIn der Runde des Jägers gleitet ein Jägerstein in einer geraden Linie, orthogonal oder diagonal, über leere Felder oder Felder mit Jägersteinen auf ein leeres Feld. Wenn der bewegte Stein und ein anderer Jägerstein einen einzelnen Verteidigerstein orthogonal oder diagonal flankieren, wechselt dieser Stein die Seite. Ein Zug kann mehrere Steine umdrehen, aber der Stein, der die Krone trägt, wird niemals umgedreht. Der Jäger muss passen, wenn kein legaler Zug möglich ist.\n\nIn der Runde des Verteidigers muss jede Verteidigergruppe mit Freiheiten einmal wachsen, indem ein Stein orthogonal neben ihr platziert wird. Ein Platzieren verbraucht das Wachstum jeder Gruppe, die es berührt, sodass das Wachsenlassen einer weiteren Gruppe Gruppen zusammenführen kann, die bereits gewachsen sind. Am Ende des Zugs wandert die Krone auf den zuletzt platzierten Stein im König.\n\nDer Verteidiger gewinnt, wenn der König den Rand erreicht. Der Jäger gewinnt, wenn der König keine Freiheiten mehr hat.",
     "oware": "Diese Implementierung folgt der üblichen Turnierregel, dass Grand-Slam-Züge erlaubt sind, aber keine Steine geschlagen werden. Die Darstellung von Zustandsänderungen in Sähspielen ist eine Herausforderung. Die ursprünglich gewählte Mulde wird ebenso markiert wie jeder Schlagzug. Kleine Zahlen zeigen die Änderung der Anzahl der Steine in jeder Mulde an. Wenn du glaubst, auf einen Fehler gestoßen zu sein, teile uns dies bitte auf Discord mit.",
     "pacru": "Diese Implementierung hält sich an die Regeländerung von 2011, die erfordert, dass mindestens ein Gegner mindestens neun Plättchen auf dem Brett hat, bevor Begegnungen (Meetings) ausgelöst werden.",
+    "petrary": "Rot beginnt. Vorwärts bedeutet die zwei Richtungen zur gegenüberliegenden Kante; seitwärts bedeutet entlang der Reihe. Notation: `c3-d3` zieht (oder stapelt sich auf einen eigenen Soldaten), `c3xf6` katapultiert den untersten Soldaten des Stapels auf c3 auf die feindliche Figur auf f6. Wenn du keinen legalen Zug hast, musst du passen; wenn beide Spieler nacheinander passen, endet das Spiel unentschieden.",
     "pigs": "Im Gegensatz zur alten Super Duper Games-Implementierung setzt diese das Kernregelwerk um. Jeder Spieler gibt alle fünf Züge ein, und diese werden gleichzeitig aufgelöst.\n\nBewegung wird aufgelöst, bevor Schaden angewendet wird.",
     "pigs2": "Dies ist dasselbe wie das alte Super Duper Games. Das Spiel beginnt damit, dass du drei Züge programmierst, aber in jedem Zug wird nur ein Zug aufgelöst und hinzugefügt.\n\nBewegung wird aufgelöst, bevor Schaden angewendet wird. Im Gegensatz zu den meisten anderen AP-Spielen endet das Spiel nicht sofort, wenn Spieler aufgeben oder die Zeit überschreiten. Stattdessen werden sie eliminiert und ihr Roboter wird inaktiv, aber die anderen Spieler können weiterspielen.",
     "pinch": "Pinch ist eine Neugestaltung eines ursprünglichen Konzepts von 2019 aus dem Jahr 2026, die eine neue Perspektive auf das Genre der orthogonalen Verbindungen bietet. Im Mittelpunkt steht das **Pinch-Schlagen**: Wenn zwei eigene Steine einen gegnerischen Stein im rechten Winkel flankieren, wird der geschlagene Stein versetzt statt entfernt. Diese Mechanik kann eine Kaskade weiterer Versetzungen auslösen und eine Kettenreaktion erzeugen, die einen lokalen Schlagzug auf mehrere Abschnitte des Spielbretts ausweitet.",

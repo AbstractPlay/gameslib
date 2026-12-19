@@ -3007,6 +3007,20 @@
     "pente": {
       "OVERLINE_FORBIDDEN": "Dans cette variante, vous ne pouvez pas effectuer de placement qui crée un suralignement."
     },
+    "petrary": {
+      "INITIAL_INSTRUCTIONS": "Sélectionnez l'une de vos pièces ou piles pour la déplacer, ou une pile pour en lancer le soldat du bas.",
+      "MUST_PASS": "Vous n'avez aucun coup légal et devez passer.",
+      "PARTIAL": "Sélectionnez une case vide ou un soldat allié isolé vers lequel vous déplacer, ou une pièce ennemie en ligne droite à viser pour un lancer (piles uniquement).",
+      "NOT_YOURS": "Vous ne pouvez déplacer que vos propres pièces.",
+      "BACKWARD": "Les pièces et les piles ne peuvent se déplacer que vers l'avant ou latéralement, jamais vers l'arrière.",
+      "NOT_ADJACENT": "Les déplacements se font uniquement vers une case adjacente.",
+      "BAD_STACK": "Vous ne pouvez empiler une pièce isolée que sur un soldat allié isolé adjacent.",
+      "LAUNCH_LONE": "Seul le soldat du bas d'une pile peut être lancé.",
+      "LAUNCH_LINE": "Un lancer doit s'effectuer en ligne droite à travers des cases vides.",
+      "LAUNCH_TARGET": "Un lancer doit atteindre une pièce ennemie.",
+      "LAUNCH_GENERAL": "Un général, ainsi que toute pile surmontée d'un général, ne peut pas être touché.",
+      "CANNOT_PASS": "Vous ne pouvez passer que lorsque vous n'avez aucun autre coup légal."
+    },
     "phutball": {
       "BAD_DIRECTION": "Vous ne pouvez sauter qu'orthogonalement ou diagonalement. Le saut de {{from}} à {{to}} est invalide.",
       "CAN_JUMP": "Sélectionnez la destination de votre saut.",
@@ -4655,6 +4669,7 @@
     "paintbucket": "Un jeu d'élimination où vous retournez des groupes de pièces adverses jusqu'à ce qu'il ne reste que les vôtres.",
     "penguin": "C'est une vérité universellement reconnue que tout le monde aime voir des pingouins glisser sur la glace. Et le football est le jeu roi, n'est-ce pas ? Prenez donc quelques mignonnes familles de pingouins, donnez-leur un terrain de football glacé et un ballon, et observez le spectacle glissant qui s'ensuit.",
     "pente": "Au Pente, les joueurs placent à tour de rôle des pierres sur les intersections du plateau. Le premier joueur à aligner cinq pierres ou à en capturer dix gagne.",
+    "petrary": "Les soldats, le général et le souverain de chaque camp progressent sur un plateau hexagonal. Associez deux soldats pour former une pile et lancez le soldat du bas d'une pile en ligne droite sur une pièce ennemie pour éliminer les deux. Touchez le souverain ennemi, ou commencez votre tour avec votre propre souverain sur la rangée opposée, pour gagner.",
     "phutball": "Phutball (court pour football des philosophes) est un jeu de plateau classique pour deux joueurs de style football avec des pièces partagées où vous tentez de faire franchir le ballon à la ligne de but adverse.",
     "pigs": "C'est la version avec règles de base de Robo Battle Pigs, un jeu de combat de robots où vous programmez une série de déplacements pour tenter de détruire tous les cochons adverses. Cette implémentation prend en charge de 2 à 4 joueurs, et chaque joueur programme cinq déplacements par tour.",
     "pigs2": "C'est la version à retour continu de Robo Battle Pigs, un jeu de combat de robots où vous programmez une série de déplacements pour tenter de détruire tous les cochons adverses. Cette implémentation prend en charge de 2 à 8 joueurs, et chaque joueur ne programme qu'un seul déplacement par tour.",
@@ -4972,6 +4987,7 @@
     "paintbucket": "Paintbucket",
     "penguin": "Penguin Soccer",
     "pente": "Pente",
+    "petrary": "Petrary",
     "phutball": "Phutball",
     "pigs": "Robo Battle Pigs",
     "pigs2": "Robo Battle Pigs (Continuous)",
@@ -5154,6 +5170,7 @@
     "outbound": "Le Défenseur commence avec une pierre au centre, portant la couronne. Le roi est le groupe du Défenseur contenant la couronne. Le Chasseur commence avec des pierres placées le long du périmètre : les joueurs ajoutent tour à tour des pierres de Chasseur jusqu'à ce que l'un d'eux, au lieu de placer une pierre, déclare qu'il peut arrêter le Défenseur et effectue le premier coup du Chasseur.\n\nAu tour du Chasseur, une pierre de Chasseur glisse en ligne droite, orthogonalement ou diagonalement, par-dessus des cases vides ou occupées par le Chasseur, jusqu'à une case vide. Si la pierre déplacée et une autre pierre de Chasseur encadrent une pierre isolée du Défenseur, orthogonalement ou diagonalement, cette pierre change de camp. Un coup peut retourner plusieurs pierres, mais la pierre portant la couronne n'est jamais retournée. Le Chasseur doit passer s'il n'a aucun coup légal.\n\nAu tour du Défenseur, chaque groupe du Défenseur ayant des libertés doit s'agrandir une fois d'une pierre placée orthogonalement à côté de lui. Un placement consomme la croissance de chaque groupe qu'il touche, ainsi l'agrandissement d'un autre groupe peut fusionner des groupes ayant déjà grandi. À la fin du tour, la couronne se déplace sur la pierre la plus récemment placée dans le roi.\n\nLe Défenseur gagne si le roi atteint le bord. Le Chasseur gagne si le roi n'a plus aucune liberté.",
     "oware": "Cette implémentation suit la règle de tournoi courante selon laquelle les coups « grand chelem » sont autorisés, mais aucune pièce n'est capturée. Représenter les changements d'état dans les jeux d'égrenage est un défi. Le trou initialement choisi est marqué, de même que toute capture. De petits chiffres apparaissent pour indiquer l'évolution du nombre de graines dans chaque trou. Si vous pensez avoir rencontré un bug, veuillez nous en informer sur Discord.",
     "pacru": "Cette implémentation respecte la modification de règle de 2011 qui exige qu'au moins un adversaire possède au moins neuf tuiles sur le plateau avant que les rencontres (« meetings ») ne se déclenchent.",
+    "petrary": "Les Rouges jouent en premier. « Vers l'avant » désigne les deux directions vers le bord opposé ; « latéralement » désigne le déplacement le long de la rangée. Notation : `c3-d3` déplace une pièce (ou s'empile sur un soldat allié), `c3xf6` lance le soldat du bas de la pile en c3 sur la pièce ennemie en f6. Si vous n'avez aucun coup légal, vous devez passer ; si les deux joueurs passent d'affilée, la partie est nulle.",
     "pigs": "Contrairement à l'ancienne implémentation sur Super Duper Games, celle-ci applique les règles de base. Chaque joueur saisit ses cinq coups, et ils sont résolus simultanément.\n\nLes déplacements sont résolus avant l'application des dégâts.",
     "pigs2": "C'est la même chose que sur l'ancien Super Duper Games. La partie commence par la programmation de trois coups, mais un seul coup est résolu et ajouté à chaque tour.\n\nLes déplacements sont résolus avant l'application des dégâts. Contrairement à la plupart des autres jeux AP, si des joueurs abandonnent ou subissent un dépassement de temps, la partie ne se termine pas immédiatement. À la place, ils sont éliminés et leur robot devient inactif, mais les autres joueurs peuvent continuer à jouer.",
     "pinch": "Pinch est une redynamisation de 2026 d'un concept original de 2019, proposant une nouvelle perspective au genre des connexions orthogonales. Au cœur du jeu se trouve la **capture par pincement** (pinch capture) : lorsque deux pierres alliées encadrent une pièce ennemie en formant un angle droit, la pierre capturée est déplacée plutôt que retirée. Cette mécanique peut déclencher une cascade de déplacements supplémentaires, créant une réaction en chaîne qui transforme une capture locale en modifications sur plusieurs sections du plateau.",

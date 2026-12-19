@@ -2151,6 +2151,10 @@
     "src": "In Pente, players take turns placing stones on the intersections of the board. The first player to get five in a row or capture ten stones wins.",
     "out": "In Pente, i giocatori, a turno, posizionano pietre sulle intersezioni del tabellone. Il primo giocatore che allinea cinque pietre in fila o cattura dieci pietre vince."
   },
+  "descriptions.petrary": {
+    "src": "Each side's soldiers, general and sovereign advance across a hexagonal board. Pair soldiers into stacks and launch the bottom soldier of a stack at an enemy piece in a straight line, removing both. Hit the enemy sovereign, or begin your turn with your own sovereign on the far row, to win.",
+    "out": "I soldati, il generale e il sovrano di ciascun giocatore avanzano su una scacchiera esagonale. Unisci i soldati in pile e lancia il soldato alla base di una pila contro un pezzo nemico in linea retta, eliminandoli entrambi. Colpisci il sovrano nemico o inizia il tuo turno con il tuo sovrano sulla riga opposta per vincere."
+  },
   "descriptions.phutball": {
     "src": "Phutball (short for philosopher's football) is a classic two-player soccer-esque board game of shared pieces where you attempt to get the ball across your opponent's goal line.",
     "out": "Phutball (abbreviazione di philosopher's football) è un classico gioco da tavolo di tipo calcistico per due giocatori con pezzi condivisi in cui cerchi di far superare la linea di porta avversaria al pallone."
@@ -4419,6 +4423,10 @@
     "src": "Pente",
     "out": "Pente"
   },
+  "names.petrary": {
+    "src": "Petrary",
+    "out": "Petrary"
+  },
   "names.phutball": {
     "src": "Phutball",
     "out": "Phutball"
@@ -5138,6 +5146,10 @@
   "notes.pacru": {
     "src": "This implementation adheres to the 2011 rule change that requires at least one opponent to have at least nine tiles on the board before meetings will trigger.",
     "out": "Questa implementazione rispetta la modifica alle regole del 2011 che richiede che almeno un avversario abbia almeno nove tessere sul tabellone prima che gli incontri (meetings) possano attivarsi."
+  },
+  "notes.petrary": {
+    "src": "Red moves first. Forward means the two directions toward the far edge; sideways means along the row. Notation: `c3-d3` steps (or stacks onto a friendly soldier), `c3xf6` launches the bottom soldier of the stack on c3 at the enemy piece on f6. If you have no legal action you must pass; if both players pass in a row, the game is a draw.",
+    "out": "Il Rosso muove per primo. Avanti indica le due direzioni verso il bordo opposto; lateralmente indica lungo la riga. Notazione: `c3-d3` muove di un passo (o si impila su un soldato alleato), `c3xf6` lancia il soldato alla base della pila su c3 contro il pezzo nemico su f6. Se non hai azioni legali devi passare; se entrambi i giocatori passano di seguito, la partita termina in pareggio."
   },
   "notes.pigs": {
     "src": "Unlike the old Super Duper Games implementation, this one implements the core rule set. Each player enters all five moves, and they are resolved at once.\n\nMovement is resolved before damage is applied.",
@@ -13102,6 +13114,54 @@
   "validation.pente.OVERLINE_FORBIDDEN": {
     "src": "In this variant, you may not make a placement that creates an overline.",
     "out": "In questa variante, non puoi effettuare un piazzamento che crei un soprallinea."
+  },
+  "validation.petrary.BACKWARD": {
+    "src": "Pieces and stacks can only step forward or sideways, never backward.",
+    "out": "I pezzi e le pile possono muoversi solo in avanti o lateralmente, mai all'indietro."
+  },
+  "validation.petrary.BAD_STACK": {
+    "src": "You can only stack a lone piece onto an adjacent lone friendly soldier.",
+    "out": "Puoi impilare un pezzo singolo solo su un soldato alleato singolo adiacente."
+  },
+  "validation.petrary.CANNOT_PASS": {
+    "src": "You may only pass when you have no other legal move.",
+    "out": "Puoi passare solo quando non hai altre mosse legali."
+  },
+  "validation.petrary.INITIAL_INSTRUCTIONS": {
+    "src": "Select one of your pieces or stacks to move it, or a stack to launch its bottom soldier.",
+    "out": "Seleziona uno dei tuoi pezzi o pile per muoverlo, oppure una pila per lanciarne il soldato alla base."
+  },
+  "validation.petrary.LAUNCH_GENERAL": {
+    "src": "A general, and any stack topped by a general, cannot be hit.",
+    "out": "Un generale, e qualsiasi pila sormontata da un generale, non può essere colpito."
+  },
+  "validation.petrary.LAUNCH_LINE": {
+    "src": "A launch must travel in a straight line over empty spaces.",
+    "out": "Un lancio deve muoversi in linea retta attraverso spazi vuoti."
+  },
+  "validation.petrary.LAUNCH_LONE": {
+    "src": "Only the bottom soldier of a stack can be launched.",
+    "out": "Solo il soldato alla base di una pila può essere lanciato."
+  },
+  "validation.petrary.LAUNCH_TARGET": {
+    "src": "A launch must land on an enemy piece.",
+    "out": "Un lancio deve terminare su un pezzo nemico."
+  },
+  "validation.petrary.MUST_PASS": {
+    "src": "You have no legal moves and must pass.",
+    "out": "Non hai mosse legali e devi passare."
+  },
+  "validation.petrary.NOT_ADJACENT": {
+    "src": "Steps are to an adjacent space only.",
+    "out": "I passi possono essere effettuati solo verso uno spazio adiacente."
+  },
+  "validation.petrary.NOT_YOURS": {
+    "src": "You can only move your own pieces.",
+    "out": "Puoi muovere solo i tuoi pezzi."
+  },
+  "validation.petrary.PARTIAL": {
+    "src": "Select an empty space or a friendly lone soldier to step to, or an enemy piece in a straight line to launch at (stacks only).",
+    "out": "Seleziona uno spazio vuoto o un soldato alleato singolo su cui spostarti, oppure un pezzo nemico in linea retta verso cui effettuare il lancio (solo per le pile)."
   },
   "validation.phutball.BAD_DIRECTION": {
     "src": "You can only jump orthogonally or diagonally. The jump from {{from}} to {{to}} is invalid.",

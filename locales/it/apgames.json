@@ -3007,6 +3007,20 @@
     "pente": {
       "OVERLINE_FORBIDDEN": "In questa variante, non puoi effettuare un piazzamento che crei un soprallinea."
     },
+    "petrary": {
+      "INITIAL_INSTRUCTIONS": "Seleziona uno dei tuoi pezzi o pile per muoverlo, oppure una pila per lanciarne il soldato alla base.",
+      "MUST_PASS": "Non hai mosse legali e devi passare.",
+      "PARTIAL": "Seleziona uno spazio vuoto o un soldato alleato singolo su cui spostarti, oppure un pezzo nemico in linea retta verso cui effettuare il lancio (solo per le pile).",
+      "NOT_YOURS": "Puoi muovere solo i tuoi pezzi.",
+      "BACKWARD": "I pezzi e le pile possono muoversi solo in avanti o lateralmente, mai all'indietro.",
+      "NOT_ADJACENT": "I passi possono essere effettuati solo verso uno spazio adiacente.",
+      "BAD_STACK": "Puoi impilare un pezzo singolo solo su un soldato alleato singolo adiacente.",
+      "LAUNCH_LONE": "Solo il soldato alla base di una pila può essere lanciato.",
+      "LAUNCH_LINE": "Un lancio deve muoversi in linea retta attraverso spazi vuoti.",
+      "LAUNCH_TARGET": "Un lancio deve terminare su un pezzo nemico.",
+      "LAUNCH_GENERAL": "Un generale, e qualsiasi pila sormontata da un generale, non può essere colpito.",
+      "CANNOT_PASS": "Puoi passare solo quando non hai altre mosse legali."
+    },
     "phutball": {
       "BAD_DIRECTION": "Puoi saltare solo in orizzontale/verticale o in diagonale. Il salto da {{from}} a {{to}} non è valido.",
       "CAN_JUMP": "Seleziona la destinazione del tuo salto.",
@@ -4655,6 +4669,7 @@
     "paintbucket": "Un gioco di eliminazione in cui ribalti gruppi di pezzi avversari finché non rimangono solo i tuoi.",
     "penguin": "È una verità universalmente riconosciuta che a tutti piace vedere i pinguini scivolare sul ghiaccio. E il calcio è il gioco del mondo, giusto? Quindi prendi alcune simpatiche famiglie di pinguini, dai loro un campo da calcio ghiacciato e un pallone, e goditi la scivolosa meraviglia che ne consegue.",
     "pente": "In Pente, i giocatori, a turno, posizionano pietre sulle intersezioni del tabellone. Il primo giocatore che allinea cinque pietre in fila o cattura dieci pietre vince.",
+    "petrary": "I soldati, il generale e il sovrano di ciascun giocatore avanzano su una scacchiera esagonale. Unisci i soldati in pile e lancia il soldato alla base di una pila contro un pezzo nemico in linea retta, eliminandoli entrambi. Colpisci il sovrano nemico o inizia il tuo turno con il tuo sovrano sulla riga opposta per vincere.",
     "phutball": "Phutball (abbreviazione di philosopher's football) è un classico gioco da tavolo di tipo calcistico per due giocatori con pezzi condivisi in cui cerchi di far superare la linea di porta avversaria al pallone.",
     "pigs": "Questa è la versione con regole base di Robo Battle Pigs, un gioco di combattimento tra robot in cui programmi una serie di mosse nel tentativo di distruggere tutti i maiali avversari. Questa implementazione supporta da 2 a 4 giocatori e ogni giocatore programma cinque mosse a ogni turno.",
     "pigs2": "Questa è la versione a feedback continuo di Robo Battle Pigs, un gioco di combattimento tra robot in cui programmi una serie di mosse nel tentativo di distruggere tutti i maiali avversari. Questa implementazione supporta da 2 a 8 giocatori e ogni giocatore programma solo una mossa per turno.",
@@ -4972,6 +4987,7 @@
     "paintbucket": "Paintbucket",
     "penguin": "Penguin Soccer",
     "pente": "Pente",
+    "petrary": "Petrary",
     "phutball": "Phutball",
     "pigs": "Robo Battle Pigs",
     "pigs2": "Robo Battle Pigs (Continuous)",
@@ -5154,6 +5170,7 @@
     "outbound": "Il Difensore inizia con una pedina al centro, che porta la corona. Il re è il gruppo del Difensore che contiene la corona. Il Cacciatore inizia con pedine posizionate lungo il perimetro: i giocatori, a turno, aggiungono pedine del Cacciatore finché uno di essi, invece di piazzare, dichiara di poter fermare il Difensore ed effettua la prima mossa del Cacciatore.\n\nNel turno del Cacciatore, una pedina del Cacciatore scivola in linea retta, ortogonalmente o diagonalmente, attraverso spazi vuoti o del Cacciatore fino a uno spazio vuoto. Se la pedina mossa e un'altra pedina del Cacciatore stringono a tenaglia una singola pedina del Difensore, ortogonalmente o diagonalmente, quella pedina cambia fazione. Una singola mossa può convertire diverse pedine, ma la pedina che porta la corona non viene mai convertita. Il Cacciatore deve passare se non ci sono mosse legali.\n\nNel turno del Difensore, ogni gruppo del Difensore dotato di libertà deve crescere una volta mediante una pedina piazzata ortogonalmente ad esso. Un piazzamento consuma la crescita di ogni gruppo che tocca, quindi far crescere un altro gruppo potrebbe unire gruppi che sono già cresciuti. Alla fine del turno, la corona si sposta sulla pedina piazzata più di recente nel re.\n\nIl Difensore vince se il re raggiunge il bordo. Il Cacciatore vince se il re non ha libertà.",
     "oware": "Questa implementazione segue la comune regola da torneo secondo cui le mosse grand slam sono consentite, ma non viene catturato alcun pezzo. Rappresentare i cambiamenti di stato nei giochi di semina è complesso. La fossetta iniziale scelta viene contrassegnata, così come qualsiasi cattura. Piccoli numeri mostrano la variazione del numero di pedine in ciascuna fossetta. Se ritieni di aver riscontrato un bug, faccelo sapere su Discord.",
     "pacru": "Questa implementazione rispetta la modifica alle regole del 2011 che richiede che almeno un avversario abbia almeno nove tessere sul tabellone prima che gli incontri (meetings) possano attivarsi.",
+    "petrary": "Il Rosso muove per primo. Avanti indica le due direzioni verso il bordo opposto; lateralmente indica lungo la riga. Notazione: `c3-d3` muove di un passo (o si impila su un soldato alleato), `c3xf6` lancia il soldato alla base della pila su c3 contro il pezzo nemico su f6. Se non hai azioni legali devi passare; se entrambi i giocatori passano di seguito, la partita termina in pareggio.",
     "pigs": "A differenza della vecchia implementazione di Super Duper Games, questa applica il regolamento principale. Ogni giocatore inserisce tutte e cinque le mosse, che vengono risolte contemporaneamente.\n\nIl movimento viene risolto prima dell'applicazione dei danni.",
     "pigs2": "È uguale alla vecchia versione di Super Duper Games. La partita inizia programmando tre mosse, ma viene risolta e aggiunta solo una mossa a ogni turno.\n\nIl movimento viene risolto prima dell'applicazione dei danni. A differenza della maggior parte degli altri giochi su AP, se i giocatori si arrendono o vanno in timeout, la partita non finisce immediatamente. Vengono invece eliminati e il loro robot diventa inattivo, ma gli altri giocatori possono continuare a giocare.",
     "pinch": "Pinch è una riprogettazione del 2026 di un concetto originale del 2019, che propone una nuova prospettiva per il genere delle connessioni ortogonali. Al suo centro c'è la **cattura a pinza**: quando due pedine amiche affiancano un pezzo nemico a un angolo retto, la pedina catturata viene riposizionata anziché rimossa. Questa meccanica può innescare una cascata di ulteriori riposizionamenti, creando una reazione a catena che espande una singola cattura locale in modifiche su più sezioni del tabellone.",

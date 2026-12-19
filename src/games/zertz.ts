@@ -137,10 +137,15 @@ function cloneMarbleCounts(c: MarbleCounts): MarbleCounts {
     return { W: c.W, G: c.G, B: c.B };
 }
 
+// hex-of-tri board pieces use 0.85× cellsize in the renderer (`placeBoardGridPieces`).
+// Legend `scale` is multiplied into that factor (effective = scale × 0.85).
+const ZERTZ_RING_GLYPH_SCALE = 1.32;
+const ZERTZ_MARBLE_ON_BOARD_SCALE = 0.88;
+
 function ringGlyph(): Glyph {
     return {
         name: "ring-23",
-        scale: 1.1,
+        scale: ZERTZ_RING_GLYPH_SCALE,
         paint: {
             fill: ZERTZ_RING_FILL,
             border: ZERTZ_RING_BORDER,
@@ -152,12 +157,12 @@ function marbleGlyph(colour: MarbleColour): Glyph {
     const orb = colour === "G" ? "orb3" : colour === "W" ? "orb1" : "orb";
     return {
         name: orb,
-        scale: 0.8,
+        scale: ZERTZ_MARBLE_ON_BOARD_SCALE,
         paint: { fill: marblePaint(colour) },
     };
 }
 
-/** Pool/captured areas — same orb, no scale (board W/G/B composites are scaled). */
+/** Pool/captured areas — same orb, no 0.85 board factor (board W/G/B composites are scaled). */
 function areaMarbleGlyph(colour: MarbleColour): Glyph {
     const orb = colour === "G" ? "orb3" : colour === "W" ? "orb1" : "orb";
     return {

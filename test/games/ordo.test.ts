@@ -2,6 +2,7 @@ import { assert, expect } from "chai";
 import { addResource } from "../../src/i18n-node.js";
 import { OrdoGame, gameApgamesEn } from "../../src/games/ordo";
 import { GameFactory } from "../../src/games";
+import { SPIELSTEIN_094A8DE8_MOVES } from "../fixtures/ordo/spielstein094a8de8";
 
 function fixture(
     pieces: Array<[string, 1 | 2]>,
@@ -79,12 +80,19 @@ describe("Ordo rules", () => {
             ], 1, ["ordox"]);
             expectComplete(g, "d2:e2-c3");
             const alt = g.validateMove("e2:d2-c3");
-            expect(alt.valid).to.equal(false);
-            const r = clickCell(g, "", "d2");
+            assert.equal(alt.valid, true, alt.message);
+            expect(alt.complete).to.equal(1);
+            g.move("e2:d2-c3", { trusted: true });
+            expect(g.lastmove).to.equal("d2:e2-c3");
+            const g2 = fixture([
+                ["c2", 1], ["d2", 1], ["e2", 1],
+                ["e6", 2], ["f6", 2],
+            ], 1, ["ordox"]);
+            const r = clickCell(g2, "", "d2");
             assert.equal(r.valid, true, r.message);
-            const mid = clickCell(g, r.move, "e2");
+            const mid = clickCell(g2, r.move, "e2");
             assert.equal(mid.valid, true, mid.message);
-            const done = clickCell(g, mid.move, "c3");
+            const done = clickCell(g2, mid.move, "c3");
             assert.equal(done.valid, true, done.message);
             expect(done.move).to.equal("d2:e2-c3");
         });
@@ -280,10 +288,10 @@ describe("Ordo rules", () => {
             expect(g.board.get("j5")).to.equal(2);
             expect(g.board.has("j7")).to.equal(false);
             const blocked = fixture([
-                ["j7", 2], ["j6", 2],
+                ["j7", 2], ["j6", 2], ["j5", 1],
                 ["j3", 1],
             ], 2, x);
-            const v = blocked.validateMove("j7:j6-j4");
+            const v = blocked.validateMove("j7:j6-j6");
             expect(v.valid).to.equal(false);
         });
 
@@ -420,6 +428,58 @@ describe("Ordo rules", () => {
             assert.equal(done.valid, true, done.message);
             expect(done.complete).to.equal(1);
             expect(done.move).to.equal("j7:j6-j6");
+        });
+
+        it("horizontal ordo sideways along rank needs forward leg", () => {
+            const g = fixture([
+                ["d2", 1], ["e2", 1],
+                ["e6", 2], ["f6", 2],
+            ], 1, x);
+            const side = g.validateMove("d2:e2-c2");
+            assert.equal(side.valid, true, side.message);
+            expect(side.complete).to.equal(-1);
+            expect(side.message).to.equal(gameApgamesEn.validation.NEED_FORWARD);
+            expectComplete(g, "d2:e2-c2,c2:d2-c3");
+        });
+
+        it("vertical ordo sideways perpendicular needs forward leg", () => {
+            const g = fixture([
+                ["e2", 1], ["e3", 1],
+                ["e7", 2],
+            ], 1, x);
+            const side = g.validateMove("e2:e3-f2");
+            assert.equal(side.valid, true, side.message);
+            expect(side.complete).to.equal(-1);
+            expectComplete(g, "e2:e3-f2,f2:f3-f4");
+        });
+
+        it("replays Spielstein Ordo X bot game #094a8de8 (full PGN)", () => {
+            let g = new OrdoGame(undefined, x);
+            for (let ply = 0; ply < SPIELSTEIN_094A8DE8_MOVES.length; ply++) {
+                const raw = SPIELSTEIN_094A8DE8_MOVES[ply]!;
+                const m = raw.toLowerCase().replace(/\s+/g, "");
+                const v = g.validateMove(m);
+                assert.equal(v.valid, true, `ply ${ply + 1} (${raw}): ${v.message}`);
+                expect(v.complete).to.equal(1);
+                g = g.move(m, { trusted: true }) as OrdoGame;
+            }
+            expect(g.gameover).to.equal(true);
+            expect(g.winner).to.deep.equal([2]);
+        });
+
+        it("vertical ordo west slide uses rank alignment (spielstein i6:i7-g6 geometry)", () => {
+            const g = fixture([["i6", 2], ["i7", 2], ["a1", 1]], 2, x);
+            const side = g.validateMove("i7:i6-g6");
+            assert.equal(side.valid, true, side.message);
+            expect(side.complete).to.equal(-1);
+            g.move("i7:i6-g6", { trusted: true });
+            expect(g.lastmove).to.equal("i7:i6-g7");
+            expect(g.board.get("g6")).to.equal(2);
+            expect(g.board.get("g7")).to.equal(2);
+            const g2 = fixture([["i6", 2], ["i7", 2], ["a1", 1]], 2, x);
+            g2.move("i6:i7-g6", { trusted: true });
+            expect(g2.board.get("g6")).to.equal(2);
+            expect(g2.board.get("g7")).to.equal(2);
         });
 
         it("horizontal ordo may advance diagonally forward", () => {

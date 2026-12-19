@@ -192,18 +192,15 @@ export class OrdoGame extends GameBase {
         const cell2 = slide[1]!.split(":")[1]!;
         const dest = slide[2]!;
         const [left, right] = this.ordoEndpointOrder(cell1, cell2);
-        const start = this.getOrdo(cell1, cell2) ?? this.getOrdo(left, right);
+        const start = this.getOrdo(left, right);
         if (start === undefined) {
             return body;
         }
         let moved = this.isOrdoX
-            ? this.getMovedOrdoParallel(cell1, cell2, dest)
-            : this.getMovedOrdo(cell1, cell2, dest);
-        if (moved === undefined && this.isOrdoX) {
-            moved = this.getMovedOrdoParallel(left, right, dest);
-        }
+            ? this.getMovedOrdoParallel(left, right, dest)
+            : this.getMovedOrdo(left, right, dest);
         if (moved === undefined && !this.isOrdoX) {
-            moved = this.getMovedOrdo(left, right, dest);
+            moved = this.getMovedOrdo(cell1, cell2, dest);
         }
         if (moved === undefined) {
             return body;
@@ -266,6 +263,28 @@ export class OrdoGame extends GameBase {
         return leg.includes("x");
     }
 
+    /** Spielstein-style singles use `-` onto an enemy; AP notation uses `x`. */
+    private normalizeDashCaptureNotation(m: string): string {
+        return m.split(",")
+            .filter((s) => s.length > 0)
+            .map((leg) => {
+                const { body, dropKey } = this.parseLegToken(leg);
+                if (body.includes(":")) {
+                    return dropKey === undefined ? body : `${body}:${dropKey}`;
+                }
+                const dash = /^([a-z]\d)-([a-z]\d)$/.exec(body);
+                if (dash !== null) {
+                    const to = dash[2]!;
+                    if (this.board.has(to) && this.board.get(to) !== this.currplayer) {
+                        const cap = `${dash[1]}x${to}`;
+                        return dropKey === undefined ? cap : `${cap}:${dropKey}`;
+                    }
+                }
+                return dropKey === undefined ? body : `${body}:${dropKey}`;
+            })
+            .join(",");
+    }
+
   /** Parsed leg body (no :dropKey) and optional drop suffix on that leg. */
     private parseLegToken(token: string): { body: string; dropKey?: string } {
         const ordoSuffix = /^([a-z]\d:[a-z]\d-[a-z]\d):([a-z]\d+)$/.exec(token);
@@ -307,6 +326,11 @@ export class OrdoGame extends GameBase {
         const [x2, y2] = OrdoGame.algebraic2coords(cell2);
         const bearing = RectGrid.bearing(x1, y1, x2, y2);
         return bearing === "E" || bearing === "W";
+    }
+
+    /** Ordo X: E/W ordo slides (along rank for horizontal ordos, off the file for vertical). */
+    private ordoSidewaysSlideDirs(): Direction[] {
+        return ["E", "W"];
     }
 
     private connectedComponents(player: playerid, board: Map<string, playerid>): string[][] {
@@ -541,21 +565,11 @@ export class OrdoGame extends GameBase {
         return "";
     }
 
-    private getMovedOrdoParallel(ordo1: string, ordo2: string, destination: string): string[] | undefined {
-        if (!this.isOrdo(ordo1, ordo2)) {
-            return;
-        }
-        const [x1, y1] = OrdoGame.algebraic2coords(ordo1);
-        const [xDest, yDest] = OrdoGame.algebraic2coords(destination);
-        const bearing = RectGrid.bearing(x1, y1, xDest, yDest);
-        if (bearing === undefined) {
-            return;
-        }
-        const distance = RectGrid.distance(x1, y1, xDest, yDest);
-        const ordoStart = this.getOrdo(ordo1, ordo2);
-        if (ordoStart === undefined) {
-            return;
-        }
+    private parallelOrdoEnd(
+        ordoStart: string[],
+        bearing: Direction,
+        distance: number,
+    ): string[] | undefined {
         const grid = new RectGrid(10, 8);
         const ordoSet = new Set(ordoStart);
         const result: string[] = [];
@@ -572,40 +586,93 @@ export class OrdoGame extends GameBase {
             }
             result.push(ray[ray.length - 1]!);
         }
+        for (let i = 0; i < result.length; i++) {
+            const cell = result[i]!;
+            if (this.board.has(cell) && !ordoSet.has(cell)) {
+                return;
+            }
+        }
         return result;
     }
 
-    private canOrdoMoveParallel(ordo1: string, ordo2: string, destination: string): boolean {
+    /**
+     * Bearing and distance for a parallel ordo slide to `destination`. Orth-aligned slides take priority
+     * for `any`/`sideways`; `forward` prefers non-sideways bearings when the orth match would be E/W.
+     */
+    private ordoParallelSlideGeometry(
+        ordo1: string,
+        ordo2: string,
+        destination: string,
+        legDirMode: "any" | "forward" | "sideways" = "any",
+    ): { bearing: Direction; distance: number; ordoStart: string[] } | undefined {
         const ordoStart = this.getOrdo(ordo1, ordo2);
-        const ordoEnd = this.getMovedOrdoParallel(ordo1, ordo2, destination);
-        if (ordoStart === undefined || ordoEnd === undefined) {
-            return false;
+        if (ordoStart === undefined) {
+            return;
         }
-        const [x1, y1] = OrdoGame.algebraic2coords(ordo1);
         const [xDest, yDest] = OrdoGame.algebraic2coords(destination);
-        const bearing = RectGrid.bearing(x1, y1, xDest, yDest);
-        if (bearing === undefined) {
-            return false;
+        const coords = ordoStart.map((c) => OrdoGame.algebraic2coords(c));
+        const orth = coords.find((pt) => RectGrid.isOrth(...pt, xDest, yDest));
+        const candidates: { bearing: Direction; distance: number }[] = [];
+        const seen = new Set<string>();
+        const push = (bearing: Direction | undefined, fromX: number, fromY: number): void => {
+            if (bearing === undefined) {
+                return;
+            }
+            const distance = RectGrid.distance(fromX, fromY, xDest, yDest);
+            const key = `${bearing}:${distance}`;
+            if (seen.has(key)) {
+                return;
+            }
+            seen.add(key);
+            candidates.push({ bearing, distance });
+        };
+        if (orth !== undefined) {
+            push(RectGrid.bearing(...orth, xDest, yDest), orth[0], orth[1]);
         }
-        const distance = RectGrid.distance(x1, y1, xDest, yDest);
-        const grid = new RectGrid(10, 8);
-        const ordoSet = new Set(ordoStart);
         for (const cell of ordoStart) {
             const [x, y] = OrdoGame.algebraic2coords(cell);
-            const ray = grid.ray(x, y, bearing).slice(0, distance).map((pt) => OrdoGame.coords2algebraic(...pt));
-            for (const next of ray) {
-                if (this.board.has(next) && !ordoSet.has(next)) {
-                    return false;
-                }
+            push(RectGrid.bearing(x, y, xDest, yDest), x, y);
+        }
+        const order = legDirMode === "any" && orth !== undefined
+            ? candidates
+            : candidates;
+        for (const c of order) {
+            if (legDirMode === "forward" && this.bearingIsSideways(c.bearing)) {
+                continue;
+            }
+            if (legDirMode === "sideways" && !this.bearingIsSideways(c.bearing)) {
+                continue;
+            }
+            if (this.parallelOrdoEnd(ordoStart, c.bearing, c.distance) !== undefined) {
+                return { bearing: c.bearing, distance: c.distance, ordoStart };
             }
         }
-        // Landing squares may be occupied by ordo pieces that vacate on the same slide (Figure 9 single-file step).
-        for (const cell of ordoEnd) {
-            if (this.board.has(cell) && !ordoSet.has(cell)) {
-                return false;
-            }
+        return undefined;
+    }
+
+    private getMovedOrdoParallel(
+        ordo1: string,
+        ordo2: string,
+        destination: string,
+        legDirMode: "any" | "forward" | "sideways" = "any",
+    ): string[] | undefined {
+        if (!this.isOrdo(ordo1, ordo2)) {
+            return;
         }
-        return true;
+        const geom = this.ordoParallelSlideGeometry(ordo1, ordo2, destination, legDirMode);
+        if (geom === undefined) {
+            return;
+        }
+        return this.parallelOrdoEnd(geom.ordoStart, geom.bearing, geom.distance);
+    }
+
+    private canOrdoMoveParallel(
+        ordo1: string,
+        ordo2: string,
+        destination: string,
+        legDirMode: "any" | "forward" | "sideways" = "any",
+    ): boolean {
+        return this.getMovedOrdoParallel(ordo1, ordo2, destination, legDirMode) !== undefined;
     }
 
     public moves(): string[] {
@@ -769,11 +836,16 @@ export class OrdoGame extends GameBase {
         });
     }
 
-    private legStaysConnected(sim: OrdoGame, legBody: string, player: playerid): boolean {
+    private legStaysConnected(
+        sim: OrdoGame,
+        legBody: string,
+        player: playerid,
+        legDirMode: "any" | "forward" | "sideways" = "any",
+    ): boolean {
         const trial = Object.assign(new OrdoGame(), cloneState(sim) as OrdoGame);
         trial.variants = [...sim.variants];
         trial.currplayer = player;
-        if (trial.applyLegSlideOnly(legBody, player) !== "ok") {
+        if (trial.applyLegSlideOnly(legBody, player, legDirMode) !== "ok") {
             return false;
         }
         return trial.isConnected(player);
@@ -783,13 +855,14 @@ export class OrdoGame extends GameBase {
         start: string,
         end: string,
         dest: string,
+        legDirMode: "any" | "forward" | "sideways" = "any",
     ): { ordoStart: string[]; ordoEnd: string[] } | undefined {
         const ordoStart = this.getOrdo(start, end);
         if (ordoStart === undefined) {
             return;
         }
         const ordoEnd = this.isOrdoX
-            ? this.getMovedOrdoParallel(start, end, dest)
+            ? this.getMovedOrdoParallel(start, end, dest, legDirMode)
             : this.getMovedOrdo(start, end, dest);
         if (ordoEnd === undefined) {
             return;
@@ -798,7 +871,11 @@ export class OrdoGame extends GameBase {
     }
 
     /** Slide or ordo move only; capture does not remove victim yet. */
-    private applyLegSlideOnly(legBody: string, player: playerid): "ok" | "bad" {
+    private applyLegSlideOnly(
+        legBody: string,
+        player: playerid,
+        legDirMode: "any" | "forward" | "sideways" = "any",
+    ): "ok" | "bad" {
         if (!legBody.includes(":")) {
             const [from, to] = legBody.split(/[-x]/);
             if (!this.board.has(from) || this.board.get(from) !== player) {
@@ -809,7 +886,7 @@ export class OrdoGame extends GameBase {
             return "ok";
         }
         const [cell1, cell2, dest] = legBody.split(/[:-]/);
-        const slide = this.ordoSlidePlacement(cell1, cell2, dest);
+        const slide = this.ordoSlidePlacement(cell1, cell2, dest, legDirMode);
         if (slide === undefined) {
             return "bad";
         }
@@ -837,10 +914,15 @@ export class OrdoGame extends GameBase {
         return "ok";
     }
 
-    private applyLegBody(legToken: string, player: playerid, dropKeyOverride?: string): "ok" | "tie" | "bad" {
+    private applyLegBody(
+        legToken: string,
+        player: playerid,
+        dropKeyOverride?: string,
+        legDirMode: "any" | "forward" | "sideways" = "any",
+    ): "ok" | "tie" | "bad" {
         const { body, dropKey: parsedDrop } = this.parseLegToken(legToken);
         const dropKey = dropKeyOverride ?? parsedDrop;
-        if (this.applyLegSlideOnly(body, player) !== "ok") {
+        if (this.applyLegSlideOnly(body, player, legDirMode) !== "ok") {
             return "bad";
         }
         if (!this.legIsCapture(body)) {
@@ -873,11 +955,12 @@ export class OrdoGame extends GameBase {
     }
 
     private forwardOrdoDirs(player: playerid, horizontal: boolean): Direction[] {
+        const diag = player === 1 ? (["NE", "NW"] as Direction[]) : (["SE", "SW"] as Direction[]);
+        const orth = dirsOrthForward[player - 1];
         if (horizontal) {
-            const diag = player === 1 ? (["NE", "NW"] as Direction[]) : (["SE", "SW"] as Direction[]);
-            return [dirsOrthForward[player - 1], ...diag, "E", "W"];
+            return [orth, ...diag, "E", "W"];
         }
-        return [dirsOrthForward[player - 1], "E", "W"];
+        return [orth, ...diag, "E", "W"];
     }
 
     private listRawLegs(sim: OrdoGame, player: playerid, mode: "forward" | "sideways"): string[] {
@@ -927,7 +1010,7 @@ export class OrdoGame extends GameBase {
                     const horizontal = axis === "E";
                     const dirs = mode === "forward"
                         ? sim.forwardOrdoDirs(player, horizontal).filter((d) => !sim.bearingIsSideways(d))
-                        : (["E", "W"] as Direction[]);
+                        : sim.ordoSidewaysSlideDirs();
                     const ordoCells = new Set(
                         [[xStart, yStart], ...ray.slice(0, len + 1)].map((p) =>
                             OrdoGame.coords2algebraic(p[0]!, p[1]!),
@@ -1586,7 +1669,7 @@ export class OrdoGame extends GameBase {
     }
 
     private validateMoveInternal(m: string): IValidationResult {
-        m = this.normalizeTurnMove(m.toLowerCase().replace(/\s+/g, ""));
+        m = this.normalizeTurnMove(this.normalizeDashCaptureNotation(m.toLowerCase().replace(/\s+/g, "")));
         if (this.isOrdoX) {
             return this.validateMoveOrdoX(m);
         }
@@ -1660,7 +1743,7 @@ export class OrdoGame extends GameBase {
             const sim = this.cloneForSim();
             const tok1 = this.firstLegToken(first);
             const tok2 = this.firstLegToken(second);
-            if (sim.applyLegBody(tok1, sim.currplayer) !== "ok") {
+            if (sim.applyLegBody(tok1, sim.currplayer, undefined, "sideways") !== "ok") {
                 result.message = i18next.t("apgames:validation._general.DEFAULT_HANDLER");
                 return result;
             }
@@ -1674,7 +1757,7 @@ export class OrdoGame extends GameBase {
             if (v2.complete !== 1) {
                 return v2;
             }
-            if (sim.applyLegBody(tok2, sim.currplayer) !== "ok") {
+            if (sim.applyLegBody(tok2, sim.currplayer, undefined, "forward") !== "ok") {
                 result.message = i18next.t("apgames:validation._general.DEFAULT_HANDLER");
                 return result;
             }
@@ -1690,14 +1773,34 @@ export class OrdoGame extends GameBase {
         return result;
     }
 
+    /** One-step vertical ordo advance along the file (Figure 9); not a sideways compound first leg. */
+    private isOrdoVerticalSingleFileStep(cell1: string, cell2: string, dest: string): boolean {
+        if (this.ordoAxisHorizontal(cell1, cell2)) {
+            return false;
+        }
+        const [left] = this.ordoEndpointOrder(cell1, cell2);
+        const [x0, y0] = OrdoGame.algebraic2coords(left);
+        const [xD, yD] = OrdoGame.algebraic2coords(dest);
+        if (x0 !== xD) {
+            return false;
+        }
+        const step = RectGrid.bearing(x0, y0, xD, yD);
+        if (step === undefined || step === "E" || step === "W") {
+            return false;
+        }
+        return RectGrid.distance(x0, y0, xD, yD) === 1;
+    }
+
     private isSidewaysLeg(legBody: string): boolean {
         if (legBody.includes(":")) {
-            const [cell1, , dest] = legBody.split(/[:-]/);
-            const bearing = RectGrid.bearing(
-                ...OrdoGame.algebraic2coords(cell1),
-                ...OrdoGame.algebraic2coords(dest),
-            );
-            return bearing !== undefined && this.bearingIsSideways(bearing);
+            const [cell1, cell2, dest] = legBody.split(/[:-]/);
+            if (cell2 === undefined || dest === undefined) {
+                return false;
+            }
+            if (this.isOrdoVerticalSingleFileStep(cell1, cell2, dest)) {
+                return false;
+            }
+            return this.ordoParallelSlideGeometry(cell1, cell2, dest, "sideways") !== undefined;
         }
         const [from, to] = legBody.split(/[-x]/);
         const bearing = RectGrid.bearing(
@@ -1744,7 +1847,7 @@ export class OrdoGame extends GameBase {
             if (right === undefined) {
                 return classic;
             }
-            if (!this.canOrdoMoveParallel(cell1, cell2, right)) {
+            if (!this.canOrdoMoveParallel(cell1, cell2, right, dirMode)) {
                 result.message = i18next.t("apgames:validation.ordo.INVALID_ORDO_MOVE", {ordo: `${cell1}:${cell2}`, destination: right});
                 return result;
             }
@@ -1753,11 +1856,13 @@ export class OrdoGame extends GameBase {
             if (dirMode === "forward") {
                 dirs = dirs.filter((d) => this.bearingIsForward(d, this.currplayer));
             } else if (dirMode === "sideways") {
-                dirs = dirs.filter((d) => this.bearingIsSideways(d));
+                dirs = [...this.ordoSidewaysSlideDirs()];
             }
-            const bearing = RectGrid.bearing(...OrdoGame.algebraic2coords(cell1), ...OrdoGame.algebraic2coords(right));
+            const geom = this.ordoParallelSlideGeometry(cell1, cell2, right, dirMode);
+            const bearing = geom?.bearing;
+            const [leftEp] = this.ordoEndpointOrder(cell1, cell2);
             if (bearing === undefined || !dirs.includes(bearing)) {
-                result.message = i18next.t(dirsKey, {from: cell1, to: right});
+                result.message = i18next.t(dirsKey, {from: leftEp, to: right});
                 return result;
             }
         } else {
@@ -1777,7 +1882,7 @@ export class OrdoGame extends GameBase {
                 return result;
             }
         }
-        if (!this.legStaysConnected(this, legBody, this.currplayer)) {
+        if (!this.legStaysConnected(this, legBody, this.currplayer, dirMode)) {
             result.message = i18next.t("apgames:validation.ordo.DISCONNECTED");
             return result;
         }
@@ -2141,7 +2246,11 @@ export class OrdoGame extends GameBase {
         }
     }
 
-    private applyLegToBoard(legBody: string, dropKey?: string): void {
+    private applyLegToBoard(
+        legBody: string,
+        dropKey?: string,
+        legDirMode: "any" | "forward" | "sideways" = "any",
+    ): void {
         const player = this.currplayer;
         if (!legBody.includes(":")) {
             const [from, to] = legBody.split(/[-x]/);
@@ -2167,7 +2276,7 @@ export class OrdoGame extends GameBase {
             return;
         }
         const [start, end, dest] = legBody.split(/[:-]/);
-        const slide = this.ordoSlidePlacement(start, end, dest);
+        const slide = this.ordoSlidePlacement(start, end, dest, legDirMode);
         if (slide === undefined) {
             throw new Error("Invalid ordo slide placement.");
         }
@@ -2189,7 +2298,7 @@ export class OrdoGame extends GameBase {
             throw new UserFacingError("MOVES_GAMEOVER", i18next.t("apgames:validation._general.MOVES_GAMEOVER"));
         }
 
-        m = this.normalizeTurnMove(m.toLowerCase().replace(/\s+/g, ""));
+        m = this.normalizeTurnMove(this.normalizeDashCaptureNotation(m.toLowerCase().replace(/\s+/g, "")));
         if (! trusted) {
             const result = this.validateMove(m);
             if (! result.valid) {
@@ -2226,7 +2335,10 @@ export class OrdoGame extends GameBase {
             const limit = partial ? 1 : legParts.length;
             for (let i = 0; i < limit; i++) {
                 const part = legParts[i]!;
-                this.applyLegToBoard(part.body, part.dropKey);
+                const legDir = legParts.length === 2
+                    ? (i === 0 ? "sideways" as const : "forward" as const)
+                    : "any" as const;
+                this.applyLegToBoard(part.body, part.dropKey, legDir);
             }
         } else {
             const { body, dropKey } = this.parseLegToken(m);

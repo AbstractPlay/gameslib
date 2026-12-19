@@ -2051,6 +2051,10 @@
     "src": "Your mining company has found rich ore on this small moon, but you need buyers. Connect your mine to all 3 surface settlements, and hire squads to defend your mine and attack your rival.",
     "out": "La tua compagnia mineraria ha trovato un ricco minerale su questa piccola luna, ma hai bisogno di acquirenti. Collega la tua miniera a tutti e 3 gli insediamenti superficiali e ingaggia squadre per difendere la tua miniera e attaccare il tuo rivale."
   },
+  "descriptions.morelli": {
+    "src": "Morelli is a game of custodial conversion on a rainbow square board. Slide pieces inward toward the throne, flip sandwiched enemies, complete a frame to enthrone your king, and win if your king occupies the throne when the opponent has no legal move.",
+    "out": "Morelli è un gioco di conversione per custodia su un tavoliere quadrato arcobaleno. Fai scorrere i pezzi verso l'interno in direzione del trono, ribalta i nemici presi a tenaglia, completa una cornice per insediare il tuo re e vinci se il tuo re occupa il trono quando l'avversario non ha mosse legali."
+  },
   "descriptions.morphos": {
     "src": "Orthogonal-only square connection game. On your turn, place a friendly stone or flip an enemy stone in one of three predetermined patterns. Win by connecting your two opposite sides of the board with a chain of stones of your color.",
     "out": "Gioco di connessione su griglia quadrata solo ortogonale. Nel tuo turno, posiziona una pietra alleata o ribalta una pietra nemica in uno dei tre schemi predeterminati. Vinci collegando i due lati opposti del tabellone con una catena di pietre del tuo colore."
@@ -4315,6 +4319,10 @@
     "src": "Moon Squad",
     "out": "Moon Squad"
   },
+  "names.morelli": {
+    "src": "Morelli",
+    "out": "Morelli"
+  },
   "names.morphos": {
     "src": "Morphos",
     "out": "Morphos"
@@ -5094,6 +5102,10 @@
   "notes.mirador": {
     "src": "Declaring takes your entire turn. Complete your unassailable connection first, then declare on your next turn; you cannot place a mirador and declare on the same turn.",
     "out": "Dichiarare occupa l'intero turno. Completa prima la tua connessione inattaccabile, poi dichiara nel tuo turno successivo; non puoi posizionare un mirador e dichiarare nello stesso turno."
+  },
+  "notes.morelli": {
+    "src": "Richard Moxham's Morelli (named for a character in Cortázar's _Hopscotch_) is played on concentric colour bands. Setup places equal armies randomly on the outer band with diametric colour pairing.\n\nRules source: Richard Moxham, revised rules (2015).",
+    "out": "Il Morelli di Richard Moxham (chiamato così da un personaggio di _Hopscotch_ di Cortázar) si gioca su bande cromatiche concentriche. La configurazione iniziale dispone eserciti uguali in modo casuale sulla banda esterna con abbinamenti cromatici diametrici.\n\nFonte delle regole: Richard Moxham, regole revisionate (2015)."
   },
   "notes.murus": {
     "src": "The default ruleset is \"Advanced Murus Gallicus\" (with catapults). By default, your first move is to redistribute one of your starting towers as walls on your second row. Additionally, the standard pie rule is also available. There are three variants you can mix and match:\n\n* \"Basic\" reverts the game to the \"no catapult\" state.\n* \"Static\" disables the initial tower redistribution.\n* \"Escape\" eliminates the breakthrough win condition.",
@@ -12274,6 +12286,22 @@
   "validation.moonsquad.PARTIAL_PLACE2": {
     "src": "On the first move of the game, place two red pieces and one blue piece. Click an empty space to place the blue piece.",
     "out": "Nella prima mossa della partita, piazza due pezzi rossi e un pezzo blu. Fai clic su uno spazio vuoto per piazzare il pezzo blu."
+  },
+  "validation.morelli.INITIAL_INSTRUCTIONS": {
+    "src": "Click one of your pieces, then click a highlighted square to move it.",
+    "out": "Clicca su uno dei tuoi pezzi, poi clicca su una casella evidenziata per muoverlo."
+  },
+  "validation.morelli.INVALID_DESTINATION": {
+    "src": "You cannot move there.",
+    "out": "Non puoi muoverti lì."
+  },
+  "validation.morelli.NOT_YOUR_PIECE": {
+    "src": "{{where}} is not one of your pieces.",
+    "out": "{{where}} non è uno dei tuoi pezzi."
+  },
+  "validation.morelli.NO_DESTINATIONS": {
+    "src": "That piece has no legal move.",
+    "out": "Quel pezzo non ha mosse legali."
   },
   "validation.morphos.BAD_PASS": {
     "src": "You may not pass if legal moves are available.",
@@ -21170,6 +21198,34 @@
   "variants.moonsquad.limping.name": {
     "src": "Limping 5-6 (75 spaces)",
     "out": "Zoppicante 5-6 (75 spazi)"
+  },
+  "variants.morelli.#board.name": {
+    "src": "13×13 board",
+    "out": "Tavoliere 13×13"
+  },
+  "variants.morelli.size-11.group": {
+    "src": "board",
+    "out": "tavoliere"
+  },
+  "variants.morelli.size-11.name": {
+    "src": "11×11 board",
+    "out": "Tavoliere 11×11"
+  },
+  "variants.morelli.size-7.group": {
+    "src": "board",
+    "out": "tavoliere"
+  },
+  "variants.morelli.size-7.name": {
+    "src": "7×7 board",
+    "out": "Tavoliere 7×7"
+  },
+  "variants.morelli.size-9.group": {
+    "src": "board",
+    "out": "tavoliere"
+  },
+  "variants.morelli.size-9.name": {
+    "src": "9×9 board",
+    "out": "Tavoliere 9×9"
   },
   "variants.morphos.#board.name": {
     "src": "13x13 board",

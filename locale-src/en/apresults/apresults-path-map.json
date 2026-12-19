@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-18",
+  "generatedAt": "2026-12-19",
   "schemaVersion": 1,
   "entries": [
     {
@@ -5171,6 +5171,76 @@
       "newPath": "moonsquad.TAKE.default",
       "newFullKey": "apresults:moonsquad.TAKE.default",
       "english": "{{player}} took an ore ({{ore}})."
+    },
+    {
+      "oldPath": "CLAIM.morelli",
+      "oldFullKey": "apresults:CLAIM.morelli",
+      "uid": "morelli",
+      "resultType": "CLAIM",
+      "newLeaf": "default",
+      "newPath": "morelli.CLAIM.default",
+      "newFullKey": "apresults:morelli.CLAIM.default",
+      "english": "{{player}} claimed the throne."
+    },
+    {
+      "oldPath": "CONVERT.morelli_default_one",
+      "oldFullKey": "apresults:CONVERT.morelli_default_one",
+      "uid": "morelli",
+      "resultType": "CONVERT",
+      "newLeaf": "default_one",
+      "newPath": "morelli.CONVERT.default_one",
+      "newFullKey": "apresults:morelli.CONVERT.default_one",
+      "english": "{{player}} converted the piece at {{where}}."
+    },
+    {
+      "oldPath": "CONVERT.morelli_default_other",
+      "oldFullKey": "apresults:CONVERT.morelli_default_other",
+      "uid": "morelli",
+      "resultType": "CONVERT",
+      "newLeaf": "default_other",
+      "newPath": "morelli.CONVERT.default_other",
+      "newFullKey": "apresults:morelli.CONVERT.default_other",
+      "english": "{{player}} converted pieces at {{where}}."
+    },
+    {
+      "oldPath": "EOG.morelli_draw",
+      "oldFullKey": "apresults:EOG.morelli_draw",
+      "uid": "morelli",
+      "resultType": "EOG",
+      "newLeaf": "draw",
+      "newPath": "morelli.EOG.draw",
+      "newFullKey": "apresults:morelli.EOG.draw",
+      "english": "The game is a draw; the throne was never claimed."
+    },
+    {
+      "oldPath": "EOG.morelli_no_moves",
+      "oldFullKey": "apresults:EOG.morelli_no_moves",
+      "uid": "morelli",
+      "resultType": "EOG",
+      "newLeaf": "no_moves",
+      "newPath": "morelli.EOG.no_moves",
+      "newFullKey": "apresults:morelli.EOG.no_moves",
+      "english": "The game has ended because the player to move has no legal move."
+    },
+    {
+      "oldPath": "SET.morelli_default_one",
+      "oldFullKey": "apresults:SET.morelli_default_one",
+      "uid": "morelli",
+      "resultType": "SET",
+      "newLeaf": "default_one",
+      "newPath": "morelli.SET.default_one",
+      "newFullKey": "apresults:morelli.SET.default_one",
+      "english": "{{player}} completed frame {{frames}}."
+    },
+    {
+      "oldPath": "SET.morelli_default_other",
+      "oldFullKey": "apresults:SET.morelli_default_other",
+      "uid": "morelli",
+      "resultType": "SET",
+      "newLeaf": "default_other",
+      "newPath": "morelli.SET.default_other",
+      "newFullKey": "apresults:morelli.SET.default_other",
+      "english": "{{player}} completed frames {{frames}}."
     },
     {
       "oldPath": "CAPTURE.murus_double",

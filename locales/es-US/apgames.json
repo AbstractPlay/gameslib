@@ -2753,6 +2753,12 @@
       "PARTIAL_PLACE2": "En el primer movimiento del juego, coloca dos piezas rojas y una pieza azul. Haz clic en un espacio vacío para colocar la pieza azul.",
       "LABEL_ORE": "Mineral de {{player}}"
     },
+    "morelli": {
+      "INITIAL_INSTRUCTIONS": "Haz clic en una de tus piezas y luego haz clic en una casilla resaltada para moverla.",
+      "NOT_YOUR_PIECE": "{{where}} no es una de tus piezas.",
+      "NO_DESTINATIONS": "Esa pieza no tiene ningún movimiento legal.",
+      "INVALID_DESTINATION": "No puedes moverte allí."
+    },
     "morphos": {
       "BAD_PASS": "No puedes pasar si hay movimientos legales disponibles.",
       "CAP_OR_PLACE": "En la colocación doble, puedes colocar dos piedras o capturar una sola piedra. No puedes hacer ambas cosas.",
@@ -4624,6 +4630,7 @@
     "mixtour": "Dos jugadores crean torres con el objetivo de formar una torre de al menos cinco niveles de altura con su color en la parte superior. El giro aquí es doble: (1) puedes mover piezas del oponente y (2) el alcance de movimiento está determinado por la altura de la pila *de destino* y no por la altura de la pila que se mueve.",
     "monkey": "Empiezas con una sola reina, compuesta por una pila de fichas de damas. Cuando haces movimientos que no capturan, la reina deja una ficha individual detrás. Las reinas y las fichas individuales se mueven y capturan como reinas de ajedrez. Para ganar, captura a la reina opuesta o déjala sin movimientos legales.",
     "moonsquad": "Tu empresa minera ha encontrado mineral valioso en esta pequeña luna, pero necesitas compradores. Conecta tu mina con los 3 asentamientos de la superficie y contrata escuadrones para defender tu mina y atacar a tu rival.",
+    "morelli": "Morelli es un juego de conversión por custodia en un tablero cuadrado arcoíris. Desliza las piezas hacia adentro rumbo al trono, voltea a los enemigos flanqueados, completa un marco para entronizar a tu rey y gana si tu rey ocupa el trono cuando el oponente no tenga ningún movimiento legal.",
     "morphos": "Juego de conexión en cuadrícula únicamente ortogonal. En tu turno, coloca una ficha aliada o voltea una ficha enemiga según uno de tres patrones predeterminados. Gana conectando tus dos lados opuestos del tablero con una cadena de fichas de tu color.",
     "murus": "Murus Gallicus es un juego de irrupción para dos jugadores en el que los jugadores intentan crear muros de piedra impenetrables a medida que se acercan formaciones amenazantes, al estilo de las guerras de las Galias de Julio César.",
     "mutternland": "Un tablero cambiante de tuercas y pilas en busca de torres.",
@@ -4940,6 +4947,7 @@
     "mixtour": "Mixtour",
     "monkey": "Monkey Queen",
     "moonsquad": "Moon Squad",
+    "morelli": "Morelli",
     "morphos": "Morphos",
     "murus": "Murus Gallicus",
     "mutternland": "Mutternland",
@@ -5137,6 +5145,7 @@
     "magnate": "La terminología de algunas acciones de Magnate se ha modificado para mayor claridad y brevedad. Desarrollar por completo una nueva propiedad se llama la acción \"Comprar\"; adquirir una escritura para una nueva propiedad se llama \"Escriturar\", desarrollar escrituras (es decir, agregar fichas a una propiedad escriturada, resulte o no en que la escritura se desarrolle por completo) se llama \"Agregar\". (Vender una carta y cambiar fichas de palo 3 por 1 permanecen sin cambios).\n\nCon el fin de acelerar el proceso de lanzar por recursos, hay dos acciones adicionales:\n* \"Preferir\" es para establecer tu preferencia sobre qué ficha de palo tomar cuando una escritura paga en el lanzamiento de tu oponente. Si no defines una preferencia explícita, el código elegirá la ficha más rara según tus palos sin corona y tu reserva actual de fichas. La ficha preferida actualmente está rodeada con un círculo en la UI, pero tu preferencia personal nunca es visible para el otro jugador.\n* \"Elegir\" es una primera acción obligatoria para recolectar fichas de palo cuando una escritura paga en tu propio lanzamiento. (En todos los casos en los que necesites elegir una ficha de palo que aún no esté entre tus fichas, sigues haciendo clic en la pila de fichas correspondiente).\n\nDado que puedes realizar varias acciones durante un turno en cualquier orden, también hay una acción de \"Deshacer\" para revertir tu acción más reciente, independientemente de si se completó o no.\n\nTen en cuenta que solo se muestra el resultado final del dado de recursos, pero la distribución de los resultados esperados sigue siendo la de lanzar 2d10 y tomar el valor más alto. La tributación ocurre cuando el menor de los 2d10 resulta en 1; se lanza un dado de palo (o dos, en la variante de doble tributación), y los palos se mostrarán debajo del resultado de recursos. El lanzamiento se registra al final del turno de un jugador y se atribuye al siguiente jugador (quien habría lanzado en el juego físico). Salvo por un \"Elegir\", no se requiere ninguna acción del usuario; los recursos son añadidos o removidos automáticamente por el servidor entre turnos.\n\nCuando un jugador va a la cabeza en un distrito, el Peón o la Excusa para ese distrito se delinea con el color de ese jugador. La primera puntuación de desempate (valor total de la propiedad) se muestra entre paréntesis después de la puntuación del distrito. El segundo desempate es el número total de fichas restantes.",
     "mchess": "Si ha habido siete turnos consecutivos sin una captura, alguien puede \"pedir el reloj\" agregando un asterisco (*) al final de su movimiento. Esto solo se puede hacer seleccionando el movimiento de la lista desplegable. Después de otros siete turnos sin captura, la partida terminará y se puntuará.",
     "mirador": "Declarar consume todo tu turno. Completa primero tu conexión inexpugnable y luego declara en tu siguiente turno; no puedes colocar un mirador y declarar en el mismo turno.",
+    "morelli": "Morelli, de Richard Moxham (llamado así por un personaje de _Rayuela_ de Cortázar), se juega en franjas concéntricas de colores. La preparación inicial coloca ejércitos iguales al azar en la franja exterior con emparejamiento diamétrico de colores.\n\nFuente de las reglas: Richard Moxham, reglas revisadas (2015).",
     "murus": "El reglamento predeterminado es \"Advanced Murus Gallicus\" (con catapultas). Por defecto, tu primer movimiento es redistribuir una de tus torres iniciales como muros en tu segunda fila. Además, la regla estándar del pastel (pie rule) también está disponible. Hay tres variantes que puedes combinar:\n\n* \"Basic\" revierte el juego al estado \"sin catapultas\".\n* \"Static\" deshabilita la redistribución inicial de la torre.\n* \"Escape\" elimina la condición de victoria por avance decisivo.",
     "mutternland": "Mutternland fue diseñado por Hartmut Witt en 1997. Esta implementación maneja las colocaciones iniciales de piezas de manera diferente. Mientras que en el juego original los jugadores colocaban, en la preparación inicial, una pieza _enemiga_ por turno, aquí los jugadores colocan una pieza propia y luego una pieza del oponente (incluidas algunas restricciones para evitar inicios desequilibrados debido a la generación aleatoria del campo de juego). Esto hace que la preparación inicial sea más rápida y proporciona cierto control sobre las piezas propias. Además, las piezas expulsadas, que vuelven a la reserva del jugador, son colocadas nuevamente por su propietario.",
     "narrows": "Narrows, diseñado por Mark Steere en 2026, es un juego de unificación inspirado en el antiguo juego hawaiano Kōnane. Fiel al espíritu de Kōnane, Ūnane comienza con un patrón de piedras en tablero de ajedrez y es extremadamente simple. En este caso, el objetivo de unificación incluye el uso de caminos ortogonales de casillas vacías para conectar diferentes grupos de piezas propias.",
@@ -8089,6 +8098,23 @@
       "limping": {
         "name": "Limping 5-6 (75 casillas)",
         "description": "Dos colores tendrán un cubo extra."
+      }
+    },
+    "morelli": {
+      "#board": {
+        "name": "Tablero de 13×13"
+      },
+      "size-11": {
+        "name": "Tablero de 11×11",
+        "group": "tablero"
+      },
+      "size-9": {
+        "name": "Tablero de 9×9",
+        "group": "tablero"
+      },
+      "size-7": {
+        "name": "Tablero de 7×7",
+        "group": "tablero"
       }
     },
     "morphos": {

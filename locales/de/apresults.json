@@ -1250,6 +1250,23 @@
       "default": "{{player}} hat ein Erz ({{ore}}) genommen."
     }
   },
+  "morelli": {
+    "CONVERT": {
+      "default_one": "{{player}} hat den Stein auf {{where}} umgewandelt.",
+      "default_other": "{{player}} hat Steine auf {{where}} umgewandelt."
+    },
+    "SET": {
+      "default_one": "{{player}} hat den Rahmen {{frames}} vervollständigt.",
+      "default_other": "{{player}} hat die Rahmen {{frames}} vervollständigt."
+    },
+    "CLAIM": {
+      "default": "{{player}} hat den Thron beansprucht."
+    },
+    "EOG": {
+      "no_moves": "Das Spiel ist beendet, da der am Zug befindliche Spieler keinen legalen Zug mehr hat.",
+      "draw": "Das Spiel endet unentschieden; der Thron wurde nie beansprucht."
+    }
+  },
   "murus": {
     "CAPTURE": {
       "double": "{{player}} hat zwei Steine auf {{where}} geschlagen."

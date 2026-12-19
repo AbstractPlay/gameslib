@@ -1250,6 +1250,23 @@
       "default": "{{player}} a pris un minerai ({{ore}})."
     }
   },
+  "morelli": {
+    "CONVERT": {
+      "default_one": "{{player}} a converti la pièce en {{where}}.",
+      "default_other": "{{player}} a converti les pièces en {{where}}."
+    },
+    "SET": {
+      "default_one": "{{player}} a terminé le cadre {{frames}}.",
+      "default_other": "{{player}} a terminé les cadres {{frames}}."
+    },
+    "CLAIM": {
+      "default": "{{player}} a revendiqué le trône."
+    },
+    "EOG": {
+      "no_moves": "La partie est terminée car le joueur dont c'est le tour n'a aucun coup légal.",
+      "draw": "Partie nulle ; le trône n'a jamais été revendiqué."
+    }
+  },
   "murus": {
     "CAPTURE": {
       "double": "{{player}} a capturé deux pièces en {{where}}."

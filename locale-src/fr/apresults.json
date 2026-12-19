@@ -2067,6 +2067,34 @@
     "src": "{{player}} took an ore ({{ore}}).",
     "out": "{{player}} a pris un minerai ({{ore}})."
   },
+  "morelli.CLAIM.default": {
+    "src": "{{player}} claimed the throne.",
+    "out": "{{player}} a revendiqué le trône."
+  },
+  "morelli.CONVERT.default_one": {
+    "src": "{{player}} converted the piece at {{where}}.",
+    "out": "{{player}} a converti la pièce en {{where}}."
+  },
+  "morelli.CONVERT.default_other": {
+    "src": "{{player}} converted pieces at {{where}}.",
+    "out": "{{player}} a converti les pièces en {{where}}."
+  },
+  "morelli.EOG.draw": {
+    "src": "The game is a draw; the throne was never claimed.",
+    "out": "Partie nulle ; le trône n'a jamais été revendiqué."
+  },
+  "morelli.EOG.no_moves": {
+    "src": "The game has ended because the player to move has no legal move.",
+    "out": "La partie est terminée car le joueur dont c'est le tour n'a aucun coup légal."
+  },
+  "morelli.SET.default_one": {
+    "src": "{{player}} completed frame {{frames}}.",
+    "out": "{{player}} a terminé le cadre {{frames}}."
+  },
+  "morelli.SET.default_other": {
+    "src": "{{player}} completed frames {{frames}}.",
+    "out": "{{player}} a terminé les cadres {{frames}}."
+  },
   "murus.CAPTURE.double": {
     "src": "{{player}} captured two pieces at {{where}}.",
     "out": "{{player}} a capturé deux pièces en {{where}}."

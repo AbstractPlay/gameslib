@@ -2753,6 +2753,12 @@
       "PARTIAL_PLACE2": "Platziere beim ersten Zug des Spiels zwei rote Steine und einen blauen Stein. Klicke auf ein leeres Feld, um den blauen Stein zu platzieren.",
       "LABEL_ORE": "{{player}}s Erz"
     },
+    "morelli": {
+      "INITIAL_INSTRUCTIONS": "Klicke auf einen deiner Steine und dann auf ein hervorgehobenes Feld, um ihn zu bewegen.",
+      "NOT_YOUR_PIECE": "{{where}} ist keiner deiner Steine.",
+      "NO_DESTINATIONS": "Dieser Stein hat keinen legalen Zug.",
+      "INVALID_DESTINATION": "Dorthin kannst du nicht ziehen."
+    },
     "morphos": {
       "BAD_PASS": "Du darfst nicht passen, wenn legale Züge verfügbar sind.",
       "CAP_OR_PLACE": "Bei einer Doppelplatzierung darfst du entweder zwei Steine platzieren oder einen einzelnen Stein schlagen. Du kannst nicht beides tun.",
@@ -4624,6 +4630,7 @@
     "mixtour": "Zwei Spieler errichten Türme mit dem Ziel, einen Turm von mindestens fünf Höhe mit der eigenen Farbe an der Spitze zu schaffen. Der Clou ist zweifach: (1) Sie können gegnerische Steine bewegen und (2) die Reicheweite der Bewegung wird durch die Höhe des *Zielstapels* und nicht des gezogenen Stapels bestimmt.",
     "monkey": "Sie beginnen mit einer einzelnen Dame, die aus einem Stapel von Spielsteinen besteht. Bei Zügen ohne Schlagen lässt die Dame einen Einzelstein zurück. Damen und Einzelsteine ziehen und schlagen wie Schachdamen. Um zu gewinnen, schlagen Sie die gegnerische Dame oder lassen Sie dem Gegner keine legalen Züge.",
     "moonsquad": "Ihr Bergbauunternehmen hat auf diesem kleinen Mond reiches Erz entdeckt, aber Sie brauchen Käufer. Verbinden Sie Ihre Mine mit allen 3 Oberflächensiedlungen und heuern Sie Trupps an, um Ihre Mine zu verteidigen und Ihren Rivalen anzugreifen.",
+    "morelli": "Morelli ist ein Spiel der Umwandlung durch Einschließen auf einem regenbogenfarbenen quadratischen Spielbrett. Schiebe Steine nach innen in Richtung des Throns, drehe eingeklemmte gegnerische Steine um, vervollständige einen Rahmen, um deinen König auf den Thron zu setzen, und gewinne, wenn dein König den Thron besetzt und der Gegner keinen legalen Zug mehr hat.",
     "morphos": "Rein orthogonales Quadrat-Verbindungsspiel. In Ihrem Zug platzieren Sie einen eigenen Stein oder drehen einen gegnerischen Stein in einem von drei vorgegebenen Mustern um. Gewinnen Sie, indem Sie Ihre zwei gegenüberliegenden Seiten des Bretts mit einer Kette aus Steinen Ihrer Farbe verbinden.",
     "murus": "Murus Gallicus ist ein Durchbruchsspiel für zwei Spieler, bei dem die Spieler versuchen, undurchdringliche Steinmauern zu errichten, während sich bedrohliche Formationen nähern, ganz im Stile von Julius Cäsars Gallischem Krieg.",
     "mutternland": "Ein sich veränderndes Spielbrett aus Muttern und Stapeln auf der Suche nach Türmen.",
@@ -4940,6 +4947,7 @@
     "mixtour": "Mixtour",
     "monkey": "Monkey Queen",
     "moonsquad": "Moon Squad",
+    "morelli": "Morelli",
     "morphos": "Morphos",
     "murus": "Murus Gallicus",
     "mutternland": "Mutternland",
@@ -5137,6 +5145,7 @@
     "magnate": "Die Terminologie einiger Magnate-Aktionen wurde zur Klarheit und Kürze geändert. Das vollständige Bebauen eines neuen Grundstücks wird als Aktion \"Kaufen\" bezeichnet; der Kauf einer Urkunde für ein neues Grundstück wird als \"Urkunde\" bezeichnet, das Bebauen von Urkunden (also das Hinzufügen von Spielsteinen zu einem Grundstück mit Urkunde, unabhängig davon, ob die Urkunde dadurch vollständig bebaut ist oder nicht) wird als \"Hinzufügen\" bezeichnet. (Das Verkaufen einer Karte und das Tauschen von Farbsymbolen 3 gegen 1 sind unverändert.)\n\nUm den Prozess des Würfelns nach Ressourcen zu beschleunigen, gibt es zwei zusätzliche Aktionen:\n* \"Bevorzugen\" dient zum Festlegen deiner Prämisse, welches Farbsymbol du nehmen möchtest, wenn eine Urkunde beim Wurf deines Gegners auszahlt. Wenn du keine explizite Präferenz festlegst, wählt der Code das seltenere Symbol für dich aus, basierend auf deinen Nicht-Kronen-Farben und deinem aktuellen Symbolvorrat. Das derzeit bevorzugte Symbol ist in der Benutzeroberfläche eingekreist, aber deine persönliche Präferenz ist für den anderen Spieler nie sichtbar.\n* \"Wählen\" ist eine obligatorische erste Aktion zum Sammeln von Farbsymbolen, wenn eine Urkunde bei deinem eigenen Wurf auszahlt. (In allen Fällen, in denen du ein Farbsymbol wählen musst, das sich noch nicht unter deinen Symbolen befindet, klickst du weiterhin auf den entsprechenden Symbolstapel.)\n\nDa du während eines Halbzugs mehrere Aktionen in beliebiger Reihenfolge ausführen kannst, gibt es auch eine Aktion \"Rückgängig\", um deine letzte Aktion zurückzunehmen, unabhängig davon, ob sie abgeschlossen war oder nicht.\n\nBeachte, dass nur das Endergebnis des Ressourcenwürfels angezeigt wird, die Verteilung der erwarteten Ergebnisse jedoch weiterhin der des Würfelns von 2d10 und dem Nehmen des höheren Werts entspricht. Besteuern findet statt, wenn der niedrigere von 2d10 eine 1 ist; ein Farbwürfel wird gewürfelt (oder zwei in der Doppelbesteuerungs-Variante), und die Farben werden unter dem Ressourcenergebnis angezeigt. Der Wurf wird am Ende des Zugs eines Spielers protokolliert und dem nächsten Spieler zugeschrieben (der im physischen Spiel gewürfelt hätte). Außer einem \"Wählen\" ist keine Benutzeraktion erforderlich; Ressourcen werden vom Server zwischen den Zügen automatisch hinzugefügt oder entfernt.\n\nWenn ein Spieler in einem Distrikt führt, ist die Figur oder die Ausrede (Excuse) für diesen Distrikt in der Farbe dieses Spielers umrandet. Die erste Gleichstandspunktzahl (Gesamtwert der Grundstücke) wird in Klammern nach der Distriktpunktzahl angezeigt. Der zweite Gleichstandsentscheid ist die Gesamtzahl der verbleibenden Spielsteine.",
     "mchess": "Wenn sieben aufeinanderfolgende Züge lang kein Stein geschlagen wurde, kann jemand \"die Uhr aufrufen\", indem er am Ende seines Zugs ein Sternchen (*) hinzufügt. Dies kann nur durch Auswahl des Zugs aus der Dropdown-Liste erfolgen. Nach weiteren sieben Zügen ohne Schlagzug endet das Spiel und wird gewertet.",
     "mirador": "Das Deklarieren verbraucht deinen gesamten Zug. Stelle zuerst deine unangreifbare Verbindung fertig und deklariere erst in deinem nächsten Zug; du kannst nicht im selben Zug einen Mirador setzen und deklarieren.",
+    "morelli": "Richard Moxhams Morelli (benannt nach einer Figur in Cortázars _Hopscotch_) wird auf konzentrischen Farbbändern gespielt. Bei der Aufstellung werden gleich große Armeen zufällig auf dem äußeren Band mit diametraler Farbpaarung platziert.\n\nRegelquelle: Richard Moxham, überarbeitete Regeln (2015).",
     "murus": "Das Standard-Regelwerk ist \"Advanced Murus Gallicus\" (mit Katapulten). Standardmäßig besteht dein erster Zug darin, einen deiner Starttürme als Mauern in deiner zweiten Reihe neu zu verteilen. Zusätzlich ist auch die Standard-Tortenregel (Pie-Rule) verfügbar. Es gibt drei Varianten, die du kombinieren kannst:\n\n* \"Basic\" setzt das Spiel in den Zustand \"ohne Katapult\" zurück.\n* \"Static\" deaktiviert die anfängliche Turmverteilung.\n* \"Escape\" eliminiert die Durchbruchs-Siegbedingung.",
     "mutternland": "Mutternland wurde 1997 von Hartmut Witt entworfen. Diese Implementierung handhabt die anfängliche Steinplatzierung anders. Während im Originalspiel die Spieler beim Aufbau einen _gegnerischen_ Stein pro Zug platzierten, platzieren die Spieler hier einen eigenen Stein und dann einen gegnerischen Stein (einschließlich einiger Einschränkungen, um unbewältigte Starts durch die zufällige Generierung des Spielfelds zu verhindern). Dies macht den Aufbau schneller und bietet etwas Kontrolle über die eigenen Steine. Auch heruntergeschubste Steine, die in die Reserve des Spielers zurückkehren, werden vom Besitzer erneut platziert.",
     "narrows": "Narrows, entworfen von Mark Steere im Jahr 2026, ist ein Vereinigungsspiel, das vom alten hawaiianischen Spiel Kōnane inspiriert wurde. Ganz im Geiste von Kōnane beginnt Ūnane mit einem Schachbrettmuster aus Steinen und ist extrem einfach. In diesem Fall beinhaltet das Vereinigungsziel die Nutzung orthogonaler Pfade aus leeren Feldern, um verschiedene Gruppen eigener Steine zu verbinden.",
@@ -8089,6 +8098,23 @@
       "limping": {
         "name": "Humpelndes 5-6 (75 Felder)",
         "description": "Zwei Farben haben einen zusätzlichen Würfel."
+      }
+    },
+    "morelli": {
+      "#board": {
+        "name": "13×13-Brett"
+      },
+      "size-11": {
+        "name": "11×11-Brett",
+        "group": "Brett"
+      },
+      "size-9": {
+        "name": "9×9-Brett",
+        "group": "Brett"
+      },
+      "size-7": {
+        "name": "7×7-Brett",
+        "group": "Brett"
       }
     },
     "morphos": {

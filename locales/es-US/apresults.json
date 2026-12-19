@@ -1250,6 +1250,23 @@
       "default": "{{player}} tomó un mineral ({{ore}})."
     }
   },
+  "morelli": {
+    "CONVERT": {
+      "default_one": "{{player}} convirtió la pieza en {{where}}.",
+      "default_other": "{{player}} convirtió piezas en {{where}}."
+    },
+    "SET": {
+      "default_one": "{{player}} completó el marco {{frames}}.",
+      "default_other": "{{player}} completó los marcos {{frames}}."
+    },
+    "CLAIM": {
+      "default": "{{player}} reclamó el trono."
+    },
+    "EOG": {
+      "no_moves": "La partida ha terminado porque el jugador al que le toca mover no tiene ningún movimiento legal.",
+      "draw": "La partida es un empate; el trono nunca fue reclamado."
+    }
+  },
   "murus": {
     "CAPTURE": {
       "double": "{{player}} capturó dos piezas en {{where}}."

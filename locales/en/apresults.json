@@ -1250,6 +1250,23 @@
       "default": "{{player}} took an ore ({{ore}})."
     }
   },
+  "morelli": {
+    "CONVERT": {
+      "default_one": "{{player}} converted the piece at {{where}}.",
+      "default_other": "{{player}} converted pieces at {{where}}."
+    },
+    "SET": {
+      "default_one": "{{player}} completed frame {{frames}}.",
+      "default_other": "{{player}} completed frames {{frames}}."
+    },
+    "CLAIM": {
+      "default": "{{player}} claimed the throne."
+    },
+    "EOG": {
+      "no_moves": "The game has ended because the player to move has no legal move.",
+      "draw": "The game is a draw; the throne was never claimed."
+    }
+  },
   "murus": {
     "CAPTURE": {
       "double": "{{player}} captured two pieces at {{where}}."

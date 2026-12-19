@@ -13536,12 +13536,12 @@
     "out": "¡Una torre se mueve sobre una línea de hexágonos vacíos!"
   },
   "validation.polypods.BONUS": {
-    "src": "Energized: you must make an additional placement on an empty cell adjacent to the active polypod.",
-    "out": "Energizados: debes realizar una colocación adicional en una casilla vacía adyacente al Polypod activo."
+    "src": "Energized: No second placement available after placing on the marker.",
+    "out": "Energizado: No hay una segunda colocación disponible después de colocar sobre el marcador."
   },
   "validation.polypods.BONUSNOREMAINS": {
-    "src": "The second placement of a multi-action turn may not be on a remains marker.",
-    "out": "La segunda colocación de un turno de múltiples acciones no puede ser sobre un marcador de restos."
+    "src": "The second placement may not be on a remains marker.",
+    "out": "La segunda colocación no puede ser sobre un marcador de restos."
   },
   "validation.polypods.BONUS_INVALID": {
     "src": "Not a valid second action: ",
@@ -13552,8 +13552,8 @@
     "out": "La segunda colocación debe ser adyacente al Polypod activo."
   },
   "validation.polypods.DEADPOLYPOD": {
-    "src": "Invalid placement: the resulting polypod would have more cores than feet.",
-    "out": "Colocación no válida: el Polypod resultante tendría más núcleos que patas."
+    "src": "The resulting polypod would be dead: {{cores}} cores, {{feet}} feet.",
+    "out": "El polípodo resultante estaría muerto: {{cores}} núcleos, {{feet}} pies."
   },
   "validation.polypods.ENEMYCORE": {
     "src": "You may not place next to an opponent core.",
@@ -13568,24 +13568,24 @@
     "out": "La primera colocación de un turno de múltiples acciones debe ser sobre un marcador de restos."
   },
   "validation.polypods.NOFOLLOWUP": {
-    "src": "Energized Polypods: when eating a remains marker, a valid bonus move must be available next to the same polypod.",
-    "out": "Polypods energizados: al comer un marcador de restos, debe haber un movimiento de bonificación válido disponible junto al mismo Polypod."
+    "src": "Energized: no second move available after eating a marker.",
+    "out": "Energizado: no hay un segundo movimiento disponible después de comer un marcador."
   },
   "validation.polypods.SCAVENGEDOUBLE": {
     "src": "Scavenging: a double move can only happen when not attacking, and then eating an adjacent remains marker.",
     "out": "Carroña: un movimiento doble solo puede ocurrir cuando no se ataca y luego se come un marcador de restos adyacente."
   },
   "validation.polypods.SCAVENGING_MARKER": {
-    "src": "Scavenging: you may only place on a remains marker if no attack would occur.",
-    "out": "Carroña: solo puedes colocar sobre un marcador de restos si no se produce ningún ataque."
+    "src": "Scavenging: attacking is not allowed when placing on a marker.",
+    "out": "Carroñeo: no se permite atacar al colocar sobre un marcador."
   },
   "validation.polypods.SELECTREMAINS": {
     "src": "Scavenging: after a non-attacking move, select an adjacent remains marker to remove (if available).",
     "out": "Carroña: después de un movimiento sin ataque, selecciona un marcador de restos adyacente para eliminarlo (si está disponible)."
   },
   "validation.polypods.SELECTREMAINSINVALID": {
-    "src": "Scavenging: you must select one of the remains markers adjacent to the placed piece.",
-    "out": "Carroña: debes seleccionar uno de los marcadores de restos adyacentes a la pieza colocada."
+    "src": "Scavenging: select one of the remains markers adjacent to the placed piece.",
+    "out": "Carroñeo: selecciona uno de los marcadores de restos adyacentes a la pieza colocada."
   },
   "validation.pontedd.BAD_BRIDGE_BLOCKED": {
     "src": "There may be no tiles under the bridge.",
@@ -22006,14 +22006,6 @@
   "variants.polypods.size-9.name": {
     "src": "9x9 board",
     "out": "Tablero de 9x9"
-  },
-  "variants.polypods.stoney-footed.description": {
-    "src": "All removed feet leave permanent remains.",
-    "out": "Todas las patas retiradas dejan restos permanentes."
-  },
-  "variants.polypods.stoney-footed.name": {
-    "src": "Stoney-footed Polypods",
-    "out": "Polypods de patas de piedra"
   },
   "variants.pontedd.#board.name": {
     "src": "10x10 board",

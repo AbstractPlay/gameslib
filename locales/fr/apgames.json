@@ -3138,17 +3138,17 @@
     },
     "polypods": {
       "INITIAL_INSTRUCTIONS": "Placez une pièce sur un emplacement vide.",
-      "DEADPOLYPOD": "Placement non valide : le polypode résultant aurait plus de noyaux que de pieds.",
+      "DEADPOLYPOD": "Le polypode résultant serait mort : {{cores}} noyaux, {{feet}} pieds.",
       "ENEMYCORE": "Vous ne pouvez pas placer une pièce à côté d'un noyau adverse.",
-      "NOFOLLOWUP": "Polypodes énergisés : en dévorant un marqueur de restes, un coup bonus valide doit être disponible à côté du même polypode.",
-      "BONUS": "Énergisé : vous devez effectuer un placement supplémentaire sur une case vide adjacente au polypode actif.",
+      "NOFOLLOWUP": "Énergisé : aucun second coup disponible après avoir mangé un marqueur.",
+      "BONUS": "Énergisé : aucun second placement disponible après avoir placé sur le marqueur.",
       "BONUS_INVALID": "Seconde action non valide : ",
-      "BONUSNOREMAINS": "Le second placement d'un tour multi-action ne peut pas se faire sur un marqueur de restes.",
+      "BONUSNOREMAINS": "Le second placement ne peut pas s'effectuer sur un marqueur de restes.",
       "BONUS_NOT_ADJACENT": "Le second placement doit être adjacent au polypode actif.",
       "MUSTEAT": "Le premier placement d'un tour multi-action doit être sur un marqueur de restes.",
-      "SCAVENGING_MARKER": "Nécrophagie : vous ne pouvez placer une pièce sur un marqueur de restes que si aucune attaque ne se produit.",
+      "SCAVENGING_MARKER": "Nécrophagie : l'attaque n'est pas autorisée lors d'un placement sur un marqueur.",
       "SELECTREMAINS": "Nécrophagie : après un coup sans attaque, sélectionnez un marqueur de restes adjacent à retirer (si disponible).",
-      "SELECTREMAINSINVALID": "Nécrophagie : vous devez sélectionner l'un des marqueurs de restes adjacents à la pièce placée.",
+      "SELECTREMAINSINVALID": "Nécrophagie : sélectionnez l'un des marqueurs de restes adjacents à la pièce placée.",
       "SCAVENGEDOUBLE": "Nécrophagie : un coup double ne peut se produire que sans attaquer, puis en dévorant un marqueur de restes adjacent."
     },
     "pontedd": {
@@ -8622,10 +8622,6 @@
       "#variant": {
         "description": "Les pieds directement attaqués laissent des restes permanents.",
         "name": "Jeu de base Polypodes"
-      },
-      "stoney-footed": {
-        "description": "Tous les pieds retirés laissent des restes permanents.",
-        "name": "Polypodes aux pieds de pierre"
       },
       "energized": {
         "description": "Dévorer des restes permet d'effectuer un coup double.",

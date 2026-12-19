@@ -3138,17 +3138,17 @@
     },
     "polypods": {
       "INITIAL_INSTRUCTIONS": "Posiziona un pezzo su uno spazio vuoto.",
-      "DEADPOLYPOD": "Posizionamento non valido: il polipodo risultante avrebbe più nuclei che piedi.",
+      "DEADPOLYPOD": "Il polipode risultante sarebbe morto: {{cores}} nuclei, {{feet}} piedi.",
       "ENEMYCORE": "Non puoi posizionare un pezzo accanto a un nucleo avversario.",
-      "NOFOLLOWUP": "Polipodi Energizzati: quando si mangia un segnalino resti, deve essere disponibile una mossa bonus valida accanto allo stesso polipodo.",
-      "BONUS": "Energizzato: devi effettuare un posizionamento aggiuntivo su una casella vuota adiacente al polipodo attivo.",
+      "NOFOLLOWUP": "Energizzato: nessuna seconda mossa disponibile dopo aver mangiato un segnalino.",
+      "BONUS": "Energizzato: nessun secondo posizionamento disponibile dopo il posizionamento sul segnalino.",
       "BONUS_INVALID": "Seconda azione non valida: ",
-      "BONUSNOREMAINS": "Il secondo posizionamento di un turno multi-azione non può essere effettuato su un segnalino resti.",
+      "BONUSNOREMAINS": "Il secondo posizionamento non può essere effettuato su un segnalino resti.",
       "BONUS_NOT_ADJACENT": "Il secondo posizionamento deve essere adiacente al polipodo attivo.",
       "MUSTEAT": "Il primo posizionamento di un turno multi-azione deve essere effettuato su un segnalino resti.",
-      "SCAVENGING_MARKER": "Sciacallaggio: puoi posizionare su un segnalino resti solo se non si verifica alcun attacco.",
+      "SCAVENGING_MARKER": "Sciacallaggio: non è consentito attaccare quando si posiziona su un segnalino.",
       "SELECTREMAINS": "Sciacallaggio: dopo una mossa senza attacco, seleziona un segnalino resti adiacente da rimuovere (se disponibile).",
-      "SELECTREMAINSINVALID": "Sciacallaggio: devi selezionare uno dei segnalini resti adiacenti al pezzo posizionato.",
+      "SELECTREMAINSINVALID": "Sciacallaggio: seleziona uno dei segnalini resti adiacenti al pezzo posizionato.",
       "SCAVENGEDOUBLE": "Sciacallaggio: una mossa doppia può avvenire solo quando non si attacca, e mangiando un segnalino resti adiacente."
     },
     "pontedd": {
@@ -8622,10 +8622,6 @@
       "#variant": {
         "description": "I piedi attaccati direttamente lasciano resti permanenti.",
         "name": "Polipodi - Gioco Base"
-      },
-      "stoney-footed": {
-        "description": "Tutti i piedi rimossi lasciano resti permanenti.",
-        "name": "Polipodi dai Piedi di Pietra"
       },
       "energized": {
         "description": "Mangiare resti fornisce una mossa doppia.",

@@ -3138,17 +3138,17 @@
     },
     "polypods": {
       "INITIAL_INSTRUCTIONS": "Platziere einen Stein auf ein leeres Feld.",
-      "DEADPOLYPOD": "Ungültige Platzierung: Der resultierende Polypod hätte mehr Kerne als Füße.",
+      "DEADPOLYPOD": "Der resultierende Polypod wäre tot: {{cores}} Kerne, {{feet}} Füße.",
       "ENEMYCORE": "Du darfst nicht neben einem gegnerischen Kern platzieren.",
-      "NOFOLLOWUP": "Energetisierte Polypoden: Wenn ein Überreste-Marker gefressen wird, muss ein gültiger Bonuszug neben demselben Polypoden verfügbar sein.",
-      "BONUS": "Energetisiert: Du musst eine zusätzliche Platzierung auf einem leeren Feld vornehmen, das an den aktiven Polypoden angrenzt.",
+      "NOFOLLOWUP": "Energisiert: Nach dem Fressen eines Markers ist kein zweiter Zug möglich.",
+      "BONUS": "Energisiert: Nach dem Platzieren auf einem Marker ist keine zweite Platzierung möglich.",
       "BONUS_INVALID": "Keine gültige zweite Aktion: ",
-      "BONUSNOREMAINS": "Die zweite Platzierung eines Zuges mit mehreren Aktionen darf nicht auf einem Überreste-Marker erfolgen.",
+      "BONUSNOREMAINS": "Die zweite Platzierung darf nicht auf einem Überreste-Marker erfolgen.",
       "BONUS_NOT_ADJACENT": "Die zweite Platzierung muss an den aktiven Polypoden angrenzen.",
       "MUSTEAT": "Die erste Platzierung eines Zuges mit mehreren Aktionen muss auf einem Überreste-Marker erfolgen.",
-      "SCAVENGING_MARKER": "Aasfressen: Du darfst nur dann auf einen Überreste-Marker platzieren, wenn kein Angriff erfolgen würde.",
+      "SCAVENGING_MARKER": "Aasfressen: Angreifen ist beim Platzieren auf einem Marker nicht erlaubt.",
       "SELECTREMAINS": "Aasfressen: Wähle nach einem Nicht-Angriffs-Zug einen angrenzenden Überreste-Marker zum Entfernen aus (falls vorhanden).",
-      "SELECTREMAINSINVALID": "Aasfressen: Du musst einen der Überreste-Marker auswählen, der an den platzierten Stein angrenzt.",
+      "SELECTREMAINSINVALID": "Aasfressen: Wähle einen der Überreste-Marker aus, der an den platzierten Spielstein angrenzt.",
       "SCAVENGEDOUBLE": "Aasfressen: Ein Doppelzug kann nur stattfinden, wenn nicht angegriffen wird und anschließend ein angrenzender Überreste-Marker gefressen wird."
     },
     "pontedd": {
@@ -8622,10 +8622,6 @@
       "#variant": {
         "description": "Direkt angegriffene Füße hinterlassen dauerhafte Überreste.",
         "name": "Polypods-Basisspiel"
-      },
-      "stoney-footed": {
-        "description": "Alle entfernten Füße hinterlassen dauerhafte Überreste.",
-        "name": "Steinfüßige Polypoden"
       },
       "energized": {
         "description": "Das Fressen von Überresten gewährt einen Doppelzug.",

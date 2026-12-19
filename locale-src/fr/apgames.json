@@ -13536,12 +13536,12 @@
     "out": "Une tour se déplace sur une ligne d'hexagones vides !"
   },
   "validation.polypods.BONUS": {
-    "src": "Energized: you must make an additional placement on an empty cell adjacent to the active polypod.",
-    "out": "Énergisé : vous devez effectuer un placement supplémentaire sur une case vide adjacente au polypode actif."
+    "src": "Energized: No second placement available after placing on the marker.",
+    "out": "Énergisé : aucun second placement disponible après avoir placé sur le marqueur."
   },
   "validation.polypods.BONUSNOREMAINS": {
-    "src": "The second placement of a multi-action turn may not be on a remains marker.",
-    "out": "Le second placement d'un tour multi-action ne peut pas se faire sur un marqueur de restes."
+    "src": "The second placement may not be on a remains marker.",
+    "out": "Le second placement ne peut pas s'effectuer sur un marqueur de restes."
   },
   "validation.polypods.BONUS_INVALID": {
     "src": "Not a valid second action: ",
@@ -13552,8 +13552,8 @@
     "out": "Le second placement doit être adjacent au polypode actif."
   },
   "validation.polypods.DEADPOLYPOD": {
-    "src": "Invalid placement: the resulting polypod would have more cores than feet.",
-    "out": "Placement non valide : le polypode résultant aurait plus de noyaux que de pieds."
+    "src": "The resulting polypod would be dead: {{cores}} cores, {{feet}} feet.",
+    "out": "Le polypode résultant serait mort : {{cores}} noyaux, {{feet}} pieds."
   },
   "validation.polypods.ENEMYCORE": {
     "src": "You may not place next to an opponent core.",
@@ -13568,24 +13568,24 @@
     "out": "Le premier placement d'un tour multi-action doit être sur un marqueur de restes."
   },
   "validation.polypods.NOFOLLOWUP": {
-    "src": "Energized Polypods: when eating a remains marker, a valid bonus move must be available next to the same polypod.",
-    "out": "Polypodes énergisés : en dévorant un marqueur de restes, un coup bonus valide doit être disponible à côté du même polypode."
+    "src": "Energized: no second move available after eating a marker.",
+    "out": "Énergisé : aucun second coup disponible après avoir mangé un marqueur."
   },
   "validation.polypods.SCAVENGEDOUBLE": {
     "src": "Scavenging: a double move can only happen when not attacking, and then eating an adjacent remains marker.",
     "out": "Nécrophagie : un coup double ne peut se produire que sans attaquer, puis en dévorant un marqueur de restes adjacent."
   },
   "validation.polypods.SCAVENGING_MARKER": {
-    "src": "Scavenging: you may only place on a remains marker if no attack would occur.",
-    "out": "Nécrophagie : vous ne pouvez placer une pièce sur un marqueur de restes que si aucune attaque ne se produit."
+    "src": "Scavenging: attacking is not allowed when placing on a marker.",
+    "out": "Nécrophagie : l'attaque n'est pas autorisée lors d'un placement sur un marqueur."
   },
   "validation.polypods.SELECTREMAINS": {
     "src": "Scavenging: after a non-attacking move, select an adjacent remains marker to remove (if available).",
     "out": "Nécrophagie : après un coup sans attaque, sélectionnez un marqueur de restes adjacent à retirer (si disponible)."
   },
   "validation.polypods.SELECTREMAINSINVALID": {
-    "src": "Scavenging: you must select one of the remains markers adjacent to the placed piece.",
-    "out": "Nécrophagie : vous devez sélectionner l'un des marqueurs de restes adjacents à la pièce placée."
+    "src": "Scavenging: select one of the remains markers adjacent to the placed piece.",
+    "out": "Nécrophagie : sélectionnez l'un des marqueurs de restes adjacents à la pièce placée."
   },
   "validation.pontedd.BAD_BRIDGE_BLOCKED": {
     "src": "There may be no tiles under the bridge.",
@@ -22006,14 +22006,6 @@
   "variants.polypods.size-9.name": {
     "src": "9x9 board",
     "out": "Plateau 9x9"
-  },
-  "variants.polypods.stoney-footed.description": {
-    "src": "All removed feet leave permanent remains.",
-    "out": "Tous les pieds retirés laissent des restes permanents."
-  },
-  "variants.polypods.stoney-footed.name": {
-    "src": "Stoney-footed Polypods",
-    "out": "Polypodes aux pieds de pierre"
   },
   "variants.pontedd.#board.name": {
     "src": "10x10 board",

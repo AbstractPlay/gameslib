@@ -13536,12 +13536,12 @@
     "out": "Una torre si muove lungo una linea di esagoni vuoti!"
   },
   "validation.polypods.BONUS": {
-    "src": "Energized: you must make an additional placement on an empty cell adjacent to the active polypod.",
-    "out": "Energizzato: devi effettuare un posizionamento aggiuntivo su una casella vuota adiacente al polipodo attivo."
+    "src": "Energized: No second placement available after placing on the marker.",
+    "out": "Energizzato: nessun secondo posizionamento disponibile dopo il posizionamento sul segnalino."
   },
   "validation.polypods.BONUSNOREMAINS": {
-    "src": "The second placement of a multi-action turn may not be on a remains marker.",
-    "out": "Il secondo posizionamento di un turno multi-azione non può essere effettuato su un segnalino resti."
+    "src": "The second placement may not be on a remains marker.",
+    "out": "Il secondo posizionamento non può essere effettuato su un segnalino resti."
   },
   "validation.polypods.BONUS_INVALID": {
     "src": "Not a valid second action: ",
@@ -13552,8 +13552,8 @@
     "out": "Il secondo posizionamento deve essere adiacente al polipodo attivo."
   },
   "validation.polypods.DEADPOLYPOD": {
-    "src": "Invalid placement: the resulting polypod would have more cores than feet.",
-    "out": "Posizionamento non valido: il polipodo risultante avrebbe più nuclei che piedi."
+    "src": "The resulting polypod would be dead: {{cores}} cores, {{feet}} feet.",
+    "out": "Il polipode risultante sarebbe morto: {{cores}} nuclei, {{feet}} piedi."
   },
   "validation.polypods.ENEMYCORE": {
     "src": "You may not place next to an opponent core.",
@@ -13568,24 +13568,24 @@
     "out": "Il primo posizionamento di un turno multi-azione deve essere effettuato su un segnalino resti."
   },
   "validation.polypods.NOFOLLOWUP": {
-    "src": "Energized Polypods: when eating a remains marker, a valid bonus move must be available next to the same polypod.",
-    "out": "Polipodi Energizzati: quando si mangia un segnalino resti, deve essere disponibile una mossa bonus valida accanto allo stesso polipodo."
+    "src": "Energized: no second move available after eating a marker.",
+    "out": "Energizzato: nessuna seconda mossa disponibile dopo aver mangiato un segnalino."
   },
   "validation.polypods.SCAVENGEDOUBLE": {
     "src": "Scavenging: a double move can only happen when not attacking, and then eating an adjacent remains marker.",
     "out": "Sciacallaggio: una mossa doppia può avvenire solo quando non si attacca, e mangiando un segnalino resti adiacente."
   },
   "validation.polypods.SCAVENGING_MARKER": {
-    "src": "Scavenging: you may only place on a remains marker if no attack would occur.",
-    "out": "Sciacallaggio: puoi posizionare su un segnalino resti solo se non si verifica alcun attacco."
+    "src": "Scavenging: attacking is not allowed when placing on a marker.",
+    "out": "Sciacallaggio: non è consentito attaccare quando si posiziona su un segnalino."
   },
   "validation.polypods.SELECTREMAINS": {
     "src": "Scavenging: after a non-attacking move, select an adjacent remains marker to remove (if available).",
     "out": "Sciacallaggio: dopo una mossa senza attacco, seleziona un segnalino resti adiacente da rimuovere (se disponibile)."
   },
   "validation.polypods.SELECTREMAINSINVALID": {
-    "src": "Scavenging: you must select one of the remains markers adjacent to the placed piece.",
-    "out": "Sciacallaggio: devi selezionare uno dei segnalini resti adiacenti al pezzo posizionato."
+    "src": "Scavenging: select one of the remains markers adjacent to the placed piece.",
+    "out": "Sciacallaggio: seleziona uno dei segnalini resti adiacenti al pezzo posizionato."
   },
   "validation.pontedd.BAD_BRIDGE_BLOCKED": {
     "src": "There may be no tiles under the bridge.",
@@ -22006,14 +22006,6 @@
   "variants.polypods.size-9.name": {
     "src": "9x9 board",
     "out": "Tavoliere 9x9"
-  },
-  "variants.polypods.stoney-footed.description": {
-    "src": "All removed feet leave permanent remains.",
-    "out": "Tutti i piedi rimossi lasciano resti permanenti."
-  },
-  "variants.polypods.stoney-footed.name": {
-    "src": "Stoney-footed Polypods",
-    "out": "Polipodi dai Piedi di Pietra"
   },
   "variants.pontedd.#board.name": {
     "src": "10x10 board",

@@ -3138,17 +3138,17 @@
     },
     "polypods": {
       "INITIAL_INSTRUCTIONS": "Coloca una pieza en un espacio vacío.",
-      "DEADPOLYPOD": "Colocación no válida: el Polypod resultante tendría más núcleos que patas.",
+      "DEADPOLYPOD": "El polípodo resultante estaría muerto: {{cores}} núcleos, {{feet}} pies.",
       "ENEMYCORE": "No puedes colocar junto a un núcleo oponente.",
-      "NOFOLLOWUP": "Polypods energizados: al comer un marcador de restos, debe haber un movimiento de bonificación válido disponible junto al mismo Polypod.",
-      "BONUS": "Energizados: debes realizar una colocación adicional en una casilla vacía adyacente al Polypod activo.",
+      "NOFOLLOWUP": "Energizado: no hay un segundo movimiento disponible después de comer un marcador.",
+      "BONUS": "Energizado: No hay una segunda colocación disponible después de colocar sobre el marcador.",
       "BONUS_INVALID": "No es una segunda acción válida: ",
-      "BONUSNOREMAINS": "La segunda colocación de un turno de múltiples acciones no puede ser sobre un marcador de restos.",
+      "BONUSNOREMAINS": "La segunda colocación no puede ser sobre un marcador de restos.",
       "BONUS_NOT_ADJACENT": "La segunda colocación debe ser adyacente al Polypod activo.",
       "MUSTEAT": "La primera colocación de un turno de múltiples acciones debe ser sobre un marcador de restos.",
-      "SCAVENGING_MARKER": "Carroña: solo puedes colocar sobre un marcador de restos si no se produce ningún ataque.",
+      "SCAVENGING_MARKER": "Carroñeo: no se permite atacar al colocar sobre un marcador.",
       "SELECTREMAINS": "Carroña: después de un movimiento sin ataque, selecciona un marcador de restos adyacente para eliminarlo (si está disponible).",
-      "SELECTREMAINSINVALID": "Carroña: debes seleccionar uno de los marcadores de restos adyacentes a la pieza colocada.",
+      "SELECTREMAINSINVALID": "Carroñeo: selecciona uno de los marcadores de restos adyacentes a la pieza colocada.",
       "SCAVENGEDOUBLE": "Carroña: un movimiento doble solo puede ocurrir cuando no se ataca y luego se come un marcador de restos adyacente."
     },
     "pontedd": {
@@ -8622,10 +8622,6 @@
       "#variant": {
         "description": "Las patas atacadas directamente dejan restos permanentes.",
         "name": "Polypods: Juego base"
-      },
-      "stoney-footed": {
-        "description": "Todas las patas retiradas dejan restos permanentes.",
-        "name": "Polypods de patas de piedra"
       },
       "energized": {
         "description": "Comer restos otorga un movimiento doble.",

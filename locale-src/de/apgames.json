@@ -13536,12 +13536,12 @@
     "out": "Ein Turm bewegt sich über eine Linie leerer Hexfelder!"
   },
   "validation.polypods.BONUS": {
-    "src": "Energized: you must make an additional placement on an empty cell adjacent to the active polypod.",
-    "out": "Energetisiert: Du musst eine zusätzliche Platzierung auf einem leeren Feld vornehmen, das an den aktiven Polypoden angrenzt."
+    "src": "Energized: No second placement available after placing on the marker.",
+    "out": "Energisiert: Nach dem Platzieren auf einem Marker ist keine zweite Platzierung möglich."
   },
   "validation.polypods.BONUSNOREMAINS": {
-    "src": "The second placement of a multi-action turn may not be on a remains marker.",
-    "out": "Die zweite Platzierung eines Zuges mit mehreren Aktionen darf nicht auf einem Überreste-Marker erfolgen."
+    "src": "The second placement may not be on a remains marker.",
+    "out": "Die zweite Platzierung darf nicht auf einem Überreste-Marker erfolgen."
   },
   "validation.polypods.BONUS_INVALID": {
     "src": "Not a valid second action: ",
@@ -13552,8 +13552,8 @@
     "out": "Die zweite Platzierung muss an den aktiven Polypoden angrenzen."
   },
   "validation.polypods.DEADPOLYPOD": {
-    "src": "Invalid placement: the resulting polypod would have more cores than feet.",
-    "out": "Ungültige Platzierung: Der resultierende Polypod hätte mehr Kerne als Füße."
+    "src": "The resulting polypod would be dead: {{cores}} cores, {{feet}} feet.",
+    "out": "Der resultierende Polypod wäre tot: {{cores}} Kerne, {{feet}} Füße."
   },
   "validation.polypods.ENEMYCORE": {
     "src": "You may not place next to an opponent core.",
@@ -13568,24 +13568,24 @@
     "out": "Die erste Platzierung eines Zuges mit mehreren Aktionen muss auf einem Überreste-Marker erfolgen."
   },
   "validation.polypods.NOFOLLOWUP": {
-    "src": "Energized Polypods: when eating a remains marker, a valid bonus move must be available next to the same polypod.",
-    "out": "Energetisierte Polypoden: Wenn ein Überreste-Marker gefressen wird, muss ein gültiger Bonuszug neben demselben Polypoden verfügbar sein."
+    "src": "Energized: no second move available after eating a marker.",
+    "out": "Energisiert: Nach dem Fressen eines Markers ist kein zweiter Zug möglich."
   },
   "validation.polypods.SCAVENGEDOUBLE": {
     "src": "Scavenging: a double move can only happen when not attacking, and then eating an adjacent remains marker.",
     "out": "Aasfressen: Ein Doppelzug kann nur stattfinden, wenn nicht angegriffen wird und anschließend ein angrenzender Überreste-Marker gefressen wird."
   },
   "validation.polypods.SCAVENGING_MARKER": {
-    "src": "Scavenging: you may only place on a remains marker if no attack would occur.",
-    "out": "Aasfressen: Du darfst nur dann auf einen Überreste-Marker platzieren, wenn kein Angriff erfolgen würde."
+    "src": "Scavenging: attacking is not allowed when placing on a marker.",
+    "out": "Aasfressen: Angreifen ist beim Platzieren auf einem Marker nicht erlaubt."
   },
   "validation.polypods.SELECTREMAINS": {
     "src": "Scavenging: after a non-attacking move, select an adjacent remains marker to remove (if available).",
     "out": "Aasfressen: Wähle nach einem Nicht-Angriffs-Zug einen angrenzenden Überreste-Marker zum Entfernen aus (falls vorhanden)."
   },
   "validation.polypods.SELECTREMAINSINVALID": {
-    "src": "Scavenging: you must select one of the remains markers adjacent to the placed piece.",
-    "out": "Aasfressen: Du musst einen der Überreste-Marker auswählen, der an den platzierten Stein angrenzt."
+    "src": "Scavenging: select one of the remains markers adjacent to the placed piece.",
+    "out": "Aasfressen: Wähle einen der Überreste-Marker aus, der an den platzierten Spielstein angrenzt."
   },
   "validation.pontedd.BAD_BRIDGE_BLOCKED": {
     "src": "There may be no tiles under the bridge.",
@@ -22006,14 +22006,6 @@
   "variants.polypods.size-9.name": {
     "src": "9x9 board",
     "out": "9x9-Brett"
-  },
-  "variants.polypods.stoney-footed.description": {
-    "src": "All removed feet leave permanent remains.",
-    "out": "Alle entfernten Füße hinterlassen dauerhafte Überreste."
-  },
-  "variants.polypods.stoney-footed.name": {
-    "src": "Stoney-footed Polypods",
-    "out": "Steinfüßige Polypoden"
   },
   "variants.pontedd.#board.name": {
     "src": "10x10 board",

@@ -19,17 +19,17 @@ const boardColour: Colourfuncs = { func: "custom", default: POLYPODS_BOARD, pale
 export const gameApgamesEn = {
     validation: {
         INITIAL_INSTRUCTIONS: "Place a piece on an empty space.",
-        DEADPOLYPOD: "Invalid placement: the resulting polypod would have more cores than feet.",
+        DEADPOLYPOD: "The resulting polypod would be dead: {{cores}} cores, {{feet}} feet.",
         ENEMYCORE: "You may not place next to an opponent core.",
-        NOFOLLOWUP: "Energized Polypods: when eating a remains marker, a valid bonus move must be available next to the same polypod.",
-        BONUS: "Energized: you must make an additional placement on an empty cell adjacent to the active polypod.",
+        NOFOLLOWUP: "Energized: no second move available after eating a marker.",
+        BONUS: "Energized: No second placement available after placing on the marker.",
         BONUS_INVALID: "Not a valid second action: ",
-        BONUSNOREMAINS: "The second placement of a multi-action turn may not be on a remains marker.",
+        BONUSNOREMAINS: "The second placement may not be on a remains marker.",
         BONUS_NOT_ADJACENT: "The second placement must be adjacent to the active polypod.",
         MUSTEAT: "The first placement of a multi-action turn must be on a remains marker.",
-        SCAVENGING_MARKER: "Scavenging: you may only place on a remains marker if no attack would occur.",
+        SCAVENGING_MARKER: "Scavenging: attacking is not allowed when placing on a marker.",
         SELECTREMAINS: "Scavenging: after a non-attacking move, select an adjacent remains marker to remove (if available).",
-        SELECTREMAINSINVALID: "Scavenging: you must select one of the remains markers adjacent to the placed piece.",
+        SELECTREMAINSINVALID: "Scavenging: select one of the remains markers adjacent to the placed piece.",
         SCAVENGEDOUBLE: "Scavenging: a double move can only happen when not attacking, and then eating an adjacent remains marker."
     },
     variants: {
@@ -467,6 +467,17 @@ export class PolypodsGame extends GameBase {
         return this.polypodAlive(boardAfter, this.polypodAt(boardAfter, cell));
     }
 
+    private newCoresFeet(board: board, cell: string): [number, number] {
+        /* Return the number of cores and feet that the new polypod would have.*/
+        let boardAfter = cloneState(board) as board;
+        boardAfter.set(cell, {player: this.currplayer, type: "foot"});
+        boardAfter = this.updatePolypods(boardAfter);
+        const polypod = this.polypodAt(boardAfter, cell);
+        const cores = [...polypod].filter((c) => (boardAfter.get(c)!.type === "core")).length;
+        const feet = [...polypod].filter((c) => (boardAfter.get(c)!.type === "foot")).length;
+        return [cores, feet];
+    }
+
     private validPlacement(cell: string, board: board, remains: remains): IValidationResult {
         /* Check whether a single placement is valid. Does not check whether a valid followup move
         is available for energized polypods. */
@@ -488,12 +499,13 @@ export class PolypodsGame extends GameBase {
         for( const c of this.graph.neighbours(cell)) {
             const nb = board.get(c);
             if (nb != undefined && nb.player === this.otherPlayer() && nb.type === "core") {
-                return {valid: false, message: i18next.t("apgames:validation.polypods.ENEMYCORE", {where: cell})};
+                return {valid: false, message: i18next.t("apgames:validation.polypods.ENEMYCORE")};
             }
         }
 
         if (!this.polypodAliveAfter(board, cell)) {
-            return {valid: false, message: i18next.t("apgames:validation.polypods.DEADPOLYPOD", {where: cell})};
+            const [cores, feet] = this.newCoresFeet(board, cell);
+            return {valid: false, message: i18next.t("apgames:validation.polypods.DEADPOLYPOD", {cores: cores, feet: feet})};
         }
         
         return {valid: true, message: i18next.t("apgames:validation._general.VALID_MOVE")};

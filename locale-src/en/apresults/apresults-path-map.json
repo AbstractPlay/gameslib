@@ -1293,6 +1293,56 @@
       "english": "{{player}} moved a group of size {{count}} from {{from}} in the direction {{dir}}."
     },
     {
+      "oldPath": "CAPTURE.anda",
+      "oldFullKey": "apresults:CAPTURE.anda",
+      "uid": "anda",
+      "resultType": "CAPTURE",
+      "newLeaf": "default",
+      "newPath": "anda.CAPTURE.default",
+      "newFullKey": "apresults:anda.CAPTURE.default",
+      "english": "{{player}} smothered stones at {{where}}."
+    },
+    {
+      "oldPath": "EOG.anda_annihilate",
+      "oldFullKey": "apresults:EOG.anda_annihilate",
+      "uid": "anda",
+      "resultType": "EOG",
+      "newLeaf": "annihilate",
+      "newPath": "anda.EOG.annihilate",
+      "newFullKey": "apresults:anda.EOG.annihilate",
+      "english": "All opposing groups have been removed."
+    },
+    {
+      "oldPath": "EOG.anda_immobilize",
+      "oldFullKey": "apresults:EOG.anda_immobilize",
+      "uid": "anda",
+      "resultType": "EOG",
+      "newLeaf": "immobilize",
+      "newPath": "anda.EOG.immobilize",
+      "newFullKey": "apresults:anda.EOG.immobilize",
+      "english": "The opponent has no legal turn."
+    },
+    {
+      "oldPath": "PASS.anda",
+      "oldFullKey": "apresults:PASS.anda",
+      "uid": "anda",
+      "resultType": "PASS",
+      "newLeaf": "default",
+      "newPath": "anda.PASS.default",
+      "newFullKey": "apresults:anda.PASS.default",
+      "english": "{{player}} took an opposing piece from the prison and passed."
+    },
+    {
+      "oldPath": "PASS.anda_pie",
+      "oldFullKey": "apresults:PASS.anda_pie",
+      "uid": "anda",
+      "resultType": "PASS",
+      "newLeaf": "pie",
+      "newPath": "anda.PASS.pie",
+      "newFullKey": "apresults:anda.PASS.pie",
+      "english": "{{player}} accepted the komi offer and plays second."
+    },
+    {
       "oldPath": "ANNOUNCE.arimaa",
       "oldFullKey": "apresults:ANNOUNCE.arimaa",
       "uid": "arimaa",

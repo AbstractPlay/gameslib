@@ -82,13 +82,11 @@ describe("variant-constraints", () => {
             ]);
         });
 
-        it("LOA: back-pressure disables hex boards while scrambled is active", () => {
-            expect(isVariantSelectable("hex5", loaVariants, ["classic", "scrambled"])).to.be.false;
-            expect(isVariantSelectable("hex6", loaVariants, ["classic", "scrambled"])).to.be.false;
+        it("LOA: hex boards stay selectable while scrambled is active (choosing hex drops scrambled)", () => {
+            expect(isVariantSelectable("hex5", loaVariants, ["classic", "scrambled"])).to.be.true;
+            expect(isVariantSelectable("hex6", loaVariants, ["classic", "scrambled"])).to.be.true;
             expect(isVariantSelectable("classic", loaVariants, ["classic", "scrambled"])).to.be.true;
-            const map = evaluateAvailability(loaVariants, ["classic", "scrambled"]);
-            expect(map.get("hex5")?.selectable).to.be.false;
-            expect(map.get("hex5")?.reasons).to.include("enabledWhen");
+            expect(sanitizeVariantSelection(loaVariants, ["hex5", "scrambled"])).to.deep.equal(["hex5"]);
         });
 
         it("Druid: walk stripped on hex board", () => {
@@ -181,11 +179,26 @@ describe("variant-constraints", () => {
         });
     });
 
+    const andaStyleVariants: Variant[] = [
+        { uid: "#rules", group: "rules" },
+        { uid: "anadil", group: "rules", implies: ["size-15"] },
+        { uid: "eneda", group: "rules", implies: ["size-15"] },
+        { uid: "hex-5", group: "board", enabledWhen: { rules: ["#rules"] } },
+        { uid: "#board" },
+        { uid: "size-15", group: "board", default: true, enabledWhen: { rules: ["anadil", "eneda"] } },
+    ];
+
     describe("evaluateAvailability", () => {
         it("marks scrambled unavailable when hex5 is selected", () => {
             const map = evaluateAvailability(loaVariants, ["hex5"]);
             expect(map.get("scrambled")?.selectable).to.be.false;
             expect(map.get("scrambled")?.reasons).to.include("enabledWhen");
+        });
+
+        it("keeps square rules selectable while a hex board variant is active (Anda)", () => {
+            const map = evaluateAvailability(andaStyleVariants, ["hex-5"]);
+            expect(map.get("anadil")?.selectable).to.be.true;
+            expect(map.get("eneda")?.selectable).to.be.true;
         });
     });
 

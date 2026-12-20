@@ -1034,6 +1034,22 @@
       "TOO_MANY": "You may only select up to {{count}} pieces to move as a group.",
       "TOO_MANY_MOVES": "You may only move two groups in a normal turn."
     },
+    "anda": {
+      "BAD_KOMI": "The first move of the game must be an integer for prison komi (player 1 pieces). You may not offer more than the number of cells on the board plus one.",
+      "BAD_PASS": "You must remove an enemy piece from the prison to pass.",
+      "BAD_PIE": "You may not accept pie at this point in the game.",
+      "INITIAL_INSTRUCTIONS_komi": "Enter the number of player 1 pieces to place in the starting prison. Player 2 will then choose a seat.",
+      "INITIAL_INSTRUCTIONS_pie": "Accept pie to play second, or place on the board to take player 1.",
+      "INITIAL_INSTRUCTIONS_play": "Place on an empty point, or pass to take an enemy piece from the prison (when available).",
+      "INITIAL_INSTRUCTIONS_play2": "Place two stones separated by at least two empty cells.",
+      "INITIAL_INSTRUCTIONS_square2": "Place two stones on opposite edges of the board.",
+      "SUICIDE": "You may not place so that the stone you placed is the only one of your colour smothered at the end of your turn.",
+      "NEW_GROUP": "You may not create a new group unless the board changes.",
+      "BLOCKED_SMOTHER": "You may not smother a group that eliminated all of your groups on the previous turn.",
+      "TOO_CLOSE": "Opening stones must be at least two empty cells apart.",
+      "NOT_OPPOSITE": "Opening stones must be on opposite board edges.",
+      "NEGATIVE_KOMI": "Are you sure? Negative komi is only for handicaps."
+    },
     "archimedes": {
       "FLEET_FULL": "You may not have more than 12 pieces.",
       "INITIAL_INSTRUCTIONS": "Select a piece to move, or click on your home port to rebuild a destroyed ship.",
@@ -4492,6 +4508,7 @@
     "amazons": "A two-player game played on a 10x10 board. Each player has four queens (the eponymous amazons). Each turn, you move one of the queens and then shoot an arrow from your final square. The arrow causes that square to become blocked for the rest of the game. Queens and arrows cannot cross blocked squares or squares occupied by other queens. The winner is the last person who is able to move.",
     "amoeba": "Manipulate stacks of pieces to entrap your opponent's kernel or leave them with no legal moves.",
     "anache": "In Anache, the goal is to occupy the opponent's corner squares by coordinating your pieces.",
+    "anda": "Smother captures, komi pie, and prison stones on hex (Anda) or square (Anadil, Eneda) boards. Pass to spend opponent stones from the prison when available.",
     "archimedes": "A game based on the legend of Archimedes teaching the Syracuse soldiers how to focus the sun's rays with their shields to set ships on fire. The goal is to begin your turn with a piece in your enemy's port. At the end of each turn, any enemy ships in sight of three of your pieces are destroyed by fire. Destroyed ships can eventually be rebuilt.",
     "arimaa": "The pieces are animals of various strengths jockeying for position, trying to get one of their rabbits to the far row. But watch out for traps!",
     "armadas": "A miniatures-style game played with Looney pyramids where you captain a fleet of ships on the open seas, trying to sink all who stand against you.",
@@ -4811,6 +4828,7 @@
     "amazons": "Amazons",
     "amoeba": "Amoeba",
     "anache": "Anache",
+    "anda": "Anda",
     "archimedes": "Archimedes",
     "arimaa": "Arimaa",
     "armadas": "Armadas",
@@ -5280,6 +5298,12 @@
       "hide-frozen": {
         "description": "Don't highlight frozen pieces.",
         "name": "Hide frozen"
+      }
+    },
+    "anda": {
+      "swap-prison": {
+        "description": "Swap the colour of the pieces in the prison.",
+        "name": "Swap prison colours"
       }
     },
     "archimedes": {
@@ -6111,6 +6135,43 @@
       "size-15": {
         "description": "15x15 board with 5 rows of 13 pieces per player.",
         "name": "Size-15 board"
+      }
+    },
+    "anda": {
+      "#rules": {
+        "name": "Anda"
+      },
+      "anadil": {
+        "name": "Anadil",
+        "description": "Square board; breaths connect orthogonally and diagonally."
+      },
+      "eneda": {
+        "name": "Eneda",
+        "description": "Square board; breaths connect orthogonally only."
+      },
+      "hex-5": {
+        "name": "Hex size 5"
+      },
+      "#board": {
+        "name": "Hex size 7"
+      },
+      "hex-9": {
+        "name": "Hex size 9"
+      },
+      "size-11": {
+        "name": "11×11 board"
+      },
+      "size-13": {
+        "name": "13×13 board"
+      },
+      "size-15": {
+        "name": "15×15 board"
+      },
+      "size-17": {
+        "name": "17×17 board"
+      },
+      "size-19": {
+        "name": "19×19 board"
       }
     },
     "archimedes": {

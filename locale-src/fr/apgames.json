@@ -1407,6 +1407,10 @@
     "src": "In Anache, the goal is to occupy the opponent's corner squares by coordinating your pieces.",
     "out": "Dans Anache, le but est d'occuper les cases de coin de l'adversaire en coordonnant vos pièces."
   },
+  "descriptions.anda": {
+    "src": "Smother captures, komi pie, and prison stones on hex (Anda) or square (Anadil, Eneda) boards. Pass to spend opponent stones from the prison when available.",
+    "out": "Captures par étouffement, règle du pie pour le komi et pierres de prison sur plateau hexagonal (Anda) ou carré (Anadil, Eneda). Passez votre tour pour utiliser les pierres de l'adversaire depuis la prison lorsqu'elles sont disponibles."
+  },
   "descriptions.archimedes": {
     "src": "A game based on the legend of Archimedes teaching the Syracuse soldiers how to focus the sun's rays with their shields to set ships on fire. The goal is to begin your turn with a piece in your enemy's port. At the end of each turn, any enemy ships in sight of three of your pieces are destroyed by fire. Destroyed ships can eventually be rebuilt.",
     "out": "Un jeu basé sur la légende d'Archimède enseignant aux soldats de Syracuse comment concentrer les rayons du soleil avec leurs boucliers pour enflammer les navires. Le but est de commencer votre tour avec une pièce dans le port ennemi. À la fin de chaque tour, tout navire ennemi à portée de vue de trois de vos pièces est détruit par le feu. Les navires détruits peuvent éventuellement être reconstruits."
@@ -2691,6 +2695,14 @@
     "src": "Hide frozen",
     "out": "Masquer les pièces gelées"
   },
+  "displays.anda.swap-prison.description": {
+    "src": "Swap the colour of the pieces in the prison.",
+    "out": "Échangez la couleur des pièces dans la prison."
+  },
+  "displays.anda.swap-prison.name": {
+    "src": "Swap prison colours",
+    "out": "Échanger les couleurs de la prison"
+  },
   "displays.archimedes.hide-threatened.description": {
     "src": "Don't highlight pieces that are threatened to be removed next turn.",
     "out": "Ne pas mettre en surbrillance les pièces menacées d'être retirées au prochain tour."
@@ -3682,6 +3694,10 @@
   "names.anache": {
     "src": "Anache",
     "out": "Anache"
+  },
+  "names.anda": {
+    "src": "Anda",
+    "out": "Anda"
   },
   "names.archimedes": {
     "src": "Archimedes",
@@ -6782,6 +6798,62 @@
   "validation.anache.TOO_MANY_MOVES": {
     "src": "You may only move two groups in a normal turn.",
     "out": "Vous ne pouvez déplacer que deux groupes lors d'un tour normal."
+  },
+  "validation.anda.BAD_KOMI": {
+    "src": "The first move of the game must be an integer for prison komi (player 1 pieces). You may not offer more than the number of cells on the board plus one.",
+    "out": "Le premier coup de la partie doit être un nombre entier pour le komi de prison (pièces du joueur 1). Vous ne pouvez pas proposer plus que le nombre de cases du plateau plus une."
+  },
+  "validation.anda.BAD_PASS": {
+    "src": "You must remove an enemy piece from the prison to pass.",
+    "out": "Vous devez retirer une pièce ennemie de la prison pour passer."
+  },
+  "validation.anda.BAD_PIE": {
+    "src": "You may not accept pie at this point in the game.",
+    "out": "Vous ne pouvez pas accepter la règle du gâteau à ce stade de la partie."
+  },
+  "validation.anda.BLOCKED_SMOTHER": {
+    "src": "You may not smother a group that eliminated all of your groups on the previous turn.",
+    "out": "Vous ne pouvez pas étouffer un groupe qui a éliminé tous vos groupes au tour précédent."
+  },
+  "validation.anda.INITIAL_INSTRUCTIONS_komi": {
+    "src": "Enter the number of player 1 pieces to place in the starting prison. Player 2 will then choose a seat.",
+    "out": "Entrez le nombre de pièces du joueur 1 à placer dans la prison de départ. Le joueur 2 choisira ensuite sa place."
+  },
+  "validation.anda.INITIAL_INSTRUCTIONS_pie": {
+    "src": "Accept pie to play second, or place on the board to take player 1.",
+    "out": "Acceptez la règle du gâteau pour jouer en second, ou placez une pièce sur le plateau pour incarner le joueur 1."
+  },
+  "validation.anda.INITIAL_INSTRUCTIONS_play": {
+    "src": "Place on an empty point, or pass to take an enemy piece from the prison (when available).",
+    "out": "Placez une pièce sur une case vide, ou passez votre tour pour prendre une pièce ennemie dans la prison (si disponible)."
+  },
+  "validation.anda.INITIAL_INSTRUCTIONS_play2": {
+    "src": "Place two stones separated by at least two empty cells.",
+    "out": "Placez deux pierres séparées d'au moins deux cases vides."
+  },
+  "validation.anda.INITIAL_INSTRUCTIONS_square2": {
+    "src": "Place two stones on opposite edges of the board.",
+    "out": "Placez deux pierres sur des bords opposés du plateau."
+  },
+  "validation.anda.NEGATIVE_KOMI": {
+    "src": "Are you sure? Negative komi is only for handicaps.",
+    "out": "Êtes-vous sûr ? Un komi négatif est uniquement réservé aux handicaps."
+  },
+  "validation.anda.NEW_GROUP": {
+    "src": "You may not create a new group unless the board changes.",
+    "out": "Vous ne pouvez pas créer de nouveau groupe à moins que le plateau ne change."
+  },
+  "validation.anda.NOT_OPPOSITE": {
+    "src": "Opening stones must be on opposite board edges.",
+    "out": "Les pierres d'ouverture doivent se trouver sur des bords opposés du plateau."
+  },
+  "validation.anda.SUICIDE": {
+    "src": "You may not place so that the stone you placed is the only one of your colour smothered at the end of your turn.",
+    "out": "Vous ne pouvez pas placer une pierre de manière à ce qu me elle soit la seule de votre couleur étouffée à la fin de votre tour."
+  },
+  "validation.anda.TOO_CLOSE": {
+    "src": "Opening stones must be at least two empty cells apart.",
+    "out": "Les pierres d'ouverture doivent être séparées d'au moins deux cases vides."
   },
   "validation.archimedes.FLEET_FULL": {
     "src": "You may not have more than 12 pieces.",
@@ -18362,6 +18434,58 @@
   "variants.anache.size-15.name": {
     "src": "Size-15 board",
     "out": "Plateau de taille 15"
+  },
+  "variants.anda.#board.name": {
+    "src": "Hex size 7",
+    "out": "Hex taille 7"
+  },
+  "variants.anda.#rules.name": {
+    "src": "Anda",
+    "out": "Anda"
+  },
+  "variants.anda.anadil.description": {
+    "src": "Square board; breaths connect orthogonally and diagonally.",
+    "out": "Plateau carré ; les libertés se connectent orthogonalement et diagonalement."
+  },
+  "variants.anda.anadil.name": {
+    "src": "Anadil",
+    "out": "Anadil"
+  },
+  "variants.anda.eneda.description": {
+    "src": "Square board; breaths connect orthogonally only.",
+    "out": "Plateau carré ; les libertés se connectent orthogonalement uniquement."
+  },
+  "variants.anda.eneda.name": {
+    "src": "Eneda",
+    "out": "Eneda"
+  },
+  "variants.anda.hex-5.name": {
+    "src": "Hex size 5",
+    "out": "Hex taille 5"
+  },
+  "variants.anda.hex-9.name": {
+    "src": "Hex size 9",
+    "out": "Hex taille 9"
+  },
+  "variants.anda.size-11.name": {
+    "src": "11×11 board",
+    "out": "Plateau 11×11"
+  },
+  "variants.anda.size-13.name": {
+    "src": "13×13 board",
+    "out": "Plateau 13×13"
+  },
+  "variants.anda.size-15.name": {
+    "src": "15×15 board",
+    "out": "Plateau 15×15"
+  },
+  "variants.anda.size-17.name": {
+    "src": "17×17 board",
+    "out": "Plateau 17×17"
+  },
+  "variants.anda.size-19.name": {
+    "src": "19×19 board",
+    "out": "Plateau 19×19"
   },
   "variants.archimedes.8x10.description": {
     "src": "An elongated board that breaks up the power of a central diagonal",

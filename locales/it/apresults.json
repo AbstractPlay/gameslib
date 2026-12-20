@@ -250,6 +250,19 @@
       "man": "{{player}} ha mosso un gruppo di dimensione {{count}} da {{from}} nella direzione {{dir}}."
     }
   },
+  "anda": {
+    "CAPTURE": {
+      "default": "{{player}} ha soffocato le pedine in {{where}}."
+    },
+    "PASS": {
+      "default": "{{player}} ha preso un pezzo avversario dalla prigione e ha passato.",
+      "pie": "{{player}} ha accettato l'offerta del komi e gioca per secondo."
+    },
+    "EOG": {
+      "annihilate": "Tutti i gruppi avversari sono stati rimossi.",
+      "immobilize": "L'avversario non ha un turno legale."
+    }
+  },
   "arimaa": {
     "ANNOUNCE": {
       "default": "Questa posizione si è già verificata. Ulteriori ripetizioni di questa posizione sono vietate."

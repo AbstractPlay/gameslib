@@ -1,0 +1,345 @@
+import "mocha";
+import { expect } from "chai";
+import { addResource } from "../../src";
+import { AndaGame } from "../../src/games/anda.js";
+import { assertChatLogParity } from "../fixtures/chat/helpers";
+import { smotheredHexCells } from "../../src/games/anda/smother.js";
+import { simulatePlacementTurn } from "../../src/games/anda/simulate.js";
+import { makeHexGraph } from "../../src/games/anda/layout.js";
+
+describe("Anda", () => {
+    before(async () => {
+        await addResource("en");
+    });
+
+    it("registers as experimental", () => {
+        expect(AndaGame.gameinfo.experimental).to.equal(true);
+        expect(AndaGame.gameinfo.uid).to.equal("anda");
+    });
+
+    it("hex render uses hex-of-tri", () => {
+        const g = new AndaGame(undefined, []);
+        const rep = g.render();
+        expect(rep.board).to.deep.include({ style: "hex-of-tri" });
+        expect(rep.pieces).to.be.a("string");
+    });
+
+    it("prison key shows komi numeral through pie (Asli-style tally)", () => {
+        const g = new AndaGame(undefined, []);
+        g.move("3");
+        g.move("pass");
+        const legendP = g.render().legend!.P as { text?: string }[];
+        expect(legendP.some(glyph => glyph.text === "3")).to.equal(true);
+    });
+
+    it("empty prison uses a transparent borderless placeholder", () => {
+        const g = new AndaGame(undefined, ["hex-5"]);
+        const P = g.render().legend!.P as { name?: string; opacity?: number }[];
+        expect(P).to.have.length(1);
+        expect(P[0]).to.deep.include({ name: "piece-borderless", opacity: 0 });
+    });
+
+    it("anadil uses vertex board", () => {
+        const g = new AndaGame(undefined, ["anadil", "size-15"]);
+        const rep = g.render();
+        expect(rep.board).to.deep.include({ style: "vertex", width: 15, height: 15 });
+    });
+
+    it("anadil placement does not spend prison stones (only pass and capture change prison)", () => {
+        const g = new AndaGame(undefined, ["anadil", "size-11"]);
+        g.move("2");
+        g.move("pass");
+        g.move("a1,k11");
+        g.move("a11,k1");
+        expect(g.prison).to.deep.equal([2, 0]);
+        g.move("e6");
+        expect(g.prison).to.deep.equal([2, 0]);
+    });
+
+    it("anadil offers pass when the opponent has prison stones", () => {
+        const g = new AndaGame(undefined, ["anadil", "size-11"]);
+        g.move("4");
+        g.move("pass");
+        g.move("h11,a1");
+        g.move("a11,b1");
+        g.move("a6");
+        expect(g.currplayer).to.equal(2);
+        expect(g.prison[0]).to.equal(4);
+        expect(g.moves()).to.include("pass");
+        expect(g.getButtons().some(b => b.move === "pass")).to.equal(true);
+        g.move("pass");
+        expect(g.prison[0]).to.equal(3);
+    });
+
+    it("komi pie then opening", () => {
+        const g = new AndaGame(undefined, []);
+        g.move("3");
+        expect(g.stack.length).to.equal(2);
+        expect(g.prison[0]).to.equal(3);
+        g.move("pass");
+        expect(g.stack.length).to.equal(3);
+        expect(g.currplayer).to.equal(1);
+    });
+
+    it("two-stone opening does not annihilate an opponent who has not placed", () => {
+        const g = new AndaGame(undefined, []);
+        g.move("3");
+        g.move("pass");
+        g.move("i4,m4");
+        expect(g.gameover).to.equal(false);
+        expect(g.currplayer).to.equal(2);
+    });
+
+    it("each player's first turn requires two stones", () => {
+        const g = new AndaGame(undefined, ["hex-5"]);
+        g.move("0");
+        g.move("pass");
+        expect(g.validateMove("a3").complete).to.equal(-1);
+        g.move("c4,g1");
+        expect(g.currplayer).to.equal(2);
+        const single = g.validateMove("f5");
+        expect(single.valid).to.equal(true);
+        expect(single.complete).to.equal(-1);
+        expect(() => g.move("f5")).to.throw();
+        const pair = g.randomMove();
+        expect(pair).to.match(/,.+/);
+        g.move(pair);
+        expect(g.stack[g.stack.length - 1]!.board.size).to.equal(4);
+        expect(g.currplayer).to.equal(1);
+        expect(g.validateMove("e5").complete).to.equal(1);
+    });
+
+    it("empty move prompts komi then pie (not raw INVALID_MOVE)", () => {
+        const g = new AndaGame(undefined, []);
+        const komi = g.validateMove("");
+        expect(komi.valid).to.equal(true);
+        expect(komi.complete).to.equal(-1);
+        expect(komi.message).to.not.include("{{move}}");
+        g.move("2");
+        const pie = g.validateMove("");
+        expect(pie.valid).to.equal(true);
+        expect(pie.complete).to.equal(-1);
+        expect(pie.message).to.not.include("{{move}}");
+    });
+
+    it("random komi on first turn validates", () => {
+        const g = new AndaGame(undefined, ["hex-5"]);
+        const mv = g.randomMove();
+        expect(mv).to.match(/^-?\d+$/);
+        const v = g.validateMove(mv);
+        expect(v.valid).to.equal(true);
+    });
+
+    it("append xN to lastmove when captures occur", () => {
+        const g = new AndaGame(undefined, ["hex-5"]);
+        g.move("0");
+        g.move("pass");
+        const top = g.stack[g.stack.length - 1]!;
+        top.board = new Map([
+            ["e5", 2],
+            ["e4", 1],
+            ["d4", 1],
+            ["e3", 1],
+            ["f4", 1],
+        ]);
+        g.load();
+        g.move("e2", { trusted: true });
+        expect(g.stack[g.stack.length - 1]!._results.some(r => r.type === "capture")).to.equal(true);
+        expect(g.stack[g.stack.length - 1]!.lastmove).to.match(/ x\d+$/);
+    });
+
+    it("hex smother: no liberties is smothered", () => {
+        const graph = makeHexGraph(5);
+        const board = new Map<string, 1 | 2>([
+            ["e5", 2],
+            ["e4", 1],
+            ["d4", 1],
+            ["e3", 1],
+            ["f4", 1],
+        ]);
+        const dead = smotheredHexCells(board, graph, 2);
+        expect(dead).to.deep.equal(["e5"]);
+    });
+
+    it("anda pass requires prison stone", () => {
+        const g = new AndaGame(undefined, []);
+        g.move("0");
+        g.move("pass");
+        const v = g.validateMove("pass");
+        expect(v.valid).to.equal(false);
+    });
+
+    it("annihilate ends game when the opponent loses their last on-board group", () => {
+        const g = new AndaGame(undefined, ["hex-5"]);
+        g.move("0");
+        g.move("pass");
+        g.move("a1,e5");
+        const top = g.stack[g.stack.length - 1]!;
+        top.board = new Map([
+            ["e5", 2],
+            ["e4", 1],
+            ["d4", 1],
+            ["e3", 1],
+            ["f4", 1],
+        ]);
+        top.currplayer = 1;
+        g.load();
+        g.move("e2", { trusted: true });
+        expect(g.gameover).to.equal(true);
+        expect(g.winner).to.deep.equal([1]);
+    });
+
+    it("merged capture result and chat parity on smother ply", () => {
+        const g = new AndaGame(undefined, ["hex-5"]);
+        g.move("0");
+        g.move("pass");
+        const top = g.stack[g.stack.length - 1]!;
+        top.board = new Map([
+            ["e5", 2],
+            ["a3", 2],
+            ["e4", 1],
+            ["d4", 1],
+            ["e3", 1],
+            ["f4", 1],
+        ]);
+        g.load();
+        g.move("e2", { trusted: true });
+        const results = g.stack[g.stack.length - 1]!._results;
+        const caps = results.filter(r => r.type === "capture");
+        expect(caps.length).to.equal(1);
+        expect(caps[0]!.where).to.include("e5");
+        expect(g.stack[g.stack.length - 1]!.lastmove).to.match(/ x\d+$/);
+        assertChatLogParity(g, ["Red", "Blue"]);
+    });
+
+    it("randomMove validates after komi", () => {
+        const g = new AndaGame(undefined, ["hex-5"]);
+        g.move("2");
+        g.move("pass");
+        const mv = g.randomMove();
+        if (mv !== "") {
+            const v = g.validateMove(mv);
+            expect(v.valid).to.equal(true);
+            if (mv !== "pass") {
+                expect(v.complete).to.equal(mv.includes(",") ? 1 : 1);
+            }
+        }
+    });
+
+    it("rejects hex suicide when only the placed stone is smothered", () => {
+        const graph = makeHexGraph(5);
+        const board = new Map<string, 1 | 2>([
+            ["e4", 1],
+            ["d4", 1],
+            ["e3", 1],
+            ["f4", 1],
+            ["g4", 1],
+            ["d5", 1],
+            ["f5", 1],
+            ["e6", 1],
+        ]);
+        const sim = simulatePlacementTurn({
+            mode: "anda",
+            graph,
+            player: 2,
+            placements: ["e5"],
+            prison: [0, 0],
+            board,
+            blockedEnemyReps: [],
+        });
+        expect(sim.illegal).to.equal("suicide");
+    });
+
+    it("rejects Anadil suicide when only the placed stone is smothered", () => {
+        const size = 7;
+        const board = new Map<string, 1 | 2>([
+            ["b3", 1],
+            ["b4", 1],
+            ["b5", 1],
+            ["c3", 1],
+            ["c5", 1],
+            ["d3", 1],
+            ["d4", 1],
+            ["d5", 1],
+        ]);
+        const sim = simulatePlacementTurn({
+            mode: "anadil",
+            squareSize: size,
+            player: 2,
+            placements: ["c4"],
+            prison: [0, 0],
+            board,
+            blockedEnemyReps: [],
+        });
+        expect(sim.illegal).to.equal("suicide");
+    });
+
+    it("offsets prison when smother captures balance surplus stones", () => {
+        const graph = makeHexGraph(5);
+        const board = new Map<string, 1 | 2>([
+            ["d6", 1],
+            ["e4", 1],
+            ["i4", 2],
+            ["c4", 2],
+            ["c7", 1],
+            ["f4", 2],
+            ["g2", 1],
+            ["d3", 2],
+            ["f1", 1],
+            ["d8", 2],
+            ["e5", 1],
+            ["a1", 2],
+            ["e3", 1],
+            ["a3", 2],
+            ["g7", 1],
+            ["g1", 2],
+            ["e2", 1],
+            ["b6", 2],
+            ["f7", 1],
+            ["g3", 2],
+            ["e1", 1],
+            ["f3", 2],
+            ["i1", 1],
+            ["d7", 2],
+            ["a4", 1],
+            ["e6", 1],
+            ["d1", 2],
+            ["i3", 1],
+            ["h2", 2],
+            ["c5", 1],
+            ["b2", 1],
+            ["f6", 2],
+            ["e7", 1],
+            ["a5", 2],
+            ["h1", 1],
+            ["g5", 2],
+        ]);
+        const sim = simulatePlacementTurn({
+            mode: "anda",
+            graph,
+            player: 1,
+            placements: ["c6"],
+            prison: [2, 0],
+            board,
+            blockedEnemyReps: [],
+        });
+        expect(sim.captured).to.include.members(["d7", "d8"]);
+        expect(sim.prison).to.deep.equal([0, 0]);
+    });
+
+    it("hex board pieces use scale to offset renderer 0.85 inset", () => {
+        const g = new AndaGame(undefined, ["hex-5"]);
+        const rep = g.render();
+        expect((rep.legend!.A as { scale?: number }).scale).to.be.closeTo(1 / 0.85, 0.001);
+    });
+
+    it("randomMove on P2 first turn is always a legal double placement (not pass)", () => {
+        const g = new AndaGame(undefined, ["hex-5"]);
+        g.move("3");
+        g.move("pass");
+        g.move("c4,g1");
+        const mv = g.randomMove();
+        expect(mv).to.match(/^[^,]+,[^,]+$/);
+        expect(() => g.move(mv)).to.not.throw();
+    });
+});

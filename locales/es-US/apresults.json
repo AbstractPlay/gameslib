@@ -250,6 +250,19 @@
       "man": "{{player}} movió un grupo de tamaño {{count}} desde {{from}} en la dirección {{dir}}."
     }
   },
+  "anda": {
+    "CAPTURE": {
+      "default": "{{player}} ahogó fichas en {{where}}."
+    },
+    "PASS": {
+      "default": "{{player}} tomó una ficha del oponente de la prisión y pasó.",
+      "pie": "{{player}} aceptó la oferta de komi y juega en segundo lugar."
+    },
+    "EOG": {
+      "annihilate": "Se han eliminado todos los grupos del oponente.",
+      "immobilize": "El oponente no tiene jugadas legales."
+    }
+  },
   "arimaa": {
     "ANNOUNCE": {
       "default": "Esta posición ya ha ocurrido antes. Quedan prohibidas más repeticiones de esta posición."

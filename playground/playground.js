@@ -4717,6 +4717,7 @@ document.addEventListener("DOMContentLoaded", function(event) {
                 });
 
                 updateDisplayOptions(game);
+                syncVariantConstraints();
 
             } catch (error) {
                 console.error("Error restoring game state or variants/display:", error);

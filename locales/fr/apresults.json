@@ -250,6 +250,19 @@
       "man": "{{player}} a déplacé un groupe de taille {{count}} depuis {{from}} dans la direction {{dir}}."
     }
   },
+  "anda": {
+    "CAPTURE": {
+      "default": "{{player}} a étouffé des pierres en {{where}}."
+    },
+    "PASS": {
+      "default": "{{player}} a pris une pièce adverse de la prison et a passé.",
+      "pie": "{{player}} a accepté l'offre de komi et joue en second."
+    },
+    "EOG": {
+      "annihilate": "Tous les groupes adverses ont été retirés.",
+      "immobilize": "L'adversaire n'a aucun coup légal."
+    }
+  },
   "arimaa": {
     "ANNOUNCE": {
       "default": "Cette position s'est déjà produite. Les répétitions ultérieures de cette position sont interdites."

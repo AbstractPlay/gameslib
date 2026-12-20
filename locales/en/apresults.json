@@ -250,6 +250,19 @@
       "man": "{{player}} moved a group of size {{count}} from {{from}} in the direction {{dir}}."
     }
   },
+  "anda": {
+    "CAPTURE": {
+      "default": "{{player}} smothered stones at {{where}}."
+    },
+    "PASS": {
+      "default": "{{player}} took an opposing piece from the prison and passed.",
+      "pie": "{{player}} accepted the komi offer and plays second."
+    },
+    "EOG": {
+      "annihilate": "All opposing groups have been removed.",
+      "immobilize": "The opponent has no legal turn."
+    }
+  },
   "arimaa": {
     "ANNOUNCE": {
       "default": "This position has occurred before. Further repeats of this position are forbidden."

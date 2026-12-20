@@ -515,6 +515,26 @@
     "src": "{{player}} moved a group of size {{count}} from {{from}} in the direction {{dir}}.",
     "out": "{{player}} a déplacé un groupe de taille {{count}} depuis {{from}} dans la direction {{dir}}."
   },
+  "anda.CAPTURE.default": {
+    "src": "{{player}} smothered stones at {{where}}.",
+    "out": "{{player}} a étouffé des pierres en {{where}}."
+  },
+  "anda.EOG.annihilate": {
+    "src": "All opposing groups have been removed.",
+    "out": "Tous les groupes adverses ont été retirés."
+  },
+  "anda.EOG.immobilize": {
+    "src": "The opponent has no legal turn.",
+    "out": "L'adversaire n'a aucun coup légal."
+  },
+  "anda.PASS.default": {
+    "src": "{{player}} took an opposing piece from the prison and passed.",
+    "out": "{{player}} a pris une pièce adverse de la prison et a passé."
+  },
+  "anda.PASS.pie": {
+    "src": "{{player}} accepted the komi offer and plays second.",
+    "out": "{{player}} a accepté l'offre de komi et joue en second."
+  },
   "arimaa.ANNOUNCE.default": {
     "src": "This position has occurred before. Further repeats of this position are forbidden.",
     "out": "Cette position s'est déjà produite. Les répétitions ultérieures de cette position sont interdites."

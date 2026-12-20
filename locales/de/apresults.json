@@ -250,6 +250,19 @@
       "man": "{{player}} hat eine Gruppe der Größe {{count}} von {{from}} in Richtung {{dir}} gezogen."
     }
   },
+  "anda": {
+    "CAPTURE": {
+      "default": "{{player}} hat Steine bei {{where}} erstickt."
+    },
+    "PASS": {
+      "default": "{{player}} hat einen gegnerischen Stein aus dem Gefängnis genommen und gepasst.",
+      "pie": "{{player}} hat das Komi-Angebot angenommen und spielt als Zweiter."
+    },
+    "EOG": {
+      "annihilate": "Alle gegnerischen Gruppen wurden entfernt.",
+      "immobilize": "Der Gegner hat keinen legalen Zug."
+    }
+  },
   "arimaa": {
     "ANNOUNCE": {
       "default": "Diese Stellung kam bereits vor. Weitere Wiederholungen dieser Stellung sind verboten."

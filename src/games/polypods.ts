@@ -781,7 +781,7 @@ export class PolypodsGame extends GameBase {
                 this.results.push({type: attacked.has(cell) ? "place" : "capture", where: cell});
             }
 
-            if (partial) {console.log("partial results", this.results);  return this; }
+            if (partial) { return this; }
         }
 
         // update currplayer

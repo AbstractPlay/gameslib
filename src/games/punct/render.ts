@@ -330,20 +330,25 @@ export function buildPunctRender(
             const fromPunct = game.moveFromPunct ?? piece.punct;
             pushPunctMoveArrow(annotations, game.graph, fromPunct, piece.punct);
 
-            const targets = legalMovePunctTargets(
-                game.graph,
-                game.stacks,
-                piece,
-                game.selectedOrient,
-                game.currplayer,
-                game.moveFromPunct,
-            );
-            if (targets.length > 0) {
-                annotations.push({
-                    type: "enter",
-                    shape: "circle",
-                    targets: targets.map((c) => game.graph.rowCol(c)) as [RowCol, ...RowCol[]],
-                });
+            const choosingDestination =
+                game.moveFromPunct === undefined || piece.punct === game.moveFromPunct;
+            if (choosingDestination) {
+                const targets = legalMovePunctTargets(
+                    game.graph,
+                    game.stacks,
+                    piece,
+                    game.selectedOrient,
+                    game.currplayer,
+                    game.moveFromPunct,
+                );
+                if (targets.length > 0) {
+                    annotations.push({
+                        type: "dots",
+                        dotShape: "ring-large",
+                        size: 0.28,
+                        targets: targets.map((c) => game.graph.rowCol(c)) as [RowCol, ...RowCol[]],
+                    });
+                }
             }
         }
     }

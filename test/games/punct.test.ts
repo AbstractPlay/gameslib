@@ -326,7 +326,24 @@ describe("PÜNCT board move staging", () => {
         game.move(formatMoveSelectPartial(piece, 0), { partial: true, trusted: true });
         const rep = buildPunctRender(game, { view: "player", overview: false, display: [], userDisplay: [] });
         expect(rep.annotations).to.not.equal(undefined);
-        expect(rep.annotations!.some((a) => a.type === "enter")).to.equal(true);
+        expect(rep.annotations!.some((a) => a.type === "dots")).to.equal(true);
+    });
+
+    it("hides destination dots after the slide preview lands on a target", () => {
+        const game = new PunctGame(undefined, ["basic"]);
+        const punct = game.graph.coords2algebraic(5, game.graph.midrow + 3);
+        game.move(formatFromPiece(game.graph, "T", 0, punct), { trusted: true });
+        const piece = game.onBoard[0]!;
+        game.currplayer = 1;
+        const targets = legalMovePunctTargets(game.graph, game.stacks, piece, 0, 1);
+        expect(targets.length).to.be.greaterThan(0);
+        const dest = targets[0]!;
+        const landed = formatFromPiece(game.graph, piece.code, 0, dest, { fromPunct: piece.punct });
+        game.move(landed, { partial: true, trusted: true });
+        expect(piece.punct).to.equal(dest);
+        const rep = buildPunctRender(game, { view: "player", overview: false, display: [], userDisplay: [] });
+        expect(rep.annotations?.some((a) => a.type === "dots")).to.not.equal(true);
+        expect(rep.annotations?.some((a) => a.type === "move")).to.equal(true);
     });
 
     it("draws a move arrow along the punct line after a board slide", () => {
@@ -789,6 +806,43 @@ describe("PÜNCT pinning and moves", () => {
         game.stacks.pieces.set(victim.id, victim);
         expect(game.stacks.isPinned("victim")).to.equal(true);
         expect(game.moves(2).some((m) => m.startsWith("T@k11"))).to.equal(false);
+    });
+
+    it("selects the top stacked piece when its PÜNCT shares a cell with a buried piece", () => {
+        const bottom: PlacedPiece = { id: "p1", code: "T", owner: 1, punct: "i12", orient: 0 };
+        const top: PlacedPiece = { id: "p3", code: "SE", owner: 1, punct: "i12", orient: 3 };
+        const game = punctFromColumns(
+            [bottom, top],
+            [
+                [
+                    "i12",
+                    [
+                        { pieceId: "p1", owner: 1, role: "punct", level: 0 },
+                        { pieceId: "p3", owner: 1, role: "punct", level: 1 },
+                    ],
+                ],
+                ["i13", [{ pieceId: "p3", owner: 1, role: "minor", level: 1 }]],
+                ["i14", [{ pieceId: "p3", owner: 1, role: "minor", level: 1 }]],
+            ],
+            1,
+        );
+        const cells = game.graph.listCells(true) as string[][];
+        let row = -1;
+        let col = -1;
+        for (let r = 0; r < cells.length; r++) {
+            for (let c = 0; c < cells[r]!.length; c++) {
+                if (cells[r]![c] === "i12") {
+                    row = r;
+                    col = c;
+                    break;
+                }
+            }
+        }
+        expect(game.moves(1).some((m) => m.startsWith("SE@i12>"))).to.equal(true);
+        const r = game.handleClick("", row, col);
+        expect(r.valid).to.equal(true);
+        expect(r.move).to.equal("SE@i12>");
+        expect(game.movePieceId).to.equal("p3");
     });
 
     it("omits pinned pieces from move list", () => {

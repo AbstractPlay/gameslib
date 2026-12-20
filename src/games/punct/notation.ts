@@ -127,6 +127,17 @@ export function parseMoveSelectPartial(
     return undefined;
 }
 
+/** Board glyph keys from punct render (`Ip3_i12`, `Is…`, flat `Fp3_i12`). */
+export function parseBoardPieceGlyph(
+    glyph: string,
+): { pieceId: string; cell: string } | undefined {
+    const hit = /^(I|Is|F)(p\d+)_(.+)$/i.exec(glyph);
+    if (hit === null) {
+        return undefined;
+    }
+    return { pieceId: hit[2]!, cell: normCell(hit[3]!) };
+}
+
 export function parseStagingMove(m: string): { code: PieceCode; orient: number } | undefined {
     const hit = STAGE_RE.exec(m.replace(/\s+/g, ""));
     if (hit === null) {

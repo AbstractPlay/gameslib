@@ -30,6 +30,7 @@ import {
     formatMoveSelectPartial,
     formatMoveSelectPending,
     formatStagingMove,
+    parseBoardPieceGlyph,
     parseMoveSelectPartial,
     parsePunctMove,
     parseStagingMove,
@@ -406,8 +407,39 @@ export class PunctGame extends GameBase {
         this.syncSelectedMatrix();
     }
 
-    private pieceAtPunct(cell: string): PlacedPiece | undefined {
-        return this.onBoard.find((p) => p.punct === cell);
+    /** Movable piece the player clicked on this hex (top of stack, not buried at same PÜNCT). */
+    private selectablePieceAtCell(cell: string, glyphPieceId?: string): PlacedPiece | undefined {
+        if (glyphPieceId !== undefined) {
+            const byGlyph = this.onBoard.find((p) => p.id === glyphPieceId);
+            if (
+                byGlyph !== undefined &&
+                byGlyph.owner === this.currplayer &&
+                !this.stacks.isPinned(byGlyph.id)
+            ) {
+                return byGlyph;
+            }
+        }
+        const top = this.stacks.topDot(cell);
+        if (top !== undefined) {
+            const piece = this.onBoard.find((p) => p.id === top.pieceId);
+            if (
+                piece !== undefined &&
+                piece.owner === this.currplayer &&
+                !this.stacks.isPinned(piece.id)
+            ) {
+                return piece;
+            }
+        }
+        for (const piece of this.onBoard) {
+            if (
+                piece.punct === cell &&
+                piece.owner === this.currplayer &&
+                !this.stacks.isPinned(piece.id)
+            ) {
+                return piece;
+            }
+        }
+        return undefined;
     }
 
     private selectedBoardPiece(): PlacedPiece | undefined {
@@ -740,8 +772,12 @@ export class PunctGame extends GameBase {
             }
 
             if (cell !== undefined && this.phase === "idle") {
-                const hit = this.pieceAtPunct(cell);
-                if (hit !== undefined && hit.owner === this.currplayer && !this.stacks.isPinned(hit.id)) {
+                const glyphPieceId =
+                    piece !== undefined && piece !== "SPACER"
+                        ? parseBoardPieceGlyph(piece)?.pieceId
+                        : undefined;
+                const hit = this.selectablePieceAtCell(cell, glyphPieceId);
+                if (hit !== undefined) {
                     this.phase = "move-select";
                     this.movePieceId = hit.id;
                     this.moveFromPunct = hit.punct;

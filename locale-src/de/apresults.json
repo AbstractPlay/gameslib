@@ -1187,6 +1187,10 @@
     "src": "{{player}} swapped {{what}} from the market with {{with}} at {{where}}.",
     "out": "{{player}} hat {{what}} vom Markt gegen {{with}} bei {{where}} getauscht."
   },
+  "dodo.EOG.immobilize": {
+    "src": "{{player}} has no legal move and wins the game.",
+    "out": "{{player}} hat keinen legalen Zug mehr und gewinnt das Spiel."
+  },
   "druid.BEAROFF.default": {
     "src": "{{player}} bore their Druid off from {{from}}.",
     "out": "{{player}} hat seinen Druiden von {{from}} ausgetragen."

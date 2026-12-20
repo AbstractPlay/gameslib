@@ -2973,6 +2973,16 @@
       "english": "{{player}} swapped {{what}} from the market with {{with}} at {{where}}."
     },
     {
+      "oldPath": "EOG.dodo_immobilize",
+      "oldFullKey": "apresults:EOG.dodo_immobilize",
+      "uid": "dodo",
+      "resultType": "EOG",
+      "newLeaf": "immobilize",
+      "newPath": "dodo.EOG.immobilize",
+      "newFullKey": "apresults:dodo.EOG.immobilize",
+      "english": "{{player}} has no legal move and wins the game."
+    },
+    {
       "oldPath": "BEAROFF.druid",
       "oldFullKey": "apresults:BEAROFF.druid",
       "uid": "druid",

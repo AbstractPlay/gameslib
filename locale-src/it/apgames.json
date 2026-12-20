@@ -1719,6 +1719,10 @@
     "src": "An anti-race game where you inexorably lose pieces, but you try to be the last one to run out.",
     "out": "Un gioco di anti-corsa in cui perdi inesorabilmente pezzi, ma cerchi di essere l'ultimo a rimanere senza."
   },
+  "descriptions.dodo": {
+    "src": "Advance your checkers one step at a time on a hexagonal board. Each move goes to an empty cell, directly or diagonally forward. If you begin your turn with no legal move, you win.",
+    "out": "Fai avanzare le tue pedine un passo alla volta su un tabellone esagonale. Ogni mossa si effettua su una casella vuota, direttamente in avanti o in diagonale avanti. Se inizi il tuo turno senza mosse legali, vinci."
+  },
   "descriptions.domineering": {
     "src": "Players place dominoes, one vertically, another horizontally, until one cannot play, thus losing the game.",
     "out": "I giocatori posizionano tessere del domino, una in verticale e un'altra in orizzontale, finché uno dei due non può più giocare, perdendo così la partita."
@@ -3991,6 +3995,10 @@
     "src": "Dipole",
     "out": "Dipole"
   },
+  "names.dodo": {
+    "src": "Dodo",
+    "out": "Dodo"
+  },
   "names.domineering": {
     "src": "Domineering",
     "out": "Domineering"
@@ -4982,6 +4990,10 @@
   "notes.deckfish": {
     "src": "More information on the Decktet system can be found on the [official Decktet website](https://www.decktet.com).\n\nThe suit powers (token movement abilities) are:\n* Moons: Jump orthogonally over gaps. \n* Suns: Move one or two cards diagonally. \n* Waves: Move orthogonally until the last unobstructed card. \n* Leaves: Move orthogonally onto any card with no neighboring obstacles.\n* Wyrms: Move orthogonally onto the first occupied card, bumping that piece to the next card.\n* Knots: Make three orthogonal one-card moves, without backtracking.\n\nIn the rules, the \"first\" player is the player who places second in the placement phase but moves first in the movement phase, but here the first player is the one who places first but moves second. This is implemented using an automatic pass for the appropriate player.\n\nThe rule is enforced that, even when the last player is already winning, he must continue playing until he is out of moves.",
     "out": "Maggiori informazioni sul sistema Decktet si possono trovare sul [sito ufficiale di Decktet](https://www.decktet.com).\n\nI poteri dei semi (abilità di movimento dei segnalini) sono:\n* Lune: Salta ortogonalmente sopra gli spazi vuoti.\n* Soli: Sposta una o due carte in diagonale.\n* Onde: Muovi ortogonalmente fino all'ultima carta non ostruita.\n* Foglie: Muovi ortogonalmente su qualsiasi carta senza ostacoli adiacenti.\n* Wyrm: Muovi ortogonalmente sulla prima carta occupata, spingendo quel pezzo sulla carta successiva.\n* Nodi: Esegui tre mosse ortogonali di una carta, senza tornare indietro.\n\nNel regolamento, il \"primo\" giocatore è colui che piazza per secondo nella fase di piazzamento ma muove per primo nella fase di movimento, ma qui il primo giocatore è colui che piazza per primo ma muove per secondo. Questo è implementato mediante un passo automatico per il giocatore appropriato.\n\nViene applicata la regola secondo cui, anche quando l'ultimo giocatore sta già vincendo, deve continuare a giocare finché non esaurisce le mosse."
+  },
+  "notes.dodo": {
+    "src": "Dodo was designed by Mark Steere in May 2021.\n\nRed and Blue take turns moving one checker of their own colour. Passing is not allowed when you have a legal move. If at the beginning of your turn you have no available move, you win immediately.",
+    "out": "Dodo è stato progettato da Mark Steere nel maggio 2021.\n\nIl Rosso e il Blu muovono a turno una pedina del proprio colore. Passare non è consentito quando si ha una mossa legale. Se all'inizio del tuo turno non hai mosse disponibili, vinci immediatamente."
   },
   "notes.domineering": {
     "src": "Domineering, aka, Stop-Gate, is a partisan combinatorial game. The game was designed by Göran Andersson, c.1973, and was presented in the seminal CGT book *Winning Ways for Your Mathematical Plays*. There is an impartial version, called Cram, where players can both place horizontal or vertical dominoes. The variant \"Quelhas\" was proposed by Carlos P. Santos and Alfie Davies in 2025, being a misère version (the player without options wins the game) and using longer domino-like polyominoes.",
@@ -9258,6 +9270,30 @@
   "validation.dipole.TOOFAR_edge": {
     "src": "The stack at {{from}} can't reach the edge from there.",
     "out": "La pila su {{from}} non può raggiungere il bordo da lì."
+  },
+  "validation.dodo.FORWARD": {
+    "src": "Checkers may only move one cell directly forward or diagonally forward.",
+    "out": "Le pedine possono muoversi solo di una casella direttamente in avanti o in diagonale avanti."
+  },
+  "validation.dodo.GAMEOVER": {
+    "src": "The game is already over.",
+    "out": "La partita è già terminata."
+  },
+  "validation.dodo.INITIAL_INSTRUCTIONS": {
+    "src": "Select one of your checkers, then click an empty cell to move it forward.",
+    "out": "Seleziona una delle tue pedine, quindi fai clic su una casella vuota per muoverla in avanti."
+  },
+  "validation.dodo.NOT_YOURS": {
+    "src": "You can only move your own checkers.",
+    "out": "Puoi muovere solo le tue pedine."
+  },
+  "validation.dodo.OCCUPIED": {
+    "src": "Moves are only to empty cells.",
+    "out": "Le mosse sono consentite solo su caselle vuote."
+  },
+  "validation.dodo.PARTIAL": {
+    "src": "Select the empty cell to move to, or select a different checker.",
+    "out": "Seleziona la casella vuota in cui muoverti o seleziona una pedina diversa."
   },
   "validation.domineering.INITIAL_INSTRUCTIONS": {
     "src": "The first player must place two vertically adjacent pieces on empty squares, the second player must place two horizontally pieces on empty squares. The player without legal moves loses the game.",

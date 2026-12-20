@@ -686,6 +686,11 @@
       "default": "{{player}} a échangé {{what}} du marché avec {{with}} en {{where}}."
     }
   },
+  "dodo": {
+    "EOG": {
+      "immobilize": "{{player}} n'a aucun coup légal et gagne la partie."
+    }
+  },
   "druid": {
     "HEX_EDGE": {
       "N": "nord (N)",

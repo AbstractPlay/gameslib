@@ -1719,6 +1719,10 @@
     "src": "An anti-race game where you inexorably lose pieces, but you try to be the last one to run out.",
     "out": "Ein Anti-Rennen-Spiel, bei dem du unaufhaltsam Steine verlierst, aber versuchst, als Letzter übrig zu bleiben."
   },
+  "descriptions.dodo": {
+    "src": "Advance your checkers one step at a time on a hexagonal board. Each move goes to an empty cell, directly or diagonally forward. If you begin your turn with no legal move, you win.",
+    "out": "Rücke deine Spielsteine schrittweise auf einem hexagonalen Spielbrett vor. Jeder Zug führt auf ein leeres Feld, direkt oder diagonal nach vorne. Wenn du deinen Zug ohne gültigen Zug beginnst, gewinnst du."
+  },
   "descriptions.domineering": {
     "src": "Players place dominoes, one vertically, another horizontally, until one cannot play, thus losing the game.",
     "out": "Die Spieler platzieren Dominosteine, einer vertikal, der andere horizontal, bis einer nicht mehr spielen kann und somit das Spiel verliert."
@@ -3991,6 +3995,10 @@
     "src": "Dipole",
     "out": "Dipole"
   },
+  "names.dodo": {
+    "src": "Dodo",
+    "out": "Dodo"
+  },
   "names.domineering": {
     "src": "Domineering",
     "out": "Domineering"
@@ -4982,6 +4990,10 @@
   "notes.deckfish": {
     "src": "More information on the Decktet system can be found on the [official Decktet website](https://www.decktet.com).\n\nThe suit powers (token movement abilities) are:\n* Moons: Jump orthogonally over gaps. \n* Suns: Move one or two cards diagonally. \n* Waves: Move orthogonally until the last unobstructed card. \n* Leaves: Move orthogonally onto any card with no neighboring obstacles.\n* Wyrms: Move orthogonally onto the first occupied card, bumping that piece to the next card.\n* Knots: Make three orthogonal one-card moves, without backtracking.\n\nIn the rules, the \"first\" player is the player who places second in the placement phase but moves first in the movement phase, but here the first player is the one who places first but moves second. This is implemented using an automatic pass for the appropriate player.\n\nThe rule is enforced that, even when the last player is already winning, he must continue playing until he is out of moves.",
     "out": "Weitere Informationen zum Decktet-System finden Sie auf der [offiziellen Decktet-Website](https://www.decktet.com).\n\nDie Farben-Kräfte (Bewegungsfähigkeiten der Marker) sind:\n* Mond (Moons): Springe orthogonal über Lücken.\n* Sonne (Suns): Bewege ein oder zwei Karten diagonal.\n* Welle (Waves): Bewege dich orthogonal bis zur letzten unversperrten Karte.\n* Blatt (Leaves): Bewege dich orthogonal auf eine beliebige Karte ohne benachbarte Hindernisse.\n* Wurm (Wyrms): Bewege dich orthogonal auf die erste besetzte Karte und schiebe diesen Stein auf die nächste Karte.\n* Knoten (Knots): Mache drei orthogonale Ein-Karten-Züge ohne Zurückgehen.\n\nIn den Regeln ist der \"erste\" Spieler derjenige, der in der Platzierungsphase als Zweiter platziert, sich aber in der Bewegungsphase als Erster bewegt. Hier ist der erste Spieler jedoch derjenige, der als Erster platziert, sich aber als Zweiter bewegt. Dies wird durch ein automatisches Passen für den entsprechenden Spieler umgesetzt.\n\nEs gilt die Regel, dass der letzte Spieler, selbst wenn er bereits gewinnt, weiterspielen muss, bis ihm die Züge ausgehen."
+  },
+  "notes.dodo": {
+    "src": "Dodo was designed by Mark Steere in May 2021.\n\nRed and Blue take turns moving one checker of their own colour. Passing is not allowed when you have a legal move. If at the beginning of your turn you have no available move, you win immediately.",
+    "out": "Dodo wurde im Mai 2021 von Mark Steere entworfen.\n\nRot und Blau ziehen abwechselnd einen Spielstein der eigenen Farbe. Passen ist nicht erlaubt, wenn du einen gültigen Zug hast. Wenn du zu Beginn deines Zugs keinen verfügbaren Zug hast, gewinnst du sofort."
   },
   "notes.domineering": {
     "src": "Domineering, aka, Stop-Gate, is a partisan combinatorial game. The game was designed by Göran Andersson, c.1973, and was presented in the seminal CGT book *Winning Ways for Your Mathematical Plays*. There is an impartial version, called Cram, where players can both place horizontal or vertical dominoes. The variant \"Quelhas\" was proposed by Carlos P. Santos and Alfie Davies in 2025, being a misère version (the player without options wins the game) and using longer domino-like polyominoes.",
@@ -9258,6 +9270,30 @@
   "validation.dipole.TOOFAR_edge": {
     "src": "The stack at {{from}} can't reach the edge from there.",
     "out": "Der Stapel bei {{from}} kann von dort aus den Rand nicht erreichen."
+  },
+  "validation.dodo.FORWARD": {
+    "src": "Checkers may only move one cell directly forward or diagonally forward.",
+    "out": "Spielsteine dürfen sich nur ein Feld direkt nach vorne oder diagonal nach vorne bewegen."
+  },
+  "validation.dodo.GAMEOVER": {
+    "src": "The game is already over.",
+    "out": "Das Spiel ist bereits beendet."
+  },
+  "validation.dodo.INITIAL_INSTRUCTIONS": {
+    "src": "Select one of your checkers, then click an empty cell to move it forward.",
+    "out": "Wähle einen deiner Spielsteine aus und klicke dann auf ein leeres Feld, um ihn nach vorne zu ziehen."
+  },
+  "validation.dodo.NOT_YOURS": {
+    "src": "You can only move your own checkers.",
+    "out": "Du kannst nur deine eigenen Spielsteine bewegen."
+  },
+  "validation.dodo.OCCUPIED": {
+    "src": "Moves are only to empty cells.",
+    "out": "Züge sind nur auf leere Felder möglich."
+  },
+  "validation.dodo.PARTIAL": {
+    "src": "Select the empty cell to move to, or select a different checker.",
+    "out": "Wähle das leere Feld aus, auf das du ziehen möchtest, oder wähle einen anderen Spielstein."
   },
   "validation.domineering.INITIAL_INSTRUCTIONS": {
     "src": "The first player must place two vertically adjacent pieces on empty squares, the second player must place two horizontally pieces on empty squares. The player without legal moves loses the game.",

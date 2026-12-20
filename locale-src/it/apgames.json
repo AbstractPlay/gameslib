@@ -10376,12 +10376,12 @@
     "out": "Fai clic su un punto vuoto per posizionare un pezzo dalla tua riserva, poi fai clic sulla prima casella lungo una linea per spingerlo in gioco."
   },
   "validation.gipf.INITIAL_INSTRUCTIONS_CAPTURE": {
-    "src": "Marked pieces must be removed. Click any highlighted mandatory piece to fill the capture line in the move box, then submit it.",
-    "out": "I pezzi contrassegnati devono essere rimossi. Fai clic su qualsiasi pezzo obbligatorio evidenziato per inserire la linea di cattura nel riquadro della mossa, quindi inviala."
+    "src": "The highlighted pieces will be captured by default. Click on a mandatory piece to start the default capture (or to reset to the default capture), then click on any optional pieces to toggle them. Complete your move to capture all highlighted pieces.",
+    "out": "Le pedine evidenziate verranno catturate per impostazione predefinita. Fai clic su una pedina obbligatoria per avviare la cattura predefinita (o per ripristinarla), quindi fai clic sulle pedine opzionali per attivarle o disattivarle. Completa la mossa per catturare tutte le pedine evidenziate."
   },
   "validation.gipf.INITIAL_INSTRUCTIONS_CAPTURE_OPTIONAL": {
-    "src": "Click a highlighted mandatory piece for the full capture line, or click an optional GIPF-piece to leave it on the board. Submit the capture notation when finished.",
-    "out": "Fai clic su un pezzo obbligatorio evidenziato per catturare la linea completa, oppure fai clic su un pezzo GIPF opzionale per lasciarlo sul tabellone. Invia la notazione di cattura al termine."
+    "src": "The highlighted pieces will be captured by default. Click on a mandatory piece to start the default capture (or to reset to the default capture), then click on any optional pieces to toggle them. Complete your move to capture all highlighted pieces.",
+    "out": "Le pedine evidenziate verranno catturate per impostazione predefinita. Fai clic su una pedina obbligatoria per avviare la cattura predefinita (o per ripristinarla), quindi fai clic sulle pedine opzionali per attivarle o disattivarle. Completa la mossa per catturare tutte le pedine evidenziate."
   },
   "validation.gipf.INITIAL_INSTRUCTIONS_CHOOSE_ROW": {
     "src": "Click a highlighted row to remove it first.",

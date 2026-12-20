@@ -10376,12 +10376,12 @@
     "out": "Klicken Sie auf einen leeren Punkt, um einen Stein aus Ihrem Vorrat zu platzieren, und klicken Sie dann auf das erste Feld entlang einer Linie, um ihn ins Spiel zu schieben."
   },
   "validation.gipf.INITIAL_INSTRUCTIONS_CAPTURE": {
-    "src": "Marked pieces must be removed. Click any highlighted mandatory piece to fill the capture line in the move box, then submit it.",
-    "out": "Markierte Steine müssen entfernt werden. Klicken Sie auf einen hervorgehobenen Pflichtstein, um die Schlagreihe im Zugfeld auszufüllen, und senden Sie den Zug ab."
+    "src": "The highlighted pieces will be captured by default. Click on a mandatory piece to start the default capture (or to reset to the default capture), then click on any optional pieces to toggle them. Complete your move to capture all highlighted pieces.",
+    "out": "Die hervorgehobenen Steine werden standardmäßig geschlagen. Klicke auf einen Pflichtstein, um das standardmäßige Schlagen zu starten (oder auf die Standardauswahl zurückzusetzen), und klicke dann auf optionale Steine, um sie an- oder abzuwählen. Beende deinen Zug, um alle hervorgehobenen Steine zu schlagen."
   },
   "validation.gipf.INITIAL_INSTRUCTIONS_CAPTURE_OPTIONAL": {
-    "src": "Click a highlighted mandatory piece for the full capture line, or click an optional GIPF-piece to leave it on the board. Submit the capture notation when finished.",
-    "out": "Klicken Sie auf einen hervorgehobenen Pflichtstein für die vollständige Schlagreihe oder klicken Sie auf einen optionalen GIPF-Stein, um ihn auf dem Spielfeld zu lassen. Senden Sie die Schlagnotation ab, wenn Sie fertig sind."
+    "src": "The highlighted pieces will be captured by default. Click on a mandatory piece to start the default capture (or to reset to the default capture), then click on any optional pieces to toggle them. Complete your move to capture all highlighted pieces.",
+    "out": "Die hervorgehobenen Steine werden standardmäßig geschlagen. Klicke auf einen Pflichtstein, um das standardmäßige Schlagen zu starten (oder auf die Standardauswahl zurückzusetzen), und klicke dann auf optionale Steine, um sie an- oder abzuwählen. Beende deinen Zug, um alle hervorgehobenen Steine zu schlagen."
   },
   "validation.gipf.INITIAL_INSTRUCTIONS_CHOOSE_ROW": {
     "src": "Click a highlighted row to remove it first.",

@@ -10376,12 +10376,12 @@
     "out": "Cliquez sur un point vide pour placer une pièce de votre réserve, puis cliquez sur la première case d'une ligne pour la pousser sur le plateau."
   },
   "validation.gipf.INITIAL_INSTRUCTIONS_CAPTURE": {
-    "src": "Marked pieces must be removed. Click any highlighted mandatory piece to fill the capture line in the move box, then submit it.",
-    "out": "Les pièces marquées doivent être retirées. Cliquez sur n'importe quelle pièce obligatoire en surbrillance pour remplir la ligne de capture dans la zone de coup, puis validez."
+    "src": "The highlighted pieces will be captured by default. Click on a mandatory piece to start the default capture (or to reset to the default capture), then click on any optional pieces to toggle them. Complete your move to capture all highlighted pieces.",
+    "out": "Les pièces en surbrillance seront capturées par défaut. Cliquez sur une pièce obligatoire pour commencer la capture par défaut (ou pour la réinitialiser), puis cliquez sur n'importe quelle pièce optionnelle pour basculer sa sélection. Terminez votre coup pour capturer toutes les pièces en surbrillance."
   },
   "validation.gipf.INITIAL_INSTRUCTIONS_CAPTURE_OPTIONAL": {
-    "src": "Click a highlighted mandatory piece for the full capture line, or click an optional GIPF-piece to leave it on the board. Submit the capture notation when finished.",
-    "out": "Cliquez sur une pièce obligatoire en surbrillance pour capturer toute la ligne, ou cliquez sur une pièce GIPF optionnelle pour la laisser sur le plateau. Validez la notation de capture une fois terminé."
+    "src": "The highlighted pieces will be captured by default. Click on a mandatory piece to start the default capture (or to reset to the default capture), then click on any optional pieces to toggle them. Complete your move to capture all highlighted pieces.",
+    "out": "Les pièces en surbrillance seront capturées par défaut. Cliquez sur une pièce obligatoire pour commencer la capture par défaut (ou pour la réinitialiser), puis cliquez sur n'importe quelle pièce optionnelle pour basculer sa sélection. Terminez votre coup pour capturer toutes les pièces en surbrillance."
   },
   "validation.gipf.INITIAL_INSTRUCTIONS_CHOOSE_ROW": {
     "src": "Click a highlighted row to remove it first.",

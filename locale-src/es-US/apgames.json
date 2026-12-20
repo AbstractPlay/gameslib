@@ -10376,12 +10376,12 @@
     "out": "Haz clic en un punto vacío para colocar una pieza de tu reserva, luego haz clic en la primera casilla a lo largo de una línea para empujarla al juego."
   },
   "validation.gipf.INITIAL_INSTRUCTIONS_CAPTURE": {
-    "src": "Marked pieces must be removed. Click any highlighted mandatory piece to fill the capture line in the move box, then submit it.",
-    "out": "Las piezas marcadas deben ser retiradas. Haz clic en cualquier pieza obligatoria resaltada para llenar la línea de captura en el cuadro de movimiento, luego envíala."
+    "src": "The highlighted pieces will be captured by default. Click on a mandatory piece to start the default capture (or to reset to the default capture), then click on any optional pieces to toggle them. Complete your move to capture all highlighted pieces.",
+    "out": "Las piezas resaltadas se capturarán por defecto. Haz clic en una pieza obligatoria para iniciar la captura por defecto (o para restablecer la captura por defecto), luego haz clic en cualquier pieza opcional para alternarla. Completa tu movimiento para capturar todas las piezas resaltadas."
   },
   "validation.gipf.INITIAL_INSTRUCTIONS_CAPTURE_OPTIONAL": {
-    "src": "Click a highlighted mandatory piece for the full capture line, or click an optional GIPF-piece to leave it on the board. Submit the capture notation when finished.",
-    "out": "Haz clic en una pieza obligatoria resaltada para completar la línea de captura, o haz clic en una pieza GIPF opcional para dejarla en el tablero. Envía la anotación de captura cuando termines."
+    "src": "The highlighted pieces will be captured by default. Click on a mandatory piece to start the default capture (or to reset to the default capture), then click on any optional pieces to toggle them. Complete your move to capture all highlighted pieces.",
+    "out": "Las piezas resaltadas se capturarán por defecto. Haz clic en una pieza obligatoria para iniciar la captura por defecto (o para restablecer la captura por defecto), luego haz clic en cualquier pieza opcional para alternarla. Completa tu movimiento para capturar todas las piezas resaltadas."
   },
   "validation.gipf.INITIAL_INSTRUCTIONS_CHOOSE_ROW": {
     "src": "Click a highlighted row to remove it first.",

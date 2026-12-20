@@ -3150,7 +3150,7 @@
       "DEADPOLYPOD": "Der resultierende Polypod wäre tot: {{cores}} Kerne, {{feet}} Füße.",
       "ENEMYCORE": "Du darfst nicht neben einem gegnerischen Kern platzieren.",
       "NOFOLLOWUP": "Energisiert: Nach dem Fressen eines Markers ist kein zweiter Zug möglich.",
-      "BONUS": "Energisiert: Nach dem Platzieren auf einem Marker ist keine zweite Platzierung möglich.",
+      "BONUS": "Aufgeladen: Führe eine zusätzliche Platzierung auf einem leeren Feld angrenzend an den aktiven Polypod aus.",
       "BONUS_INVALID": "Keine gültige zweite Aktion: ",
       "BONUSNOREMAINS": "Die zweite Platzierung darf nicht auf einem Überreste-Marker erfolgen.",
       "BONUS_NOT_ADJACENT": "Die zweite Platzierung muss an den aktiven Polypoden angrenzen.",

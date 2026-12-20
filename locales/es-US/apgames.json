@@ -3150,7 +3150,7 @@
       "DEADPOLYPOD": "El polípodo resultante estaría muerto: {{cores}} núcleos, {{feet}} pies.",
       "ENEMYCORE": "No puedes colocar junto a un núcleo oponente.",
       "NOFOLLOWUP": "Energizado: no hay un segundo movimiento disponible después de comer un marcador.",
-      "BONUS": "Energizado: No hay una segunda colocación disponible después de colocar sobre el marcador.",
+      "BONUS": "Energizado: realiza una colocación adicional en una casilla vacía adyacente al polípodo activo.",
       "BONUS_INVALID": "No es una segunda acción válida: ",
       "BONUSNOREMAINS": "La segunda colocación no puede ser sobre un marcador de restos.",
       "BONUS_NOT_ADJACENT": "La segunda colocación debe ser adyacente al Polypod activo.",

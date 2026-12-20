@@ -13580,8 +13580,8 @@
     "out": "Una torre si muove lungo una linea di esagoni vuoti!"
   },
   "validation.polypods.BONUS": {
-    "src": "Energized: No second placement available after placing on the marker.",
-    "out": "Energizzato: nessun secondo posizionamento disponibile dopo il posizionamento sul segnalino."
+    "src": "Energized: make an additional placement on an empty cell adjacent to the active polypod.",
+    "out": "Energizzato: effettua un piazzamento aggiuntivo su una casella vuota adiacente al polypod attivo."
   },
   "validation.polypods.BONUSNOREMAINS": {
     "src": "The second placement may not be on a remains marker.",

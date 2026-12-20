@@ -3150,7 +3150,7 @@
       "DEADPOLYPOD": "Le polypode résultant serait mort : {{cores}} noyaux, {{feet}} pieds.",
       "ENEMYCORE": "Vous ne pouvez pas placer une pièce à côté d'un noyau adverse.",
       "NOFOLLOWUP": "Énergisé : aucun second coup disponible après avoir mangé un marqueur.",
-      "BONUS": "Énergisé : aucun second placement disponible après avoir placé sur le marqueur.",
+      "BONUS": "Énergisé : effectuez un placement supplémentaire sur une case vide adjacente au polypode actif.",
       "BONUS_INVALID": "Seconde action non valide : ",
       "BONUSNOREMAINS": "Le second placement ne peut pas s'effectuer sur un marqueur de restes.",
       "BONUS_NOT_ADJACENT": "Le second placement doit être adjacent au polypode actif.",

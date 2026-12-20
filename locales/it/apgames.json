@@ -3166,7 +3166,7 @@
       "DEADPOLYPOD": "Il polipode risultante sarebbe morto: {{cores}} nuclei, {{feet}} piedi.",
       "ENEMYCORE": "Non puoi posizionare un pezzo accanto a un nucleo avversario.",
       "NOFOLLOWUP": "Energizzato: nessuna seconda mossa disponibile dopo aver mangiato un segnalino.",
-      "BONUS": "Energizzato: nessun secondo posizionamento disponibile dopo il posizionamento sul segnalino.",
+      "BONUS": "Energizzato: effettua un piazzamento aggiuntivo su una casella vuota adiacente al polypod attivo.",
       "BONUS_INVALID": "Seconda azione non valida: ",
       "BONUSNOREMAINS": "Il secondo posizionamento non può essere effettuato su un segnalino resti.",
       "BONUS_NOT_ADJACENT": "Il secondo posizionamento deve essere adiacente al polipodo attivo.",

@@ -13652,8 +13652,8 @@
     "out": "Une tour se déplace sur une ligne d'hexagones vides !"
   },
   "validation.polypods.BONUS": {
-    "src": "Energized: No second placement available after placing on the marker.",
-    "out": "Énergisé : aucun second placement disponible après avoir placé sur le marqueur."
+    "src": "Energized: make an additional placement on an empty cell adjacent to the active polypod.",
+    "out": "Énergisé : effectuez un placement supplémentaire sur une case vide adjacente au polypode actif."
   },
   "validation.polypods.BONUSNOREMAINS": {
     "src": "The second placement may not be on a remains marker.",

@@ -13652,8 +13652,8 @@
     "out": "¡Una torre se mueve sobre una línea de hexágonos vacíos!"
   },
   "validation.polypods.BONUS": {
-    "src": "Energized: No second placement available after placing on the marker.",
-    "out": "Energizado: No hay una segunda colocación disponible después de colocar sobre el marcador."
+    "src": "Energized: make an additional placement on an empty cell adjacent to the active polypod.",
+    "out": "Energizado: realiza una colocación adicional en una casilla vacía adyacente al polípodo activo."
   },
   "validation.polypods.BONUSNOREMAINS": {
     "src": "The second placement may not be on a remains marker.",

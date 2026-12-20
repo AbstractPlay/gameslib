@@ -13652,8 +13652,8 @@
     "out": "Ein Turm bewegt sich über eine Linie leerer Hexfelder!"
   },
   "validation.polypods.BONUS": {
-    "src": "Energized: No second placement available after placing on the marker.",
-    "out": "Energisiert: Nach dem Platzieren auf einem Marker ist keine zweite Platzierung möglich."
+    "src": "Energized: make an additional placement on an empty cell adjacent to the active polypod.",
+    "out": "Aufgeladen: Führe eine zusätzliche Platzierung auf einem leeren Feld angrenzend an den aktiven Polypod aus."
   },
   "validation.polypods.BONUSNOREMAINS": {
     "src": "The second placement may not be on a remains marker.",

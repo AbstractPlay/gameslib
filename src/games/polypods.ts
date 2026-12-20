@@ -22,7 +22,7 @@ export const gameApgamesEn = {
         DEADPOLYPOD: "The resulting polypod would be dead: {{cores}} cores, {{feet}} feet.",
         ENEMYCORE: "You may not place next to an opponent core.",
         NOFOLLOWUP: "Energized: no second move available after eating a marker.",
-        BONUS: "Energized: No second placement available after placing on the marker.",
+        BONUS: "Energized: make an additional placement on an empty cell adjacent to the active polypod.",
         BONUS_INVALID: "Not a valid second action: ",
         BONUSNOREMAINS: "The second placement may not be on a remains marker.",
         BONUS_NOT_ADJACENT: "The second placement must be adjacent to the active polypod.",
@@ -245,6 +245,7 @@ export class PolypodsGame extends GameBase {
 
         const state = this.stack[idx];
 
+        this.results = [...state._results];
         this.currplayer = state.currplayer;
         this.board = cloneState(state.board) as board;
         this.remains = cloneState(state.remains) as remains;
@@ -766,8 +767,6 @@ export class PolypodsGame extends GameBase {
                 [this.board, this.remains, attacked, captured] = this.applyMove(m, this.board, this.remains);
             }
 
-            if (partial) { return this; }
-
             this.results.push({type: "place", where: m.replace(";", ",")});
             // Annotate feet upgraded to cores, and cores downgraded to feet.
             oldBoard.forEach((piece, cell) => {
@@ -781,6 +780,8 @@ export class PolypodsGame extends GameBase {
             for (const cell of allCaptured) {
                 this.results.push({type: attacked.has(cell) ? "place" : "capture", where: cell});
             }
+
+            if (partial) { return this; }
         }
 
         // update currplayer
@@ -1069,9 +1070,9 @@ export class PolypodsGame extends GameBase {
         };
 
         // Add annotations
-        if (this.stack[this.stack.length - 1]._results.length > 0) {
+        if (this.results.length > 0) {
             rep.annotations = [];
-            for (const move of this.stack[this.stack.length - 1]._results) {
+            for (const move of this.results) {
                 if (move.type === "place") {
                     for (const movePart of move.where!.split(",")) {
                         const [x, y] = this.graph.algebraic2coords(movePart);

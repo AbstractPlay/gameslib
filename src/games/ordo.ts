@@ -63,7 +63,8 @@ export class OrdoGame extends GameBase {
         playercounts: [2],
         version: "20211114",
         dateAdded: "2023-05-01",
-        description: "Ordo is a breakthrough connection game on a 10×8 board: reach the opponent's home row while keeping your own pieces connected. The default rules are Ordo Classic (2009). Select the experimental Ordo X variant for Dieter Stein's current standard rules on spielstein.com.",
+        description: "Ordo is a breakthrough connection game on a 10×8 board: reach the opponent's home row while keeping your own pieces connected.",
+        notes: "In Ordo Standard (previously Ordo X), the rules are not explicit, but the official bot makes it clear that ordos (both vertical and horizontal) are allowed to move sideways.",
         urls: [
             "https://spielstein.com/games/ordo/rules/classic",
             "https://spielstein.com/games/ordo/rules",

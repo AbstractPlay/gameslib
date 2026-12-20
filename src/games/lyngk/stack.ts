@@ -7,10 +7,15 @@ export function stackHeight(pieces: PieceColour[] | undefined): number {
     return pieces === undefined ? 0 : pieces.length;
 }
 
-/** Two stacks may merge with distinct active colours and jokers filling gaps; height ≤ 5; top ≠ joker. */
-export function canMergeStacks(lower: PieceColour[], upper: PieceColour[]): boolean {
+/** Two stacks may merge with distinct active colours and jokers filling gaps; top ≠ joker. */
+export function canMergeStacks(
+    lower: PieceColour[],
+    upper: PieceColour[],
+    stack6 = false,
+): boolean {
     const combined = [...lower, ...upper];
-    if (combined.length > 5) {
+    const maxHeight = stack6 ? 6 : 5;
+    if (combined.length > maxHeight) {
         return false;
     }
     if (isJoker(topColour(combined)!)) {
@@ -30,8 +35,19 @@ export function canMergeStacks(lower: PieceColour[], upper: PieceColour[]): bool
     if (combined.length < 5) {
         return true;
     }
+    if (combined.length === 5) {
+        const missing = ACTIVE.filter((c) => !explicit.has(c)).length;
+        return jokers >= missing;
+    }
+    // stack6 only: height 6 — five actives (with joker substitution) plus one joker as white
+    if (!stack6 || combined.length !== 6) {
+        return false;
+    }
+    if (jokers < 1) {
+        return false;
+    }
     const missing = ACTIVE.filter((c) => !explicit.has(c)).length;
-    return jokers >= missing;
+    return jokers - 1 >= missing;
 }
 
 function moverIsNeutral(claims: ClaimState, mover: PieceColour[]): boolean {
@@ -44,11 +60,12 @@ export function canLandStacks(
     mover: PieceColour[],
     target: PieceColour[],
     player: playerid,
+    stack6 = false,
 ): boolean {
     if (!canPlayerUseStack(claims, mover, player)) {
         return false;
     }
-    if (!canMergeStacks(target, mover)) {
+    if (!canMergeStacks(target, mover, stack6)) {
         return false;
     }
     const mh = mover.length;
@@ -76,12 +93,32 @@ export function isCompletedFive(pieces: PieceColour[]): boolean {
     return pieces.length === 5;
 }
 
-/** After a 5-stack is formed, capture if mover's player owns top active colour. */
+export function isCompletedSix(pieces: PieceColour[]): boolean {
+    return pieces.length === 6;
+}
+
+/** Stack6 sudden death: 6-high stack with mover's claimed colour on top. */
+export function shouldWinStack6(claims: ClaimState, pieces: PieceColour[], player: playerid): boolean {
+    if (!isCompletedSix(pieces)) {
+        return false;
+    }
+    const top = topColour(pieces);
+    if (top === undefined || isJoker(top)) {
+        return false;
+    }
+    return colourOwner(claims, top as ActiveColour) === player;
+}
+
+/** After a 5-stack is formed, capture if mover's player owns top active colour (standard rules only). */
 export function shouldCaptureStack(
     claims: ClaimState,
     pieces: PieceColour[],
     player: playerid,
+    stack6 = false,
 ): boolean {
+    if (stack6) {
+        return false;
+    }
     if (!isCompletedFive(pieces)) {
         return false;
     }

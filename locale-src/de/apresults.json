@@ -1899,6 +1899,14 @@
     "src": "{{player}} wins with {{count}} captured stacks.",
     "out": "{{player}} gewinnt mit {{count}} eroberten Stapeln."
   },
+  "lyngk.EOG.stack6": {
+    "src": "{{player}} wins by completing a stack of six.",
+    "out": "{{player}} gewinnt durch das Vollenden eines Sechserstapels."
+  },
+  "lyngk.EOG.stack6_tiebreak": {
+    "src": "{{player}} wins with tiebreak score {{count}}.",
+    "out": "{{player}} gewinnt mit einer Tiebreak-Wertung von {{count}}."
+  },
   "lyngk.EOG.tiebreak": {
     "src": "{{player}} wins on tiebreak.",
     "out": "{{player}} gewinnt durch Feinwertung."

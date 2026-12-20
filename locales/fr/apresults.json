@@ -1141,6 +1141,8 @@
       "score": "{{player}} gagne avec le plus grand nombre de piles capturées.",
       "score_log": "{{player}} gagne avec {{count}} piles capturées.",
       "tiebreak": "{{player}} gagne au départage.",
+      "stack6": "{{player}} gagne en complétant une pile de six.",
+      "stack6_tiebreak": "{{player}} gagne au départage avec un score de {{count}}.",
       "draw": "La partie est nulle."
     }
   },

@@ -1141,6 +1141,8 @@
       "score": "{{player}} vince con il maggior numero di pile catturate.",
       "score_log": "{{player}} vince con {{count}} pile catturate.",
       "tiebreak": "{{player}} vince allo spareggio.",
+      "stack6": "{{player}} vince completando una pila da sei.",
+      "stack6_tiebreak": "{{player}} vince con un punteggio di spareggio di {{count}}.",
       "draw": "La partita termina in parità."
     }
   },

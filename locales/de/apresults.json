@@ -1141,6 +1141,8 @@
       "score": "{{player}} gewinnt mit den meisten geschlagenen Stapeln.",
       "score_log": "{{player}} gewinnt mit {{count}} eroberten Stapeln.",
       "tiebreak": "{{player}} gewinnt durch Feinwertung.",
+      "stack6": "{{player}} gewinnt durch das Vollenden eines Sechserstapels.",
+      "stack6_tiebreak": "{{player}} gewinnt mit einer Tiebreak-Wertung von {{count}}.",
       "draw": "Das Spiel endet unentschieden."
     }
   },

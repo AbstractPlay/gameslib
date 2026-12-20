@@ -2112,8 +2112,8 @@
     "out": "Generatorb es un juego para 2 jugadores que se juega en un tablero de ajedrez estándar. Los jugadores comienzan en esquinas opuestas e intentan llegar al núcleo generador de su oponente u ocupar la mayoría de las casillas de la línea del frente. Durante la partida, puedes apilar hasta tres fichas en una casilla. Las pilas de diferentes alturas se comportan de manera distinta, lo que ofrece opciones estratégicas apasionantes."
   },
   "descriptions.ordo": {
-    "src": "Ordo is a breakthrough connection game on a 10×8 board: reach the opponent's home row while keeping your own pieces connected. The default rules are Ordo Classic (2009). Select the experimental Ordo X variant for Dieter Stein's current standard rules on spielstein.com.",
-    "out": "Ordo es un juego de conexión y avance en un tablero de 10×8: llega a la fila inicial de tu oponente manteniendo tus piezas conectadas. Las reglas predeterminadas son Ordo Classic (2009). Selecciona la variante experimental Ordo X para ver las reglas estándar actuales de Dieter Stein en spielstein.com."
+    "src": "Ordo is a breakthrough connection game on a 10×8 board: reach the opponent's home row while keeping your own pieces connected.",
+    "out": "Ordo es un juego de conexión y avance en un tablero de 10×8: alcanza la fila inicial de tu oponente mientras mantienes tus propias piezas conectadas."
   },
   "descriptions.oust": {
     "src": "Oust is the classic \"exnihilation\" game where the game starts with an empty board and the goal is to eliminate all of your opponent's pieces. On your turn, you may make multiple capturing placements if available, but you must end it with a non-capturing placement. You must pass if you are not able to make any placements.",
@@ -5135,6 +5135,10 @@
     "src": "Either use the legend to select a piece, or click the same location multiple times to cycle through all possible pieces. Blocked cells are highlighted: a translucent dot means only a dotted stone can be placed there (i.e. blocked for plain pieces), a translucent piece means only a plain piece can be placed there (i.e. blocked for dotted pieces). If both highlights are present, then the cell is blocked for all pieces.",
     "out": "Utiliza la leyenda para seleccionar una pieza o haz clic en la misma ubicación varias veces para desplazarte por todas las piezas posibles. Las casillas bloqueadas están resaltadas: un punto traslúcido significa que solo se puede colocar allí una piedra con punto (es decir, bloqueada para piezas lisas), una pieza traslúcida significa que solo se puede colocar allí una pieza lisa (es decir, bloqueada para piezas con punto). Si ambos resaltados están presentes, entonces la casilla está bloqueada para todas las piezas."
   },
+  "notes.ordo": {
+    "src": "In Ordo Standard (previously Ordo X), the rules are not explicit, but the official bot makes it clear that ordos (both vertical and horizontal) are allowed to move sideways.",
+    "out": "En Ordo Estándar (anteriormente Ordo X), las reglas no son explícitas, pero el bot oficial deja en claro que los ordos (tanto verticales como horizontales) se pueden mover de lado."
+  },
   "notes.outbound": {
     "src": "The Defender starts with one stone in the centre, holding the crown. The king is the Defender group containing the crown. The Hunter starts with stones placed along the perimeter: players take turns adding Hunter stones until one of them, instead of placing, declares that they can stop the Defender and makes the first Hunter move.\n\nOn the Hunter's turn, one Hunter stone slides in a straight line, orthogonally or diagonally, over empty or Hunter spaces onto an empty space. If the moved stone and another Hunter stone flank a single Defender stone, orthogonally or diagonally, that stone changes sides. One move can flip several stones, but the stone carrying the crown is never flipped. The Hunter must pass if there is no legal move.\n\nOn the Defender's turn, each Defender group with liberties must grow once by a stone placed orthogonally next to it. A placement uses up the growth of every group it touches, so growing another group may merge groups that have already grown. At the end of the turn the crown moves to the most recently placed stone in the king.\n\nThe Defender wins if the king reaches the edge. The Hunter wins if the king has no liberties.",
     "out": "El Defensor comienza con una piedra en el centro, la cual lleva la corona. El rey es el grupo del Defensor que contiene la corona. El Cazador comienza con piedras colocadas a lo largo del perímetro: los jugadores se turnan para añadir piedras del Cazador hasta que uno de ellos, en lugar de colocar una piedra, declara que puede detener al Defensor y realiza el primer movimiento del Cazador.\n\nEn el turno del Cazador, una piedra del Cazador se desliza en línea recta, ortogonal o diagonalmente, sobre casillas vacías o del Cazador hasta una casilla vacía. Si la piedra movida y otra piedra del Cazador flanquean a una sola piedra del Defensor, ortogonal o diagonalmente, esa piedra cambia de bando. Un movimiento puede voltear varias piedras, pero la piedra que lleva la corona nunca se voltea. El Cazador debe pasar si no hay ningún movimiento legal.\n\nEn el turno del Defensor, cada grupo del Defensor con libertades debe crecer una vez mediante una piedra colocada ortogonalmente junto a él. Una colocación agota el crecimiento de cada grupo que toca, por lo que hacer crecer otro grupo puede fusionar grupos que ya hayan crecido. Al final del turno, la corona se mueve a la piedra del rey colocada más recientemente.\n\nEl Defensor gana si el rey llega al borde. El Cazador gana si el rey no tiene libertades."
@@ -5726,6 +5730,10 @@
   "status.lyngk.CLAIMED": {
     "src": "Claimed colours",
     "out": "Colores reclamados"
+  },
+  "status.lyngk.TIEBREAK_SCORE": {
+    "src": "Tiebreak score",
+    "out": "Puntaje de desempate"
   },
   "status.meg.COUNTDOWN": {
     "src": "Plies remaining",
@@ -20966,6 +20974,14 @@
   "variants.lox.size-15.name": {
     "src": "Size-15 board.",
     "out": "Tablero de tamaño 15."
+  },
+  "variants.lyngk.stack6.description": {
+    "src": "Expert variant: stacks of five stay on the board; complete a stack of six with your colour on top to win instantly. If neither player can move, the higher tiebreak score wins.",
+    "out": "Variante para expertos: las pilas de cinco permanecen en el tablero; completa una pila de seis con tu color arriba para ganar al instante. Si ningún jugador puede mover, gana el puntaje de desempate más alto."
+  },
+  "variants.lyngk.stack6.name": {
+    "src": "Stack of 6",
+    "out": "Pila de 6"
   },
   "variants.magnate.courtpawns.description": {
     "src": "For variety, the roles of pawns and courts may be reversed.",

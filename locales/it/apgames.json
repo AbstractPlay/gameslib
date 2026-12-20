@@ -713,7 +713,8 @@
     },
     "lyngk": {
       "CLAIMED": "Colori rivendicati",
-      "CAPTURED": "Pile catturate"
+      "CAPTURED": "Pile catturate",
+      "TIEBREAK_SCORE": "Punteggio di spareggio"
     },
     "meg": {
       "OFFENSE": "Giocatore in attacco",
@@ -4659,7 +4660,7 @@
     "onyx": "Un gioco di connessione su una plancia a quadretti smussati modificata con una regola di cattura.",
     "oonpia": "Un gioco simile al Go su griglia esagonale in cui i pezzi sono di due tipi. Solo i pezzi di tipo opposto sono connessi, e un arco di 4 pezzi dello stesso tipo (indipendentemente dal colore) è proibito.",
     "orb": "Generatorb è un gioco per 2 giocatori giocato su una scacchiera standard. I giocatori iniziano negli angoli opposti e tentano di raggiungere il nucleo generatore dell'avversario o di occupare la maggior parte delle caselle sulla prima linea. Durante il gioco, puoi impilare fino a tre pedine in uno spazio. Pile di altezze diverse si comportano diversamente, offrendo opzioni strategiche avvincenti.",
-    "ordo": "Ordo è un gioco di connessione e sfondamento su una scacchiera 10×8: raggiungi la riga di partenza dell'avversario mantenendo connesse le tue pedine. Le regole predefinite sono quelle di Ordo Classic (2009). Seleziona la variante sperimentale Ordo X per le regole standard attuali di Dieter Stein su spielstein.com.",
+    "ordo": "Ordo è un gioco di connessione breakthrough su una scacchiera 10×8: raggiungi la riga di base dell'avversario mantenendo connessi i tuoi pezzi.",
     "oust": "Oust è il classico gioco di \"annientamento\" in cui la partita inizia con un tabellone vuoto e l'obiettivo è eliminare tutti i pezzi del tuo avversario. Nel tuo turno, puoi effettuare più posizionamenti di cattura se disponibili, ma devi terminare con un posizionamento senza cattura. Devi passare se non sei in grado di effettuare alcun posizionamento.",
     "outbound": "Un gioco asimmetrico su un tavoliere da Go. Il Difensore fa crescere gruppi di pedine, una pedina per gruppo a turno, e vince portando il gruppo incoronato al bordo; il Cacciatore fa scivolare le pedine sul tavoliere e converte le pedine singole del Difensore per intrappolarlo.",
     "oware": "Un gioco di semina tradizionale dell'Africa occidentale in cui cerchi di catturare il maggior numero di pezzi.",
@@ -5167,6 +5168,7 @@
     "narrows": "Narrows, progettato da Mark Steere nel 2026, è un gioco di unificazione ispirato all'antico gioco hawaiiano Kōnane. Fedele allo spirito di Kōnane, Ūnane inizia con uno schema di pedine a scacchiera ed è estremamente semplice. In questo caso, l'obiettivo di unificazione include l'uso di percorsi ortogonali di caselle vuote per collegare diversi gruppi di pezzi amici.",
     "neutron": "Ogni turno (tranne l'apertura del primo giocatore nel Neutron standard) consiste nel far scivolare il neutrone, quindi far scivolare una delle proprie pedine. Tutti i pezzi scivolano in linea retta il più lontano possibile senza saltare. **CoNeutron** scambia la riga di vittoria con la prima traversa dell'avversario e rimuove l'apertura di sola pedina del primo giocatore.\n\nLe restrizioni di **mobilità** si applicano solo ai movimenti delle pedine. Con mobilità **ristretta**, le pedine non possono finire sulla riga di partenza dell'avversario. Con mobilità **doppiamente ristretta**, le pedine non possono nemmeno rientrare nella propria riga di partenza dopo averla lasciata; le pedine ancora sulla riga di partenza possono scivolare lungo di essa.\n\nLe mosse sono annotate come `neutronDest,pawnFrom-pawnTo`, o `pawnFrom-pawnTo` nell'apertura del primo giocatore nel Neutron standard. Una mossa vincente di solo neutrone viene annotata semplicemente con la casa di destinazione.",
     "oonpia": "Usa la legenda per selezionare un pezzo, oppure fai clic sullo stesso punto più volte per scorrere tutti i pezzi possibili. Le caselle bloccate sono evidenziate: un punto traslucido significa che vi si può piazzare solo una pedina con punto (cioè bloccata per le pedine semplici), un pezzo traslucido significa che vi si può piazzare solo una pedina semplice (cioè bloccata per le pedine con punto). Se sono presenti entrambe le evidenziazioni, la casella è bloccata per tutti i pezzi.",
+    "ordo": "In Ordo Standard (in precedenza Ordo X), le regole non sono esplicite, ma il bot ufficiale chiarisce che gli ordo (sia verticali che orizzontali) possono muoversi lateralmente.",
     "outbound": "Il Difensore inizia con una pedina al centro, che porta la corona. Il re è il gruppo del Difensore che contiene la corona. Il Cacciatore inizia con pedine posizionate lungo il perimetro: i giocatori, a turno, aggiungono pedine del Cacciatore finché uno di essi, invece di piazzare, dichiara di poter fermare il Difensore ed effettua la prima mossa del Cacciatore.\n\nNel turno del Cacciatore, una pedina del Cacciatore scivola in linea retta, ortogonalmente o diagonalmente, attraverso spazi vuoti o del Cacciatore fino a uno spazio vuoto. Se la pedina mossa e un'altra pedina del Cacciatore stringono a tenaglia una singola pedina del Difensore, ortogonalmente o diagonalmente, quella pedina cambia fazione. Una singola mossa può convertire diverse pedine, ma la pedina che porta la corona non viene mai convertita. Il Cacciatore deve passare se non ci sono mosse legali.\n\nNel turno del Difensore, ogni gruppo del Difensore dotato di libertà deve crescere una volta mediante una pedina piazzata ortogonalmente ad esso. Un piazzamento consuma la crescita di ogni gruppo che tocca, quindi far crescere un altro gruppo potrebbe unire gruppi che sono già cresciuti. Alla fine del turno, la corona si sposta sulla pedina piazzata più di recente nel re.\n\nIl Difensore vince se il re raggiunge il bordo. Il Cacciatore vince se il re non ha libertà.",
     "oware": "Questa implementazione segue la comune regola da torneo secondo cui le mosse grand slam sono consentite, ma non viene catturato alcun pezzo. Rappresentare i cambiamenti di stato nei giochi di semina è complesso. La fossetta iniziale scelta viene contrassegnata, così come qualsiasi cattura. Piccoli numeri mostrano la variazione del numero di pedine in ciascuna fossetta. Se ritieni di aver riscontrato un bug, faccelo sapere su Discord.",
     "pacru": "Questa implementazione rispetta la modifica alle regole del 2011 che richiede che almeno un avversario abbia almeno nove tessere sul tabellone prima che gli incontri (meetings) possano attivarsi.",
@@ -7920,6 +7922,12 @@
       },
       "size-15": {
         "name": "Tabellone di dimensione 15."
+      }
+    },
+    "lyngk": {
+      "stack6": {
+        "name": "Pila da 6",
+        "description": "Variante per esperti: le pile da cinque rimangono sulla scacchiera; completa una pila da sei con il tuo colore in cima per vincere all'istante. Se nessuno dei due giocatori può muovere, vince chi ha il punteggio di spareggio più alto."
       }
     },
     "magnate": {

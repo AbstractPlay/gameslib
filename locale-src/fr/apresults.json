@@ -1899,6 +1899,14 @@
     "src": "{{player}} wins with {{count}} captured stacks.",
     "out": "{{player}} gagne avec {{count}} piles capturées."
   },
+  "lyngk.EOG.stack6": {
+    "src": "{{player}} wins by completing a stack of six.",
+    "out": "{{player}} gagne en complétant une pile de six."
+  },
+  "lyngk.EOG.stack6_tiebreak": {
+    "src": "{{player}} wins with tiebreak score {{count}}.",
+    "out": "{{player}} gagne au départage avec un score de {{count}}."
+  },
   "lyngk.EOG.tiebreak": {
     "src": "{{player}} wins on tiebreak.",
     "out": "{{player}} gagne au départage."

@@ -1141,6 +1141,8 @@
       "score": "{{player}} gana con la mayor cantidad de pilas capturadas.",
       "score_log": "{{player}} gana con {{count}} pilas capturadas.",
       "tiebreak": "{{player}} gana por desempate.",
+      "stack6": "{{player}} gana al completar una pila de seis.",
+      "stack6_tiebreak": "{{player}} gana con un puntaje de desempate de {{count}}.",
       "draw": "La partida terminó en empate."
     }
   },

@@ -1141,6 +1141,8 @@
       "score": "{{player}} wins with the most captured stacks.",
       "score_log": "{{player}} wins with {{count}} captured stacks.",
       "tiebreak": "{{player}} wins on tiebreak.",
+      "stack6": "{{player}} wins by completing a stack of six.",
+      "stack6_tiebreak": "{{player}} wins with tiebreak score {{count}}.",
       "draw": "The game is a draw."
     }
   },

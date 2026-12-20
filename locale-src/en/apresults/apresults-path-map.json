@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-19",
+  "generatedAt": "2026-12-20",
   "schemaVersion": 1,
   "entries": [
     {
@@ -4751,6 +4751,26 @@
       "newPath": "lyngk.EOG.score_log",
       "newFullKey": "apresults:lyngk.EOG.score_log",
       "english": "{{player}} wins with {{count}} captured stacks."
+    },
+    {
+      "oldPath": "EOG.lyngk_stack6",
+      "oldFullKey": "apresults:EOG.lyngk_stack6",
+      "uid": "lyngk",
+      "resultType": "EOG",
+      "newLeaf": "stack6",
+      "newPath": "lyngk.EOG.stack6",
+      "newFullKey": "apresults:lyngk.EOG.stack6",
+      "english": "{{player}} wins by completing a stack of six."
+    },
+    {
+      "oldPath": "EOG.lyngk_stack6_tiebreak",
+      "oldFullKey": "apresults:EOG.lyngk_stack6_tiebreak",
+      "uid": "lyngk",
+      "resultType": "EOG",
+      "newLeaf": "stack6_tiebreak",
+      "newPath": "lyngk.EOG.stack6_tiebreak",
+      "newFullKey": "apresults:lyngk.EOG.stack6_tiebreak",
+      "english": "{{player}} wins with tiebreak score {{count}}."
     },
     {
       "oldPath": "EOG.lyngk_tiebreak",

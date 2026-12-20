@@ -713,7 +713,8 @@
     },
     "lyngk": {
       "CLAIMED": "Colores reclamados",
-      "CAPTURED": "Pilas capturadas"
+      "CAPTURED": "Pilas capturadas",
+      "TIEBREAK_SCORE": "Puntaje de desempate"
     },
     "meg": {
       "OFFENSE": "Jugador atacante",
@@ -4659,7 +4660,7 @@
     "onyx": "Un juego de conexión en un tablero de cuadrícula chata modificada con una regla de captura.",
     "oonpia": "Un juego estilo Go en cuadrícula hexagonal donde las piezas vienen en dos tipos. Solo las piezas de tipos opuestos están conectadas, y está prohibido un arco de 4 piezas del mismo tipo (sin importar el color).",
     "orb": "Generatorb es un juego para 2 jugadores que se juega en un tablero de ajedrez estándar. Los jugadores comienzan en esquinas opuestas e intentan llegar al núcleo generador de su oponente u ocupar la mayoría de las casillas de la línea del frente. Durante la partida, puedes apilar hasta tres fichas en una casilla. Las pilas de diferentes alturas se comportan de manera distinta, lo que ofrece opciones estratégicas apasionantes.",
-    "ordo": "Ordo es un juego de conexión y avance en un tablero de 10×8: llega a la fila inicial de tu oponente manteniendo tus piezas conectadas. Las reglas predeterminadas son Ordo Classic (2009). Selecciona la variante experimental Ordo X para ver las reglas estándar actuales de Dieter Stein en spielstein.com.",
+    "ordo": "Ordo es un juego de conexión y avance en un tablero de 10×8: alcanza la fila inicial de tu oponente mientras mantienes tus propias piezas conectadas.",
     "oust": "Oust es el clásico juego de \"exnihilation\" en el que la partida comienza con un tablero vacío y el objetivo es eliminar todas las piezas de tu oponente. En tu turno, puedes realizar múltiples colocaciones de captura si están disponibles, pero debes terminar con una colocación de no captura. Debes pasar si no puedes realizar ninguna colocación.",
     "outbound": "Un juego asimétrico en un tablero de Go. El Defensor hace crecer grupos de piedras, una piedra por grupo por turno, y gana al llevar el grupo coronado al borde; el Cazador desliza piedras por el tablero y voltea piedras solitarias del Defensor para atraparlo.",
     "oware": "Un juego tradicional de siembra del áfrica occidental donde intentas capturar la mayor cantidad de piezas.",
@@ -5167,6 +5168,7 @@
     "narrows": "Narrows, diseñado por Mark Steere en 2026, es un juego de unificación inspirado en el antiguo juego hawaiano Kōnane. Fiel al espíritu de Kōnane, Ūnane comienza con un patrón de piedras en tablero de ajedrez y es extremadamente simple. En este caso, el objetivo de unificación incluye el uso de caminos ortogonales de casillas vacías para conectar diferentes grupos de piezas propias.",
     "neutron": "Cada turno (excepto la apertura del primer jugador en Neutron estándar) consiste en deslizar el neutrón y luego deslizar uno de tus peones. Todas las piezas se deslizan en línea recta lo más lejos posible sin saltar. **CoNeutron** cambia la fila ganadora a la última fila de tu oponente y elimina la apertura de solo peón del primer jugador.\n\nLas restricciones de **movilidad** se aplican solo a los movimientos de los peones. Con movilidad **restringida**, los peones no pueden caer en la fila inicial del oponente. Con movilidad **doblemente restringida**, los peones tampoco pueden volver a entrar a su propia fila inicial después de haber salido de ella; los peones que aún estén en la fila inicial pueden deslizarse a lo largo de esa fila.\n\nLos movimientos se anotan `neutronDest,pawnFrom-pawnTo`, o `pawnFrom-pawnTo` en la apertura del primer jugador en Neutron estándar. Un deslizamiento ganador de solo el neutrón se anota simplemente como la casilla de destino.",
     "oonpia": "Utiliza la leyenda para seleccionar una pieza o haz clic en la misma ubicación varias veces para desplazarte por todas las piezas posibles. Las casillas bloqueadas están resaltadas: un punto traslúcido significa que solo se puede colocar allí una piedra con punto (es decir, bloqueada para piezas lisas), una pieza traslúcida significa que solo se puede colocar allí una pieza lisa (es decir, bloqueada para piezas con punto). Si ambos resaltados están presentes, entonces la casilla está bloqueada para todas las piezas.",
+    "ordo": "En Ordo Estándar (anteriormente Ordo X), las reglas no son explícitas, pero el bot oficial deja en claro que los ordos (tanto verticales como horizontales) se pueden mover de lado.",
     "outbound": "El Defensor comienza con una piedra en el centro, la cual lleva la corona. El rey es el grupo del Defensor que contiene la corona. El Cazador comienza con piedras colocadas a lo largo del perímetro: los jugadores se turnan para añadir piedras del Cazador hasta que uno de ellos, en lugar de colocar una piedra, declara que puede detener al Defensor y realiza el primer movimiento del Cazador.\n\nEn el turno del Cazador, una piedra del Cazador se desliza en línea recta, ortogonal o diagonalmente, sobre casillas vacías o del Cazador hasta una casilla vacía. Si la piedra movida y otra piedra del Cazador flanquean a una sola piedra del Defensor, ortogonal o diagonalmente, esa piedra cambia de bando. Un movimiento puede voltear varias piedras, pero la piedra que lleva la corona nunca se voltea. El Cazador debe pasar si no hay ningún movimiento legal.\n\nEn el turno del Defensor, cada grupo del Defensor con libertades debe crecer una vez mediante una piedra colocada ortogonalmente junto a él. Una colocación agota el crecimiento de cada grupo que toca, por lo que hacer crecer otro grupo puede fusionar grupos que ya hayan crecido. Al final del turno, la corona se mueve a la piedra del rey colocada más recientemente.\n\nEl Defensor gana si el rey llega al borde. El Cazador gana si el rey no tiene libertades.",
     "oware": "Esta implementación sigue la regla común de torneo de que se permiten los movimientos de gran slam, pero no se capturan piezas. Representar los cambios de estado en los juegos de siembra es un desafío. El pozo inicial elegido está marcado, al igual que cualquier captura. Aparecen números pequeños para mostrar el cambio en la cantidad de piedras en cada pozo. Si crees que has encontrado un error, por favor avísanos en Discord.",
     "pacru": "Esta implementación se adhiere al cambio de reglas de 2011 que requiere que al menos un oponente tenga al menos nueve fichas en el tablero antes de que se activen las reuniones.",
@@ -7920,6 +7922,12 @@
       },
       "size-15": {
         "name": "Tablero de tamaño 15."
+      }
+    },
+    "lyngk": {
+      "stack6": {
+        "name": "Pila de 6",
+        "description": "Variante para expertos: las pilas de cinco permanecen en el tablero; completa una pila de seis con tu color arriba para ganar al instante. Si ningún jugador puede mover, gana el puntaje de desempate más alto."
       }
     },
     "magnate": {

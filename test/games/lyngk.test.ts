@@ -19,9 +19,15 @@ import {
     initialClaims,
     serializeStartingBoard,
 } from "../../src/games/lyngk/setup.js";
-import { canMergeStacks, canLandStacks, shouldCaptureStack } from "../../src/games/lyngk/stack.js";
+import {
+    canMergeStacks,
+    canLandStacks,
+    shouldCaptureStack,
+    shouldWinStack6,
+} from "../../src/games/lyngk/stack.js";
 import type { ActiveColour, Board, PieceColour, playerid } from "../../src/games/lyngk/types.js";
-import { resolveWinner } from "../../src/games/lyngk/win.js";
+import { assertValidVariants } from "../../src/games/lyngk/variants.js";
+import { resolveWinner, resolveWinnerStack6, tiebreakScore } from "../../src/games/lyngk/win.js";
 
 function gameFromBoard(
     board: Board,
@@ -30,6 +36,7 @@ function gameFromBoard(
         claims?: ReturnType<typeof initialClaims>;
         claimed?: [ActiveColour[], ActiveColour[]];
         captured?: [number, number];
+        variants?: string[];
     } = {},
 ): LyngkGame {
     const claims = opts.claims ?? initialClaims();
@@ -37,7 +44,7 @@ function gameFromBoard(
     return new LyngkGame({
         game: "lyngk",
         numplayers: 2,
-        variants: [],
+        variants: opts.variants ?? [],
         gameover: false,
         winner: [],
         stack: [
@@ -217,6 +224,103 @@ describe("Lyngk capture", () => {
         const stack: PieceColour[] = [1, 3, 4, 5, 2];
         expect(shouldCaptureStack(claims, stack, 1)).to.equal(true);
         expect(shouldCaptureStack(claims, [1, 2, 3, 4, 3], 1)).to.equal(false);
+    });
+
+    it("does not capture completed fives in the stack6 variant", () => {
+        const claims = initialClaims();
+        applyClaim(claims, initialClaimed(), 1, 1);
+        claims.owner[0] = 1;
+        const stack: PieceColour[] = [2, 3, 4, 5, 1];
+        expect(shouldCaptureStack(claims, stack, 1, true)).to.equal(false);
+    });
+});
+
+describe("Lyngk stack6 variant", () => {
+    it("rejects unknown variant uids", () => {
+        expect(() => assertValidVariants(["stack6"])).to.not.throw();
+        expect(() => assertValidVariants(["bogus"])).to.throw(/Unknown LYNGK variant/);
+    });
+
+    it("allows height-6 merges with joker as white", () => {
+        expect(canMergeStacks([1, 2, 3, 4, 6], [5], true)).to.equal(true);
+        expect(canMergeStacks([1, 2, 3, 4, 5], [6], false)).to.equal(false);
+        expect(canMergeStacks([1, 2, 3, 4, 5, 6], [1], true)).to.equal(false);
+        expect(canMergeStacks([1, 2, 3, 4, 5], [6])).to.equal(false);
+    });
+
+    it("detects instant win on owned six-stack", () => {
+        const claims = initialClaims();
+        applyClaim(claims, initialClaimed(), 1, 1);
+        claims.owner[0] = 1;
+        expect(shouldWinStack6(claims, [2, 3, 4, 5, 6, 1], 1)).to.equal(true);
+        expect(shouldWinStack6(claims, [2, 3, 4, 5, 6, 3], 1)).to.equal(false);
+    });
+
+    it("weights tiebreak score by owned stack height", () => {
+        const claims = initialClaims();
+        const claimed = initialClaimed();
+        applyClaim(claims, claimed, 1, 1);
+        applyClaim(claims, claimed, 2, 2);
+        const board = new Map<string, PieceColour[]>([
+            ["a1", [1]],
+            ["a2", [2, 1]],
+            ["b1", [2]],
+        ]);
+        expect(tiebreakScore(board, claims, 1)).to.equal(1 + 10);
+        expect(tiebreakScore(board, claims, 2)).to.equal(1);
+    });
+
+    it("ignores neutral-top six-stacks in tiebreak score", () => {
+        const claims = initialClaims();
+        const board = new Map<string, PieceColour[]>([["a1", [1, 2, 3, 4, 6, 3]]]);
+        expect(tiebreakScore(board, claims, 1)).to.equal(0);
+        expect(tiebreakScore(board, claims, 2)).to.equal(0);
+    });
+
+    it("resolves immobilization by on-board five-stacks then lower heights", () => {
+        const claims = initialClaims();
+        const claimed = initialClaimed();
+        applyClaim(claims, claimed, 1, 1);
+        applyClaim(claims, claimed, 2, 2);
+        const board = new Map<string, PieceColour[]>([
+            ["a1", [1]],
+            ["b1", [2, 3, 4, 5, 2]],
+        ]);
+        expect(resolveWinnerStack6(board, claims)).to.deep.equal([2]);
+    });
+
+    it("ends the game on six-stack instant win", () => {
+        const graph = new LyngkGraph();
+        const cells = graph.playableCells();
+        const from = cells[0]!;
+        const landings = slideLandings(graph, new Map([[from, [1]]]), from);
+        if (landings.length === 0) {
+            return;
+        }
+        const to = landings[0]!;
+        const claims = initialClaims();
+        const claimed = initialClaimed();
+        applyClaim(claims, claimed, 1, 1);
+        claims.owner[0] = 1;
+        const board = new Map<string, PieceColour[]>([
+            [from, [1]],
+            [to, [2, 3, 4, 5, 6]],
+        ]);
+        const g = gameFromBoard(board, { claims, claimed, variants: ["stack6"] });
+        g.move(`${from}-${to}`, { trusted: true });
+        expect(g.gameover).to.equal(true);
+        expect(g.winner).to.deep.equal([1]);
+        expect(g.results.some((r) => r.type === "eog" && r.reason === "stack6")).to.equal(true);
+    });
+
+    it("shows tiebreak score instead of captured stacks in the sidebar", () => {
+        const g = new LyngkGame(undefined, ["stack6"]);
+        const rows = g.sidebarScores();
+        expect(rows).to.have.length(2);
+        const labelKey = (row: (typeof rows)[0]) =>
+            typeof row.name === "string" ? row.name : (row.name as { textKey: string }).textKey;
+        expect(labelKey(rows[1]!)).to.equal("apgames:status.lyngk.TIEBREAK_SCORE");
+        expect(rows.some((r) => labelKey(r) === "apgames:status.lyngk.CAPTURED")).to.equal(false);
     });
 });
 

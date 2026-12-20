@@ -1535,10 +1535,14 @@ function getPlayerNamesForStatus(game, gamename) {
     if (typeof game.getPlayerNames === "function") {
         playerNames = game.getPlayerNames();
     } else if (gameFlagsInclude(game, gamename, "shared-pieces")) {
-        if (typeof game.player2seat === 'function') {
-            for (let i = 1; i <= game.numplayers; i++) playerNames.push(game.player2seat(i));
+        if (typeof game.player2seat === "function") {
+            for (let i = 1; i <= game.numplayers; i++) {
+                playerNames.push(game.player2seat(i));
+            }
         } else {
-            for (let i = 1; i <= game.numplayers; i++) playerNames.push(`Seat ${i}`);
+            for (let i = 1; i <= game.numplayers; i++) {
+                playerNames.push(`P${i}`);
+            }
         }
     } else {
         for (let i = 1; i <= game.numplayers; i++) {
@@ -2082,32 +2086,46 @@ function _renderScoresSection(game, gamename, playerNames, gameFlags, glyphRende
                         swatch.style.textAlign = 'center';
                         swatch.style.fontSize = '10px';
 
-                        let gc = null;
-                        if (gameFlags.includes("custom-colours") && typeof game.getPlayerColour === 'function') {
-                            gc = game.getPlayerColour(playerNum);
-                        }
+                        const sharedPiecesNoCustom =
+                            gameFlags.includes("shared-pieces") && !gameFlags.includes("custom-colours");
 
-                        const localGlyphOpts = {
-                            ...glyphRenderOptions,
-                            svgid: `scoreSwatchGlyph_${metricId}_${playerNum}`,
-                            prefix: generateUniqueSvgId(),
-                        };
-
-                        try {
-                            let glyphSVG = renderPlaygroundSheetGlyph("piece", gc === null ? playerNum : gc, localGlyphOpts);
-                            swatch.innerHTML = glyphSVG;
-                            const svgElement = swatch.querySelector('svg');
-                            if (svgElement) {
-                                svgElement.style.width = '100%';
-                                svgElement.style.height = '100%';
-                                svgElement.style.display = 'block';
-                            }
-                            swatch.title = `${playerName}: P${playerNum}`;
-                        } catch (e) {
-                            console.error(`Error rendering glyph for player ${playerNum} in scores:`, e);
+                        if (sharedPiecesNoCustom) {
                             swatch.textContent = `P${playerNum}`;
-                            swatch.style.lineHeight = '20px';
-                            swatch.title = `${playerName}: P${playerNum} (render error)`;
+                            swatch.title = `${playerName}: P${playerNum} (shared pieces)`;
+                            swatch.style.backgroundColor = "transparent";
+                            swatch.style.lineHeight = "20px";
+                        } else {
+                            let gc = null;
+                            if (gameFlags.includes("custom-colours") && typeof game.getPlayerColour === "function") {
+                                gc = game.getPlayerColour(playerNum);
+                            }
+
+                            const localGlyphOpts = {
+                                ...glyphRenderOptions,
+                                svgid: `scoreSwatchGlyph_${metricId}_${playerNum}`,
+                                prefix: generateUniqueSvgId(),
+                            };
+
+                            try {
+                                const glyphSVG = renderPlaygroundSheetGlyph(
+                                    "piece",
+                                    gc === null ? playerNum : gc,
+                                    localGlyphOpts,
+                                );
+                                swatch.innerHTML = glyphSVG;
+                                const svgElement = swatch.querySelector("svg");
+                                if (svgElement) {
+                                    svgElement.style.width = "100%";
+                                    svgElement.style.height = "100%";
+                                    svgElement.style.display = "block";
+                                }
+                                swatch.title = `${playerName}: P${playerNum}`;
+                            } catch (e) {
+                                console.error(`Error rendering glyph for player ${playerNum} in scores:`, e);
+                                swatch.textContent = `P${playerNum}`;
+                                swatch.style.lineHeight = "20px";
+                                swatch.title = `${playerName}: P${playerNum} (render error)`;
+                            }
                         }
                         playerDiv.appendChild(swatch);
 

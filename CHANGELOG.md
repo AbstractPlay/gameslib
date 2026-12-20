@@ -15,7 +15,7 @@ Since the `1.0.0-beta` release, the version in `package.json` has stayed at `1.0
 
 - **New games (dev / experimental only):** Agents of MARS, Bagh Chal, Colorfield, DVONN, GIPF, Golomb's Game, Ice Palace, LYNGK, Morelli, Petrary, Polypods, PÜNCT, Residuel, Skisma, Squares, TZAAR, YINSH, ZERTZ.
 
-## [1.0.0-ci] - 2026-12-19
+## [1.0.0-ci] - 2026-12-20
 
 ### Changed
 
@@ -30,6 +30,7 @@ Since the `1.0.0-beta` release, the version in `package.json` has stayed at `1.0
 - **Bluestone:** **Medium board** variant (30 blue perimeter stones; pentagonal size 7).
 - **Spora:** **Stack height** alternative display — flat disks with stack height as a numeral (black or white via `bestContrast`).
 - **Intermedium:** **Stack height** alternative display and sidebar **Discs on board** (total discs per player, not stack count).
+- **LYNGK:** optional **Stack of 6** variant (`stack6`) — height-six stacks with joker-as-white, instant win on owned six-stack, no five-stack capture; immobilization uses on-board tiebreak score sidebar (`goal>set` catalogue tag).
 
 ### Fixed
 

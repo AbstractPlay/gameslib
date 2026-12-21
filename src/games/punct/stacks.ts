@@ -1,3 +1,4 @@
+import { columnDisplayHeight } from "./cellHeight.js";
 import type { PunctGraph } from "./graph.js";
 import { pieceDots } from "./pieces.js";
 import type { PlacedPiece, StackDot, playerid } from "./types.js";
@@ -48,13 +49,14 @@ export class StackModel {
         const level = plan?.level ?? 0;
         const gap = plan?.bridgeGapCell;
         for (const d of dots) {
-            this.pushDot(d.cell, {
-                pieceId: p.id,
-                owner: p.owner,
-                role: d.role,
-                level,
-                bridgeGap: gap === d.cell ? true : undefined,
-            });
+            const entry: StackDot = { pieceId: p.id, owner: p.owner, level };
+            if (d.role === "punct") {
+                entry.punct = true;
+            }
+            if (gap === d.cell) {
+                entry.bridgeGap = true;
+            }
+            this.pushDot(d.cell, entry);
         }
     }
 
@@ -72,8 +74,23 @@ export class StackModel {
         return col[col.length - 1];
     }
 
-    public height(cell: string): number {
+    /** Dots stored on this hex (not isometric height — use {@link displayHeight}). */
+    public columnDotCount(cell: string): number {
         return this.columns.get(cell)?.length ?? 0;
+    }
+
+    /** Isometric stack depth on this hex (spacers + lintels), matching render JSON. */
+    public displayHeight(cell: string): number {
+        return columnDisplayHeight(this.columns.get(cell) ?? []);
+    }
+
+    /** Tallest column on the board (isometric stack depth); drives scroll bar range. */
+    public maxDisplayHeight(): number {
+        let max = 0;
+        for (const col of this.columns.values()) {
+            max = Math.max(max, columnDisplayHeight(col));
+        }
+        return max;
     }
 
     /** Pinned when any hex of the piece has another dot above it in that column. */
@@ -90,7 +107,7 @@ export class StackModel {
 
     public surfaceFree(cells: string[]): boolean {
         for (const c of cells) {
-            if (this.height(c) > 0) {
+            if (this.columnDotCount(c) > 0) {
                 return false;
             }
         }
@@ -123,13 +140,14 @@ export class StackModel {
     private commitDots(graph: PunctGraph, p: PlacedPiece, plan: StackPlacementPlan): void {
         const dots = pieceDots(graph, p.code, p.orient, p.punct);
         for (const d of dots) {
-            this.pushDot(d.cell, {
-                pieceId: p.id,
-                owner: p.owner,
-                role: d.role,
-                level: plan.level,
-                bridgeGap: plan.bridgeGapCell === d.cell ? true : undefined,
-            });
+            const entry: StackDot = { pieceId: p.id, owner: p.owner, level: plan.level };
+            if (d.role === "punct") {
+                entry.punct = true;
+            }
+            if (plan.bridgeGapCell === d.cell) {
+                entry.bridgeGap = true;
+            }
+            this.pushDot(d.cell, entry);
         }
     }
 

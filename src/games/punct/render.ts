@@ -11,11 +11,11 @@ import { legalMovePunctTargets } from "./moveLegality.js";
 import type { IRenderOpts, StructuredRenderLabel } from "../_base.js";
 import type { PunctGame } from "../punct.js";
 import { parsePunctMove } from "./notation.js";
+import { spacersBeforeDot } from "./cellHeight.js";
 import type { PunctGraph } from "./graph.js";
 import { PUNCT_CENTER_ZONE_FILL } from "./colours.js";
 import { PUNCT_BLOCKED_RENDER } from "./graph.js";
 import {
-    matrixForRender,
     matrixForStashLegend,
     PIECE_TEMPLATES,
     pieceDots,
@@ -24,6 +24,7 @@ import {
     stashLegendKey,
 } from "./pieces.js";
 import type { PieceCode } from "./types.js";
+import { isPunctDot } from "./stackDot.js";
 import type { StackDot } from "./types.js";
 
 /** Hex isometric piece height (matches druid.ts). */
@@ -39,21 +40,18 @@ const SHELL_FACE_OPACITY = 0;
 
 type LintelDraw = "solid" | "shell";
 
-function stackMaxLayer(stacks: PunctGame["stacks"]): number {
-    return Math.max(
-        0,
-        ...[...stacks.columns.values()].flatMap((c) => c.map((d) => d.level)),
-    );
-}
-
-function lintelDrawMode(level: number, sliceCurrent: number | undefined, maxLayer: number): LintelDraw {
-    if (sliceCurrent === undefined || sliceCurrent > maxLayer) {
+/**
+ * Isometric slice: `hideLayer` is lowest **display height** (1-based count of slots) shown solid.
+ * Lintels at 0-based slot `h` are solid when `h < hideLayer` (same cutoff semantics as before, indexed by height).
+ */
+function lintelDrawMode(visualSlot: number, sliceCurrent: number | undefined, maxHeight: number): LintelDraw {
+    if (sliceCurrent === undefined || sliceCurrent > maxHeight) {
         return "solid";
     }
     if (sliceCurrent <= 0) {
         return "shell";
     }
-    if (level < sliceCurrent) {
+    if (visualSlot < sliceCurrent) {
         return "solid";
     }
     return "shell";
@@ -133,7 +131,7 @@ export function buildPunctRender(
     areaLabels?: { selectedPiece: StructuredRenderLabel },
 ): APRenderRep {
     const flat = game.hasDisplay(opts, "flat");
-    const maxLayer = stackMaxLayer(game.stacks);
+    const maxHeight = game.stacks.maxDisplayHeight();
     const sliceCurrent = flat ? undefined : opts.hideLayer;
 
     const cells = game.graph.listCells(true) as string[][];
@@ -188,7 +186,7 @@ export function buildPunctRender(
                     continue;
                 }
                 const key = `F${top.pieceId}_${cell}`;
-                registerFlatHexLegend(legend, key, top.owner, top.role === "punct");
+                registerFlatHexLegend(legend, key, top.owner, isPunctDot(top));
                 pstr[row]![col]!.push(key);
             }
         }
@@ -202,6 +200,7 @@ export function buildPunctRender(
                 continue;
             }
             const stack: ({ glyph: string } | string)[] = pstr[idx.row]![idx.col]!;
+            let h = 0;
             for (let stackIdx = 0; stackIdx < col.length; stackIdx++) {
                 const dot = col[stackIdx]!;
                 const piece = game.onBoard.find((p) => p.id === dot.pieceId);
@@ -216,13 +215,17 @@ export function buildPunctRender(
                 if (cellLint === undefined) {
                     continue;
                 }
-                const draw = lintelDrawMode(dot.level, sliceCurrent, maxLayer);
-                if (dot.bridgeGap === true) {
-                    const pad = dot.level - stackIdx;
-                    for (let p = 0; p < pad; p++) {
-                        stack.push({ glyph: SPACER_KEY });
-                    }
+                const pad = spacersBeforeDot(
+                    col,
+                    stackIdx,
+                    h,
+                    stackIdx >= col.length - 1,
+                );
+                for (let p = 0; p < pad; p++) {
+                    stack.push({ glyph: SPACER_KEY });
+                    h++;
                 }
+                const draw = lintelDrawMode(h, sliceCurrent, maxHeight);
                 const key =
                     draw === "shell"
                         ? `Is${piece.id}_${cell}`
@@ -236,6 +239,7 @@ export function buildPunctRender(
                     draw,
                 );
                 stack.push({ glyph: key });
+                h++;
             }
         }
     }
@@ -272,10 +276,8 @@ export function buildPunctRender(
         ...(!flat ? { renderer: "isometric" as const } : {}),
     };
 
-    const stagingMatrix =
-        game.selectedCode !== undefined
-            ? matrixForRender(game.selectedCode, game.selectedOrient, game.currplayer)
-            : game.selectedMatrix;
+    /** Staging polyomino only when the game sets `selectedMatrix` (hidden when ≤1 legal board-move orient). */
+    const stagingMatrix = game.selectedMatrix;
 
     const stashAreaScale = 2;
     rep.areas = [];
@@ -310,8 +312,8 @@ export function buildPunctRender(
             type: "scrollBar",
             position: "left",
             min: 0,
-            max: maxLayer + 1,
-            current: sliceCurrent !== undefined ? sliceCurrent : maxLayer + 1,
+            max: maxHeight,
+            current: sliceCurrent !== undefined ? sliceCurrent : maxHeight,
         });
     }
 

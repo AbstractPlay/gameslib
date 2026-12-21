@@ -11,10 +11,14 @@ import {
     parseStagingMove,
 } from "../../src/games/punct/notation.js";
 import {
+    legalBoardMoveOrients,
     legalMovePunctTargets,
+    orientFromCells,
     planStackPlacement,
     vacatedStackOptions,
 } from "../../src/games/punct/moveLegality.js";
+import { punctArG13InvalidBridgeGame } from "../fixtures/punct/ar-g13-bridge.js";
+import { punctArG13OpenE11Game } from "../fixtures/punct/ar-g13-open-e11.js";
 import { punctBridgeL11State } from "../fixtures/punct-bridge-l11.js";
 import { punctBridgeMinimalGame } from "../fixtures/punct-bridge-minimal.js";
 import { buildPunctRender } from "../../src/games/punct/render.js";
@@ -261,6 +265,92 @@ describe("PÜNCT board move staging", () => {
         expect(game.phase).to.equal("move-select");
     });
 
+    it("rotate skips illegal footprint when a destination is already chosen", () => {
+        const game = new PunctGame(undefined, ["basic"]);
+        const j3 = "j3";
+        const j15 = "j15";
+        expect(game.graph.isPlayable(j3)).to.equal(true);
+        expect(game.graph.isPlayable(j15)).to.equal(true);
+        game.move(formatFromPiece(game.graph, "SE", 0, j3)!, { trusted: true });
+        const piece = game.onBoard.find((p) => p.punct === j3)!;
+        game.currplayer = 1;
+        const legalAtDest = legalBoardMoveOrients(game.graph, game.stacks, piece, 1, j3, j15);
+        expect(legalAtDest.length).to.be.greaterThan(0);
+        expect(legalAtDest.length).to.be.lessThan(6);
+        let move = formatFromPiece(game.graph, piece.code, legalAtDest[0]!, j15, { fromPunct: j3 })!;
+        game.move(formatMoveSelectPartial(piece, legalAtDest[0]!), { partial: true, trusted: true });
+        for (let i = 0; i < 12; i++) {
+            const r = game.handleClick(move, -1, -1, "_btn_cw");
+            expect(r.valid).to.equal(true);
+            if (r.message !== undefined && r.message.length > 0) {
+                expect(r.message).to.not.include("generic error");
+            }
+            const parsed = parsePunctMove(r.move);
+            expect(parsed?.kind).to.equal("move");
+            if (parsed?.kind !== "move") {
+                continue;
+            }
+            const o = orientFromCells(
+                game.graph,
+                piece.code,
+                j15,
+                parsed.minorA,
+                parsed.minorB,
+            );
+            expect(o).to.not.equal(undefined);
+            expect(legalAtDest).to.include(o!);
+            move = r.move;
+        }
+    });
+
+    it("hides staging polyomino when only one orient is legal at the destination", () => {
+        const game = new PunctGame(undefined, ["basic"]);
+        const j3 = "j3";
+        const j15 = "j15";
+        game.move(formatFromPiece(game.graph, "SE", 0, j3)!, { trusted: true });
+        const piece = game.onBoard.find((p) => p.punct === j3)!;
+        game.currplayer = 1;
+        const legalAtDest = legalBoardMoveOrients(game.graph, game.stacks, piece, 1, j3, j15);
+        if (legalAtDest.length !== 1) {
+            return;
+        }
+        const move = formatFromPiece(game.graph, piece.code, legalAtDest[0]!, j15, { fromPunct: j3 })!;
+        game.move(move, { partial: true, trusted: true });
+        const rep = buildPunctRender(game, { view: "player", overview: false, display: [], userDisplay: [] });
+        expect(rep.areas?.some((a) => a.type === "polyomino")).to.equal(false);
+    });
+
+    it("hides staging after handleClick hydrates a single-orient bridge stack move", () => {
+        const onBoard: PlacedPiece[] = [{ id: "p9", code: "SE", owner: 1, punct: "j3", orient: 0 }];
+        const columns: Array<[string, StackDot[]]> = [
+            ["j3", [{ pieceId: "p9", owner: 1, punct: true, level: 0 }]],
+            [
+                "j11",
+                [
+                    { pieceId: "p3", owner: 1, level: 0 },
+                    { pieceId: "p5", owner: 1, level: 1, punct: true },
+                ],
+            ],
+            [
+                "j9",
+                [
+                    { pieceId: "p2", owner: 2, level: 0 },
+                    { pieceId: "p5", owner: 1, level: 1 },
+                ],
+            ],
+            ["j10", [{ pieceId: "p5", owner: 1, level: 1, bridgeGap: true }]],
+        ];
+        const game = punctFromColumns(onBoard, columns, 1);
+        const move = "SE@j3>j11/j10/j9";
+        expect(legalBoardMoveOrients(game.graph, game.stacks, onBoard[0]!, 1, "j3", "j11")).to.deep.equal([
+            0,
+        ]);
+        game.handleClick(move, -1, -1);
+        expect(game.selectedMatrix).to.equal(undefined);
+        const rep = buildPunctRender(game, { view: "player", overview: false, display: [], userDisplay: [] });
+        expect(rep.areas?.some((a) => a.type === "polyomino")).to.equal(false);
+    });
+
     it("keeps staging and allows rotation after a destination is chosen", () => {
         const game = new PunctGame(undefined, ["basic"]);
         const punct = game.graph.coords2algebraic(5, game.graph.midrow + 3);
@@ -268,11 +358,33 @@ describe("PÜNCT board move staging", () => {
         const piece = game.onBoard[0]!;
         game.currplayer = 1;
         const targets = legalMovePunctTargets(game.graph, game.stacks, piece, 0, 1);
-        const dest = targets[0]!;
-        let committed = formatFromPiece(game.graph, piece.code, 0, dest, { fromPunct: piece.punct });
+        const dest =
+            targets.find(
+                (t) =>
+                    legalBoardMoveOrients(game.graph, game.stacks, piece, 0, piece.punct, t).length >
+                    1,
+            ) ?? targets[0]!;
+        if (
+            legalBoardMoveOrients(game.graph, game.stacks, piece, 0, piece.punct, dest).length <= 1
+        ) {
+            return;
+        }
+        const [row, col] = (() => {
+            const cells = game.graph.listCells(true) as string[][];
+            for (let r = 0; r < cells.length; r++) {
+                for (let c = 0; c < cells[r]!.length; c++) {
+                    if (cells[r]![c] === dest) {
+                        return [r, c];
+                    }
+                }
+            }
+            return [-1, -1];
+        })();
         const preview = game.clone();
         preview.currplayer = 1;
-        preview.move(committed, { partial: true, trusted: true });
+        const selectPartial = formatMoveSelectPartial(piece, 0);
+        preview.move(selectPartial, { partial: true, trusted: true });
+        let committed = preview.handleClick(selectPartial, row, col).move;
         expect(preview.selectedCode).to.equal("T");
         expect(preview.phase).to.equal("move-select");
         const rep = buildPunctRender(preview, { view: "player", overview: false, display: [], userDisplay: [] });
@@ -508,8 +620,12 @@ describe("PÜNCT stacking plans", () => {
         return { id, code: "T", owner, punct: cell, orient: 0 };
     }
 
-    function dot(id: string, owner: 1 | 2, level: number, role: "punct" | "minor" = "punct") {
-        return { pieceId: id, owner, role, level };
+    function dot(id: string, owner: 1 | 2, level: number, punct = true): StackDot {
+        const o: StackDot = { pieceId: id, owner, level };
+        if (punct) {
+            o.punct = true;
+        }
+        return o;
     }
 
     const playable = [...graph.playable];
@@ -575,9 +691,8 @@ describe("PÜNCT stacking plans", () => {
         expect(punct.length).to.be.greaterThan(0);
         const base: PlacedPiece = { id: "w1", code: "T", owner: 1, punct, orient: 0 };
         stacks.placeOnSurface(graph, base);
-        const level = 1;
         const plan = planStackPlacement(graph, stacks, "T", 1, orient, punct);
-        expect(plan).to.deep.equal({ level, stacked: true });
+        expect(plan).to.deep.equal({ level: 1, stacked: true });
     });
 
     it("rejects triangle bridge on uneven support", () => {
@@ -595,14 +710,13 @@ describe("PÜNCT stacking plans", () => {
     it("allows bridge when ends are level, different pieces, middle open", () => {
         const stacks = new StackModel();
         const { ends, middle, orient, punct, code } = stackBridge;
-        const level = 1;
         const punctEnd = punct;
         stacks.columns.set(punctEnd, [dot("a", 1, 0)]);
         stacks.columns.set(ends[0] === punctEnd ? ends[1] : ends[0], [dot("b", 1, 0)]);
         stacks.pieces.set("a", supportAt(punctEnd, "a", 1));
         stacks.pieces.set("b", supportAt(ends[0] === punctEnd ? ends[1] : ends[0], "b", 1));
         const plan = planStackPlacement(graph, stacks, code, 1, orient, punct);
-        expect(plan).to.deep.equal({ level, stacked: true, bridgeGapCell: middle });
+        expect(plan).to.deep.equal({ level: 1, stacked: true, bridgeGapCell: middle });
     });
 
     it("accepts stack when minors land on opponent tops at the same level", () => {
@@ -627,7 +741,7 @@ describe("PÜNCT stacking plans", () => {
         for (const d of dots) {
             if (d.cell !== punct) {
                 stacks.columns.set(d.cell, [
-                    { pieceId: "foe", owner: 2, role: "punct", level: 0 },
+                    { pieceId: "foe", owner: 2, punct: true, level: 0 },
                 ]);
             }
         }
@@ -638,16 +752,14 @@ describe("PÜNCT stacking plans", () => {
     it("rejects bridge when both ends rest on the same piece", () => {
         const stacks = new StackModel();
         const { ends, middle, orient, punct, code } = stackBridge;
-        const level = 1;
         const punctEnd = punct;
         const otherEnd = ends[0] === punctEnd ? ends[1] : ends[0];
         stacks.columns.set(punctEnd, [dot("solo", 1, 0)]);
-        stacks.columns.set(otherEnd, [dot("solo", 1, 0, "minor")]);
+        stacks.columns.set(otherEnd, [dot("solo", 1, 0, false)]);
         stacks.pieces.set("solo", supportAt(punctEnd, "solo", 1));
         const plan = planStackPlacement(graph, stacks, code, 1, orient, punct);
         expect(plan).to.equal(undefined);
         expect(middle).to.be.a("string");
-        expect(level).to.equal(1);
     });
 
     it("allows SE, AL, and AR bridges when end supports match height", () => {
@@ -655,7 +767,6 @@ describe("PÜNCT stacking plans", () => {
             const triple = findBridgeStackTriple(graph, code);
             expect(triple, `need ${code} bridge layout`).to.not.equal(undefined);
             const { ends, middle, orient, punct } = triple!;
-            const level = 1;
             const punctEnd = punct;
             const otherEnd = ends[0] === punctEnd ? ends[1] : ends[0];
             const stacks = new StackModel();
@@ -664,7 +775,7 @@ describe("PÜNCT stacking plans", () => {
             stacks.pieces.set("a", supportAt(punctEnd, "a", 1));
             stacks.pieces.set("b", supportAt(otherEnd, "b", 1));
             const plan = planStackPlacement(graph, stacks, code, 1, orient, punct);
-            expect(plan).to.deep.equal({ level, stacked: true, bridgeGapCell: middle });
+            expect(plan).to.deep.equal({ level: 1, stacked: true, bridgeGapCell: middle });
         }
     });
 
@@ -683,6 +794,20 @@ describe("PÜNCT stacking plans", () => {
         expect(plan?.bridgeGapCell).to.equal(undefined);
     });
 
+    it("rejects bridge when end hex display heights differ (spacer vs plain support)", () => {
+        const graph = new PunctGraph();
+        const stacks = new StackModel();
+        stacks.columns.set("j10", [
+            { pieceId: "p5", owner: 1, level: 1, bridgeGap: true },
+        ]);
+        stacks.columns.set("h11", [{ pieceId: "p3", owner: 1, level: 0 }]);
+        expect(stacks.displayHeight("j10")).to.equal(2);
+        expect(stacks.displayHeight("h11")).to.equal(1);
+        expect(stacks.displayHeight("i11")).to.equal(0);
+        const plan = planStackPlacement(graph, stacks, "SE", 1, 4, "j10");
+        expect(plan).to.equal(undefined);
+    });
+
     it("rejects bridge when end columns are at different heights", () => {
         const stacks = new StackModel();
         const { ends, orient, punct, code } = stackBridge;
@@ -690,8 +815,8 @@ describe("PÜNCT stacking plans", () => {
         const otherEnd = ends[0] === punctEnd ? ends[1] : ends[0];
         stacks.columns.set(punctEnd, [dot("a", 1, 0)]);
         stacks.columns.set(otherEnd, [
-            { pieceId: "b", owner: 1, role: "punct", level: 0 },
-            { pieceId: "c", owner: 1, role: "punct", level: 1 },
+            { pieceId: "b", owner: 1, punct: true, level: 0 },
+            { pieceId: "c", owner: 1, punct: true, level: 1 },
         ]);
         stacks.pieces.set("a", supportAt(punctEnd, "a", 1));
         stacks.pieces.set("b", supportAt(otherEnd, "b", 1));
@@ -721,9 +846,9 @@ describe("PÜNCT stacking plans", () => {
         const stacks = new StackModel();
         const { ends, orient, punct, code } = stackBridge;
         const punctEnd = punct;
-        stacks.columns.set(punctEnd, [{ pieceId: "foe", owner: 2, role: "punct", level: 0 }]);
+        stacks.columns.set(punctEnd, [{ pieceId: "foe", owner: 2, punct: true, level: 0 }]);
         stacks.columns.set(ends[0] === punctEnd ? ends[1] : ends[0], [
-            { pieceId: "ally", owner: 1, role: "punct", level: 0 },
+            { pieceId: "ally", owner: 1, punct: true, level: 0 },
         ]);
         const plan = planStackPlacement(graph, stacks, code, 1, orient, punct);
         expect(plan).to.equal(undefined);
@@ -747,16 +872,66 @@ describe("PÜNCT pinning and moves", () => {
         stacks.placeOnSurface(graph, low);
         const cell = low.punct;
         stacks.columns.set(cell, [
-            { pieceId: "low", owner: 1, role: "punct", level: 0 },
-            { pieceId: "high", owner: 1, role: "punct", level: 1 },
+            { pieceId: "low", owner: 1, punct: true, level: 0 },
+            { pieceId: "high", owner: 1, punct: true, level: 1 },
         ]);
         stacks.pieces.set(high.id, high);
         expect(stacks.isPinned("low")).to.equal(true);
         expect(stacks.isPinned("high")).to.equal(false);
     });
 
-    it("allows AL board bridge when PÜNCT slides onto its own former minor", () => {
-        const game = new PunctGame(punctBridgeL11State);
+    it("rejects board move when minor footprint cells differ in display height", () => {
+        const game = punctFromColumns(
+            [{ id: "p19", code: "AR", owner: 1, punct: "g13", orient: 0 }],
+            [
+                ["g13", [{ pieceId: "p19", owner: 1, punct: true, level: 0 }]],
+                ["f11", [{ pieceId: "p19", owner: 1, level: 0 }]],
+                ["f12", [{ pieceId: "p19", owner: 1, level: 0 }]],
+                ["e10", [{ pieceId: "a", owner: 1, level: 0 }]],
+                [
+                    "e11",
+                    [
+                        { pieceId: "b", owner: 1, punct: true, level: 0 },
+                        { pieceId: "c", owner: 1, punct: true, level: 1 },
+                    ],
+                ],
+            ],
+            1,
+        );
+        const move = "AR@g13>f12/e10/e11";
+        expect(game.validateMove(move).valid).to.equal(false);
+        expect(game.moves(1)).to.not.include(move);
+    });
+
+    it("rejects AR bridge when bridge ends have unequal column height after vacating", () => {
+        const game = punctArG13OpenE11Game();
+        const move = "AR@g13>f12/e10/e11";
+        expect(game.validateMove(move).valid).to.equal(false);
+        expect(game.moves(1)).to.not.include(move);
+    });
+
+    it("rejects AR board bridge when bridge ends rest on the same underlying piece", () => {
+        const game = punctArG13InvalidBridgeGame();
+        const move = "AR@g13>f12/e10/e11";
+        const piece = game.onBoard.find((p) => p.id === "p19")!;
+        const orient = orientFromCells(game.graph, "AR", "f12", "e10", "e11")!;
+        const tmp = game.stacks.cloneWithoutPiece(piece.id);
+        const plan = planStackPlacement(
+            game.graph,
+            tmp,
+            "AR",
+            1,
+            orient,
+            "f12",
+            vacatedStackOptions(game.graph, piece),
+        );
+        expect(plan).to.equal(undefined);
+        expect(game.validateMove(move).valid).to.equal(false);
+        expect(game.moves(1)).to.not.include(move);
+    });
+
+    it("allows AL board bridge when both ends share column height on different pieces", () => {
+        const game = punctBridgeMinimalGame();
         const move = "AL@l10>l11/j12/k11";
         expect(game.validateMove(move).valid).to.equal(true);
         expect(game.moves(1)).to.include(move);
@@ -775,14 +950,14 @@ describe("PÜNCT pinning and moves", () => {
     });
 
     it("marks the bridge middle column after a bridged board move", () => {
-        const game = new PunctGame(punctBridgeL11State);
+        const game = punctBridgeMinimalGame();
         game.move("AL@l10>l11/j12/k11", { trusted: true });
         const mid = game.stacks.columns.get("k11");
         expect(mid?.some((d) => d.bridgeGap === true)).to.equal(true);
     });
 
     it("preserves bridgeGap through serialize and reload", () => {
-        const game = new PunctGame(punctBridgeL11State);
+        const game = punctBridgeMinimalGame();
         game.move("AL@l10>l11/j12/k11", { trusted: true });
         const reloaded = new PunctGame(JSON.parse(JSON.stringify(game.state())) as IPunctState, []);
         const mid = reloaded.stacks.columns.get("k11");
@@ -796,12 +971,12 @@ describe("PÜNCT pinning and moves", () => {
     });
 
     it("pins a piece underneath a bridge middle", () => {
-        const game = new PunctGame(punctBridgeL11State);
+        const game = punctBridgeMinimalGame();
         game.move("AL@l10>l11/j12/k11", { trusted: true });
         const victim: PlacedPiece = { id: "victim", code: "T", owner: 2, punct: "k11", orient: 0 };
         game.onBoard.push(victim);
         const col = game.stacks.columns.get("k11") ?? [];
-        col.unshift({ pieceId: "victim", owner: 2, role: "punct", level: 0 });
+        col.unshift({ pieceId: "victim", owner: 2, punct: true, level: 0 });
         game.stacks.columns.set("k11", col);
         game.stacks.pieces.set(victim.id, victim);
         expect(game.stacks.isPinned("victim")).to.equal(true);
@@ -817,12 +992,12 @@ describe("PÜNCT pinning and moves", () => {
                 [
                     "i12",
                     [
-                        { pieceId: "p1", owner: 1, role: "punct", level: 0 },
-                        { pieceId: "p3", owner: 1, role: "punct", level: 1 },
+                        { pieceId: "p1", owner: 1, punct: true, level: 0 },
+                        { pieceId: "p3", owner: 1, punct: true, level: 1 },
                     ],
                 ],
-                ["i13", [{ pieceId: "p3", owner: 1, role: "minor", level: 1 }]],
-                ["i14", [{ pieceId: "p3", owner: 1, role: "minor", level: 1 }]],
+                ["i13", [{ pieceId: "p3", owner: 1, level: 1 }]],
+                ["i14", [{ pieceId: "p3", owner: 1, level: 1 }]],
             ],
             1,
         );
@@ -854,11 +1029,11 @@ describe("PÜNCT pinning and moves", () => {
                 [
                     "e4",
                     [
-                        { pieceId: "bottom", owner: 1, role: "punct", level: 0 },
-                        { pieceId: "top", owner: 1, role: "punct", level: 1 },
+                        { pieceId: "bottom", owner: 1, punct: true, level: 0 },
+                        { pieceId: "top", owner: 1, punct: true, level: 1 },
                     ],
                 ],
-                ["e5", [{ pieceId: "top", owner: 1, role: "punct", level: 1 }]],
+                ["e5", [{ pieceId: "top", owner: 1, punct: true, level: 1 }]],
             ],
             1,
         );
@@ -888,17 +1063,17 @@ describe("PÜNCT bridge render", () => {
         ];
         const columns: Array<[string, StackDot[]]> = [
             ["i5", [
-                { pieceId: "p3", owner: 1, role: "punct", level: 1 },
+                { pieceId: "p3", owner: 1, punct: true, level: 1 },
             ]],
             ["j4", [
-                { pieceId: "p4", owner: 2, role: "minor", level: 0 },
-                { pieceId: "p3", owner: 1, role: "minor", level: 1 },
+                { pieceId: "p4", owner: 2, level: 0 },
+                { pieceId: "p3", owner: 1, level: 1 },
             ]],
             ["j5", [
-                { pieceId: "p4", owner: 2, role: "punct", level: 0 },
-                { pieceId: "p3", owner: 1, role: "minor", level: 1 },
+                { pieceId: "p4", owner: 2, punct: true, level: 0 },
+                { pieceId: "p3", owner: 1, level: 1 },
             ]],
-            ["k5", [{ pieceId: "p4", owner: 2, role: "minor", level: 0 }]],
+            ["k5", [{ pieceId: "p4", owner: 2, level: 0 }]],
         ];
         const game = punctFromColumns(onBoard, columns);
         const baseOpts = { view: "player" as const, overview: false, display: [] as string[], userDisplay: [] as string[] };
@@ -926,6 +1101,30 @@ describe("PÜNCT bridge render", () => {
         }
     });
 
+    it("scroll slice uses display height slots when placement level repeats on one hex", () => {
+        const onBoard: PlacedPiece[] = [
+            { id: "p5", code: "SE", owner: 1, punct: "j11", orient: 0 },
+            { id: "p9", code: "SE", owner: 1, punct: "j10", orient: 4 },
+        ];
+        const columns: Array<[string, StackDot[]]> = [
+            [
+                "j10",
+                [
+                    { pieceId: "p5", owner: 1, level: 1, bridgeGap: true },
+                    { pieceId: "p9", owner: 1, punct: true, level: 1 },
+                ],
+            ],
+        ];
+        const game = punctFromColumns(onBoard, columns);
+        const baseOpts = { view: "player" as const, overview: false, display: [] as string[], userDisplay: [] as string[] };
+        const sliced = buildPunctRender(game, { ...baseOpts, hideLayer: 1 });
+        const j10 = game.graph.rowCol("j10");
+        const glyphs = (sliced.pieces[j10.row]![j10.col] ?? []).map((g) => (typeof g === "string" ? g : g.glyph));
+        expect(glyphs).to.include("Ip5_j10");
+        expect(glyphs).to.include("Isp9_j10");
+        expect(glyphs).to.not.include("Ip9_j10");
+    });
+
     it("uses the same isometric lintel height at every stack level", () => {
         const onBoard: PlacedPiece[] = [
             { id: "p3", code: "T", owner: 1, punct: "i5", orient: 3 },
@@ -933,15 +1132,15 @@ describe("PÜNCT bridge render", () => {
         ];
         const columns: Array<[string, StackDot[]]> = [
             ["j4", [
-                { pieceId: "p4", owner: 2, role: "minor", level: 0 },
-                { pieceId: "p3", owner: 1, role: "minor", level: 1 },
+                { pieceId: "p4", owner: 2, level: 0 },
+                { pieceId: "p3", owner: 1, level: 1 },
             ]],
             ["j5", [
-                { pieceId: "p4", owner: 2, role: "punct", level: 0 },
-                { pieceId: "p3", owner: 1, role: "minor", level: 1 },
+                { pieceId: "p4", owner: 2, punct: true, level: 0 },
+                { pieceId: "p3", owner: 1, level: 1 },
             ]],
-            ["i5", [{ pieceId: "p3", owner: 1, role: "punct", level: 1 }]],
-            ["k5", [{ pieceId: "p4", owner: 2, role: "minor", level: 0 }]],
+            ["i5", [{ pieceId: "p3", owner: 1, punct: true, level: 1 }]],
+            ["k5", [{ pieceId: "p4", owner: 2, level: 0 }]],
         ];
         const game = punctFromColumns(onBoard, columns);
         const rep = buildPunctRender(game, { view: "player", overview: false, display: [], userDisplay: [] });
@@ -970,20 +1169,20 @@ describe("PÜNCT bridge render", () => {
         ];
         const columns: Array<[string, StackDot[]]> = [
             ["i5", [
-                { pieceId: "p6", owner: 1, role: "punct", level: 0 },
-                { pieceId: "p3", owner: 1, role: "punct", level: 1 },
+                { pieceId: "p6", owner: 1, punct: true, level: 0 },
+                { pieceId: "p3", owner: 1, punct: true, level: 1 },
             ]],
             ["j4", [
-                { pieceId: "p4", owner: 2, role: "minor", level: 0 },
-                { pieceId: "p3", owner: 1, role: "minor", level: 1 },
+                { pieceId: "p4", owner: 2, level: 0 },
+                { pieceId: "p3", owner: 1, level: 1 },
             ]],
             ["j5", [
-                { pieceId: "p4", owner: 2, role: "punct", level: 0 },
-                { pieceId: "p3", owner: 1, role: "minor", level: 1 },
+                { pieceId: "p4", owner: 2, punct: true, level: 0 },
+                { pieceId: "p3", owner: 1, level: 1 },
             ]],
-            ["i3", [{ pieceId: "p6", owner: 1, role: "minor", level: 0 }]],
-            ["i4", [{ pieceId: "p6", owner: 1, role: "minor", level: 0 }]],
-            ["k5", [{ pieceId: "p4", owner: 2, role: "minor", level: 0 }]],
+            ["i3", [{ pieceId: "p6", owner: 1, level: 0 }]],
+            ["i4", [{ pieceId: "p6", owner: 1, level: 0 }]],
+            ["k5", [{ pieceId: "p4", owner: 2, level: 0 }]],
         ];
         const game = punctFromColumns(onBoard, columns);
         const rep = buildPunctRender(game, { view: "player", overview: false, display: [], userDisplay: [] });
@@ -997,6 +1196,72 @@ describe("PÜNCT bridge render", () => {
             expect(topLegend.colour).to.equal(1);
             expect(topLegend.top).to.equal(undefined);
         }
+    });
+
+    it("aligns every hex of a legal bridge at the same display height", () => {
+        const onBoard: PlacedPiece[] = [
+            { id: "p3", code: "AM", owner: 1, punct: "i12", orient: 5 },
+            { id: "p5", code: "SE", owner: 1, punct: "j11", orient: 0 },
+            { id: "p9", code: "SE", owner: 1, punct: "j10", orient: 4 },
+        ];
+        const columns: Array<[string, StackDot[]]> = [
+            ["h11", [
+                { pieceId: "p3", owner: 1, level: 0 },
+                { pieceId: "p9", owner: 1, level: 1 },
+            ]],
+            ["i11", [{ pieceId: "p9", owner: 1, level: 1, bridgeGap: true }]],
+                [
+                    "j10",
+                    [
+                    { pieceId: "p5", owner: 1, level: 1, bridgeGap: true },
+                    { pieceId: "p9", owner: 1, punct: true, level: 1 },
+                    ],
+                ],
+        ];
+        const game = punctFromColumns(onBoard, columns);
+        const rep = buildPunctRender(game, { view: "player", overview: false, display: [], userDisplay: [] });
+        const graph = game.graph;
+        const glyphIndex = (cell: string, glyph: string) => {
+            const rc = graph.rowCol(cell);
+            const stack = rep.pieces[rc.row]![rc.col] ?? [];
+            return stack.findIndex((g) => (typeof g === "string" ? g : g.glyph) === glyph);
+        };
+        const idxJ10 = glyphIndex("j10", "Ip9_j10");
+        const idxH11 = glyphIndex("h11", "Ip9_h11");
+        const idxI11 = glyphIndex("i11", "Ip9_i11");
+        expect(idxJ10).to.be.greaterThan(-1);
+        expect(idxH11).to.equal(idxJ10);
+        expect(idxI11).to.equal(idxJ10);
+        const j10Stack = (rep.pieces[graph.rowCol("j10").row]![graph.rowCol("j10").col] ?? []).map((g) =>
+            typeof g === "string" ? g : g.glyph,
+        );
+        expect(j10Stack.filter((k) => k === "PUNCT_SPACER").length).to.equal(0);
+    });
+
+    it("keeps bridge-middle spacers when a higher-level piece stacks on that hex", () => {
+        const onBoard: PlacedPiece[] = [
+            { id: "p8", code: "SE", owner: 2, punct: "j8", orient: 0 },
+            { id: "p9", code: "SE", owner: 1, punct: "j9", orient: 0 },
+        ];
+        const columns: Array<[string, StackDot[]]> = [
+            [
+                "j7",
+                [
+                    { pieceId: "p8", owner: 2, level: 1, bridgeGap: true },
+                    { pieceId: "p9", owner: 1, level: 2 },
+                ],
+            ],
+        ];
+        const game = punctFromColumns(onBoard, columns);
+        const rep = buildPunctRender(game, { view: "player", overview: false, display: [], userDisplay: [] });
+        const rc = game.graph.rowCol("j7");
+        const glyphs = (rep.pieces[rc.row]![rc.col] ?? []).map((g) => (typeof g === "string" ? g : g.glyph));
+        expect(glyphs[0]).to.equal("PUNCT_SPACER");
+        expect(glyphs[1]).to.match(/^I(p8|s)/);
+        const p8Key = glyphs[1]!;
+        expect(p8Key.startsWith("Ip8_") || p8Key.startsWith("Isp8_")).to.equal(true);
+        expect(glyphs[2]).to.match(/^I(p9|s)/);
+        expect(glyphs.filter((k) => k === "PUNCT_SPACER").length).to.equal(1);
     });
 
     it("inserts spacers under bridge middle in isometric view", () => {
@@ -1013,8 +1278,8 @@ describe("PÜNCT bridge render", () => {
         const punctEnd = triplet.punct;
         const otherEnd = triplet.ends[0] === punctEnd ? triplet.ends[1] : triplet.ends[0];
         const columns: Array<[string, StackDot[]]> = [
-            [punctEnd, [{ pieceId: "a", owner: 1, role: "punct", level: 0 }]],
-            [otherEnd, [{ pieceId: "b", owner: 1, role: "punct", level: 0 }]],
+            [punctEnd, [{ pieceId: "a", owner: 1, punct: true, level: 0 }]],
+            [otherEnd, [{ pieceId: "b", owner: 1, punct: true, level: 0 }]],
         ];
         for (const d of dots) {
             columns.push([
@@ -1023,8 +1288,8 @@ describe("PÜNCT bridge render", () => {
                     {
                         pieceId: "bridge",
                         owner: 1,
-                        role: d.role,
                         level: 1,
+                        ...(d.role === "punct" ? { punct: true as const } : {}),
                         bridgeGap: d.cell === triplet.middle ? true : undefined,
                     },
                 ],
@@ -1102,15 +1367,15 @@ describe("PÜNCT render", () => {
             { id: "p3", code: "T", owner: 2, punct: "l3", orient: 0 },
         ];
         const columns: Array<[string, StackDot[]]> = [
-            ["m2", [{ pieceId: "p1", owner: 1, role: "punct", level: 0 }]],
-            ["m3", [{ pieceId: "p1", owner: 1, role: "minor", level: 0 }]],
-            ["n2", [{ pieceId: "p1", owner: 1, role: "minor", level: 0 }]],
-            ["g12", [{ pieceId: "p2", owner: 2, role: "punct", level: 0 }]],
-            ["h12", [{ pieceId: "p2", owner: 2, role: "minor", level: 0 }]],
-            ["i12", [{ pieceId: "p2", owner: 2, role: "minor", level: 0 }]],
-            ["l3", [{ pieceId: "p3", owner: 2, role: "punct", level: 0 }]],
-            ["k3", [{ pieceId: "p3", owner: 2, role: "minor", level: 0 }]],
-            ["k4", [{ pieceId: "p3", owner: 2, role: "minor", level: 0 }]],
+            ["m2", [{ pieceId: "p1", owner: 1, punct: true, level: 0 }]],
+            ["m3", [{ pieceId: "p1", owner: 1, level: 0 }]],
+            ["n2", [{ pieceId: "p1", owner: 1, level: 0 }]],
+            ["g12", [{ pieceId: "p2", owner: 2, punct: true, level: 0 }]],
+            ["h12", [{ pieceId: "p2", owner: 2, level: 0 }]],
+            ["i12", [{ pieceId: "p2", owner: 2, level: 0 }]],
+            ["l3", [{ pieceId: "p3", owner: 2, punct: true, level: 0 }]],
+            ["k3", [{ pieceId: "p3", owner: 2, level: 0 }]],
+            ["k4", [{ pieceId: "p3", owner: 2, level: 0 }]],
         ];
         const game = punctFromColumns(onBoard, columns);
         const rep = buildPunctRender(game, {

@@ -6,6 +6,7 @@ export type PieceCode = "T" | "SC" | "SE" | "AM" | "AR" | "AL";
 
 export const PIECE_CODES: readonly PieceCode[] = ["T", "SC", "SE", "AM", "AR", "AL"];
 
+/** Template / notation only — not stored on the board column dots. */
 export type DotRole = "punct" | "minor";
 
 export interface PlacedPiece {
@@ -21,9 +22,14 @@ export interface PlacedPiece {
 export interface StackDot {
     pieceId: string;
     owner: playerid;
-    role: DotRole;
+    /**
+     * 0-based lintel slot on this hex (display stack height − 1 once this dot is placed).
+     * Shared across all three hexes of one placement.
+     */
     level: number;
-    /** Bridge middle hex with no dot directly beneath at level−1 (render spacers). */
+    /** Present only on the PÜNCT hex of the piece; omitted on minors. */
+    punct?: true;
+    /** Bridge middle hex with no support below (render adds spacers to match end height). */
     bridgeGap?: boolean;
 }
 

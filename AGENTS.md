@@ -33,8 +33,8 @@ Run tests appropriate to the change (see **Tests** below). CI runs the full `npm
 
 Log **substantive** user- or integrator-visible changes in root [`CHANGELOG.md`](CHANGELOG.md) ([Keep a Changelog](https://keepachangelog.com/)).
 
-- **`[Unreleased]`:** experimental catalogue games only (see changelog header).
-- **Shipped work:** append under the **single** `[1.0.0-ci]` section for the **current calendar month** — bump that section’s date to today when adding bullets; do **not** create a new dated header per commit or per PR.
+- **`[Unreleased]`:** experimental catalogue games only (see changelog header). When a new game is still `experimental` in `gameinfo`, **do not** add dated-section bullets for that game’s fixes or features — only extend the `[Unreleased]` new-games list if needed.
+- **Shipped work:** append under the **single** `[1.0.0-ci]` section for the **current calendar month** — bump that section’s date to today when adding bullets; do **not** create a new dated header per commit or per PR. Game-specific bullets belong here only after the game has left the experimental catalogue (production-visible).
 - **Never** leave multiple `## [1.0.0-ci] - YYYY-MM-*` headers in the same month.
 
 Cursor: [`.cursor/rules/changelog-monthly.mdc`](.cursor/rules/changelog-monthly.mdc).

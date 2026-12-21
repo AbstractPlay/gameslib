@@ -152,9 +152,16 @@ export function formatFromPiece(
     orient: number,
     punct: string,
     movePrefix?: { fromPunct: string },
-): string {
+): string | undefined {
     const dots = pieceDots(graph, code, orient, punct);
-    const [p, a, b] = pieceCellsSorted(dots);
+    if (dots.length !== 3) {
+        return undefined;
+    }
+    const sorted = pieceCellsSorted(dots);
+    if (sorted === undefined) {
+        return undefined;
+    }
+    const [p, a, b] = sorted;
     const trip = movePrefix ? `${movePrefix.fromPunct}>${p}` : p;
     return `${code}@${trip}/${a}/${b}`;
 }

@@ -8,6 +8,7 @@ import {
     IValidationResult,
     type ChatLogCollectContext,
     type ChatLogLine,
+    formatCommaSeparatedCells,
 } from "./_base.js";
 import type { APGamesInformation } from "../schemas/gameinfo.js";
 import { APRenderRep, BoardBasic } from "@abstractplay/renderer/build/schemas/schema";
@@ -100,7 +101,6 @@ export class EnedaGame extends GameBase {
         playercounts: [2],
         version: "20261221",
         dateAdded: "2026-12-21",
-        experimental: true,
         description:
             "Territorial smother game on a square board with komi pie and prison stones. Pass to take an enemy stone from the prison when available.",
         urls: [
@@ -770,7 +770,9 @@ export class EnedaGame extends GameBase {
             return true;
         }
         if (r.type === "capture") {
-            this.pushSeatChatLine(lines, ctx.defaultSeat, "apresults:eneda.CAPTURE.default", { where: r.where! });
+            this.pushSeatChatLine(lines, ctx.defaultSeat, "apresults:eneda.CAPTURE.default", {
+                where: formatCommaSeparatedCells(r.where!),
+            });
             return true;
         }
         return super.collectChatLogLine(lines, r, ctx);

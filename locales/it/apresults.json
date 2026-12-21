@@ -1018,6 +1018,19 @@
       "repetition": "La partita è terminata perché la stessa posizione si è verificata tre volte dallo stesso giocatore."
     }
   },
+  "hinge": {
+    "MOVE": {
+      "default": "{{player}} ha fatto scorrere da {{from}} a {{to}}."
+    },
+    "CONVERT": {
+      "default_one": "{{player}} ha ribaltato il pezzo in {{where}}.",
+      "default_other": "{{player}} ha ribaltato i pezzi in {{where}}."
+    },
+    "EOG": {
+      "annihilate": "Tutte le pedine avversarie sono state catturate.",
+      "immobilize": "L'avversario non ha mosse legali."
+    }
+  },
   "homeworlds": {
     "BUILD": {
       "build": "{{player}} ha costruito un {{what}} nel sistema {{where}}."

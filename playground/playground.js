@@ -3279,6 +3279,17 @@ function partitionInputModes(modes) {
     return { groups, ungrouped };
 }
 
+/** Challenge variant groups: #${group} first when declared in gameinfo; keep engine order for the rest. */
+function orderGroupedVariantsForUi(groupVariants, groupName) {
+    const sentinelUid = `#${groupName}`;
+    const idx = groupVariants.findIndex((v) => v.uid === sentinelUid);
+    if (idx > 0) {
+        const [sentinel] = groupVariants.splice(idx, 1);
+        groupVariants.unshift(sentinel);
+    }
+    return groupVariants;
+}
+
 /** @returns {string[]} */
 function readPlaygroundInputModeSelection() {
     const active = [];
@@ -3646,6 +3657,7 @@ document.addEventListener("DOMContentLoaded", function(event) {
                     description: ""
                 });
             }
+            orderGroupedVariantsForUi(groupVariants, groupName);
 
             let defaultCheckedUid = `#${groupName}`;
             const explicitDefault = groupVariants.find(v => v.default === true);

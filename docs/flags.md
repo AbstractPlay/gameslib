@@ -52,7 +52,7 @@ public static resolveFlags(context: FlagContext = {}): readonly GameFlag[] {
 
 | Flag | Meaning |
 |------|---------|
-| `experimental` | Omitted from production registry and `gameinfo` export |
+| `experimental` | Whole game omitted from production registry and `gameinfo` export — set on **`gameinfo.flags`**, not as a top-level `gameinfo` property |
 | `simultaneous` | Session uses simultaneous submit protocol when present in **`getFlags()`** / `resolveGameFlags`; often paired with `GameBaseSimultaneous`; may be variant-overridden |
 
 Variants marked `experimental: true` in `gameinfo.variants` are omitted from production `gameinfo` exports and from `challengeVariants()`, but remain in `allvariants()` for historical games. Incompatible variant **combinations** are declared separately — see [Variants](/gameslib/variants/).

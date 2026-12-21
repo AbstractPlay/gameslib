@@ -1018,6 +1018,19 @@
       "repetition": "El juego ha terminado porque la misma posición ocurrió tres veces por el mismo jugador."
     }
   },
+  "hinge": {
+    "MOVE": {
+      "default": "{{player}} deslizó {{from}} a {{to}}."
+    },
+    "CONVERT": {
+      "default_one": "{{player}} volteó la pieza en {{where}}.",
+      "default_other": "{{player}} volteó las piezas en {{where}}."
+    },
+    "EOG": {
+      "annihilate": "Todas las fichas del oponente fueron capturadas.",
+      "immobilize": "El oponente no tiene movimientos legales."
+    }
+  },
   "homeworlds": {
     "BUILD": {
       "build": "{{player}} construyó un {{what}} en el sistema {{where}}."

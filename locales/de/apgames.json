@@ -2329,6 +2329,15 @@
     "hexy": {
       "INITIAL_INSTRUCTIONS": "Wähle ein leeres Feld. Wenn du ein Randfeld auswählst, wird die Spiegel-Figur automatisch platziert."
     },
+    "hinge": {
+      "INITIAL_INSTRUCTIONS": "Platziere auf einem leeren inneren Feld oder klicke auf deinen Stein und wische zu einem hervorgehobenen Feld.",
+      "NOT_YOUR_PIECE": "{{where}} ist keiner deiner Steine.",
+      "NO_DESTINATIONS": "Dieser Stein hat keinen gültigen Wischzug.",
+      "ILLEGAL_PLACEMENT": "Du darfst nicht bei {{where}} platzieren.",
+      "ILLEGAL_SWIPE": "Dieser Wischzug ist nicht erlaubt.",
+      "PICK_FLIP": "Wähle eine gegnerische Gruppe zum Umdrehen aus.",
+      "INVALID_FLIP": "Dies ist keine gültige Gruppe zum Umdrehen."
+    },
     "homeworlds": {
       "attack": {
         "PARTIAL_NOARGS": "Wähle ein Schiff zum Angreifen aus.",
@@ -4650,6 +4659,7 @@
     "hex": "In Hex versuchen zwei Spieler, gegenüberliegende Seiten eines rautenförmigen Spielbretts aus sechseckigen Feldern zu verbinden.",
     "hexentafl": "heXentafl ist eine hexagonale Variante von Hnefatafl, bei der die Angreifer versuchen, den König zu schlagen, und die Verteidiger versuchen, den König zu einer der sechs Ecken zu führen.",
     "hexy": "Eine Anpassung von Y auf einem regelmäßigen Sechseck, bei der die Spieler darum wetteifern, den größten Teil des Spielfeldrands zu kontrollieren.",
+    "hinge": "Exnihilation auf einem Hexhex-Spielbrett: Platziere Steine auf inneren Feldern oder wische um einen eigenen Drehpunkt, um neben Gegnern zu landen und eine gesamte gegnerische Gruppe umzudrehen.",
     "homeworlds": "Ein Icehouse-Spiel für 2 bis 4 Spieler. Die Spieler sind interstellare Zivilisationen, die um die Vorherrschaft kämpfen. Jede der vier Pyramidenfarben gewährt Zugang zu unterschiedlichen Aktionen. Bauen Sie eine Flotte auf, erkunden Sie die Galaxie und vernichten Sie letztendlich Ihren Gegner.",
     "hula": "Zwei Spieler versuchen, eine Schleife um die Mitte eines regelmäßigen sechseckigen Spielbretts zu bilden, unter Verwendung eigener und möglicherweise einiger neutraler Steine.",
     "icepalace": "Drei bis sechs Spieler treten gegeneinander an, um Hände zu gewinnen, indem sie Pyramiden in einen gemeinsamen Yard ausspielen und Nester bauen. Der Gewinner jeder Hand baut alles Gewonnene in den Eispalast ein, wo Pyramiden stattdessen Bäume bilden. Jeder Palastbaum bringt so viele Punkte wie seine Höhe demjenigen, dem die oberste Pyramide gehört – kleine Pyramiden sind also der Schlüssel zum Punkten. Fast alles ist Verhandlungssache.",
@@ -4971,6 +4981,7 @@
     "hex": "Hex",
     "hexentafl": "heXentafl",
     "hexy": "Hexagonal Y",
+    "hinge": "Hinge",
     "homeworlds": "Homeworlds",
     "hula": "Hula",
     "icepalace": "Ice Palace",
@@ -7750,6 +7761,24 @@
       },
       "09": {
         "name": "Hexhex 9 (insgesamt 217 Felder)"
+      }
+    },
+    "hinge": {
+      "#board": {
+        "name": "Hex-Größe 7",
+        "group": "Brett"
+      },
+      "hex-8": {
+        "name": "Hex-Größe 8",
+        "group": "Brett"
+      },
+      "hex-9": {
+        "name": "Hex-Größe 9",
+        "group": "Brett"
+      },
+      "hex-10": {
+        "name": "Hex-Größe 10",
+        "group": "Brett"
       }
     },
     "homeworlds": {

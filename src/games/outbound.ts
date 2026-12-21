@@ -1,4 +1,4 @@
-import { GameBase, IAPGameState, IClickResult, ICustomButton, IIndividualState, IRenderOpts, IStatus, IValidationResult, type ChatLogCollectContext, type ChatLogLine } from "./_base.js";
+import { GameBase, IAPGameState, IClickResult, ICustomButton, IIndividualState, IRenderOpts, IStatus, IValidationResult, type ChatLogCollectContext, type ChatLogLine, formatCommaSeparatedCells } from "./_base.js";
 import type { APGamesInformation } from "../schemas/gameinfo.js";
 import type { APRenderRep, Colourfuncs, RowCol } from "@abstractplay/renderer/build/schemas/schema";
 import type { APMoveResult } from "../schemas/moveresults.js";
@@ -859,7 +859,10 @@ export class OutboundGame extends GameBase {
                 return super.collectChatLogLine(lines, r, ctx);
             case "capture":
                 if (r.how === "flip") {
-                    this.pushSeatChatLine(lines, ctx.defaultSeat, "apresults:outbound.CAPTURE.flip", { count: r.count!, where: r.where! });
+                    this.pushSeatChatLine(lines, ctx.defaultSeat, "apresults:outbound.CAPTURE.flip", {
+                        count: r.count!,
+                        where: formatCommaSeparatedCells(r.where!),
+                    });
                     return true;
                 }
                 return super.collectChatLogLine(lines, r, ctx);

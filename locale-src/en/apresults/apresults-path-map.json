@@ -4313,6 +4313,56 @@
       "english": "{{player}} moved the king from {{from}} to {{to}}."
     },
     {
+      "oldPath": "CONVERT.hinge_default_one",
+      "oldFullKey": "apresults:CONVERT.hinge_default_one",
+      "uid": "hinge",
+      "resultType": "CONVERT",
+      "newLeaf": "default_one",
+      "newPath": "hinge.CONVERT.default_one",
+      "newFullKey": "apresults:hinge.CONVERT.default_one",
+      "english": "{{player}} flipped the piece at {{where}}."
+    },
+    {
+      "oldPath": "CONVERT.hinge_default_other",
+      "oldFullKey": "apresults:CONVERT.hinge_default_other",
+      "uid": "hinge",
+      "resultType": "CONVERT",
+      "newLeaf": "default_other",
+      "newPath": "hinge.CONVERT.default_other",
+      "newFullKey": "apresults:hinge.CONVERT.default_other",
+      "english": "{{player}} flipped pieces at {{where}}."
+    },
+    {
+      "oldPath": "EOG.hinge_annihilate",
+      "oldFullKey": "apresults:EOG.hinge_annihilate",
+      "uid": "hinge",
+      "resultType": "EOG",
+      "newLeaf": "annihilate",
+      "newPath": "hinge.EOG.annihilate",
+      "newFullKey": "apresults:hinge.EOG.annihilate",
+      "english": "All opposing tokens were captured."
+    },
+    {
+      "oldPath": "EOG.hinge_immobilize",
+      "oldFullKey": "apresults:EOG.hinge_immobilize",
+      "uid": "hinge",
+      "resultType": "EOG",
+      "newLeaf": "immobilize",
+      "newPath": "hinge.EOG.immobilize",
+      "newFullKey": "apresults:hinge.EOG.immobilize",
+      "english": "The opponent has no legal move."
+    },
+    {
+      "oldPath": "MOVE.hinge",
+      "oldFullKey": "apresults:MOVE.hinge",
+      "uid": "hinge",
+      "resultType": "MOVE",
+      "newLeaf": "default",
+      "newPath": "hinge.MOVE.default",
+      "newFullKey": "apresults:hinge.MOVE.default",
+      "english": "{{player}} swiped {{from}} to {{to}}."
+    },
+    {
       "oldPath": "homeworlds.BUILD",
       "oldFullKey": "apresults:homeworlds.BUILD",
       "uid": "homeworlds",

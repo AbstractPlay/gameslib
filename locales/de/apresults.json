@@ -1018,6 +1018,19 @@
       "repetition": "Das Spiel ist beendet, da dieselbe Stellung dreimal durch denselben Spieler entstanden ist."
     }
   },
+  "hinge": {
+    "MOVE": {
+      "default": "{{player}} hat {{from}} nach {{to}} geschoben."
+    },
+    "CONVERT": {
+      "default_one": "{{player}} hat den Stein auf {{where}} umgedreht.",
+      "default_other": "{{player}} hat die Steine auf {{where}} umgedreht."
+    },
+    "EOG": {
+      "annihilate": "Alle gegnerischen Steine wurden geschlagen.",
+      "immobilize": "Der Gegner hat keinen legalen Zug mehr."
+    }
+  },
   "homeworlds": {
     "BUILD": {
       "build": "{{player}} baut ein {{what}} im System {{where}}."

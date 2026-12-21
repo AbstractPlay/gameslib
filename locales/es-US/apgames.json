@@ -2329,6 +2329,15 @@
     "hexy": {
       "INITIAL_INSTRUCTIONS": "Selecciona una casilla vacía. Si seleccionas una casilla del perímetro, la pieza espejo se colocará automáticamente."
     },
+    "hinge": {
+      "INITIAL_INSTRUCTIONS": "Coloca en una casilla interior vacía, o haz clic en tu pieza y deslízate a una casilla resaltada.",
+      "NOT_YOUR_PIECE": "{{where}} no es una de tus piezas.",
+      "NO_DESTINATIONS": "Esa pieza no tiene ningún deslizamiento válido.",
+      "ILLEGAL_PLACEMENT": "No puedes colocar en {{where}}.",
+      "ILLEGAL_SWIPE": "Ese deslizamiento no es válido.",
+      "PICK_FLIP": "Elige qué grupo enemigo voltear.",
+      "INVALID_FLIP": "Ese no es un grupo válido para voltear."
+    },
     "homeworlds": {
       "attack": {
         "PARTIAL_NOARGS": "Selecciona una nave para atacar.",
@@ -4650,6 +4659,7 @@
     "hex": "En Hex, dos jugadores intentan conectar los lados opuestos de un tablero en forma de rombo compuesto por casillas hexagonales",
     "hexentafl": "heXentafl es una variante hexagonal del Hnefatafl donde los atacantes intentan capturar al rey y los defensores intentan guiarlo hacia una de las seis esquinas.",
     "hexy": "Una adaptación del Y en un hexágono regular donde los jugadores compiten por controlar la mayor parte del perímetro del tablero.",
+    "hinge": "Exnihilation en un tablero hexhex: coloca piedras interiores o deslízate alrededor de un pivote aliado para quedar junto a enemigos y voltear todo un grupo enemigo.",
     "homeworlds": "Un juego con pirámides Icehouse para 2 a 4 jugadores. Los jugadores son civilizaciones interestelares que luchan por el dominio. Cada uno de los cuatro colores de pirámide otorga acceso a diferentes acciones. Acumula una flota, explora la galaxia y, en última instancia, destruye a tu oponente.",
     "hula": "Dos jugadores buscan formar un bucle alrededor del centro de un tablero hexagonal regular, usando sus propias fichas y, posiblemente, cierta cantidad de fichas neutrales.",
     "icepalace": "De tres a seis jugadores compiten para ganar manos jugando pirámides en un Patio compartido, construyendo nidos. El ganador de cada mano construye todo lo que ganó en el Palacio de Hielo, donde las pirámides forman árboles en su lugar. Cada árbol del Palacio otorga puntos equivalentes a su altura a quien posea la pirámide superior, por lo que las pirámides pequeñas son la clave para puntuar. Casi todo está abierto a negociación.",
@@ -4971,6 +4981,7 @@
     "hex": "Hex",
     "hexentafl": "heXentafl",
     "hexy": "Hexagonal Y",
+    "hinge": "Hinge",
     "homeworlds": "Homeworlds",
     "hula": "Hula",
     "icepalace": "Ice Palace",
@@ -7750,6 +7761,24 @@
       },
       "09": {
         "name": "Hexhex 9 (217 casillas en total)"
+      }
+    },
+    "hinge": {
+      "#board": {
+        "name": "Hexagonal de tamaño 7",
+        "group": "tablero"
+      },
+      "hex-8": {
+        "name": "Hexagonal de tamaño 8",
+        "group": "tablero"
+      },
+      "hex-9": {
+        "name": "Hexagonal de tamaño 9",
+        "group": "tablero"
+      },
+      "hex-10": {
+        "name": "Hexagonal de tamaño 10",
+        "group": "tablero"
       }
     },
     "homeworlds": {

@@ -10,6 +10,8 @@ npm test
 
 Game-specific tests live in `test/games/`. Good unit tests will save future you (and future maintainers) a lot of headaches. No need to test basic stuff tested elsewhere (like graph/grid functions), but it's wise to test end-of-game resolution and any edge cases. See existing tests for patterns.
 
+Do **not** assert `experimental` on `gameinfo.flags` or on variant/display entries in per-game tests — that metadata is transitory (dev catalogue / production filtering only). Test stable capability flags when behaviour depends on them (`no-moves`, `custom-randomization`, etc.). Registry-wide filtering belongs in `test/registry-filter.test.ts`, not in individual game suites.
+
 ### Cubeo move-generation gates
 
 Default `npm test` runs only [`test/games/cubeo.test.ts`](https://github.com/AbstractPlay/gameslib/tree/develop/test/games/cubeo.test.ts) (core goldens + gap-jump smoke). Extended movelist goldens and slide-topology parity are excluded via [`.mocharc.json`](https://github.com/AbstractPlay/gameslib/tree/develop/.mocharc.json) — run locally when changing Cubeo move generation:

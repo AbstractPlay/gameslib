@@ -12,11 +12,6 @@ describe("Anda", () => {
         await addResource("en");
     });
 
-    it("registers as experimental", () => {
-        expect(AndaGame.gameinfo.experimental).to.equal(true);
-        expect(AndaGame.gameinfo.uid).to.equal("anda");
-    });
-
     it("declares no-moves and custom-randomization", () => {
         expect(AndaGame.gameinfo.flags).to.include.members(["no-moves", "custom-randomization"]);
         const g = new AndaGame(undefined, ["size-11"]);

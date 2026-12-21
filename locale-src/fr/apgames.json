@@ -1919,6 +1919,10 @@
     "src": "An adaptation of Y on a regular hexagon where players vye to control most of the perimeter of the board.",
     "out": "Une adaptation du jeu Y sur un hexagone régulier où les joueurs rivalisent pour contrôler la majeure partie du périmètre du plateau."
   },
+  "descriptions.hinge": {
+    "src": "Exnihilation on a hexhex board: place interior stones or swipe around a friendly pivot to land next to enemies and flip a whole enemy group.",
+    "out": "Exnihilation sur un plateau hexhex : placez des pierres intérieures ou pivotez autour d'un pivot allié pour atterrir à côté d'ennemis et retourner tout un groupe ennemi."
+  },
   "descriptions.homeworlds": {
     "src": "An Icehouse game for 2 to 4 players. Players are interstellar civilizations vying for dominance. Each of the four colours of pyramid gives access to different actions. Amass a fleet, explore the galaxy, and ultimately destroy your opponent.",
     "out": "Un jeu Icehouse pour 2 à 4 joueurs. Les joueurs sont des civilisations interstellaires se disputant la dominance. Chacune des quatre couleurs de pyramides donne accès à différentes actions. Amassez une flotte, explorez la galaxie et détruisez votre adversaire."
@@ -4218,6 +4222,10 @@
   "names.hexy": {
     "src": "Hexagonal Y",
     "out": "Hexagonal Y"
+  },
+  "names.hinge": {
+    "src": "Hinge",
+    "out": "Hinge"
   },
   "names.homeworlds": {
     "src": "Homeworlds",
@@ -10970,6 +10978,34 @@
   "validation.hexy.INITIAL_INSTRUCTIONS": {
     "src": "Select an empty cell. If you select a perimeter cell, the mirror piece will be placed automatically.",
     "out": "Sélectionnez une case vide. Si vous sélectionnez une case du périmètre, la pièce miroir sera placée automatiquement."
+  },
+  "validation.hinge.ILLEGAL_PLACEMENT": {
+    "src": "You may not place at {{where}}.",
+    "out": "Vous ne pouvez pas placer en {{where}}."
+  },
+  "validation.hinge.ILLEGAL_SWIPE": {
+    "src": "That swipe is not legal.",
+    "out": "Ce pivotement n'est pas valide."
+  },
+  "validation.hinge.INITIAL_INSTRUCTIONS": {
+    "src": "Place on an empty interior cell, or click your piece and swipe to a highlighted cell.",
+    "out": "Placez une pièce sur une case intérieure vide, ou cliquez sur votre pièce et pivotez vers une case en surbrillance."
+  },
+  "validation.hinge.INVALID_FLIP": {
+    "src": "That is not a legal group to flip.",
+    "out": "Ce n'est pas un groupe valide à retourner."
+  },
+  "validation.hinge.NOT_YOUR_PIECE": {
+    "src": "{{where}} is not one of your pieces.",
+    "out": "{{where}} n'est pas l'une de vos pièces."
+  },
+  "validation.hinge.NO_DESTINATIONS": {
+    "src": "That piece has no legal swipe.",
+    "out": "Cette pièce n'a aucun pivotement valide."
+  },
+  "validation.hinge.PICK_FLIP": {
+    "src": "Choose which enemy group to flip.",
+    "out": "Choisissez quel groupe ennemi retourner."
   },
   "validation.homeworlds.CMD_ATK_OWNER": {
     "src": "In games with more than two players, you have to always specify the owner of the ship you are attacking.",
@@ -20790,6 +20826,38 @@
   "variants.hexy.11.name": {
     "src": "Hexhex 11 (331 total cells)",
     "out": "Hexhex 11 (331 cases au total)"
+  },
+  "variants.hinge.#board.group": {
+    "src": "board",
+    "out": "plateau"
+  },
+  "variants.hinge.#board.name": {
+    "src": "Size-7 hex",
+    "out": "Hexagone taille 7"
+  },
+  "variants.hinge.hex-10.group": {
+    "src": "board",
+    "out": "plateau"
+  },
+  "variants.hinge.hex-10.name": {
+    "src": "Size-10 hex",
+    "out": "Hexagone taille 10"
+  },
+  "variants.hinge.hex-8.group": {
+    "src": "board",
+    "out": "plateau"
+  },
+  "variants.hinge.hex-8.name": {
+    "src": "Size-8 hex",
+    "out": "Hexagone taille 8"
+  },
+  "variants.hinge.hex-9.group": {
+    "src": "board",
+    "out": "plateau"
+  },
+  "variants.hinge.hex-9.name": {
+    "src": "Size-9 hex",
+    "out": "Hexagone taille 9"
   },
   "variants.homeworlds.#rules.description": {
     "src": "You may not pass your free action, but you may pass undesired sacrifice actions",

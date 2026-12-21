@@ -25,6 +25,12 @@ In each `src/games/<uid>.ts` file, set fields on the static `gameinfo` object: `
 
 See [Creating games](/gameslib/creating-games/) for the overall workflow. [Flags](/gameslib/flags/) and [Variants](/gameslib/variants/) document those sub-schemas in prose.
 
+### Experimental catalogue (whole game)
+
+Mark an in-progress game by including **`"experimental"` in `gameinfo.flags`**. Registry generation (`scripts/registry-discovery.mjs`) uses that flag to omit the game from production builds.
+
+There is **no** top-level `experimental: boolean` on `APGamesInformation`. The boolean `experimental` field exists only on **`variants[]`** and **`displays[]`** entries (production filtering for those uids only).
+
 ## `customizations` (palette and board context)
 
 Games with `custom-colours` (or games that document palette usage for Customize) may list `customizations`: an array of **palette** entries and/or **context** entries.

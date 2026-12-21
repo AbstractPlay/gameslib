@@ -2329,6 +2329,15 @@
     "hexy": {
       "INITIAL_INSTRUCTIONS": "Sélectionnez une case vide. Si vous sélectionnez une case du périmètre, la pièce miroir sera placée automatiquement."
     },
+    "hinge": {
+      "INITIAL_INSTRUCTIONS": "Placez une pièce sur une case intérieure vide, ou cliquez sur votre pièce et pivotez vers une case en surbrillance.",
+      "NOT_YOUR_PIECE": "{{where}} n'est pas l'une de vos pièces.",
+      "NO_DESTINATIONS": "Cette pièce n'a aucun pivotement valide.",
+      "ILLEGAL_PLACEMENT": "Vous ne pouvez pas placer en {{where}}.",
+      "ILLEGAL_SWIPE": "Ce pivotement n'est pas valide.",
+      "PICK_FLIP": "Choisissez quel groupe ennemi retourner.",
+      "INVALID_FLIP": "Ce n'est pas un groupe valide à retourner."
+    },
     "homeworlds": {
       "attack": {
         "PARTIAL_NOARGS": "Sélectionnez un vaisseau à attaquer.",
@@ -4650,6 +4659,7 @@
     "hex": "Au Hex, deux joueurs tentent de relier les côtés opposés d'un plateau en forme de losange composé de cases hexagonales.",
     "hexentafl": "heXentafl est une variante hexagonale du Hnefatafl où les attaquants tentent de capturer le roi et les défenseurs tentent de guider le roi vers l'un des six coins.",
     "hexy": "Une adaptation du jeu Y sur un hexagone régulier où les joueurs rivalisent pour contrôler la majeure partie du périmètre du plateau.",
+    "hinge": "Exnihilation sur un plateau hexhex : placez des pierres intérieures ou pivotez autour d'un pivot allié pour atterrir à côté d'ennemis et retourner tout un groupe ennemi.",
     "homeworlds": "Un jeu Icehouse pour 2 à 4 joueurs. Les joueurs sont des civilisations interstellaires se disputant la dominance. Chacune des quatre couleurs de pyramides donne accès à différentes actions. Amassez une flotte, explorez la galaxie et détruisez votre adversaire.",
     "hula": "Deux joueurs cherchent à former une boucle autour du centre d'un plateau hexagonal régulier, en utilisant leurs propres pierres et, éventuellement, des pierres neutres.",
     "icepalace": "De trois à six joueurs s'affrontent pour gagner des manches en jouant des pyramides dans une Cour commune, formant des nids. Le gagnant de chaque manche place tout ce qu'il a gagné dans le Palais de Glace, où les pyramides forment des arbres à la place. Chaque arbre du Palais rapporte sa hauteur en points au propriétaire de la pyramide située au sommet, les petites pyramides sont donc la clé pour marquer. Presque tout fait l'objet de négociations.",
@@ -4971,6 +4981,7 @@
     "hex": "Hex",
     "hexentafl": "heXentafl",
     "hexy": "Hexagonal Y",
+    "hinge": "Hinge",
     "homeworlds": "Homeworlds",
     "hula": "Hula",
     "icepalace": "Ice Palace",
@@ -7750,6 +7761,24 @@
       },
       "09": {
         "name": "Hexhex 9 (217 cases au total)"
+      }
+    },
+    "hinge": {
+      "#board": {
+        "name": "Hexagone taille 7",
+        "group": "plateau"
+      },
+      "hex-8": {
+        "name": "Hexagone taille 8",
+        "group": "plateau"
+      },
+      "hex-9": {
+        "name": "Hexagone taille 9",
+        "group": "plateau"
+      },
+      "hex-10": {
+        "name": "Hexagone taille 10",
+        "group": "plateau"
       }
     },
     "homeworlds": {

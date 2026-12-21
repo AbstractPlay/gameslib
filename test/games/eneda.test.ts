@@ -10,11 +10,6 @@ describe("Eneda", () => {
         await addResource("en");
     });
 
-    it("registers as experimental", () => {
-        expect(EnedaGame.gameinfo.experimental).to.equal(true);
-        expect(EnedaGame.gameinfo.uid).to.equal("eneda");
-    });
-
     it("declares no-moves and custom-randomization", () => {
         expect(EnedaGame.gameinfo.flags).to.include.members(["no-moves", "custom-randomization"]);
     });

@@ -13,7 +13,7 @@ Since the `1.0.0-beta` release, the version in `package.json` has stayed at `1.0
 
 ### Added
 
-- **New games (dev / experimental only):** Agents of MARS, Anda (hex + square Anatla), Eneda (Anadil), Bagh Chal, Colorfield, Dodo, DVONN, GIPF, Golomb's Game, Ice Palace, LYNGK, Morelli, Petrary, Polypods, PÜNCT, Residuel, Skisma, Squares, TZAAR, YINSH, ZERTZ.
+- **New games (dev / experimental only):** Agents of MARS, Anda (hex + square Anatla), Eneda (Anadil), Bagh Chal, Colorfield, Dodo, DVONN, GIPF, Golomb's Game, Hinge, Ice Palace, LYNGK, Morelli, Petrary, Polypods, PÜNCT, Residuel, Skisma, Squares, TZAAR, YINSH, ZERTZ.
 
 ## [1.0.0-ci] - 2026-12-20
 

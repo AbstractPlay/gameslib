@@ -36,6 +36,7 @@
     "typecheck": "tsc --noEmit",
     "build": "npm run json2ts && npm run generate-registry && npm run build-ts && node scripts/post-build.mjs && npm run check-registry && npm run lint",
     "build-ts": "node scripts/patch-honeycomb-grid-dts.mjs && tsc && npm pack",
+    "bench:hinge": "tsx scripts/bench-hinge.ts",
     "bench:tumbleweed": "tsx scripts/bench-tumbleweed.ts",
     "bench:perf-audit": "tsx scripts/bench-performance-audit.ts",
     "bench:cubeo": "tsx scripts/bench-cubeo-audit.ts",

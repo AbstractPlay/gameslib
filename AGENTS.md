@@ -33,7 +33,7 @@ Run tests appropriate to the change (see **Tests** below). CI runs the full `npm
 
 Log **substantive** user- or integrator-visible changes in root [`CHANGELOG.md`](CHANGELOG.md) ([Keep a Changelog](https://keepachangelog.com/)).
 
-- **`[Unreleased]`:** experimental catalogue games only (see changelog header). When a new game is still `experimental` in `gameinfo`, **do not** add dated-section bullets for that game’s fixes or features — only extend the `[Unreleased]` new-games list if needed.
+- **`[Unreleased]`:** experimental catalogue games only (see changelog header). When a new game still has **`experimental` in `gameinfo.flags`**, **do not** add dated-section bullets for that game’s fixes or features — only extend the `[Unreleased]` new-games list if needed.
 - **Shipped work:** append under the **single** `[1.0.0-ci]` section for the **current calendar month** — bump that section’s date to today when adding bullets; do **not** create a new dated header per commit or per PR. Game-specific bullets belong here only after the game has left the experimental catalogue (production-visible).
 - **Never** leave multiple `## [1.0.0-ci] - YYYY-MM-*` headers in the same month.
 
@@ -88,7 +88,7 @@ Do **not** `git commit`, `git push`, or amend commits unless the human explicitl
 
 1. Fork and branch from **`develop`**.
 2. After adding/changing `gameinfo`, run `npm run generate-registry` (or any test/build).
-3. New games: flag `experimental` in `gameinfo` until production-ready.
+3. New games: add **`"experimental"` to `gameinfo.flags`** until production-ready (not a top-level `gameinfo` property — only variants and alternative displays use `experimental: boolean` on their entries). See [docs/flags.md](docs/flags.md).
 4. **Scaffold `test/games/<uid>.test.ts` from the game’s rules** (sources cited in `gameinfo` / design notes) **before or alongside** the first implementation pass — see **Tests → New games** below.
 5. Guide: [docs/creating-games.md](docs/creating-games.md).
 6. **`validateMove` / `complete`:** see [docs/game-object.md](docs/game-object.md#validatemove-and-complete) (`1` done, `0` optional extra input, `-1` required input missing).
@@ -116,6 +116,7 @@ Tests must be **self-contained** and **deterministic**.
 - Reproduce bugs from `bin/state.json` by **copying** state into a fixture, not pointing tests at `bin/`.
 - After `new SomeGame(...)`, set `hands`, `board`, `deferred`, and every seat that affects assertions — do not rely on random deals.
 - Assert **behaviour and contracts** (ordering, presence, public APIs), not tunable visuals or private legend key strings when a pattern-based check is enough.
+- Do **not** assert **`experimental`** in per-game tests (transitory catalogue metadata). Test stable `flags` when behaviour depends on them; registry filtering stays in `test/registry-filter.test.ts`.
 
 Cursor: [`.cursor/rules/test-fixtures.mdc`](.cursor/rules/test-fixtures.mdc), [`.cursor/rules/test-contracts.mdc`](.cursor/rules/test-contracts.mdc).
 

@@ -37,6 +37,15 @@ export function chatPlayerToken(seat: number): string {
     return `Player ${seat}`;
 }
 
+/** Comma-separated cell ids for chat display (spaces after commas so long lists wrap). */
+export function formatCommaSeparatedCells(where: string): string {
+    return where
+        .split(",")
+        .map((c) => c.trim())
+        .filter((c) => c.length > 0)
+        .join(", ");
+}
+
 /**
  * Walk nested results inside a `_group` frame result.
  * Returns true when `r` was a group and `visit` was called for each nested result.

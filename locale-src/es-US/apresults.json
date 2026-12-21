@@ -1723,6 +1723,26 @@
     "src": "{{player}} moved the king from {{from}} to {{to}}.",
     "out": "{{player}} movió al rey de {{from}} a {{to}}."
   },
+  "hinge.CONVERT.default_one": {
+    "src": "{{player}} flipped the piece at {{where}}.",
+    "out": "{{player}} volteó la pieza en {{where}}."
+  },
+  "hinge.CONVERT.default_other": {
+    "src": "{{player}} flipped pieces at {{where}}.",
+    "out": "{{player}} volteó las piezas en {{where}}."
+  },
+  "hinge.EOG.annihilate": {
+    "src": "All opposing tokens were captured.",
+    "out": "Todas las fichas del oponente fueron capturadas."
+  },
+  "hinge.EOG.immobilize": {
+    "src": "The opponent has no legal move.",
+    "out": "El oponente no tiene movimientos legales."
+  },
+  "hinge.MOVE.default": {
+    "src": "{{player}} swiped {{from}} to {{to}}.",
+    "out": "{{player}} deslizó {{from}} a {{to}}."
+  },
   "homeworlds.BUILD.build": {
     "src": "{{player}} build a {{what}} in the {{where}} system.",
     "out": "{{player}} construyó un {{what}} en el sistema {{where}}."

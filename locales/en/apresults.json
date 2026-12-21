@@ -1018,6 +1018,19 @@
       "repetition": "The game has ended because the same position has occurred three times by the same player."
     }
   },
+  "hinge": {
+    "MOVE": {
+      "default": "{{player}} swiped {{from}} to {{to}}."
+    },
+    "CONVERT": {
+      "default_one": "{{player}} flipped the piece at {{where}}.",
+      "default_other": "{{player}} flipped pieces at {{where}}."
+    },
+    "EOG": {
+      "annihilate": "All opposing tokens were captured.",
+      "immobilize": "The opponent has no legal move."
+    }
+  },
   "homeworlds": {
     "BUILD": {
       "build": "{{player}} build a {{what}} in the {{where}} system."

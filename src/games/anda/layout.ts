@@ -76,6 +76,11 @@ export function squareEdges(size: number): { n: string[]; s: string[]; e: string
     return { n, s, e, w };
 }
 
+export function isSquareEdgeCell(cell: string, size: number): boolean {
+    const [x, y] = squareAlgebraic2coords(cell, size);
+    return x === 0 || y === 0 || x === size - 1 || y === size - 1;
+}
+
 export function onOppositeSquareEdges(a: string, b: string, size: number): boolean {
     const { n, s, e, w } = squareEdges(size);
     const inN = n.includes(a);

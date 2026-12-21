@@ -1039,7 +1039,7 @@
       "BAD_PASS": "Debes retirar una pieza enemiga de la prisión para pasar.",
       "BAD_PIE": "No puedes aceptar la regla del pastel en este punto del juego.",
       "INITIAL_INSTRUCTIONS_komi": "Ingresa la cantidad de piezas del jugador 1 para colocar en la prisión inicial. El jugador 2 elegirá bando a continuación.",
-      "INITIAL_INSTRUCTIONS_pie": "Acepta el pastel para jugar segundo, o coloca en el tablero para tomar al jugador 1.",
+      "INITIAL_INSTRUCTIONS_pie": "Pasa para aceptar el komi y jugar en segundo lugar, o coloca dos piedras de apertura en el tablero para tomar el lugar del jugador 1.",
       "INITIAL_INSTRUCTIONS_play": "Coloca en un punto vacío, o pasa para tomar una pieza enemiga de la prisión (cuando esté disponible).",
       "INITIAL_INSTRUCTIONS_play2": "Coloca dos piedras separadas por al menos dos casillas vacías.",
       "INITIAL_INSTRUCTIONS_square2": "Coloca dos piedras en bordes opuestos del tablero.",
@@ -1048,6 +1048,7 @@
       "BLOCKED_SMOTHER": "No puedes sofocar a un grupo que haya eliminado a todos tus grupos en el turno anterior.",
       "TOO_CLOSE": "Las piedras de apertura deben estar separadas por al menos dos casillas vacías.",
       "NOT_OPPOSITE": "Las piedras de apertura deben estar en bordes opuestos del tablero.",
+      "NOT_EDGE": "Las piedras de apertura deben colocarse en un borde del tablero.",
       "NEGATIVE_KOMI": "¿Estás seguro? El komi negativo es solo para ventaja."
     },
     "archimedes": {

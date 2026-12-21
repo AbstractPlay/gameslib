@@ -45,6 +45,19 @@ describe("Anda", () => {
         expect(rep.board).to.deep.include({ style: "vertex", width: 15, height: 15 });
     });
 
+    for (const rules of ["anadil", "eneda"] as const) {
+        it(`${rules} opening rejects interior first stone and accepts edge`, () => {
+            const g = new AndaGame(undefined, [rules, "size-15"]);
+            g.move("0");
+            g.move("pass");
+            expect(g.validateMove("i9").valid).to.equal(false);
+            const edge = g.validateMove("a1");
+            expect(edge.valid).to.equal(true);
+            expect(edge.complete).to.equal(-1);
+            expect(g.validateMove("a1,o15").valid).to.equal(true);
+        });
+    }
+
     it("anadil placement does not spend prison stones (only pass and capture change prison)", () => {
         const g = new AndaGame(undefined, ["anadil", "size-11"]);
         g.move("2");
@@ -81,6 +94,45 @@ describe("Anda", () => {
         expect(g.currplayer).to.equal(1);
     });
 
+    it("pie pass keeps seat colours; pie takeover swaps and needs two stones", () => {
+        const g = new AndaGame(undefined, ["hex-5"]);
+        g.move("2");
+        expect(g.getPlayerColour(2)).to.equal(1);
+        expect(g.getPlayerColour(1)).to.equal(2);
+        const single = g.validateMove("c4");
+        expect(single.valid).to.equal(true);
+        expect(single.complete).to.equal(-1);
+        expect(() => g.move("c4")).to.throw();
+        const piePreview = new AndaGame(g.serialize());
+        piePreview.move("c4", { partial: true, trusted: true });
+        expect(piePreview.getPlayerColour(2)).to.equal(1);
+        g.move("c4,g1");
+        expect(g.komi).to.equal(-2);
+        expect(g.prison).to.deep.equal([0, 2]);
+        expect(g.getPlayerColour(1)).to.equal(2);
+        expect(g.getPlayerColour(2)).to.equal(1);
+
+        const kept = new AndaGame(undefined, ["hex-5"]);
+        kept.move("2");
+        kept.move("pass");
+        expect(kept.getPlayerColour(1)).to.equal(1);
+        expect(kept.getPlayerColour(2)).to.equal(2);
+    });
+
+    it("after pie takeover P2 does not get a second double placement", () => {
+        const g = new AndaGame(undefined, ["hex-5"]);
+        g.move("0");
+        g.move("g5,d4");
+        expect(g.currplayer).to.equal(1);
+        g.move("i5,f3");
+        expect(g.currplayer).to.equal(2);
+        const pair = g.validateMove("b5,e9");
+        expect(pair.valid).to.equal(false);
+        const single = g.validateMove("b5");
+        expect(single.valid).to.equal(true);
+        expect(single.complete).to.equal(1);
+    });
+
     it("two-stone opening does not annihilate an opponent who has not placed", () => {
         const g = new AndaGame(undefined, []);
         g.move("3");
@@ -88,6 +140,21 @@ describe("Anda", () => {
         g.move("i4,m4");
         expect(g.gameover).to.equal(false);
         expect(g.currplayer).to.equal(2);
+    });
+
+    it("first of two stones sets canrender and partial move shows on board", () => {
+        const g = new AndaGame(undefined, ["hex-5"]);
+        g.move("0");
+        g.move("pass");
+        const v = g.validateMove("c4");
+        expect(v.valid).to.equal(true);
+        expect(v.complete).to.equal(-1);
+        expect(v.canrender).to.equal(true);
+        const preview = new AndaGame(g.serialize());
+        preview.move("c4", { partial: true, trusted: true });
+        expect(preview.board.get("c4")).to.equal(1);
+        expect(preview.getPlayerColour(1)).to.equal(1);
+        expect(preview.stack.length).to.equal(g.stack.length);
     });
 
     it("each player's first turn requires two stones", () => {

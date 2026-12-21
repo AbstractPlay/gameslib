@@ -1039,7 +1039,7 @@
       "BAD_PASS": "Vous devez retirer une pièce ennemie de la prison pour passer.",
       "BAD_PIE": "Vous ne pouvez pas accepter la règle du gâteau à ce stade de la partie.",
       "INITIAL_INSTRUCTIONS_komi": "Entrez le nombre de pièces du joueur 1 à placer dans la prison de départ. Le joueur 2 choisira ensuite sa place.",
-      "INITIAL_INSTRUCTIONS_pie": "Acceptez la règle du gâteau pour jouer en second, ou placez une pièce sur le plateau pour incarner le joueur 1.",
+      "INITIAL_INSTRUCTIONS_pie": "Passez pour accepter le komi et jouer en second, ou placez deux pierres d'ouverture sur le plateau pour devenir le joueur 1.",
       "INITIAL_INSTRUCTIONS_play": "Placez une pièce sur une case vide, ou passez votre tour pour prendre une pièce ennemie dans la prison (si disponible).",
       "INITIAL_INSTRUCTIONS_play2": "Placez deux pierres séparées d'au moins deux cases vides.",
       "INITIAL_INSTRUCTIONS_square2": "Placez deux pierres sur des bords opposés du plateau.",
@@ -1048,6 +1048,7 @@
       "BLOCKED_SMOTHER": "Vous ne pouvez pas étouffer un groupe qui a éliminé tous vos groupes au tour précédent.",
       "TOO_CLOSE": "Les pierres d'ouverture doivent être séparées d'au moins deux cases vides.",
       "NOT_OPPOSITE": "Les pierres d'ouverture doivent se trouver sur des bords opposés du plateau.",
+      "NOT_EDGE": "Les pierres d'ouverture doivent être placées sur un bord du plateau.",
       "NEGATIVE_KOMI": "Êtes-vous sûr ? Un komi négatif est uniquement réservé aux handicaps."
     },
     "archimedes": {

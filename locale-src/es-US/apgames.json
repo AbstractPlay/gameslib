@@ -6820,8 +6820,8 @@
     "out": "Ingresa la cantidad de piezas del jugador 1 para colocar en la prisión inicial. El jugador 2 elegirá bando a continuación."
   },
   "validation.anda.INITIAL_INSTRUCTIONS_pie": {
-    "src": "Accept pie to play second, or place on the board to take player 1.",
-    "out": "Acepta el pastel para jugar segundo, o coloca en el tablero para tomar al jugador 1."
+    "src": "Pass to accept komi and play second, or place two opening stones on the board to take player 1.",
+    "out": "Pasa para aceptar el komi y jugar en segundo lugar, o coloca dos piedras de apertura en el tablero para tomar el lugar del jugador 1."
   },
   "validation.anda.INITIAL_INSTRUCTIONS_play": {
     "src": "Place on an empty point, or pass to take an enemy piece from the prison (when available).",
@@ -6842,6 +6842,10 @@
   "validation.anda.NEW_GROUP": {
     "src": "You may not create a new group unless the board changes.",
     "out": "No puedes crear un grupo nuevo a menos que el tablero cambie."
+  },
+  "validation.anda.NOT_EDGE": {
+    "src": "Opening stones must be placed on a board edge.",
+    "out": "Las piedras de apertura deben colocarse en un borde del tablero."
   },
   "validation.anda.NOT_OPPOSITE": {
     "src": "Opening stones must be on opposite board edges.",

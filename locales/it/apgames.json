@@ -1039,7 +1039,7 @@
       "BAD_PASS": "Devi rimuovere un pezzo nemico dalla prigione per passare.",
       "BAD_PIE": "Non puoi accettare la regola della torta in questo momento della partita.",
       "INITIAL_INSTRUCTIONS_komi": "Inserisci il numero di pezzi del giocatore 1 da collocare nella prigione iniziale. Il giocatore 2 sceglierà quindi un posto.",
-      "INITIAL_INSTRUCTIONS_pie": "Accetta la torta (pie) per giocare per secondo, oppure piazza sul tabellone per prendere il giocatore 1.",
+      "INITIAL_INSTRUCTIONS_pie": "Passa per accettare il komi e giocare per secondo, oppure posiziona due pedine di apertura sul tabellone per prendere il giocatore 1.",
       "INITIAL_INSTRUCTIONS_play": "Piazza su un punto vuoto, oppure passa per prendere un pezzo nemico dalla prigione (quando disponibile).",
       "INITIAL_INSTRUCTIONS_play2": "Piazza due pietre separate da almeno due caselle vuote.",
       "INITIAL_INSTRUCTIONS_square2": "Piazza due pietre su bordi opposti del tabellone.",
@@ -1048,6 +1048,7 @@
       "BLOCKED_SMOTHER": "Non puoi soffocare un gruppo che ha eliminato tutti i tuoi gruppi nel turno precedente.",
       "TOO_CLOSE": "Le pietre di apertura devono essere separate da almeno due caselle vuote.",
       "NOT_OPPOSITE": "Le pietre di apertura devono essere su bordi opposti del tabellone.",
+      "NOT_EDGE": "Le pedine di apertura devono essere posizionate su un bordo del tabellone.",
       "NEGATIVE_KOMI": "Sei sicuro? Il komi negativo serve solo per gli handicap."
     },
     "archimedes": {

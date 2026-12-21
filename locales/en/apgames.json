@@ -1039,7 +1039,7 @@
       "BAD_PASS": "You must remove an enemy piece from the prison to pass.",
       "BAD_PIE": "You may not accept pie at this point in the game.",
       "INITIAL_INSTRUCTIONS_komi": "Enter the number of player 1 pieces to place in the starting prison. Player 2 will then choose a seat.",
-      "INITIAL_INSTRUCTIONS_pie": "Accept pie to play second, or place on the board to take player 1.",
+      "INITIAL_INSTRUCTIONS_pie": "Pass to accept komi and play second, or place two opening stones on the board to take player 1.",
       "INITIAL_INSTRUCTIONS_play": "Place on an empty point, or pass to take an enemy piece from the prison (when available).",
       "INITIAL_INSTRUCTIONS_play2": "Place two stones separated by at least two empty cells.",
       "INITIAL_INSTRUCTIONS_square2": "Place two stones on opposite edges of the board.",
@@ -1048,6 +1048,7 @@
       "BLOCKED_SMOTHER": "You may not smother a group that eliminated all of your groups on the previous turn.",
       "TOO_CLOSE": "Opening stones must be at least two empty cells apart.",
       "NOT_OPPOSITE": "Opening stones must be on opposite board edges.",
+      "NOT_EDGE": "Opening stones must be placed on a board edge.",
       "NEGATIVE_KOMI": "Are you sure? Negative komi is only for handicaps."
     },
     "archimedes": {

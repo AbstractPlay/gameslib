@@ -1039,7 +1039,7 @@
       "BAD_PASS": "Du musst einen gegnerischen Stein aus dem Gefängnis entfernen, um zu passen.",
       "BAD_PIE": "Du darfst die Pie-Regel an diesem Punkt des Spiels nicht anwenden.",
       "INITIAL_INSTRUCTIONS_komi": "Gib die Anzahl der Steine für Spieler 1 ein, die im Startgefängnis platziert werden sollen. Spieler 2 wählt dann seine Seite.",
-      "INITIAL_INSTRUCTIONS_pie": "Akzeptiere Pie, um als Zweiter zu spielen, oder setze auf das Brett, um Spieler 1 zu sein.",
+      "INITIAL_INSTRUCTIONS_pie": "Passe, um Komi zu akzeptieren und als Zweiter zu spielen, oder platziere zwei Eröffnungssteine auf dem Brett, um Spieler 1 zu übernehmen.",
       "INITIAL_INSTRUCTIONS_play": "Setze auf einen leeren Punkt oder passe, um einen feindlichen Stein aus dem Gefängnis zu nehmen (wenn verfügbar).",
       "INITIAL_INSTRUCTIONS_play2": "Setze zwei Steine, die durch mindestens zwei leere Felder voneinander getrennt sind.",
       "INITIAL_INSTRUCTIONS_square2": "Setze zwei Steine an gegenüberliegenden Rändern des Spielbretts.",
@@ -1048,6 +1048,7 @@
       "BLOCKED_SMOTHER": "Du darfst keine Gruppe ersticken, die im vorherigen Zug alle deine Gruppen eliminiert hat.",
       "TOO_CLOSE": "Eröffnungssteine müssen mindestens zwei leere Felder voneinander entfernt sein.",
       "NOT_OPPOSITE": "Eröffnungssteine müssen an gegenüberliegenden Bretträndern liegen.",
+      "NOT_EDGE": "Eröffnungssteine müssen am Brettrand platziert werden.",
       "NEGATIVE_KOMI": "Bist du sicher? Negatives Komi ist nur für Vorgaben gedacht."
     },
     "archimedes": {

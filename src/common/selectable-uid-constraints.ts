@@ -256,9 +256,7 @@ function constraintReasonsForUid(
 
     if (def?.group !== undefined) {
         const hypo = hypotheticalSelectState(uid, defs, active, groupChoice);
-        const sanitized = sanitizeUidSelection(defs, hypo.active);
-        const { groupChoice: gc } = resolveUidSelection(defs, sanitized);
-        return constraintReasonsForState(uid, defs, sanitized, gc);
+        return constraintReasonsForState(uid, defs, hypo.active, hypo.groupChoice);
     }
 
     if (isActive) {

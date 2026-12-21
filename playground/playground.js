@@ -2740,38 +2740,12 @@ function applySanitizedVariantSelection(sanitized) {
     }
 }
 
-/**
- * Anda rules ↔ board coupling uses `implies` (hex vs square size). Shared
- * `evaluateAvailability` keeps the live site LOA back-pressure contract; playground
- * alone treats a rules radio as selectable when sanitize would accept that click.
- */
-function playgroundAndaRulesVariantSelectable(defs, variantUid, activeUids) {
-    const def = defs.find((d) => d.uid === variantUid);
-    if (!def || def.group !== "rules") {
-        return null;
-    }
-    const hypo = activeUids.filter((uid) => {
-        const member = defs.find((d) => d.uid === uid);
-        return member?.group !== "rules";
-    });
-    if (!variantUid.startsWith("#")) {
-        hypo.push(variantUid);
-    }
-    const sanitized = APGames.sanitizeVariantSelection(defs, hypo);
-    if (variantUid.startsWith("#")) {
-        return !sanitized.some((uid) => defs.find((d) => d.uid === uid)?.group === "rules");
-    }
-    return sanitized.includes(variantUid);
-}
-
 function refreshVariantAvailability() {
     if (!currentAllVariants || currentAllVariants.length === 0) {
         return;
     }
     const active = collectActiveVariantUids();
     const availability = APGames.evaluateAvailability(currentAllVariants, active);
-    const andaPlaygroundRules =
-        currentGameInfo?.uid === "anda";
     for (const v of currentAllVariants) {
         if (v.uid.startsWith("#")) {
             continue;
@@ -2781,13 +2755,7 @@ function refreshVariantAvailability() {
             continue;
         }
         const entry = availability.get(v.uid);
-        let selectable = entry === undefined || entry.selectable;
-        if (andaPlaygroundRules && v.group === "rules") {
-            const andaSel = playgroundAndaRulesVariantSelectable(currentAllVariants, v.uid, active);
-            if (andaSel !== null) {
-                selectable = andaSel;
-            }
-        }
+        const selectable = entry === undefined || entry.selectable;
         input.disabled = !selectable;
     }
 }

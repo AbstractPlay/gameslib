@@ -1042,13 +1042,11 @@
       "INITIAL_INSTRUCTIONS_pie": "Pasa para aceptar el komi y jugar en segundo lugar, o coloca dos piedras de apertura en el tablero para tomar el lugar del jugador 1.",
       "INITIAL_INSTRUCTIONS_play": "Coloca en un punto vacío, o pasa para tomar una pieza enemiga de la prisión (cuando esté disponible).",
       "INITIAL_INSTRUCTIONS_play2": "Coloca dos piedras separadas por al menos dos casillas vacías.",
-      "INITIAL_INSTRUCTIONS_square2": "Coloca dos piedras en bordes opuestos del tablero.",
+      "INITIAL_INSTRUCTIONS_play3": "Coloca dos piedras separadas por al menos tres puntos vacíos.",
       "SUICIDE": "No puedes colocar de modo que la piedra que colocaste sea la única de tu color sofocada al final de tu turno.",
-      "NEW_GROUP": "No puedes crear un grupo nuevo a menos que el tablero cambie.",
-      "BLOCKED_SMOTHER": "No puedes sofocar a un grupo que haya eliminado a todos tus grupos en el turno anterior.",
       "TOO_CLOSE": "Las piedras de apertura deben estar separadas por al menos dos casillas vacías.",
-      "NOT_OPPOSITE": "Las piedras de apertura deben estar en bordes opuestos del tablero.",
-      "NOT_EDGE": "Las piedras de apertura deben colocarse en un borde del tablero.",
+      "TOO_CLOSE_SQUARE": "Las piedras de apertura deben estar separadas por al menos tres puntos vacíos.",
+      "SUPERKO": "Esa colocación repetiría una posición anterior (tablero, prisión y turno).",
       "NEGATIVE_KOMI": "¿Estás seguro? El komi negativo es solo para ventaja."
     },
     "archimedes": {
@@ -1901,6 +1899,21 @@
       "LABEL_DISCARD": "Pila de descarte",
       "SELECT_DEST": "Selecciona el signo más para agregar la carta a un ave existente o para eclosionar una nueva, o haz clic en la pila de descarte para descartar la carta.",
       "SELECT_SRC": "Haz clic en el mazo de robo para robar una carta boca abajo, o haz clic en la carta boca arriba de la pila de descarte para robarla."
+    },
+    "eneda": {
+      "BAD_KOMI": "El primer movimiento del juego debe ser un número entero para el komi de prisión (piezas del jugador 1). No puedes ofrecer más que el número de casillas del tablero más una.",
+      "BAD_PASS": "Debes retirar una pieza enemiga de la prisión para pasar.",
+      "BAD_PIE": "No puedes aceptar la regla del pastel en este punto del juego.",
+      "INITIAL_INSTRUCTIONS_komi": "Ingresa la cantidad de piezas del jugador 1 para colocar en la prisión inicial. El jugador 2 elegirá bando a continuación.",
+      "INITIAL_INSTRUCTIONS_pie": "Pasa para aceptar el komi y jugar en segundo lugar, o coloca dos piedras de apertura en el tablero para tomar el lugar del jugador 1.",
+      "INITIAL_INSTRUCTIONS_play": "Coloca en un punto vacío, o pasa para tomar una pieza enemiga de la prisión (cuando esté disponible).",
+      "INITIAL_INSTRUCTIONS_square2": "Coloca dos piedras en bordes opuestos del tablero.",
+      "SUICIDE": "No puedes colocar de modo que la piedra que colocaste sea la única de tu color sofocada al final de tu turno.",
+      "NEW_GROUP": "No puedes crear un nuevo grupo a menos que el tablero cambie.",
+      "BLOCKED_SMOTHER": "No puedes ahogar a un grupo que haya eliminado a todos tus grupos en el turno anterior.",
+      "NOT_OPPOSITE": "Las piedras de apertura deben estar en bordes opuestos del tablero.",
+      "NOT_EDGE": "Las piedras de apertura deben colocarse en un borde del tablero.",
+      "NEGATIVE_KOMI": "¿Estás seguro? El komi negativo es solo para ventaja."
     },
     "enso": {
       "INITIAL_INSTRUCTIONS": "Selecciona una pieza para moverla.",
@@ -4509,7 +4522,7 @@
     "amazons": "Un juego para dos jugadores que se juega en un tablero de 10x10. Cada jugador tiene cuatro reinas (las amazonas del título). En cada turno, mueves una de las reinas y luego disparas una flecha desde tu casilla final. La flecha hace que esa casilla quede bloqueada durante el resto de la partida. Las reinas y las flechas no pueden cruzar casillas bloqueadas ni casillas ocupadas por otras reinas. Gana la última persona que pueda realizar un movimiento.",
     "amoeba": "Manipula pilas de piezas para atrapar el núcleo de tu oponente o dejarlo sin movimientos legales.",
     "anache": "En Anache, el objetivo es ocupar las casillas de esquina del oponente coordinando tus piezas.",
-    "anda": "Capturas por sofocación, komi pastel y piedras de prisión en tableros hexagonales (Anda) o cuadrados (Anadil, Eneda). Pasa para gastar piedras del oponente de la prisión cuando estén disponibles.",
+    "anda": "Capturas por ahogamiento, komi pie y piedras de la prisión en un tablero hexagonal o cuadrado. Pasa para gastar piedras del oponente de la prisión cuando estén disponibles.",
     "archimedes": "Un juego basado en la leyenda de Arquímedes enseñando a los soldados de Siracusa a concentrar los rayos del sol con sus escudos para prender fuego a los barcos. El objetivo es comenzar tu turno con una pieza en el puerto enemigo. Al final de cada turno, cualquier barco enemigo que esté a la vista de tres de tus piezas será destruido por el fuego. Los barcos destruidos pueden reconstruirse eventualmente.",
     "arimaa": "Las piezas son animales de diferentes fuerzas disputando posiciones para llevar a uno de sus conejos a la fila opuesta. ¡Pero ten cuidado con las trampas!",
     "armadas": "Un juego de estilo miniaturas que se juega con pirámides de Looney, en el que capitanearás una flota de barcos en altamar intentando hundir a todos los que se interpongan en tu camino.",
@@ -4596,6 +4609,7 @@
     "elOso": "Un juego de solitario del mundo de Carrisor. Mueve tus pilas fuera de la parte superior del tablero hacia el Cielo mientras el Oso tira los dados y avanza desde arriba. Logra diez o más piezas en el Cielo para ganar.",
     "emergo": "Una variante de damas en la que las piezas capturadas permanecen en el tablero y pueden liberarse más adelante. Captura todas las piezas enemigas para ganar. Derivado de Lasca pero con dos fases de juego y capturas máximas obligatorias.",
     "emu": "Cada ave de tu rancho está representada por una pila de cartas. Al final de la mano, el valor de un ave se determina por la suma de las cartas numéricas de la pila. El objetivo, por supuesto, es criar aves rentables. Gana la puntuación más alta después de un número de \"años\".",
+    "eneda": "Juego territorial de ahogamiento en un tablero cuadrado con komi pie y piedras de la prisión. Pasa para tomar una piedra enemiga de la prisión cuando esté disponible.",
     "enso": "Un juego de movimiento y captura de inspiración zen en el que intentas rodear completamente una de tus piezas con el vacío.",
     "entrapment": "El objetivo de Entrapment es eliminar a los merodeadores de tu oponente rodeándolos con obstáculos impenetrales para dejarlos incapaces de moverse. Un merodeador que no puede moverse se considera capturado y queda eliminado del tablero. Cuando todos los merodeadores de un jugador han sido 'atrapados' de esta manera, la partida termina y se declara ganador a su oponente.",
     "entropy": "Entropy es un juego para 2 jugadores que representa la lucha entre el Orden y el Caos. El jugador Orden intenta organizar su tablero para obtener la mayor cantidad de puntos. Pero el jugador Caos llega a *colocar* las piezas e intenta frustrar al Orden siempre que sea posible.",
@@ -4916,6 +4930,7 @@
     "elOso": "El Oso",
     "emergo": "Emergo",
     "emu": "Emu Ranchers",
+    "eneda": "Eneda",
     "enso": "Enso",
     "entrapment": "Entrapment",
     "entropy": "Entropy",
@@ -5479,6 +5494,12 @@
       "nums": {
         "description": "Pilas mostradas como números",
         "name": "Números"
+      }
+    },
+    "eneda": {
+      "swap-prison": {
+        "description": "Cambia el color de las piezas en la prisión.",
+        "name": "Cambiar colores de la prisión"
       }
     },
     "entropy": {
@@ -6139,17 +6160,6 @@
       }
     },
     "anda": {
-      "#rules": {
-        "name": "Anda"
-      },
-      "anadil": {
-        "name": "Anadil",
-        "description": "Tablero cuadrado; las libertades se conectan ortogonal y diagonalmente."
-      },
-      "eneda": {
-        "name": "Eneda",
-        "description": "Tablero cuadrado; las libertades se conectan solo ortogonalmente."
-      },
       "hex-5": {
         "name": "Hexagonal tamaño 5"
       },
@@ -7228,6 +7238,31 @@
       "none": {
         "name": "Solo mazo básico",
         "description": "Sin cartas de mazo extendido. Da como resultado un juego mucho menos permisivo y de menor puntuación."
+      }
+    },
+    "eneda": {
+      "#rules": {
+        "name": "Eneda",
+        "description": "Las respiraciones se conectan solo a lo largo de líneas ortogonales."
+      },
+      "anadil": {
+        "name": "Anadil",
+        "description": "Las respiraciones también se pueden conectar a lo largo de líneas diagonales."
+      },
+      "size-11": {
+        "name": "Tablero de 11×11"
+      },
+      "size-13": {
+        "name": "Tablero de 13×13"
+      },
+      "#board": {
+        "name": "Tablero de 15×15"
+      },
+      "size-17": {
+        "name": "Tablero de 17×17"
+      },
+      "size-19": {
+        "name": "Tablero de 19×19"
       }
     },
     "entrapment": {

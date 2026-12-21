@@ -1313,14 +1313,14 @@
       "english": "All opposing groups have been removed."
     },
     {
-      "oldPath": "EOG.anda_immobilize",
-      "oldFullKey": "apresults:EOG.anda_immobilize",
+      "oldPath": "EOG.anda_no_moves",
+      "oldFullKey": "apresults:EOG.anda_no_moves",
       "uid": "anda",
       "resultType": "EOG",
-      "newLeaf": "immobilize",
-      "newPath": "anda.EOG.immobilize",
-      "newFullKey": "apresults:anda.EOG.immobilize",
-      "english": "The opponent has no legal turn."
+      "newLeaf": "no_moves",
+      "newPath": "anda.EOG.no_moves",
+      "newFullKey": "apresults:anda.EOG.no_moves",
+      "english": "The player to move has no legal placement."
     },
     {
       "oldPath": "PASS.anda",
@@ -3401,6 +3401,46 @@
       "newPath": "emu.PLACE.new",
       "newFullKey": "apresults:emu.PLACE.new",
       "english": "{{player}} hatched a new bird with the {{what}}."
+    },
+    {
+      "oldPath": "CAPTURE.eneda",
+      "oldFullKey": "apresults:CAPTURE.eneda",
+      "uid": "eneda",
+      "resultType": "CAPTURE",
+      "newLeaf": "default",
+      "newPath": "eneda.CAPTURE.default",
+      "newFullKey": "apresults:eneda.CAPTURE.default",
+      "english": "{{player}} smothered stones at {{where}}."
+    },
+    {
+      "oldPath": "EOG.eneda_immobilize",
+      "oldFullKey": "apresults:EOG.eneda_immobilize",
+      "uid": "eneda",
+      "resultType": "EOG",
+      "newLeaf": "immobilize",
+      "newPath": "eneda.EOG.immobilize",
+      "newFullKey": "apresults:eneda.EOG.immobilize",
+      "english": "The opponent has no legal turn."
+    },
+    {
+      "oldPath": "PASS.eneda",
+      "oldFullKey": "apresults:PASS.eneda",
+      "uid": "eneda",
+      "resultType": "PASS",
+      "newLeaf": "default",
+      "newPath": "eneda.PASS.default",
+      "newFullKey": "apresults:eneda.PASS.default",
+      "english": "{{player}} took an opposing piece from the prison and passed."
+    },
+    {
+      "oldPath": "PASS.eneda_pie",
+      "oldFullKey": "apresults:PASS.eneda_pie",
+      "uid": "eneda",
+      "resultType": "PASS",
+      "newLeaf": "pie",
+      "newPath": "eneda.PASS.pie",
+      "newFullKey": "apresults:eneda.PASS.pie",
+      "english": "{{player}} accepted the komi offer and plays second."
     },
     {
       "oldPath": "CAPTURE.entrapment_opponent",

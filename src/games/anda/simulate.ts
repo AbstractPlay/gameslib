@@ -8,7 +8,7 @@ import {
     smotheredHexCells,
     smotheredSquareCells,
 } from "./smother.js";
-import { isHexBoard, type playerid, type RulesMode } from "./layout.js";
+import type { playerid } from "./layout.js";
 
 export type SimulateResult = {
     board: Map<string, playerid>;
@@ -19,6 +19,8 @@ export type SimulateResult = {
     lastSmotheredAllVictim?: playerid;
     enemyRepsCaptured?: string[];
 };
+
+export type SquareSimKind = "anatla" | "territorial";
 
 function reducePrison(prison: [number, number]): void {
     const min = Math.min(prison[0], prison[1]);
@@ -78,13 +80,13 @@ export function applySmothersAnda(
 function captureSmotheredSquare(
     board: Map<string, playerid>,
     size: number,
-    eneda: boolean,
+    orthBreathOnly: boolean,
     prison: [number, number],
     victims: readonly playerid[],
 ): string[] {
     const captured: string[] = [];
     for (const victim of victims) {
-        const dead = smotheredSquareCells(board, size, victim, eneda);
+        const dead = smotheredSquareCells(board, size, victim, orthBreathOnly);
         if (dead.length > 0) {
             captured.push(...dead);
             removeCells(board, dead);
@@ -97,14 +99,17 @@ function captureSmotheredSquare(
 export function applySmothersSquare(
     board: Map<string, playerid>,
     size: number,
-    eneda: boolean,
+    orthBreathOnly: boolean,
     prison: [number, number],
 ): string[] {
-    return captureSmotheredSquare(board, size, eneda, prison, [2, 1]);
+    return captureSmotheredSquare(board, size, orthBreathOnly, prison, [2, 1]);
 }
 
 export type SimulateOpts = {
-    mode: RulesMode;
+    boardKind: "hex" | "square";
+    squareKind?: SquareSimKind;
+    /** Orthogonal-only liberty regions on square boards (Anatla + Eneda; false for Anadil). */
+    orthBreathOnly: boolean;
     graph?: HexTriGraph;
     squareSize?: number;
     player: playerid;
@@ -118,9 +123,11 @@ export function simulatePlacementTurn(opts: SimulateOpts): SimulateResult {
     const board = new Map(opts.board);
     const prison: [number, number] = [...opts.prison];
     const enemy: playerid = opts.player === 1 ? 2 : 1;
-    const groupsBeforeSelf = isHexBoard(opts.mode)
-        ? countGroupsHex(opts.board, opts.graph!, opts.player)
-        : countGroupsSquare(opts.board, opts.squareSize!, opts.player);
+    const territorial = opts.boardKind === "square" && opts.squareKind === "territorial";
+    const groupsBeforeSelf =
+        opts.boardKind === "hex"
+            ? countGroupsHex(opts.board, opts.graph!, opts.player)
+            : countGroupsSquare(opts.board, opts.squareSize!, opts.player);
 
     for (const cell of opts.placements) {
         if (board.has(cell)) {
@@ -134,7 +141,7 @@ export function simulatePlacementTurn(opts: SimulateOpts): SimulateResult {
     const placedCell = opts.placements[opts.placements.length - 1]!;
 
     let captured: string[] = [];
-    if (isHexBoard(opts.mode)) {
+    if (opts.boardKind === "hex") {
         captured = captureSmotheredHex(board, opts.graph!, prison, [enemy]);
         reducePrison(prison);
 
@@ -151,12 +158,12 @@ export function simulatePlacementTurn(opts: SimulateOpts): SimulateResult {
         captured.push(...captureSmotheredHex(board, opts.graph!, prison, [opts.player]));
         reducePrison(prison);
     } else {
-        const eneda = opts.mode === "eneda";
-        captured = captureSmotheredSquare(board, opts.squareSize!, eneda, prison, [enemy]);
+        const breathOrthOnly = opts.orthBreathOnly;
+        captured = captureSmotheredSquare(board, opts.squareSize!, breathOrthOnly, prison, [enemy]);
         reducePrison(prison);
 
         const suicide = suicideIfOnlyPlacementsSmothered(
-            smotheredSquareCells(board, opts.squareSize!, opts.player, eneda),
+            smotheredSquareCells(board, opts.squareSize!, opts.player, breathOrthOnly),
             opts.placements,
             opts.board,
             opts.prison,
@@ -165,46 +172,50 @@ export function simulatePlacementTurn(opts: SimulateOpts): SimulateResult {
             return suicide;
         }
 
-        captured.push(...captureSmotheredSquare(board, opts.squareSize!, eneda, prison, [opts.player]));
+        captured.push(...captureSmotheredSquare(board, opts.squareSize!, breathOrthOnly, prison, [opts.player]));
         reducePrison(prison);
 
-        const groupsAfterSelf = countGroupsSquare(board, opts.squareSize!, opts.player);
-        const boardChanged =
-            captured.length > 0 ||
-            board.size !== opts.board.size ||
-            [...board.entries()].some(([c, o]) => opts.board.get(c) !== o);
-        if (groupsAfterSelf > groupsBeforeSelf && !boardChanged) {
-            return { board: opts.board, prison: opts.prison, captured: [], illegal: "newgroup" };
-        }
+        if (territorial) {
+            const groupsAfterSelf = countGroupsSquare(board, opts.squareSize!, opts.player);
+            const boardChanged =
+                captured.length > 0 ||
+                board.size !== opts.board.size ||
+                [...board.entries()].some(([c, o]) => opts.board.get(c) !== o);
+            if (groupsAfterSelf > groupsBeforeSelf && !boardChanged) {
+                return { board: opts.board, prison: opts.prison, captured: [], illegal: "newgroup" };
+            }
 
-        if (opts.blockedEnemyReps.length > 0) {
-            const placedGrp = placedSquareGroupContains(board, opts.squareSize!, opts.player, placedCell);
-            if (placedGrp) {
-                for (const c of captured) {
-                    if (opts.board.get(c) !== enemy) {
-                        continue;
-                    }
-                    const eg = placedSquareGroupContains(opts.board, opts.squareSize!, enemy, c);
-                    const rep = eg ? groupRepFromCells(eg) : c;
-                    if (opts.blockedEnemyReps.includes(rep)) {
-                        return { board: opts.board, prison: opts.prison, captured: [], illegal: "blockedsmother" };
+            if (opts.blockedEnemyReps.length > 0) {
+                const placedGrp = placedSquareGroupContains(board, opts.squareSize!, opts.player, placedCell);
+                if (placedGrp) {
+                    for (const c of captured) {
+                        if (opts.board.get(c) !== enemy) {
+                            continue;
+                        }
+                        const eg = placedSquareGroupContains(opts.board, opts.squareSize!, enemy, c);
+                        const rep = eg ? groupRepFromCells(eg) : c;
+                        if (opts.blockedEnemyReps.includes(rep)) {
+                            return { board: opts.board, prison: opts.prison, captured: [], illegal: "blockedsmother" };
+                        }
                     }
                 }
             }
         }
     }
 
-    const enemyGroupsBefore = isHexBoard(opts.mode)
-        ? countGroupsHex(opts.board, opts.graph!, enemy)
-        : countGroupsSquare(opts.board, opts.squareSize!, enemy);
-    const enemyGroupsAfter = isHexBoard(opts.mode)
-        ? countGroupsHex(board, opts.graph!, enemy)
-        : countGroupsSquare(board, opts.squareSize!, enemy);
+    const enemyGroupsBefore =
+        opts.boardKind === "hex"
+            ? countGroupsHex(opts.board, opts.graph!, enemy)
+            : countGroupsSquare(opts.board, opts.squareSize!, enemy);
+    const enemyGroupsAfter =
+        opts.boardKind === "hex"
+            ? countGroupsHex(board, opts.graph!, enemy)
+            : countGroupsSquare(board, opts.squareSize!, enemy);
 
     const enemyRepsCaptured: string[] = [];
     for (const c of captured) {
         if (opts.board.get(c) === enemy) {
-            if (isHexBoard(opts.mode)) {
+            if (opts.boardKind === "hex") {
                 const g = placedHexGroupContains(opts.board, opts.graph!, enemy, c);
                 if (g) {
                     enemyRepsCaptured.push(groupRepFromCells(g));

@@ -260,7 +260,7 @@
     },
     "EOG": {
       "annihilate": "Se han eliminado todos los grupos del oponente.",
-      "immobilize": "El oponente no tiene jugadas legales."
+      "no_moves": "El jugador con el turno no tiene ninguna colocación legal."
     }
   },
   "arimaa": {
@@ -777,6 +777,18 @@
       "discard": "{{player}} descartó la carta {{what}}.",
       "existing": "{{player}} usó la {{what}} para hacer crecer el ave #{{where}}.",
       "new": "{{player}} eclosionó un ave nueva con la {{what}}."
+    }
+  },
+  "eneda": {
+    "CAPTURE": {
+      "default": "{{player}} ahogó fichas en {{where}}."
+    },
+    "PASS": {
+      "default": "{{player}} tomó una ficha del oponente de la prisión y pasó.",
+      "pie": "{{player}} aceptó la oferta de komi y juega en segundo lugar."
+    },
+    "EOG": {
+      "immobilize": "El oponente no tiene ningún turno legal."
     }
   },
   "entrapment": {

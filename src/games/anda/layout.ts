@@ -2,25 +2,23 @@ import { HexTriGraph } from "../../common/graphs/hextri.js";
 import { GameBase } from "../_base.js";
 
 export type playerid = 1 | 2;
-export type RulesMode = "anda" | "anadil" | "eneda";
 
-/** Hex vertex board (default Anda ruleset). Shared rules (komi, prison, pass, smother, suicide) still apply on square modes. */
-export function isHexBoard(mode: RulesMode): boolean {
-    return mode === "anda";
+/** Territorial square rules (Eneda catalogue game). */
+export type TerritorialRulesMode = "eneda" | "anadil";
+
+export function territorialRulesMode(variants: string[]): TerritorialRulesMode {
+    return variants.includes("anadil") ? "anadil" : "eneda";
 }
 
-export function isSquareBoard(mode: RulesMode): boolean {
-    return !isHexBoard(mode);
+export function isHexVariant(variants: string[]): boolean {
+    if (variants.some(v => /^size-\d+$/.test(v))) {
+        return false;
+    }
+    return variants.includes("hex-5") || variants.includes("hex-9") || variants.includes("#board") || variants.length === 0;
 }
 
-export function rulesMode(variants: string[]): RulesMode {
-    if (variants.includes("anadil")) {
-        return "anadil";
-    }
-    if (variants.includes("eneda")) {
-        return "eneda";
-    }
-    return "anda";
+export function isSquareVariant(variants: string[]): boolean {
+    return variants.some(v => /^size-\d+$/.test(v));
 }
 
 export function hexSide(variants: string[]): number {
@@ -59,6 +57,51 @@ export function squareAlgebraic2coords(cell: string, size: number): [number, num
     return GameBase.algebraic2coords(cell, size);
 }
 
+function orthNeighbours(cell: string, size: number): string[] {
+    const [x, y] = squareAlgebraic2coords(cell, size);
+    const out: string[] = [];
+    if (x > 0) {
+        out.push(squareCoords2algebraic(x - 1, y, size));
+    }
+    if (x < size - 1) {
+        out.push(squareCoords2algebraic(x + 1, y, size));
+    }
+    if (y > 0) {
+        out.push(squareCoords2algebraic(x, y - 1, size));
+    }
+    if (y < size - 1) {
+        out.push(squareCoords2algebraic(x, y + 1, size));
+    }
+    return out;
+}
+
+/** Shortest-path edge count on orthogonal point adjacency (for Anatla opening gap). */
+export function squareOpeningOrthDistance(a: string, b: string, size: number): number {
+    if (a === b) {
+        return 0;
+    }
+    const seen = new Set<string>([a]);
+    let frontier = [a];
+    let dist = 0;
+    while (frontier.length > 0) {
+        dist++;
+        const next: string[] = [];
+        for (const c of frontier) {
+            for (const n of orthNeighbours(c, size)) {
+                if (n === b) {
+                    return dist;
+                }
+                if (!seen.has(n)) {
+                    seen.add(n);
+                    next.push(n);
+                }
+            }
+        }
+        frontier = next;
+    }
+    return Infinity;
+}
+
 /** Cells on the four sides of an N×N vertex board. */
 export function squareEdges(size: number): { n: string[]; s: string[]; e: string[]; w: string[] } {
     const n: string[] = [];
@@ -94,8 +137,8 @@ export function onOppositeSquareEdges(a: string, b: string, size: number): boole
     return (inN && inSb) || (inS && inNb) || (inE && inWb) || (inW && inEb);
 }
 
-export function cellCount(mode: RulesMode, variants: string[]): number {
-    if (isHexBoard(mode)) {
+export function cellCount(variants: string[]): number {
+    if (isHexVariant(variants)) {
         const g = makeHexGraph(hexSide(variants));
         return g.graph.order;
     }

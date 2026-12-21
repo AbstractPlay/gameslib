@@ -5,7 +5,7 @@ import { AndaGame } from "../../src/games/anda.js";
 import { assertChatLogParity } from "../fixtures/chat/helpers";
 import { smotheredHexCells } from "../../src/games/anda/smother.js";
 import { simulatePlacementTurn } from "../../src/games/anda/simulate.js";
-import { makeHexGraph } from "../../src/games/anda/layout.js";
+import { makeHexGraph, squareOpeningOrthDistance } from "../../src/games/anda/layout.js";
 
 describe("Anda", () => {
     before(async () => {
@@ -19,7 +19,7 @@ describe("Anda", () => {
 
     it("declares no-moves and custom-randomization", () => {
         expect(AndaGame.gameinfo.flags).to.include.members(["no-moves", "custom-randomization"]);
-        const g = new AndaGame(undefined, ["anadil", "size-11"]);
+        const g = new AndaGame(undefined, ["size-11"]);
         g.move("0");
         g.move("pass");
         g.move("a1,k11");
@@ -31,6 +31,45 @@ describe("Anda", () => {
         const rep = g.render();
         expect(rep.board).to.deep.include({ style: "hex-of-tri" });
         expect(rep.pieces).to.be.a("string");
+    });
+
+    it("square Anatla uses vertex board", () => {
+        const g = new AndaGame(undefined, ["size-15"]);
+        const rep = g.render();
+        expect(rep.board).to.deep.include({ style: "vertex", width: 15, height: 15 });
+    });
+
+    it("square opening requires three empty points between stones", () => {
+        const g = new AndaGame(undefined, ["size-9"]);
+        g.move("0");
+        g.move("pass");
+        expect(squareOpeningOrthDistance("a1", "a4", 9)).to.equal(3);
+        expect(g.validateMove("a1,a4").valid).to.equal(false);
+        expect(g.validateMove("a1,a5").valid).to.equal(true);
+    });
+
+    it("handleClick keeps canrender for first stone when second opening stone is too close", () => {
+        const g = new AndaGame(undefined, ["hex-5"]);
+        g.move("0");
+        g.move("pass");
+        const [x, y] = g.algebraic2coords("c4");
+        const first = g.handleClick("", y, x);
+        expect(first.valid).to.equal(true);
+        expect(first.canrender).to.equal(true);
+        expect(first.move).to.equal("c4");
+        const [x2, y2] = g.algebraic2coords("d5");
+        const tooClose = g.handleClick("c4", y2, x2);
+        expect(tooClose.valid).to.equal(false);
+        expect(tooClose.move).to.equal("c4");
+        expect(tooClose.canrender).to.equal(true);
+    });
+
+    it("hex opening requires two empty cells between stones", () => {
+        const g = new AndaGame(undefined, ["hex-5"]);
+        g.move("0");
+        g.move("pass");
+        expect(g.validateMove("c4,d5").valid).to.equal(false);
+        expect(g.validateMove("c4,g1").valid).to.equal(true);
     });
 
     it("prison key shows komi numeral through pie (Asli-style tally)", () => {
@@ -46,51 +85,6 @@ describe("Anda", () => {
         const P = g.render().legend!.P as { name?: string; opacity?: number }[];
         expect(P).to.have.length(1);
         expect(P[0]).to.deep.include({ name: "piece-borderless", opacity: 0 });
-    });
-
-    it("anadil uses vertex board", () => {
-        const g = new AndaGame(undefined, ["anadil", "size-15"]);
-        const rep = g.render();
-        expect(rep.board).to.deep.include({ style: "vertex", width: 15, height: 15 });
-    });
-
-    for (const rules of ["anadil", "eneda"] as const) {
-        it(`${rules} opening rejects interior first stone and accepts edge`, () => {
-            const g = new AndaGame(undefined, [rules, "size-15"]);
-            g.move("0");
-            g.move("pass");
-            expect(g.validateMove("i9").valid).to.equal(false);
-            const edge = g.validateMove("a1");
-            expect(edge.valid).to.equal(true);
-            expect(edge.complete).to.equal(-1);
-            expect(g.validateMove("a1,o15").valid).to.equal(true);
-        });
-    }
-
-    it("anadil placement does not spend prison stones (only pass and capture change prison)", () => {
-        const g = new AndaGame(undefined, ["anadil", "size-11"]);
-        g.move("2");
-        g.move("pass");
-        g.move("a1,k11");
-        g.move("a11,k1");
-        expect(g.prison).to.deep.equal([2, 0]);
-        g.move("e6");
-        expect(g.prison).to.deep.equal([2, 0]);
-    });
-
-    it("anadil offers pass when the opponent has prison stones", () => {
-        const g = new AndaGame(undefined, ["anadil", "size-11"]);
-        g.move("4");
-        g.move("pass");
-        g.move("h11,a1");
-        g.move("a11,b1");
-        g.move("a6");
-        expect(g.currplayer).to.equal(2);
-        expect(g.prison[0]).to.equal(4);
-        expect(g.getButtons().some(b => b.move === "pass")).to.equal(true);
-        expect(g.validateMove("pass").valid).to.equal(true);
-        g.move("pass");
-        expect(g.prison[0]).to.equal(3);
     });
 
     it("komi pie then opening", () => {
@@ -322,7 +316,8 @@ describe("Anda", () => {
             ["e6", 1],
         ]);
         const sim = simulatePlacementTurn({
-            mode: "anda",
+            boardKind: "hex",
+            orthBreathOnly: true,
             graph,
             player: 2,
             placements: ["e5"],
@@ -333,7 +328,7 @@ describe("Anda", () => {
         expect(sim.illegal).to.equal("suicide");
     });
 
-    it("rejects Anadil suicide when only the placed stone is smothered", () => {
+    it("rejects square Anatla suicide when only the placed stone is smothered", () => {
         const size = 7;
         const board = new Map<string, 1 | 2>([
             ["b3", 1],
@@ -346,7 +341,9 @@ describe("Anda", () => {
             ["d5", 1],
         ]);
         const sim = simulatePlacementTurn({
-            mode: "anadil",
+            boardKind: "square",
+            squareKind: "anatla",
+            orthBreathOnly: true,
             squareSize: size,
             player: 2,
             placements: ["c4"],
@@ -398,7 +395,8 @@ describe("Anda", () => {
             ["g5", 2],
         ]);
         const sim = simulatePlacementTurn({
-            mode: "anda",
+            boardKind: "hex",
+            orthBreathOnly: true,
             graph,
             player: 1,
             placements: ["c6"],
@@ -424,5 +422,31 @@ describe("Anda", () => {
         const mv = g.randomMove();
         expect(mv).to.match(/^[^,]+,[^,]+$/);
         expect(() => g.move(mv)).to.not.throw();
+    });
+
+    it("rejects square superko repeats", () => {
+        const g = new AndaGame(undefined, ["size-7"]);
+        g.move("0");
+        g.move("pass");
+        g.move("a1,g7");
+        g.move("a7,g1");
+        g.move("b1");
+        g.move("b7");
+        g.move("c1");
+        g.move("c7");
+        const snapBoard = new Map(g.board);
+        const snapPrison = [...g.prison] as [number, number];
+        const snapPlayer = g.currplayer;
+        g.move("d1");
+        g.move("d7");
+        g.move("e1");
+        const undo = new AndaGame(g.serialize());
+        undo.stack.pop();
+        undo.load();
+        undo.board = new Map(snapBoard);
+        undo.prison = [...snapPrison] as [number, number];
+        undo.currplayer = snapPlayer;
+        const v = undo.validateMove("d1");
+        expect(v.valid).to.equal(false);
     });
 });

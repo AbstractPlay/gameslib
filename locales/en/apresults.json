@@ -260,7 +260,7 @@
     },
     "EOG": {
       "annihilate": "All opposing groups have been removed.",
-      "immobilize": "The opponent has no legal turn."
+      "no_moves": "The player to move has no legal placement."
     }
   },
   "arimaa": {
@@ -777,6 +777,18 @@
       "discard": "{{player}} discarded the card {{what}}.",
       "existing": "{{player}} used the {{what}} to grow bird #{{where}}.",
       "new": "{{player}} hatched a new bird with the {{what}}."
+    }
+  },
+  "eneda": {
+    "CAPTURE": {
+      "default": "{{player}} smothered stones at {{where}}."
+    },
+    "PASS": {
+      "default": "{{player}} took an opposing piece from the prison and passed.",
+      "pie": "{{player}} accepted the komi offer and plays second."
+    },
+    "EOG": {
+      "immobilize": "The opponent has no legal turn."
     }
   },
   "entrapment": {

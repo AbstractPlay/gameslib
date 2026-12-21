@@ -523,9 +523,9 @@
     "src": "All opposing groups have been removed.",
     "out": "Tutti i gruppi avversari sono stati rimossi."
   },
-  "anda.EOG.immobilize": {
-    "src": "The opponent has no legal turn.",
-    "out": "L'avversario non ha un turno legale."
+  "anda.EOG.no_moves": {
+    "src": "The player to move has no legal placement.",
+    "out": "Il giocatore di turno non ha alcun piazzamento valido."
   },
   "anda.PASS.default": {
     "src": "{{player}} took an opposing piece from the prison and passed.",
@@ -1358,6 +1358,22 @@
   "emu.PLACE.new": {
     "src": "{{player}} hatched a new bird with the {{what}}.",
     "out": "{{player}} ha fatto schiudere un nuovo uccello con {{what}}."
+  },
+  "eneda.CAPTURE.default": {
+    "src": "{{player}} smothered stones at {{where}}.",
+    "out": "{{player}} ha soffocato le pedine in {{where}}."
+  },
+  "eneda.EOG.immobilize": {
+    "src": "The opponent has no legal turn.",
+    "out": "L'avversario non ha alcun turno valido."
+  },
+  "eneda.PASS.default": {
+    "src": "{{player}} took an opposing piece from the prison and passed.",
+    "out": "{{player}} ha preso un pezzo avversario dalla prigione e ha passato."
+  },
+  "eneda.PASS.pie": {
+    "src": "{{player}} accepted the komi offer and plays second.",
+    "out": "{{player}} ha accettato l'offerta del komi e gioca per secondo."
   },
   "entrapment.CAPTURE.opponent": {
     "src": "{{player}} captured an opponent's roamer at {{where}}.",

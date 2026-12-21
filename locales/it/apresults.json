@@ -260,7 +260,7 @@
     },
     "EOG": {
       "annihilate": "Tutti i gruppi avversari sono stati rimossi.",
-      "immobilize": "L'avversario non ha un turno legale."
+      "no_moves": "Il giocatore di turno non ha alcun piazzamento valido."
     }
   },
   "arimaa": {
@@ -777,6 +777,18 @@
       "discard": "{{player}} ha scartato la carta {{what}}.",
       "existing": "{{player}} ha usato {{what}} per far crescere l'uccello #{{where}}.",
       "new": "{{player}} ha fatto schiudere un nuovo uccello con {{what}}."
+    }
+  },
+  "eneda": {
+    "CAPTURE": {
+      "default": "{{player}} ha soffocato le pedine in {{where}}."
+    },
+    "PASS": {
+      "default": "{{player}} ha preso un pezzo avversario dalla prigione e ha passato.",
+      "pie": "{{player}} ha accettato l'offerta del komi e gioca per secondo."
+    },
+    "EOG": {
+      "immobilize": "L'avversario non ha alcun turno valido."
     }
   },
   "entrapment": {

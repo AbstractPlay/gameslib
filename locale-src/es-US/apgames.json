@@ -1408,8 +1408,8 @@
     "out": "En Anache, el objetivo es ocupar las casillas de esquina del oponente coordinando tus piezas."
   },
   "descriptions.anda": {
-    "src": "Smother captures, komi pie, and prison stones on hex (Anda) or square (Anadil, Eneda) boards. Pass to spend opponent stones from the prison when available.",
-    "out": "Capturas por sofocación, komi pastel y piedras de prisión en tableros hexagonales (Anda) o cuadrados (Anadil, Eneda). Pasa para gastar piedras del oponente de la prisión cuando estén disponibles."
+    "src": "Smother captures, komi pie, and prison stones on a hex or square board. Pass to spend opponent stones from the prison when available.",
+    "out": "Capturas por ahogamiento, komi pie y piedras de la prisión en un tablero hexagonal o cuadrado. Pasa para gastar piedras del oponente de la prisión cuando estén disponibles."
   },
   "descriptions.archimedes": {
     "src": "A game based on the legend of Archimedes teaching the Syracuse soldiers how to focus the sun's rays with their shields to set ships on fire. The goal is to begin your turn with a piece in your enemy's port. At the end of each turn, any enemy ships in sight of three of your pieces are destroyed by fire. Destroyed ships can eventually be rebuilt.",
@@ -1754,6 +1754,10 @@
   "descriptions.emu": {
     "src": "Each bird on your ranch is represented by a stack of cards. At the end of the hand, the value of a bird is determined by the sum of the number cards in the stack. The object, naturally enough, is to raise profitable birds. Highest score after a number of \"years\" wins.",
     "out": "Cada ave de tu rancho está representada por una pila de cartas. Al final de la mano, el valor de un ave se determina por la suma de las cartas numéricas de la pila. El objetivo, por supuesto, es criar aves rentables. Gana la puntuación más alta después de un número de \"años\"."
+  },
+  "descriptions.eneda": {
+    "src": "Territorial smother game on a square board with komi pie and prison stones. Pass to take an enemy stone from the prison when available.",
+    "out": "Juego territorial de ahogamiento en un tablero cuadrado con komi pie y piedras de la prisión. Pasa para tomar una piedra enemiga de la prisión cuando esté disponible."
   },
   "descriptions.enso": {
     "src": "A Zen-inspired game of movement and capture in which you attempt to fully surround one of your pieces with emptiness.",
@@ -2951,6 +2955,14 @@
     "src": "Numbers",
     "out": "Números"
   },
+  "displays.eneda.swap-prison.description": {
+    "src": "Swap the colour of the pieces in the prison.",
+    "out": "Cambia el color de las piezas en la prisión."
+  },
+  "displays.eneda.swap-prison.name": {
+    "src": "Swap prison colours",
+    "out": "Cambiar colores de la prisión"
+  },
   "displays.entropy.piece-numbers.description": {
     "src": "Add numbers to the pieces to further distinguish them.",
     "out": "Añadir números a las piezas para distinguirlas mejor."
@@ -4042,6 +4054,10 @@
   "names.emu": {
     "src": "Emu Ranchers",
     "out": "Emu Ranchers"
+  },
+  "names.eneda": {
+    "src": "Eneda",
+    "out": "Eneda"
   },
   "names.enso": {
     "src": "Enso",
@@ -6811,10 +6827,6 @@
     "src": "You may not accept pie at this point in the game.",
     "out": "No puedes aceptar la regla del pastel en este punto del juego."
   },
-  "validation.anda.BLOCKED_SMOTHER": {
-    "src": "You may not smother a group that eliminated all of your groups on the previous turn.",
-    "out": "No puedes sofocar a un grupo que haya eliminado a todos tus grupos en el turno anterior."
-  },
   "validation.anda.INITIAL_INSTRUCTIONS_komi": {
     "src": "Enter the number of player 1 pieces to place in the starting prison. Player 2 will then choose a seat.",
     "out": "Ingresa la cantidad de piezas del jugador 1 para colocar en la prisión inicial. El jugador 2 elegirá bando a continuación."
@@ -6831,33 +6843,29 @@
     "src": "Place two stones separated by at least two empty cells.",
     "out": "Coloca dos piedras separadas por al menos dos casillas vacías."
   },
-  "validation.anda.INITIAL_INSTRUCTIONS_square2": {
-    "src": "Place two stones on opposite edges of the board.",
-    "out": "Coloca dos piedras en bordes opuestos del tablero."
+  "validation.anda.INITIAL_INSTRUCTIONS_play3": {
+    "src": "Place two stones separated by at least three empty points.",
+    "out": "Coloca dos piedras separadas por al menos tres puntos vacíos."
   },
   "validation.anda.NEGATIVE_KOMI": {
     "src": "Are you sure? Negative komi is only for handicaps.",
     "out": "¿Estás seguro? El komi negativo es solo para ventaja."
   },
-  "validation.anda.NEW_GROUP": {
-    "src": "You may not create a new group unless the board changes.",
-    "out": "No puedes crear un grupo nuevo a menos que el tablero cambie."
-  },
-  "validation.anda.NOT_EDGE": {
-    "src": "Opening stones must be placed on a board edge.",
-    "out": "Las piedras de apertura deben colocarse en un borde del tablero."
-  },
-  "validation.anda.NOT_OPPOSITE": {
-    "src": "Opening stones must be on opposite board edges.",
-    "out": "Las piedras de apertura deben estar en bordes opuestos del tablero."
-  },
   "validation.anda.SUICIDE": {
     "src": "You may not place so that the stone you placed is the only one of your colour smothered at the end of your turn.",
     "out": "No puedes colocar de modo que la piedra que colocaste sea la única de tu color sofocada al final de tu turno."
   },
+  "validation.anda.SUPERKO": {
+    "src": "That placement would repeat an earlier position (board, prison, and turn).",
+    "out": "Esa colocación repetiría una posición anterior (tablero, prisión y turno)."
+  },
   "validation.anda.TOO_CLOSE": {
     "src": "Opening stones must be at least two empty cells apart.",
     "out": "Las piedras de apertura deben estar separadas por al menos dos casillas vacías."
+  },
+  "validation.anda.TOO_CLOSE_SQUARE": {
+    "src": "Opening stones must be at least three empty points apart.",
+    "out": "Las piedras de apertura deben estar separadas por al menos tres puntos vacíos."
   },
   "validation.archimedes.FLEET_FULL": {
     "src": "You may not have more than 12 pieces.",
@@ -9566,6 +9574,58 @@
   "validation.emu.SELECT_SRC": {
     "src": "Click the draw deck to draw a face-down card, or click the face-up card in the discard pile to draw it instead.",
     "out": "Haz clic en el mazo de robo para robar una carta boca abajo, o haz clic en la carta boca arriba de la pila de descarte para robarla."
+  },
+  "validation.eneda.BAD_KOMI": {
+    "src": "The first move of the game must be an integer for prison komi (player 1 pieces). You may not offer more than the number of cells on the board plus one.",
+    "out": "El primer movimiento del juego debe ser un número entero para el komi de prisión (piezas del jugador 1). No puedes ofrecer más que el número de casillas del tablero más una."
+  },
+  "validation.eneda.BAD_PASS": {
+    "src": "You must remove an enemy piece from the prison to pass.",
+    "out": "Debes retirar una pieza enemiga de la prisión para pasar."
+  },
+  "validation.eneda.BAD_PIE": {
+    "src": "You may not accept pie at this point in the game.",
+    "out": "No puedes aceptar la regla del pastel en este punto del juego."
+  },
+  "validation.eneda.BLOCKED_SMOTHER": {
+    "src": "You may not smother a group that eliminated all of your groups on the previous turn.",
+    "out": "No puedes ahogar a un grupo que haya eliminado a todos tus grupos en el turno anterior."
+  },
+  "validation.eneda.INITIAL_INSTRUCTIONS_komi": {
+    "src": "Enter the number of player 1 pieces to place in the starting prison. Player 2 will then choose a seat.",
+    "out": "Ingresa la cantidad de piezas del jugador 1 para colocar en la prisión inicial. El jugador 2 elegirá bando a continuación."
+  },
+  "validation.eneda.INITIAL_INSTRUCTIONS_pie": {
+    "src": "Pass to accept komi and play second, or place two opening stones on the board to take player 1.",
+    "out": "Pasa para aceptar el komi y jugar en segundo lugar, o coloca dos piedras de apertura en el tablero para tomar el lugar del jugador 1."
+  },
+  "validation.eneda.INITIAL_INSTRUCTIONS_play": {
+    "src": "Place on an empty point, or pass to take an enemy piece from the prison (when available).",
+    "out": "Coloca en un punto vacío, o pasa para tomar una pieza enemiga de la prisión (cuando esté disponible)."
+  },
+  "validation.eneda.INITIAL_INSTRUCTIONS_square2": {
+    "src": "Place two stones on opposite edges of the board.",
+    "out": "Coloca dos piedras en bordes opuestos del tablero."
+  },
+  "validation.eneda.NEGATIVE_KOMI": {
+    "src": "Are you sure? Negative komi is only for handicaps.",
+    "out": "¿Estás seguro? El komi negativo es solo para ventaja."
+  },
+  "validation.eneda.NEW_GROUP": {
+    "src": "You may not create a new group unless the board changes.",
+    "out": "No puedes crear un nuevo grupo a menos que el tablero cambie."
+  },
+  "validation.eneda.NOT_EDGE": {
+    "src": "Opening stones must be placed on a board edge.",
+    "out": "Las piedras de apertura deben colocarse en un borde del tablero."
+  },
+  "validation.eneda.NOT_OPPOSITE": {
+    "src": "Opening stones must be on opposite board edges.",
+    "out": "Las piedras de apertura deben estar en bordes opuestos del tablero."
+  },
+  "validation.eneda.SUICIDE": {
+    "src": "You may not place so that the stone you placed is the only one of your colour smothered at the end of your turn.",
+    "out": "No puedes colocar de modo que la piedra que colocaste sea la única de tu color sofocada al final de tu turno."
   },
   "validation.enso.INITIAL_INSTRUCTIONS": {
     "src": "Select a piece to move.",
@@ -18443,26 +18503,6 @@
     "src": "Hex size 7",
     "out": "Hexagonal tamaño 7"
   },
-  "variants.anda.#rules.name": {
-    "src": "Anda",
-    "out": "Anda"
-  },
-  "variants.anda.anadil.description": {
-    "src": "Square board; breaths connect orthogonally and diagonally.",
-    "out": "Tablero cuadrado; las libertades se conectan ortogonal y diagonalmente."
-  },
-  "variants.anda.anadil.name": {
-    "src": "Anadil",
-    "out": "Anadil"
-  },
-  "variants.anda.eneda.description": {
-    "src": "Square board; breaths connect orthogonally only.",
-    "out": "Tablero cuadrado; las libertades se conectan solo ortogonalmente."
-  },
-  "variants.anda.eneda.name": {
-    "src": "Eneda",
-    "out": "Eneda"
-  },
   "variants.anda.hex-5.name": {
     "src": "Hex size 5",
     "out": "Hexagonal tamaño 5"
@@ -19990,6 +20030,42 @@
   "variants.emu.years-6.name": {
     "src": "6 years",
     "out": "6 años"
+  },
+  "variants.eneda.#board.name": {
+    "src": "15×15 board",
+    "out": "Tablero de 15×15"
+  },
+  "variants.eneda.#rules.description": {
+    "src": "Breaths connect along orthogonal lines only.",
+    "out": "Las respiraciones se conectan solo a lo largo de líneas ortogonales."
+  },
+  "variants.eneda.#rules.name": {
+    "src": "Eneda",
+    "out": "Eneda"
+  },
+  "variants.eneda.anadil.description": {
+    "src": "Breaths may also connect along diagonal lines.",
+    "out": "Las respiraciones también se pueden conectar a lo largo de líneas diagonales."
+  },
+  "variants.eneda.anadil.name": {
+    "src": "Anadil",
+    "out": "Anadil"
+  },
+  "variants.eneda.size-11.name": {
+    "src": "11×11 board",
+    "out": "Tablero de 11×11"
+  },
+  "variants.eneda.size-13.name": {
+    "src": "13×13 board",
+    "out": "Tablero de 13×13"
+  },
+  "variants.eneda.size-17.name": {
+    "src": "17×17 board",
+    "out": "Tablero de 17×17"
+  },
+  "variants.eneda.size-19.name": {
+    "src": "19×19 board",
+    "out": "Tablero de 19×19"
   },
   "variants.entrapment.#board.name": {
     "src": "Default board (6x7)",

@@ -260,7 +260,7 @@
     },
     "EOG": {
       "annihilate": "Alle gegnerischen Gruppen wurden entfernt.",
-      "immobilize": "Der Gegner hat keinen legalen Zug."
+      "no_moves": "Der Spieler am Zug hat keine legale Platzierung."
     }
   },
   "arimaa": {
@@ -777,6 +777,18 @@
       "discard": "{{player}} hat die Karte {{what}} abgelegt.",
       "existing": "{{player}} nutzte {{what}}, um Vogel #{{where}} wachsen zu lassen.",
       "new": "{{player}} hat mit dem {{what}} einen neuen Vogel ausgebrütet."
+    }
+  },
+  "eneda": {
+    "CAPTURE": {
+      "default": "{{player}} hat Steine bei {{where}} erstickt."
+    },
+    "PASS": {
+      "default": "{{player}} hat einen gegnerischen Stein aus dem Gefängnis genommen und gepasst.",
+      "pie": "{{player}} hat das Komi-Angebot angenommen und spielt als Zweiter."
+    },
+    "EOG": {
+      "immobilize": "Der Gegner hat keinen legalen Zug."
     }
   },
   "entrapment": {

@@ -260,7 +260,7 @@
     },
     "EOG": {
       "annihilate": "Tous les groupes adverses ont été retirés.",
-      "immobilize": "L'adversaire n'a aucun coup légal."
+      "no_moves": "Le joueur dont c'est le tour n'a aucun placement légal."
     }
   },
   "arimaa": {
@@ -777,6 +777,18 @@
       "discard": "{{player}} a défaussé la carte {{what}}.",
       "existing": "{{player}} a utilisé {{what}} pour agrandir l'oiseau nº{{where}}.",
       "new": "{{player}} a fait éclore un nouvel oiseau avec {{what}}."
+    }
+  },
+  "eneda": {
+    "CAPTURE": {
+      "default": "{{player}} a étouffé des pierres en {{where}}."
+    },
+    "PASS": {
+      "default": "{{player}} a pris une pièce adverse de la prison et a passé.",
+      "pie": "{{player}} a accepté l'offre de komi et joue en second."
+    },
+    "EOG": {
+      "immobilize": "L'adversaire n'a aucun coup légal."
     }
   },
   "entrapment": {

@@ -1042,13 +1042,11 @@
       "INITIAL_INSTRUCTIONS_pie": "Pass to accept komi and play second, or place two opening stones on the board to take player 1.",
       "INITIAL_INSTRUCTIONS_play": "Place on an empty point, or pass to take an enemy piece from the prison (when available).",
       "INITIAL_INSTRUCTIONS_play2": "Place two stones separated by at least two empty cells.",
-      "INITIAL_INSTRUCTIONS_square2": "Place two stones on opposite edges of the board.",
+      "INITIAL_INSTRUCTIONS_play3": "Place two stones separated by at least three empty points.",
       "SUICIDE": "You may not place so that the stone you placed is the only one of your colour smothered at the end of your turn.",
-      "NEW_GROUP": "You may not create a new group unless the board changes.",
-      "BLOCKED_SMOTHER": "You may not smother a group that eliminated all of your groups on the previous turn.",
       "TOO_CLOSE": "Opening stones must be at least two empty cells apart.",
-      "NOT_OPPOSITE": "Opening stones must be on opposite board edges.",
-      "NOT_EDGE": "Opening stones must be placed on a board edge.",
+      "TOO_CLOSE_SQUARE": "Opening stones must be at least three empty points apart.",
+      "SUPERKO": "That placement would repeat an earlier position (board, prison, and turn).",
       "NEGATIVE_KOMI": "Are you sure? Negative komi is only for handicaps."
     },
     "archimedes": {
@@ -1901,6 +1899,21 @@
       "LABEL_DISCARD": "Discard pile",
       "SELECT_DEST": "Select the plus sign to add the card to an existing bird or to hatch a new one, or click the discard pile to discard the card.",
       "SELECT_SRC": "Click the draw deck to draw a face-down card, or click the face-up card in the discard pile to draw it instead."
+    },
+    "eneda": {
+      "BAD_KOMI": "The first move of the game must be an integer for prison komi (player 1 pieces). You may not offer more than the number of cells on the board plus one.",
+      "BAD_PASS": "You must remove an enemy piece from the prison to pass.",
+      "BAD_PIE": "You may not accept pie at this point in the game.",
+      "INITIAL_INSTRUCTIONS_komi": "Enter the number of player 1 pieces to place in the starting prison. Player 2 will then choose a seat.",
+      "INITIAL_INSTRUCTIONS_pie": "Pass to accept komi and play second, or place two opening stones on the board to take player 1.",
+      "INITIAL_INSTRUCTIONS_play": "Place on an empty point, or pass to take an enemy piece from the prison (when available).",
+      "INITIAL_INSTRUCTIONS_square2": "Place two stones on opposite edges of the board.",
+      "SUICIDE": "You may not place so that the stone you placed is the only one of your colour smothered at the end of your turn.",
+      "NEW_GROUP": "You may not create a new group unless the board changes.",
+      "BLOCKED_SMOTHER": "You may not smother a group that eliminated all of your groups on the previous turn.",
+      "NOT_OPPOSITE": "Opening stones must be on opposite board edges.",
+      "NOT_EDGE": "Opening stones must be placed on a board edge.",
+      "NEGATIVE_KOMI": "Are you sure? Negative komi is only for handicaps."
     },
     "enso": {
       "INITIAL_INSTRUCTIONS": "Select a piece to move.",
@@ -4509,7 +4522,7 @@
     "amazons": "A two-player game played on a 10x10 board. Each player has four queens (the eponymous amazons). Each turn, you move one of the queens and then shoot an arrow from your final square. The arrow causes that square to become blocked for the rest of the game. Queens and arrows cannot cross blocked squares or squares occupied by other queens. The winner is the last person who is able to move.",
     "amoeba": "Manipulate stacks of pieces to entrap your opponent's kernel or leave them with no legal moves.",
     "anache": "In Anache, the goal is to occupy the opponent's corner squares by coordinating your pieces.",
-    "anda": "Smother captures, komi pie, and prison stones on hex (Anda) or square (Anadil, Eneda) boards. Pass to spend opponent stones from the prison when available.",
+    "anda": "Smother captures, komi pie, and prison stones on a hex or square board. Pass to spend opponent stones from the prison when available.",
     "archimedes": "A game based on the legend of Archimedes teaching the Syracuse soldiers how to focus the sun's rays with their shields to set ships on fire. The goal is to begin your turn with a piece in your enemy's port. At the end of each turn, any enemy ships in sight of three of your pieces are destroyed by fire. Destroyed ships can eventually be rebuilt.",
     "arimaa": "The pieces are animals of various strengths jockeying for position, trying to get one of their rabbits to the far row. But watch out for traps!",
     "armadas": "A miniatures-style game played with Looney pyramids where you captain a fleet of ships on the open seas, trying to sink all who stand against you.",
@@ -4596,6 +4609,7 @@
     "elOso": "A solitaire game from the world of Carrisor. Move your stacks off the top of the board into the Sky while the Bear rolls dice and advances from above. Score ten or more pieces in the Sky to win.",
     "emergo": "A Draughts variant where captured pieces remain on the board and can be freed later. Capture all opposing pieces to win. Derived from Lasca but with two game phases and compulsory maximal captures.",
     "emu": "Each bird on your ranch is represented by a stack of cards. At the end of the hand, the value of a bird is determined by the sum of the number cards in the stack. The object, naturally enough, is to raise profitable birds. Highest score after a number of \"years\" wins.",
+    "eneda": "Territorial smother game on a square board with komi pie and prison stones. Pass to take an enemy stone from the prison when available.",
     "enso": "A Zen-inspired game of movement and capture in which you attempt to fully surround one of your pieces with emptiness.",
     "entrapment": "The object of Entrapment is to eliminate your opponent's roamers by surrounding them with impenetrable obstacles and thus rendering them incapable of movement. A roamer that cannot move is considered captured, and is eliminated from the board. When all a player's roamers have been 'entrapped' in this way, the game is over and his or her opponent declared the winner.",
     "entropy": "Entropy is a 2-player game representing the struggle between Order and Chaos. The Order player tries to organize their board in such a way to score the highest amount. But the Chaos player gets to *place* the pieces and attempts to thwart Order whenever possible.",
@@ -4916,6 +4930,7 @@
     "elOso": "El Oso",
     "emergo": "Emergo",
     "emu": "Emu Ranchers",
+    "eneda": "Eneda",
     "enso": "Enso",
     "entrapment": "Entrapment",
     "entropy": "Entropy",
@@ -5479,6 +5494,12 @@
       "nums": {
         "description": "Stacks shown as numbers",
         "name": "Numbers"
+      }
+    },
+    "eneda": {
+      "swap-prison": {
+        "description": "Swap the colour of the pieces in the prison.",
+        "name": "Swap prison colours"
       }
     },
     "entropy": {
@@ -6139,17 +6160,6 @@
       }
     },
     "anda": {
-      "#rules": {
-        "name": "Anda"
-      },
-      "anadil": {
-        "name": "Anadil",
-        "description": "Square board; breaths connect orthogonally and diagonally."
-      },
-      "eneda": {
-        "name": "Eneda",
-        "description": "Square board; breaths connect orthogonally only."
-      },
       "hex-5": {
         "name": "Hex size 5"
       },
@@ -7228,6 +7238,31 @@
       "none": {
         "name": "Basic deck only",
         "description": "No extended deck cards. Results in a much less forgiving, lower-scoring game."
+      }
+    },
+    "eneda": {
+      "#rules": {
+        "name": "Eneda",
+        "description": "Breaths connect along orthogonal lines only."
+      },
+      "anadil": {
+        "name": "Anadil",
+        "description": "Breaths may also connect along diagonal lines."
+      },
+      "size-11": {
+        "name": "11×11 board"
+      },
+      "size-13": {
+        "name": "13×13 board"
+      },
+      "#board": {
+        "name": "15×15 board"
+      },
+      "size-17": {
+        "name": "17×17 board"
+      },
+      "size-19": {
+        "name": "19×19 board"
       }
     },
     "entrapment": {

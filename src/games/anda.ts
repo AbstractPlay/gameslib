@@ -12,26 +12,24 @@ import {
 import type { APGamesInformation } from "../schemas/gameinfo.js";
 import { APRenderRep, BoardBasic } from "@abstractplay/renderer/build/schemas/schema";
 import type { APMoveResult } from "../schemas/moveresults.js";
-import { HexTriGraph, randomInt, reviver, shuffle, UserFacingError } from "../common/index.js";
+import { HexTriGraph, randomInt, reviver, UserFacingError } from "../common/index.js";
 import { Glyph } from "@abstractplay/renderer";
 import i18next from "i18next";
 import {
     cellCount,
     hexRenderDims,
     hexSide,
+    isHexVariant,
     makeHexGraph,
-    isSquareEdgeCell,
-    onOppositeSquareEdges,
-    rulesMode,
     squareAlgebraic2coords,
     squareCoords2algebraic,
-    squareEdges,
+    squareOpeningOrthDistance,
     squareSize,
     type playerid,
-    type RulesMode,
 } from "./anda/layout.js";
 import {
     countGroupsHex,
+    countGroupsSquare,
     groupRepFromCells,
     hexGraphDistance,
     placedHexGroupContains,
@@ -52,20 +50,15 @@ export const gameApgamesEn = {
             "Pass to accept komi and play second, or place two opening stones on the board to take player 1.",
         INITIAL_INSTRUCTIONS_play: "Place on an empty point, or pass to take an enemy piece from the prison (when available).",
         "INITIAL_INSTRUCTIONS_play2": "Place two stones separated by at least two empty cells.",
-        "INITIAL_INSTRUCTIONS_square2": "Place two stones on opposite edges of the board.",
+        "INITIAL_INSTRUCTIONS_play3": "Place two stones separated by at least three empty points.",
         SUICIDE:
             "You may not place so that the stone you placed is the only one of your colour smothered at the end of your turn.",
-        NEW_GROUP: "You may not create a new group unless the board changes.",
-        BLOCKED_SMOTHER: "You may not smother a group that eliminated all of your groups on the previous turn.",
         TOO_CLOSE: "Opening stones must be at least two empty cells apart.",
-        NOT_OPPOSITE: "Opening stones must be on opposite board edges.",
-        NOT_EDGE: "Opening stones must be placed on a board edge.",
+        TOO_CLOSE_SQUARE: "Opening stones must be at least three empty points apart.",
+        SUPERKO: "That placement would repeat an earlier position (board, prison, and turn).",
         NEGATIVE_KOMI: "Are you sure? Negative komi is only for handicaps.",
     },
     variants: {
-        "#rules": { name: "Anda" },
-        anadil: { name: "Anadil", description: "Square board; breaths connect orthogonally and diagonally." },
-        eneda: { name: "Eneda", description: "Square board; breaths connect orthogonally only." },
         "hex-5": { name: "Hex size 5" },
         "#board": { name: "Hex size 7" },
         "hex-9": { name: "Hex size 9" },
@@ -94,7 +87,7 @@ export const gameApresultsEn = {
     /** Reason only — winner is shown separately via the standard `winners` result. */
     EOG: {
         annihilate: "All opposing groups have been removed.",
-        immobilize: "The opponent has no legal turn.",
+        no_moves: "The player to move has no legal placement.",
     },
 };
 
@@ -121,12 +114,8 @@ export class AndaGame extends GameBase {
         dateAdded: "2026-12-20",
         experimental: true,
         description:
-            "Smother captures, komi pie, and prison stones on hex (Anda) or square (Anadil, Eneda) boards. Pass to spend opponent stones from the prison when available.",
-        urls: [
-            "https://boardgamegeek.com/boardgame/400788/anda",
-            "https://boardgamegeek.com/boardgame/417602/anadil",
-            "https://boardgamegeek.com/boardgame/436262/eneda",
-        ],
+            "Smother captures, komi pie, and prison stones on a hex or square board. Pass to spend opponent stones from the prison when available.",
+        urls: ["https://boardgamegeek.com/boardgame/400788/anda"],
         bggid: "400788",
         people: [
             {
@@ -142,21 +131,17 @@ export class AndaGame extends GameBase {
             },
         ],
         variants: [
-            { uid: "#rules", group: "rules" },
-            { uid: "anadil", group: "rules", implies: ["size-15"] },
-            { uid: "eneda", group: "rules", implies: ["size-15"] },
-            { uid: "hex-5", group: "board", enabledWhen: { rules: ["#rules"] } },
-            { uid: "#board", enabledWhen: { rules: ["#rules"] } },
-            { uid: "hex-9", group: "board", enabledWhen: { rules: ["#rules"] } },
-            { uid: "size-11", group: "board", enabledWhen: { rules: ["anadil", "eneda"] } },
-            { uid: "size-13", group: "board", enabledWhen: { rules: ["anadil", "eneda"] } },
-            { uid: "size-15", group: "board", default: true, enabledWhen: { rules: ["anadil", "eneda"] } },
-            { uid: "size-17", group: "board", enabledWhen: { rules: ["anadil", "eneda"] } },
-            { uid: "size-19", group: "board", enabledWhen: { rules: ["anadil", "eneda"] } },
+            { uid: "hex-5", group: "board" },
+            { uid: "#board", group: "board", default: true },
+            { uid: "hex-9", group: "board" },
+            { uid: "size-11", group: "board" },
+            { uid: "size-13", group: "board" },
+            { uid: "size-15", group: "board" },
+            { uid: "size-17", group: "board" },
+            { uid: "size-19", group: "board" },
         ],
         categories: [
             "goal>annihilate",
-            "goal>immobilize",
             "mechanic>place",
             "mechanic>capture",
             "board>shape>hex",
@@ -165,7 +150,7 @@ export class AndaGame extends GameBase {
             "board>connect>rect",
             "components>simple>1per",
         ],
-        flags: ["custom-buttons", "pie", "no-moves", "custom-randomization", "custom-colours"],
+        flags: ["custom-buttons", "pie", "no-moves", "custom-randomization", "custom-colours", "experimental"],
         displays: [{ uid: "swap-prison" }],
     };
 
@@ -180,7 +165,7 @@ export class AndaGame extends GameBase {
     public prison: [number, number] = [0, 0];
     public komi = 0;
     public blockedEnemyReps: string[] = [];
-    public mode: RulesMode = "anda";
+    public isHex = true;
     public hexGraph!: HexTriGraph;
     public squareBoardSize = 15;
 
@@ -222,13 +207,57 @@ export class AndaGame extends GameBase {
     }
 
     private applyLayout(): void {
-        this.mode = rulesMode(this.variants);
-        if (this.mode === "anda") {
+        this.isHex = isHexVariant(this.variants);
+        if (this.isHex) {
             const side = hexSide(this.variants);
             this.hexGraph = makeHexGraph(side);
         } else {
             this.squareBoardSize = squareSize(this.variants);
         }
+    }
+
+    private playerAfterThisMove(): playerid {
+        if (this.isKomiTurn()) {
+            return 2;
+        }
+        let p = (this.currplayer as number) + 1;
+        if (p > this.numplayers) {
+            p = 1;
+        }
+        return p as playerid;
+    }
+
+    private simulateOpts(placements: string[]) {
+        if (this.isHex) {
+            return {
+                boardKind: "hex" as const,
+                orthBreathOnly: true,
+                graph: this.hexGraph,
+                player: this.currplayer,
+                placements,
+                prison: this.prison,
+                board: this.board,
+                blockedEnemyReps: this.blockedEnemyReps,
+            };
+        }
+        return {
+            boardKind: "square" as const,
+            squareKind: "anatla" as const,
+            orthBreathOnly: true,
+            squareSize: this.squareBoardSize,
+            player: this.currplayer,
+            placements,
+            prison: this.prison,
+            board: this.board,
+            blockedEnemyReps: this.blockedEnemyReps,
+        };
+    }
+
+    private openingGapOk(a: string, b: string): boolean {
+        if (this.isHex) {
+            return hexGraphDistance(this.hexGraph, a, b) >= 3;
+        }
+        return squareOpeningOrthDistance(a, b, this.squareBoardSize) >= 4;
     }
 
     public load(idx = -1): AndaGame {
@@ -250,14 +279,14 @@ export class AndaGame extends GameBase {
     }
 
     public coords2algebraic(x: number, y: number): string {
-        if (this.mode === "anda") {
+        if (this.isHex) {
             return this.hexGraph.coords2algebraic(x, y);
         }
         return squareCoords2algebraic(x, y, this.squareBoardSize);
     }
 
     public algebraic2coords(cell: string): [number, number] {
-        if (this.mode === "anda") {
+        if (this.isHex) {
             return this.hexGraph.algebraic2coords(cell);
         }
         return squareAlgebraic2coords(cell, this.squareBoardSize);
@@ -310,7 +339,7 @@ export class AndaGame extends GameBase {
     }
 
     private emptyBoardCells(): string[] {
-        if (this.mode === "anda") {
+        if (this.isHex) {
             return (this.hexGraph.listCells(false) as string[]).filter(c => !this.board.has(c));
         }
         const cells: string[] = [];
@@ -334,7 +363,7 @@ export class AndaGame extends GameBase {
     }
 
     private maxKomi(): number {
-        return cellCount(this.mode, this.variants) + 1;
+        return cellCount(this.variants) + 1;
     }
 
     private reducePrisonInPlace(): void {
@@ -347,10 +376,6 @@ export class AndaGame extends GameBase {
         switch (illegal) {
             case "suicide":
                 return "apgames:validation.anda.SUICIDE";
-            case "newgroup":
-                return "apgames:validation.anda.NEW_GROUP";
-            case "blockedsmother":
-                return "apgames:validation.anda.BLOCKED_SMOTHER";
             default:
                 return undefined;
         }
@@ -371,7 +396,7 @@ export class AndaGame extends GameBase {
             } else if (this.isPieTurn()) {
                 context = "pie";
             } else if (this.requiresTwoStonePlacement()) {
-                context = this.mode === "anda" ? "play2" : "square2";
+                context = this.isHex ? "play2" : "play3";
             }
             result.valid = true;
             result.complete = -1;
@@ -435,11 +460,7 @@ export class AndaGame extends GameBase {
         if (cells.length === 0) {
             result.valid = true;
             result.complete = -1;
-            const ctx = this.requiresTwoStonePlacement()
-                ? this.mode === "anda"
-                    ? "play2"
-                    : "square2"
-                : "play";
+            const ctx = this.requiresTwoStonePlacement() ? (this.isHex ? "play2" : "play3") : "play";
             result.message = i18next.t("apgames:validation.anda.INITIAL_INSTRUCTIONS", {
                 context: ctx,
             });
@@ -451,16 +472,11 @@ export class AndaGame extends GameBase {
                 result.message = i18next.t("apgames:validation._general.INVALID_MOVE", { move: m });
                 return result;
             }
-            if (cells.length === 2) {
-                if (this.mode === "anda") {
-                    if (hexGraphDistance(this.hexGraph, cells[0]!, cells[1]!) < 3) {
-                        result.message = i18next.t("apgames:validation.anda.TOO_CLOSE");
-                        return result;
-                    }
-                } else if (!onOppositeSquareEdges(cells[0]!, cells[1]!, this.squareBoardSize)) {
-                    result.message = i18next.t("apgames:validation.anda.NOT_OPPOSITE");
-                    return result;
-                }
+            if (cells.length === 2 && !this.openingGapOk(cells[0]!, cells[1]!)) {
+                result.message = i18next.t(
+                    this.isHex ? "apgames:validation.anda.TOO_CLOSE" : "apgames:validation.anda.TOO_CLOSE_SQUARE",
+                );
+                return result;
             }
         } else if (cells.length !== 1) {
             result.message = i18next.t("apgames:validation._general.INVALID_MOVE", { move: m });
@@ -474,8 +490,7 @@ export class AndaGame extends GameBase {
                 result.message = i18next.t("apgames:validation._general.INVALIDCELL", { cell });
                 return result;
             }
-            const onBoard = this.mode === "anda" ? this.hexGraph.graph.hasNode(cell) : true;
-            if (!onBoard) {
+            if (this.isHex && !this.hexGraph.graph.hasNode(cell)) {
                 result.message = i18next.t("apgames:validation._general.INVALIDCELL", { cell });
                 return result;
             }
@@ -485,25 +500,7 @@ export class AndaGame extends GameBase {
             }
         }
 
-        if (this.requiresTwoStonePlacement() && this.mode !== "anda") {
-            for (const cell of cells) {
-                if (!isSquareEdgeCell(cell, this.squareBoardSize)) {
-                    result.message = i18next.t("apgames:validation.anda.NOT_EDGE");
-                    return result;
-                }
-            }
-        }
-
-        const sim = simulatePlacementTurn({
-            mode: this.mode,
-            graph: this.mode === "anda" ? this.hexGraph : undefined,
-            squareSize: this.mode === "anda" ? undefined : this.squareBoardSize,
-            player: this.currplayer,
-            placements: cells,
-            prison: this.prison,
-            board: this.board,
-            blockedEnemyReps: this.blockedEnemyReps,
-        });
+        const sim = simulatePlacementTurn(this.simulateOpts(cells));
         const err = this.errorKey(sim.illegal);
         if (err) {
             result.message = i18next.t(err);
@@ -515,9 +512,25 @@ export class AndaGame extends GameBase {
             result.complete = -1;
             result.canrender = true;
             result.message = i18next.t("apgames:validation.anda.INITIAL_INSTRUCTIONS", {
-                context: this.mode === "anda" ? "play2" : "square2",
+                context: this.isHex ? "play2" : "play3",
             });
             return result;
+        }
+        if (!this.isHex) {
+            const next = this.playerAfterThisMove();
+            const afterPrison = [...sim.prison] as [number, number];
+            const count = this.stateCount(
+                new Map<string, unknown>([
+                    ["board", sim.board],
+                    ["prison", afterPrison],
+                    ["currplayer", next],
+                ]),
+            );
+            if (count > 0) {
+                result.valid = false;
+                result.message = i18next.t("apgames:validation.anda.SUPERKO");
+                return result;
+            }
         }
         result.complete = 1;
         result.message = i18next.t("apgames:validation._general.VALID_MOVE");
@@ -552,7 +565,7 @@ export class AndaGame extends GameBase {
                 throw new UserFacingError(
                     "VALIDATION_GENERAL",
                     i18next.t("apgames:validation.anda.INITIAL_INSTRUCTIONS", {
-                        context: this.mode === "anda" ? "play2" : "square2",
+                        context: this.isHex ? "play2" : "play3",
                     }),
                 );
             } else if (v.complete === -1) {
@@ -592,16 +605,7 @@ export class AndaGame extends GameBase {
 
             const mover = this.currplayer;
             const cells = this.parseCells(wireBase);
-            const sim = simulatePlacementTurn({
-                mode: this.mode,
-                graph: this.mode === "anda" ? this.hexGraph : undefined,
-                squareSize: this.mode === "anda" ? undefined : this.squareBoardSize,
-                player: this.currplayer,
-                placements: cells,
-                prison: this.prison,
-                board: this.board,
-                blockedEnemyReps: this.blockedEnemyReps,
-            });
+            const sim = simulatePlacementTurn(this.simulateOpts(cells));
             for (const cell of cells) {
                 this.results.push({ type: "place", where: cell });
             }
@@ -623,28 +627,17 @@ export class AndaGame extends GameBase {
 
             if (sim.lastSmotheredAllVictim !== undefined) {
                 const reps: string[] = [];
-                if (this.mode === "anda") {
-                    for (const c of this.board.keys()) {
-                        if (this.board.get(c) === mover) {
-                            const g = placedHexGroupContains(this.board, this.hexGraph, mover, c);
-                            if (g) {
-                                const r = groupRepFromCells(g);
-                                if (!reps.includes(r)) {
-                                    reps.push(r);
-                                }
-                            }
-                        }
+                for (const c of this.board.keys()) {
+                    if (this.board.get(c) !== mover) {
+                        continue;
                     }
-                } else {
-                    for (const c of this.board.keys()) {
-                        if (this.board.get(c) === mover) {
-                            const g = placedSquareGroupContains(this.board, this.squareBoardSize, mover, c);
-                            if (g) {
-                                const r = groupRepFromCells(g);
-                                if (!reps.includes(r)) {
-                                    reps.push(r);
-                                }
-                            }
+                    const g = this.isHex
+                        ? placedHexGroupContains(this.board, this.hexGraph, mover, c)
+                        : placedSquareGroupContains(this.board, this.squareBoardSize, mover, c);
+                    if (g) {
+                        const r = groupRepFromCells(g);
+                        if (!reps.includes(r)) {
+                            reps.push(r);
                         }
                     }
                 }
@@ -683,10 +676,15 @@ export class AndaGame extends GameBase {
         if (this.gameover) {
             return this;
         }
-        if (this.mode === "anda" && this.stack.length >= 3) {
+        let eogReason: "annihilate" | "no_moves" = "annihilate";
+        if (this.stack.length >= 3) {
             const prevBoard = this.stack[this.stack.length - 1]!.board;
-            const g1 = countGroupsHex(this.board, this.hexGraph, 1);
-            const g2 = countGroupsHex(this.board, this.hexGraph, 2);
+            const g1 = this.isHex
+                ? countGroupsHex(this.board, this.hexGraph, 1)
+                : countGroupsSquare(this.board, this.squareBoardSize, 1);
+            const g2 = this.isHex
+                ? countGroupsHex(this.board, this.hexGraph, 2)
+                : countGroupsSquare(this.board, this.squareBoardSize, 2);
             const hadP1 = this.stoneCountOnBoard(prevBoard, 1) > 0;
             const hadP2 = this.stoneCountOnBoard(prevBoard, 2) > 0;
             if (g1 === 0 && g2 > 0 && hadP1) {
@@ -695,18 +693,15 @@ export class AndaGame extends GameBase {
             } else if (g2 === 0 && g1 > 0 && hadP2) {
                 this.gameover = true;
                 this.winner = [1];
-            }
-        } else if (this.mode !== "anda" && this.stack.length >= 3) {
-            const immobile = this.currplayer;
-            if (!this.hasAnyLegalMove()) {
+            } else if (!this.isHex && !this.hasAnyLegalMove()) {
                 this.gameover = true;
-                this.winner = [enemyOf(immobile)];
+                this.winner = [enemyOf(this.currplayer)];
+                eogReason = "no_moves";
             }
         }
 
         if (this.gameover) {
-            const reason = this.mode === "anda" ? "annihilate" : "immobilize";
-            this.results.push({ type: "eog", reason }, { type: "winners", players: [...this.winner] });
+            this.results.push({ type: "eog", reason: eogReason }, { type: "winners", players: [...this.winner] });
         }
         return this;
     }
@@ -750,28 +745,6 @@ export class AndaGame extends GameBase {
     }
 
     private randomTwoStonePlacement(): string {
-        if (this.mode !== "anda") {
-            const size = this.squareBoardSize;
-            const { n, s, e, w } = squareEdges(size);
-            const candidates: string[] = [];
-            for (const a of n) {
-                for (const b of s) {
-                    candidates.push(`${a},${b}`);
-                }
-            }
-            for (const a of e) {
-                for (const b of w) {
-                    candidates.push(`${a},${b}`);
-                }
-            }
-            for (const mv of shuffle(candidates) as string[]) {
-                const v = this.validateMove(mv);
-                if (v.valid && v.complete === 1) {
-                    return mv;
-                }
-            }
-            return "";
-        }
         const empties = this.emptyBoardCells();
         if (empties.length < 2) {
             return "";
@@ -786,7 +759,7 @@ export class AndaGame extends GameBase {
             }
             const a = empties[i]!;
             const b = empties[j]!;
-            if (hexGraphDistance(this.hexGraph, a, b) < 3) {
+            if (!this.openingGapOk(a, b)) {
                 continue;
             }
             const mv = `${a},${b}`;
@@ -798,7 +771,7 @@ export class AndaGame extends GameBase {
         const sorted = [...empties].sort();
         for (let i = 0; i < sorted.length; i++) {
             for (let j = i + 1; j < sorted.length; j++) {
-                if (hexGraphDistance(this.hexGraph, sorted[i]!, sorted[j]!) < 3) {
+                if (!this.openingGapOk(sorted[i]!, sorted[j]!)) {
                     continue;
                 }
                 const mv = `${sorted[i]!},${sorted[j]!}`;
@@ -865,6 +838,17 @@ export class AndaGame extends GameBase {
             const result = this.validateMove(newmove === "pass" ? "pass" : newmove) as IClickResult;
             if (!result.valid) {
                 result.move = move;
+                if (
+                    move !== "" &&
+                    newmove !== move &&
+                    this.requiresTwoStonePlacement() &&
+                    this.parseCells(move).length === 1
+                ) {
+                    const firstOnly = this.validateMove(move) as IClickResult;
+                    if (firstOnly.valid && firstOnly.canrender) {
+                        result.canrender = true;
+                    }
+                }
             } else {
                 result.move = newmove;
             }
@@ -950,7 +934,7 @@ export class AndaGame extends GameBase {
             : [{ name: "piece-borderless", opacity: 0, scale: 0.85 }];
 
         let rep: APRenderRep;
-        if (this.mode === "anda") {
+        if (this.isHex) {
             const legend = {
                 A: { name: "piece", colour: this.getPlayerColour(1), scale: HEX_BOARD_PIECE_SCALE },
                 B: { name: "piece", colour: this.getPlayerColour(2), scale: HEX_BOARD_PIECE_SCALE },

@@ -1042,13 +1042,11 @@
       "INITIAL_INSTRUCTIONS_pie": "Passe, um Komi zu akzeptieren und als Zweiter zu spielen, oder platziere zwei Eröffnungssteine auf dem Brett, um Spieler 1 zu übernehmen.",
       "INITIAL_INSTRUCTIONS_play": "Setze auf einen leeren Punkt oder passe, um einen feindlichen Stein aus dem Gefängnis zu nehmen (wenn verfügbar).",
       "INITIAL_INSTRUCTIONS_play2": "Setze zwei Steine, die durch mindestens zwei leere Felder voneinander getrennt sind.",
-      "INITIAL_INSTRUCTIONS_square2": "Setze zwei Steine an gegenüberliegenden Rändern des Spielbretts.",
+      "INITIAL_INSTRUCTIONS_play3": "Platziere zwei Steine, die durch mindestens drei leere Punkte getrennt sind.",
       "SUICIDE": "Du darfst nicht so setzen, dass der gesetzte Stein am Ende deines Zuges der einzige Stein deiner Farbe ist, der erstickt wird.",
-      "NEW_GROUP": "Du darfst keine neue Gruppe erstellen, es sei denn, das Spielbrett verändert sich.",
-      "BLOCKED_SMOTHER": "Du darfst keine Gruppe ersticken, die im vorherigen Zug alle deine Gruppen eliminiert hat.",
       "TOO_CLOSE": "Eröffnungssteine müssen mindestens zwei leere Felder voneinander entfernt sein.",
-      "NOT_OPPOSITE": "Eröffnungssteine müssen an gegenüberliegenden Bretträndern liegen.",
-      "NOT_EDGE": "Eröffnungssteine müssen am Brettrand platziert werden.",
+      "TOO_CLOSE_SQUARE": "Eröffnungssteine müssen mindestens drei leere Punkte voneinander entfernt sein.",
+      "SUPERKO": "Diese Platzierung würde eine frühere Stellung wiederholen (Brett, Gefängnis und Zug).",
       "NEGATIVE_KOMI": "Bist du sicher? Negatives Komi ist nur für Vorgaben gedacht."
     },
     "archimedes": {
@@ -1901,6 +1899,21 @@
       "LABEL_DISCARD": "Ablagestapel",
       "SELECT_DEST": "Wähle das Pluszeichen, um die Karte einem bestehenden Vogel hinzuzufügen oder einen neuen auszubrüten, oder klicke auf den Ablagestapel, um die Karte abzulegen.",
       "SELECT_SRC": "Klicke auf den Nachziehstapel, um eine verdeckte Karte zu ziehen, oder klicke auf die offen liegende Karte im Ablagestapel, um diese zu ziehen."
+    },
+    "eneda": {
+      "BAD_KOMI": "Der erste Zug des Spiels muss eine ganze Zahl für das Gefängnis-Komi (Steine von Spieler 1) sein. Du darfst nicht mehr als die Anzahl der Felder auf dem Brett plus eins anbieten.",
+      "BAD_PASS": "Du musst einen gegnerischen Stein aus dem Gefängnis entfernen, um zu passen.",
+      "BAD_PIE": "Du darfst die Pie-Regel an diesem Punkt des Spiels nicht anwenden.",
+      "INITIAL_INSTRUCTIONS_komi": "Gib die Anzahl der Steine für Spieler 1 ein, die im Startgefängnis platziert werden sollen. Spieler 2 wählt dann seine Seite.",
+      "INITIAL_INSTRUCTIONS_pie": "Passe, um Komi zu akzeptieren und als Zweiter zu spielen, oder platziere zwei Eröffnungssteine auf dem Brett, um Spieler 1 zu übernehmen.",
+      "INITIAL_INSTRUCTIONS_play": "Setze auf einen leeren Punkt oder passe, um einen feindlichen Stein aus dem Gefängnis zu nehmen (wenn verfügbar).",
+      "INITIAL_INSTRUCTIONS_square2": "Platziere zwei Steine an gegenüberliegenden Rändern des Spielbretts.",
+      "SUICIDE": "Du darfst nicht so setzen, dass der gesetzte Stein am Ende deines Zuges der einzige Stein deiner Farbe ist, der erstickt wird.",
+      "NEW_GROUP": "Du darfst keine neue Gruppe erstellen, es sei denn, das Spielbrett verändert sich.",
+      "BLOCKED_SMOTHER": "Du darfst keine Gruppe ersticken, die im vorherigen Zug alle deine Gruppen eliminiert hat.",
+      "NOT_OPPOSITE": "Eröffnungssteine müssen sich an gegenüberliegenden Bretträndern befinden.",
+      "NOT_EDGE": "Eröffnungssteine müssen an einem Brettrand platziert werden.",
+      "NEGATIVE_KOMI": "Bist du sicher? Negatives Komi ist nur für Vorgaben gedacht."
     },
     "enso": {
       "INITIAL_INSTRUCTIONS": "Wähle einen Stein zum Ziehen aus.",
@@ -4509,7 +4522,7 @@
     "amazons": "Ein Zwei-Spieler-Spiel, das auf einem 10x10-Brett gespielt wird. Jeder Spieler hat vier Damen (die namensgebenden Amazonen). In jedem Zug bewegst du eine der Damen und schießt dann einen Pfeil von deinem Zielfeld aus. Der Pfeil blockiert dieses Feld für den Rest des Spiels. Damen und Pfeile können blockierte Felder oder von anderen Damen besetzte Felder nicht überqueren. Gewinner ist die letzte Person, die noch ziehen kann.",
     "amoeba": "Manipuliere Stapel von Steinen, um den Kern deines Gegners einzuschließen oder ihm keine legalen Züge mehr zu lassen.",
     "anache": "In Anache ist das Ziel, die Eckfelder des Gegners durch die Koordinierung deiner Steine zu besetzen.",
-    "anda": "Erstickungsschläge, Komi-Pie und Gefängnissteine auf hexagonalen (Anda) oder quadratischen (Anadil, Eneda) Spielbrettern. Passe, um Steine des Gegners aus dem Gefängnis einzusetzen, wenn verfügbar.",
+    "anda": "Schlagen durch Ersticken, Komi-Pie und Gefängnissteine auf einem Hex- oder Quadratbrett. Passe, um gegnerische Steine aus dem Gefängnis auszugeben, sofern verfügbar.",
     "archimedes": "Ein Spiel, das auf der Legende basiert, dass Archimedes den Soldaten von Syrakus beibrachte, die Sonnenstrahlen mit ihren Schilden zu bündeln, um Schiffe in Brand zu setzen. Das Ziel ist es, deinen Zug mit einem Stein im Hafen deines Gegners zu beginnen. Am Ende jedes Zugs werden alle gegnerischen Schiffe, die sich in Sichtweite von drei deiner Steine befinden, durch Feuer zerstört. Zerstörte Schiffe können schließlich wieder aufgebaut werden.",
     "arimaa": "Die Steine sind Tiere verschiedener Stärken, die um Positionen kämpfen und versuchen, eines ihrer Kaninchen in die letzte Reihe zu bringen. Aber passe auf die Fallen auf!",
     "armadas": "Ein Spiel im Miniaturstil mit Looney-Pyramiden, bei dem du eine Flotte von Schiffen auf offener See kommandierst und versuchst, alle zu versenken, die sich dir entgegenstellen.",
@@ -4596,6 +4609,7 @@
     "elOso": "Ein Solitärspiel aus der Welt von Carrisor. Bewege deine Stapel vom oberen Rand des Spielbretts in den Himmel, während der Bär würfelt und von oben vorrückt. Bringe zehn oder mehr Steine in den Himmel, um zu gewinnen.",
     "emergo": "Eine Dame-Variante, bei der geschlagene Steine auf dem Brett verbleiben und später befreit werden können. Schlage alle gegnerischen Steine, um zu gewinnen. Abgeleitet von Lasca, aber mit zwei Spielphasen und verflichtenden maximalen Schlagzügen.",
     "emu": "Jeder Vogel auf deiner Ranch wird durch einen Kartenstapel dargestellt. Am Ende der Hand wird der Wert eines Vogels durch die Summe der Zahlenkarten im Stapel bestimmt. Das Ziel ist natürlich, gewinnbringende Vögel zu züchten. Die höchste Punktzahl nach einer Reihe von \"Jahren\" gewinnt.",
+    "eneda": "Territoriales Erstickungsspiel auf einem Quadratbrett mit Komi-Pie und Gefängnissteinen. Passe, um einen gegnerischen Stein aus dem Gefängnis zu nehmen, sofern verfügbar.",
     "enso": "Ein Zen-inspiriertes Bewegungs- und Schlagspiel, bei dem du versuchst, einen deiner Steine vollständig mit Leere zu umgeben.",
     "entrapment": "Das Ziel von Entrapment ist es, die Streuner (Roamer) deines Gegners zu eliminieren, indem du sie mit undurchdringlichen Hindernissen umgibst und sie so bewegungsunfähig machst. Ein Streuner, der sich nicht bewegen kann, gilt als geschlagen und wird vom Brett entfernt. Wenn alle Streuner eines Spielers auf diese Weise 'eingeschlossen' wurden, ist das Spiel vorbei und der Gegner wird zum Sieger erklärt.",
     "entropy": "Entropy ist ein 2-Spieler-Spiel, das den Kampf zwischen Ordnung und Chaos darstellt. Der Ordnung-Spieler versucht, sein Brett so zu organisieren, dass er die höchste Punktzahl erzielt. Aber der Chaos-Spieler darf die Steine *platzieren* und versucht, die Ordnung wann immer möglich zu vereiteln.",
@@ -4916,6 +4930,7 @@
     "elOso": "El Oso",
     "emergo": "Emergo",
     "emu": "Emu Ranchers",
+    "eneda": "Eneda",
     "enso": "Enso",
     "entrapment": "Entrapment",
     "entropy": "Entropy",
@@ -5479,6 +5494,12 @@
       "nums": {
         "description": "Stapel als Zahlen dargestellt",
         "name": "Zahlen"
+      }
+    },
+    "eneda": {
+      "swap-prison": {
+        "description": "Tausche die Farbe der Steine im Gefängnis.",
+        "name": "Gefängnisfarben tauschen"
       }
     },
     "entropy": {
@@ -6139,17 +6160,6 @@
       }
     },
     "anda": {
-      "#rules": {
-        "name": "Anda"
-      },
-      "anadil": {
-        "name": "Anadil",
-        "description": "Quadratisches Spielbrett; Freiheiten verbinden orthogonal und diagonal."
-      },
-      "eneda": {
-        "name": "Eneda",
-        "description": "Quadratisches Spielbrett; Freiheiten verbinden sich nur orthogonal."
-      },
       "hex-5": {
         "name": "Hex-Größe 5"
       },
@@ -7228,6 +7238,31 @@
       "none": {
         "name": "Nur Basis-Deck",
         "description": "Keine erweiterten Deckkarten. Führt zu einem viel unbarmherzigeren Spiel mit niedrigeren Punktzahlen."
+      }
+    },
+    "eneda": {
+      "#rules": {
+        "name": "Eneda",
+        "description": "Freiheiten verbinden sich nur entlang orthogonaler Linien."
+      },
+      "anadil": {
+        "name": "Anadil",
+        "description": "Freiheiten können sich auch entlang diagonaler Linien verbinden."
+      },
+      "size-11": {
+        "name": "11×11-Brett"
+      },
+      "size-13": {
+        "name": "13×13-Brett"
+      },
+      "#board": {
+        "name": "15×15-Brett"
+      },
+      "size-17": {
+        "name": "17×17-Brett"
+      },
+      "size-19": {
+        "name": "19×19-Brett"
       }
     },
     "entrapment": {

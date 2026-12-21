@@ -94,6 +94,22 @@ describe("Anda", () => {
         expect(g.currplayer).to.equal(1);
     });
 
+    it("does not enumerate two-stone openings in moves() (pie or main phase)", () => {
+        const pie = new AndaGame(undefined, ["hex-9"]);
+        pie.move("0");
+        expect(pie.moves()).to.deep.equal(["pass"]);
+
+        const hexOpen = new AndaGame(undefined, ["hex-5"]);
+        hexOpen.move("0");
+        hexOpen.move("pass");
+        expect(hexOpen.moves()).to.deep.equal([]);
+
+        const squareOpen = new AndaGame(undefined, ["anadil", "size-11"]);
+        squareOpen.move("0");
+        squareOpen.move("pass");
+        expect(squareOpen.moves()).to.deep.equal([]);
+    });
+
     it("pie pass keeps seat colours; pie takeover swaps and needs two stones", () => {
         const g = new AndaGame(undefined, ["hex-5"]);
         g.move("2");

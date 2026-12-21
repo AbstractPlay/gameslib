@@ -724,46 +724,14 @@ export class AndaGame extends GameBase {
                 return [];
             }
             if (this.isPieTurn()) {
-                list.push("pass");
-            } else if (this.prison[(p === 1 ? 2 : 1) - 1] > 0) {
+                return ["pass"];
+            }
+            if (this.prison[(p === 1 ? 2 : 1) - 1] > 0) {
                 list.push("pass");
             }
-            if (this.requiresTwoStonePlacement()) {
-                if (this.mode !== "anda") {
-                    const size = this.squareBoardSize;
-                    const { n, s, e, w } = squareEdges(size);
-                    const tryPair = (a: string, b: string): void => {
-                        const mv = `${a},${b}`;
-                        const v = this.validateMove(mv);
-                        if (v.valid && v.complete === 1) {
-                            list.push(mv);
-                        }
-                    };
-                    for (const a of n) {
-                        for (const b of s) {
-                            tryPair(a, b);
-                        }
-                    }
-                    for (const a of e) {
-                        for (const b of w) {
-                            tryPair(a, b);
-                        }
-                    }
-                    return list;
-                }
-                const empties = this.emptyBoardCells();
-                for (let i = 0; i < empties.length; i++) {
-                    for (let j = i + 1; j < empties.length; j++) {
-                        if (hexGraphDistance(this.hexGraph, empties[i]!, empties[j]!) < 3) {
-                            continue;
-                        }
-                        const mv = `${empties[i]!},${empties[j]!}`;
-                        const v = this.validateMove(mv);
-                        if (v.valid && v.complete === 1) {
-                            list.push(mv);
-                        }
-                    }
-                }
+            // Two-stone openings: do not enumerate pairs (O(V²) + full smother sim). Lab/play
+            // uses validateMove + clicks; bots use randomMove() / custom-randomization.
+            if (this.isTwoStoneTurn()) {
                 return list;
             }
             for (const c of this.emptyBoardCells()) {

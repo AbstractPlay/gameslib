@@ -279,6 +279,19 @@ function isSeatModeSubmitBlocked(gamename) {
 
 function randomMoveForActiveSeat(game, gamename) {
     const seat = getActiveSeat(game);
+    if (
+        gameFlagsInclude(game, gamename, "custom-randomization") &&
+        typeof game.randomMove === "function"
+    ) {
+        const full = game.randomMove();
+        if (typeof full === "string" && full.length > 0) {
+            if (full.includes(",")) {
+                const parts = splitPartialRow(full, game.numplayers);
+                return parts[seat - 1] || full;
+            }
+            return full;
+        }
+    }
     if (typeof game.moves === "function") {
         let legal;
         try {

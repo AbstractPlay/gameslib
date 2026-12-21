@@ -1,6 +1,5 @@
 import { connectedComponents } from "graphology-components";
 import type { HexTriGraph } from "../../common/graphs/hextri.js";
-import { RectGrid } from "../../common/index.js";
 import type { playerid } from "./layout.js";
 import { squareAlgebraic2coords, squareCoords2algebraic } from "./layout.js";
 
@@ -8,15 +7,38 @@ type Board = Map<string, playerid>;
 
 function orthNeighboursSquare(cell: string, size: number): string[] {
     const [x, y] = squareAlgebraic2coords(cell, size);
-    const g = new RectGrid(size, size);
-    return g.adjacencies(x, y, false).map(([cx, cy]) => squareCoords2algebraic(cx, cy, size));
+    const out: string[] = [];
+    if (x > 0) {
+        out.push(squareCoords2algebraic(x - 1, y, size));
+    }
+    if (x + 1 < size) {
+        out.push(squareCoords2algebraic(x + 1, y, size));
+    }
+    if (y > 0) {
+        out.push(squareCoords2algebraic(x, y - 1, size));
+    }
+    if (y + 1 < size) {
+        out.push(squareCoords2algebraic(x, y + 1, size));
+    }
+    return out;
 }
 
 function diagNeighboursSquare(cell: string, size: number): string[] {
     const [x, y] = squareAlgebraic2coords(cell, size);
-    const g = new RectGrid(size, size);
-    return g.adjacencies(x, y, true).filter(([cx, cy]) => cx !== x && cy !== y)
-        .map(([cx, cy]) => squareCoords2algebraic(cx, cy, size));
+    const out: string[] = [];
+    for (const [dx, dy] of [
+        [-1, -1],
+        [-1, 1],
+        [1, -1],
+        [1, 1],
+    ] as const) {
+        const nx = x + dx;
+        const ny = y + dy;
+        if (nx >= 0 && nx < size && ny >= 0 && ny < size) {
+            out.push(squareCoords2algebraic(nx, ny, size));
+        }
+    }
+    return out;
 }
 
 function stoneGroupsHex(board: Board, graph: HexTriGraph, player: playerid): string[][] {
@@ -151,15 +173,27 @@ function stoneGroupsSquare(board: Board, size: number, player: playerid): string
 }
 
 function groupRep(group: string[]): string {
-    return [...group].sort()[0]!;
+    let min = group[0]!;
+    for (let i = 1; i < group.length; i++) {
+        const c = group[i]!;
+        if (c < min) {
+            min = c;
+        }
+    }
+    return min;
 }
 
 export function groupRepFromCells(group: string[]): string {
     return groupRep(group);
 }
 
-function squareSupergroups(board: Board, size: number, player: playerid): string[][] {
-    const groups = stoneGroupsSquare(board, size, player);
+function squareSupergroups(
+    board: Board,
+    size: number,
+    _player: playerid,
+    precomputedGroups: string[][] | undefined = undefined,
+): string[][] {
+    const groups = precomputedGroups ?? stoneGroupsSquare(board, size, _player);
     const repOf = new Map<string, string>();
     for (const g of groups) {
         const r = groupRep(g);
@@ -287,6 +321,30 @@ function breathsOfSquareSupergroup(
     return breaths;
 }
 
+function enemySuperIdOfStoneMap(
+    enemyGroups: string[][],
+    enemySupers: string[][],
+): Map<string, string> {
+    const repToSuperId = new Map<string, string>();
+    for (const sg of enemySupers) {
+        const superId = [...sg].sort().join("|");
+        for (const rep of sg) {
+            repToSuperId.set(rep, superId);
+        }
+    }
+    const superIdOfStone = new Map<string, string>();
+    for (const g of enemyGroups) {
+        const superId = repToSuperId.get(groupRep(g));
+        if (superId === undefined) {
+            continue;
+        }
+        for (const c of g) {
+            superIdOfStone.set(c, superId);
+        }
+    }
+    return superIdOfStone;
+}
+
 function enemySupergroupsReachableFromBreath(
     board: Board,
     size: number,
@@ -294,26 +352,18 @@ function enemySupergroupsReachableFromBreath(
     victim: playerid,
     pathOrthOnly: boolean,
     allowDiagBreath: boolean,
+    enemySuperIdOfStone: Map<string, string>,
 ): Set<string> {
     const enemy = victim === 1 ? 2 : 1;
-    const supers = squareSupergroups(board, size, enemy);
-    const superIdOfStone = new Map<string, string>();
-    for (const sg of supers) {
-        const superId = [...sg].sort().join("|");
-        const cells = cellsInSupergroup(board, size, enemy, sg);
-        for (const c of cells) {
-            superIdOfStone.set(c, superId);
-        }
-    }
     const reachable = new Set<string>();
     const seen = new Set<string>(breath);
     const q = [...breath];
-    while (q.length > 0) {
-        const c = q.shift()!;
+    for (let qi = 0; qi < q.length; qi++) {
+        const c = q[qi]!;
         const checkAdj = (neigh: string[]) => {
             for (const n of neigh) {
                 if (board.get(n) === enemy) {
-                    const sid = superIdOfStone.get(n);
+                    const sid = enemySuperIdOfStone.get(n);
                     if (sid !== undefined) {
                         reachable.add(sid);
                     }
@@ -343,11 +393,12 @@ function isSquareGroupSmothered(
     group: string[],
     victim: playerid,
     eneda: boolean,
+    victimSupers: string[][],
+    enemySuperIdOfStone: Map<string, string>,
 ): boolean {
     const r = groupRep(group);
-    const supers = squareSupergroups(board, size, victim);
     let superIds: string[] | undefined;
-    for (const sg of supers) {
+    for (const sg of victimSupers) {
         if (sg.includes(r)) {
             superIds = sg;
             break;
@@ -371,6 +422,7 @@ function isSquareGroupSmothered(
             victim,
             eneda,
             allowDiagBreath,
+            enemySuperIdOfStone,
         );
         if (reach.size !== 1) {
             return false;
@@ -386,9 +438,18 @@ function isSquareGroupSmothered(
 }
 
 export function smotheredSquareCells(board: Board, size: number, victim: playerid, eneda: boolean): string[] {
+    const groups = stoneGroupsSquare(board, size, victim);
+    if (groups.length === 0) {
+        return [];
+    }
+    const enemy: playerid = victim === 1 ? 2 : 1;
+    const victimSupers = squareSupergroups(board, size, victim, groups);
+    const enemyGroups = stoneGroupsSquare(board, size, enemy);
+    const enemySupers = squareSupergroups(board, size, enemy, enemyGroups);
+    const enemySuperIdOfStone = enemySuperIdOfStoneMap(enemyGroups, enemySupers);
     const dead: string[] = [];
-    for (const group of stoneGroupsSquare(board, size, victim)) {
-        if (isSquareGroupSmothered(board, size, group, victim, eneda)) {
+    for (const group of groups) {
+        if (isSquareGroupSmothered(board, size, group, victim, eneda, victimSupers, enemySuperIdOfStone)) {
             dead.push(...group);
         }
     }

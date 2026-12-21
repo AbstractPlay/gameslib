@@ -165,7 +165,7 @@ export class AndaGame extends GameBase {
             "board>connect>rect",
             "components>simple>1per",
         ],
-        flags: ["custom-buttons", "pie", "custom-randomization", "custom-colours"],
+        flags: ["custom-buttons", "pie", "no-moves", "custom-randomization", "custom-colours"],
         displays: [{ uid: "swap-prison" }],
     };
 
@@ -697,10 +697,10 @@ export class AndaGame extends GameBase {
                 this.winner = [1];
             }
         } else if (this.mode !== "anda" && this.stack.length >= 3) {
-            const saved = this.currplayer;
-            if (this.randomMove() === "") {
+            const immobile = this.currplayer;
+            if (!this.hasAnyLegalMove()) {
                 this.gameover = true;
-                this.winner = [enemyOf(saved)];
+                this.winner = [enemyOf(immobile)];
             }
         }
 
@@ -711,43 +711,35 @@ export class AndaGame extends GameBase {
         return this;
     }
 
-    public moves(player?: playerid): string[] {
-        if (this.gameover) {
-            return [];
+    private hasAnyLegalMove(): boolean {
+        const enemy = this.currplayer === 1 ? 2 : 1;
+        if (this.prison[enemy - 1] > 0) {
+            return true;
         }
-        const p = player ?? this.currplayer;
-        const saved = this.currplayer;
-        this.currplayer = p;
-        const list: string[] = [];
-        try {
-            if (this.isKomiTurn()) {
-                return [];
-            }
-            if (this.isPieTurn()) {
-                return ["pass"];
-            }
-            if (this.prison[(p === 1 ? 2 : 1) - 1] > 0) {
-                list.push("pass");
-            }
-            // Two-stone openings: do not enumerate pairs (O(V²) + full smother sim). Lab/play
-            // uses validateMove + clicks; bots use randomMove() / custom-randomization.
-            if (this.isTwoStoneTurn()) {
-                return list;
-            }
-            for (const c of this.emptyBoardCells()) {
-                const v = this.validateMove(c);
-                if (v.valid && v.complete === 1) {
-                    list.push(c);
-                }
-            }
-        } finally {
-            this.currplayer = saved;
+        if (this.isTwoStoneTurn()) {
+            return this.randomTwoStonePlacement() !== "";
         }
-        return list;
+        return this.randomSinglePlacement() !== "";
+    }
+
+    public moves(): string[] {
+        return [];
     }
 
     private randomSinglePlacement(): string {
-        const empties = shuffle(this.emptyBoardCells()) as string[];
+        const empties = this.emptyBoardCells();
+        const n = empties.length;
+        if (n === 0) {
+            return "";
+        }
+        const probes = Math.min(n, 48);
+        for (let t = 0; t < probes; t++) {
+            const cell = empties[randomInt(n - 1, 0)]!;
+            const v = this.validateMove(cell);
+            if (v.valid && v.complete === 1) {
+                return cell;
+            }
+        }
         for (const cell of empties) {
             const v = this.validateMove(cell);
             if (v.valid && v.complete === 1) {

@@ -17,6 +17,15 @@ describe("Anda", () => {
         expect(AndaGame.gameinfo.uid).to.equal("anda");
     });
 
+    it("declares no-moves and custom-randomization", () => {
+        expect(AndaGame.gameinfo.flags).to.include.members(["no-moves", "custom-randomization"]);
+        const g = new AndaGame(undefined, ["anadil", "size-11"]);
+        g.move("0");
+        g.move("pass");
+        g.move("a1,k11");
+        expect(g.moves()).to.deep.equal([]);
+    });
+
     it("hex render uses hex-of-tri", () => {
         const g = new AndaGame(undefined, []);
         const rep = g.render();
@@ -78,8 +87,8 @@ describe("Anda", () => {
         g.move("a6");
         expect(g.currplayer).to.equal(2);
         expect(g.prison[0]).to.equal(4);
-        expect(g.moves()).to.include("pass");
         expect(g.getButtons().some(b => b.move === "pass")).to.equal(true);
+        expect(g.validateMove("pass").valid).to.equal(true);
         g.move("pass");
         expect(g.prison[0]).to.equal(3);
     });
@@ -94,20 +103,11 @@ describe("Anda", () => {
         expect(g.currplayer).to.equal(1);
     });
 
-    it("does not enumerate two-stone openings in moves() (pie or main phase)", () => {
+    it("pie pass is offered via getButtons, not moves()", () => {
         const pie = new AndaGame(undefined, ["hex-9"]);
         pie.move("0");
-        expect(pie.moves()).to.deep.equal(["pass"]);
-
-        const hexOpen = new AndaGame(undefined, ["hex-5"]);
-        hexOpen.move("0");
-        hexOpen.move("pass");
-        expect(hexOpen.moves()).to.deep.equal([]);
-
-        const squareOpen = new AndaGame(undefined, ["anadil", "size-11"]);
-        squareOpen.move("0");
-        squareOpen.move("pass");
-        expect(squareOpen.moves()).to.deep.equal([]);
+        expect(pie.moves()).to.deep.equal([]);
+        expect(pie.getButtons().some(b => b.move === "pass")).to.equal(true);
     });
 
     it("pie pass keeps seat colours; pie takeover swaps and needs two stones", () => {

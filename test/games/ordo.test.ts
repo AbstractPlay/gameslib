@@ -442,6 +442,42 @@ describe("Ordo rules", () => {
             expectComplete(g, "d2:e2-c2,c2:d2-c3");
         });
 
+        it("opening horizontal ordo can slide sideways (a3:b3 to c3)", () => {
+            const g = new OrdoGame(undefined, x);
+            const side = g.validateMove("a3:b3-c3");
+            assert.equal(side.valid, true, side.message);
+            expect(side.complete).to.equal(-1);
+            const pick = clickCell(g, "", "a3");
+            const pair = clickCell(g, pick.move, "b3");
+            assert.equal(pair.valid, true, pair.message);
+            expect(pair.move).to.equal("a3:b3");
+            expect(pair.canrender).to.equal(true);
+            const dest = clickCell(g, pair.move, "c3");
+            assert.equal(dest.valid, true, dest.message);
+            expect(dest.move).to.equal("a3:b3-c3");
+        });
+
+        it("after sideways leg, immobile forward ordo partial is rejected", () => {
+            const g = new OrdoGame(undefined, x);
+            g.move("a3:b3-c3", { partial: true });
+            const partial = g.validateMove("a3:b3-c3,c3:f3");
+            expect(partial.valid).to.equal(false);
+            const anchor = clickCell(new OrdoGame(undefined, x), "a3:b3-c3", "c3");
+            assert.equal(anchor.valid, true, anchor.message);
+            expect(anchor.move).to.equal("a3:b3-c3,c3");
+            const partner = clickCell(new OrdoGame(undefined, x), anchor.move, "f3");
+            expect(partner.move).to.equal("a3:b3-c3,c3");
+            const g2 = new OrdoGame(undefined, x);
+            const ordo = clickCell(g2, "a3:b3-c3,c3", "d3");
+            assert.equal(ordo.valid, true, ordo.message);
+            expect(ordo.move).to.equal("a3:b3-c3,c3:d3");
+            const dots = g2.render().annotations?.find((a) => a.type === "dots")?.targets?.map((t) =>
+                OrdoGame.coords2algebraic(t.col, t.row),
+            ) ?? [];
+            expect(dots.includes("b4")).to.equal(false);
+            expect(dots.includes("c4")).to.equal(true);
+        });
+
         it("vertical ordo sideways perpendicular needs forward leg", () => {
             const g = fixture([
                 ["e2", 1], ["e3", 1],

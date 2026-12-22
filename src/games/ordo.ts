@@ -495,7 +495,7 @@ export class OrdoGame extends GameBase {
         if (ordoPartial !== null) {
             const [ordo1, ordo2] = [ordoPartial[1]!, ordoPartial[2]!];
             const [epLeft, epRight] = sim.ordoEndpointOrder(ordo1, ordo2);
-            const slideDests = sim.ordoSlideDestinationCells(epLeft, epRight);
+            const slideDests = sim.ordoSlideDestinationCells(epLeft, epRight, "forward");
             if (slideDests.includes(cell)) {
                 return this.normalizeTurnMove(`${prefix},${secondBody}-${cell}`);
             }
@@ -1104,11 +1104,17 @@ export class OrdoGame extends GameBase {
         return parts[1];
     }
 
-    private singletonDestinationCells(from: string): string[] {
+    private singletonDestinationCells(
+        from: string,
+        dirMode: "any" | "forward" | "sideways" = "any",
+    ): string[] {
         const player = this.currplayer;
         const out = new Set<string>();
         if (this.isOrdoX) {
-            for (const mode of ["forward", "sideways"] as const) {
+            const modes: Array<"forward" | "sideways"> =
+                dirMode === "any" ? ["forward", "sideways"]
+                : dirMode === "forward" ? ["forward"] : ["sideways"];
+            for (const mode of modes) {
                 for (const leg of this.listRawLegs(this, player, mode)) {
                     if (!leg.includes(":") && leg.startsWith(`${from}-`)) {
                         if (this.legStaysConnected(this, leg, player)) {
@@ -1171,7 +1177,10 @@ export class OrdoGame extends GameBase {
         return this.isOrdo(anchor, other);
     }
 
-    private ordoPartnerCellsWithLegalSlide(anchor: string): string[] {
+    private ordoPartnerCellsWithLegalSlide(
+        anchor: string,
+        dirMode: "any" | "forward" | "sideways" = "any",
+    ): string[] {
         const player = this.currplayer;
         const out = new Set<string>();
         for (const [cell, owner] of this.board) {
@@ -1182,7 +1191,7 @@ export class OrdoGame extends GameBase {
                 continue;
             }
             const [left, right] = this.ordoEndpointOrder(anchor, cell);
-            if (this.ordoSlideDestinationCells(left, right).length > 0) {
+            if (this.ordoSlideDestinationCells(left, right, dirMode).length > 0) {
                 out.add(cell);
             }
         }
@@ -1194,14 +1203,20 @@ export class OrdoGame extends GameBase {
             || this.ordoPartnerCellsWithLegalSlide(anchor).length > 0;
     }
 
-    private ordoSlideDestinationCells(left: string, right: string): string[] {
+    private ordoSlideDestinationCells(
+        left: string,
+        right: string,
+        dirMode: "any" | "forward" | "sideways" = "any",
+    ): string[] {
         const out = new Set<string>();
         for (let row = 0; row < 8; row++) {
             for (let col = 0; col < 10; col++) {
                 const cell = OrdoGame.coords2algebraic(col, row);
                 const trial = `${left}:${right}-${cell}`;
-                const vr = this.validateMoveInternal(trial);
-                if (vr.valid && vr.complete === 1) {
+                const ok = this.isOrdoX
+                    ? this.validateSingleLegOrdoX(trial, false, undefined, dirMode)
+                    : this.validateMoveInternal(trial);
+                if (ok.valid && ok.complete === 1) {
                     const destLeft = this.normalizeOrdoLegBody(trial).split("-")[1];
                     if (destLeft !== undefined) {
                         out.add(destLeft);
@@ -1332,18 +1347,19 @@ export class OrdoGame extends GameBase {
         if (compoundLegs.legs.length === 2) {
             const sim = this.simAfterFirstLeg(partial);
             if (sim !== undefined) {
+                const secondDir = "forward" as const;
                 const secondBody = compoundLegs.legs[1]!.body;
                 const ordoPartial = /^([a-z]\d):([a-z]\d)$/.exec(secondBody);
                 if (ordoPartial !== null) {
                     const [left, right] = sim.ordoEndpointOrder(ordoPartial[1]!, ordoPartial[2]!);
-                    this.destinationHighlights = sim.ordoSlideDestinationCells(left, right);
+                    this.destinationHighlights = sim.ordoSlideDestinationCells(left, right, secondDir);
                     return;
                 }
                 const single = /^[a-z]\d$/.exec(secondBody);
                 if (single !== null) {
                     const anchor = single[0]!;
-                    const dests = sim.singletonDestinationCells(anchor);
-                    const partners = sim.ordoPartnerCellsWithLegalSlide(anchor);
+                    const dests = sim.singletonDestinationCells(anchor, secondDir);
+                    const partners = sim.ordoPartnerCellsWithLegalSlide(anchor, secondDir);
                     this.destinationHighlights = [...dests, ...partners];
                     return;
                 }
@@ -1823,6 +1839,16 @@ export class OrdoGame extends GameBase {
             return classic;
         }
         if (classic.complete === -1 && allowPartial) {
+            const [ordoLeft, ordoRight] = legBody.split(/[-x]/);
+            if (this.isOrdoX && ordoLeft.includes(":") && ordoRight === undefined) {
+                const [cell1, cell2] = ordoLeft.split(":");
+                const [l, r] = this.ordoEndpointOrder(cell1!, cell2!);
+                if (this.ordoSlideDestinationCells(l, r, dirMode).length === 0) {
+                    result.valid = false;
+                    result.message = i18next.t("apgames:validation.ordo.ORDO_IMMOBILE");
+                    return result;
+                }
+            }
             return classic;
         }
         if (dropKey !== undefined) {

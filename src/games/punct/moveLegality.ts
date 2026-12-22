@@ -67,9 +67,24 @@ export interface StackPlacementOptions {
 }
 
 export function vacatedStackOptions(graph: PunctGraph, piece: PlacedPiece): StackPlacementOptions {
+    return vacatedFootprintForBoardSlide(graph, piece);
+}
+
+/** Cells cleared when the piece slides from `fromPunct` (preview may already show it at the destination). */
+export function vacatedFootprintForBoardSlide(
+    graph: PunctGraph,
+    piece: PlacedPiece,
+    fromPunct?: string,
+    fromOrient?: number,
+): StackPlacementOptions {
+    const slideOrigin = fromPunct ?? piece.punct;
+    const slideOrient =
+        fromPunct !== undefined && fromPunct !== piece.punct
+            ? (fromOrient ?? piece.orient)
+            : piece.orient;
     return {
         vacatedFootprint: new Set(
-            pieceDots(graph, piece.code, piece.orient, piece.punct).map((d) => d.cell),
+            pieceDots(graph, piece.code, slideOrient, slideOrigin).map((d) => d.cell),
         ),
         vacatedPieceId: piece.id,
     };
@@ -284,8 +299,10 @@ export function legalBoardMoveOrients(
     player: playerid,
     fromPunct?: string,
     toPunct?: string,
+    fromOrient?: number,
 ): number[] {
     const origin = fromPunct ?? piece.punct;
+    const vacated = vacatedFootprintForBoardSlide(graph, piece, fromPunct, fromOrient);
     const out: number[] = [];
     for (const orient of distinctOrients(piece.code)) {
         if (toPunct !== undefined) {
@@ -304,7 +321,7 @@ export function legalBoardMoveOrients(
                 player,
                 orient,
                 toPunct,
-                vacatedStackOptions(graph, piece),
+                vacated,
             );
             if (plan === undefined) {
                 continue;
@@ -325,9 +342,10 @@ export function legalMovePunctTargets(
     _orient: number,
     player: playerid,
     fromPunct?: string,
+    fromOrient?: number,
 ): string[] {
     const origin = fromPunct ?? piece.punct;
-    const vacated = vacatedStackOptions(graph, piece);
+    const vacated = vacatedFootprintForBoardSlide(graph, piece, fromPunct, fromOrient);
     const out: string[] = [];
     for (const dest of graph.punctRayTargets(origin)) {
         if (!punctOnLine(graph, origin, dest)) {

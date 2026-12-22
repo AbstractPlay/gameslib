@@ -213,6 +213,8 @@ export class PunctGame extends GameBase {
     public selectedOrient = 0;
     public movePieceId?: string;
     public moveFromPunct?: string;
+    /** Orient at {@link moveFromPunct} when a slide preview has moved the piece on the board (not serialized). */
+    private moveFromOrient?: number;
     /** Destination PÜNCT while a board move is staged (not serialized). */
     private moveToPunct?: string;
     public firstPlaced = false;
@@ -339,6 +341,7 @@ export class PunctGame extends GameBase {
             this.currplayer,
             fromPunct,
             this.moveToPunct,
+            this.moveFromOrient,
         );
     }
 
@@ -394,6 +397,9 @@ export class PunctGame extends GameBase {
         if (boardPiece === undefined) {
             return;
         }
+        if (this.moveFromOrient === undefined) {
+            this.moveFromOrient = boardPiece.orient;
+        }
         const orient = orientFromCells(
             this.graph,
             parsed.code,
@@ -440,6 +446,7 @@ export class PunctGame extends GameBase {
         this.movePieceId = id;
         this.selectedCode = piece.code;
         this.moveFromPunct = piece.punct;
+        this.moveFromOrient = piece.orient;
         this.moveToPunct = undefined;
         this.selectedOrient =
             orient === undefined ? piece.orient : normalizeOrient(piece.code, orient);
@@ -690,6 +697,7 @@ export class PunctGame extends GameBase {
                         this.selectedMatrix = undefined;
                         this.movePieceId = undefined;
                         this.moveFromPunct = undefined;
+                        this.moveFromOrient = undefined;
                         this.moveToPunct = undefined;
                         this.selectedOrient = 0;
                         return {
@@ -718,6 +726,7 @@ export class PunctGame extends GameBase {
                                           this.currplayer,
                                           fromPunct,
                                           pendingBoard.toPunct,
+                                          this.moveFromOrient,
                                       );
                             this.selectedOrient = stepOrientAmongLegal(
                                 pendingBoard.code,
@@ -849,6 +858,7 @@ export class PunctGame extends GameBase {
                     this.phase = "move-select";
                     this.movePieceId = hit.id;
                     this.moveFromPunct = hit.punct;
+                    this.moveFromOrient = hit.orient;
                     this.selectedCode = hit.code;
                     this.selectedOrient = hit.orient;
                     this.syncSelectedMatrix();
@@ -871,6 +881,9 @@ export class PunctGame extends GameBase {
                 const piece = this.onBoard.find((p) => p.id === this.movePieceId);
                 if (piece !== undefined) {
                     const fromPunct = this.moveFromPunct ?? piece.punct;
+                    if (this.moveFromOrient === undefined) {
+                        this.moveFromOrient = piece.orient;
+                    }
                     const legal = legalBoardMoveOrients(
                         this.graph,
                         this.stacks,
@@ -878,6 +891,7 @@ export class PunctGame extends GameBase {
                         this.currplayer,
                         fromPunct,
                         cell,
+                        this.moveFromOrient,
                     );
                     if (legal.length === 0) {
                         return {
@@ -1209,6 +1223,7 @@ export class PunctGame extends GameBase {
         this.selectedMatrix = undefined;
         this.movePieceId = undefined;
         this.moveFromPunct = undefined;
+        this.moveFromOrient = undefined;
         this.moveToPunct = undefined;
         this.selectedOrient = 0;
         this.lastmove = m;

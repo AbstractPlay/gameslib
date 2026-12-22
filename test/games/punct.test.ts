@@ -19,6 +19,8 @@ import {
 } from "../../src/games/punct/moveLegality.js";
 import { punctArG13InvalidBridgeGame } from "../fixtures/punct/ar-g13-bridge.js";
 import { punctArG13OpenE11Game } from "../fixtures/punct/ar-g13-open-e11.js";
+import { arG4M6RotateFixture } from "../fixtures/punct/ar-g4-m6-rotate.js";
+import { arM6G10Fixture } from "../fixtures/punct/ar-m6-g10.js";
 import { punctTf11SlideGame } from "../fixtures/punct/t-f11-slide.js";
 import { punctBridgeL11State } from "../fixtures/punct-bridge-l11.js";
 import { punctBridgeMinimalGame } from "../fixtures/punct-bridge-minimal.js";
@@ -401,6 +403,40 @@ describe("PÜNCT board move staging", () => {
         expect(turned?.valid).to.equal(true);
         expect(turned?.complete).to.equal(0);
         expect(parsePunctMove(turned!.move)?.kind).to.equal("move");
+    });
+
+    it("allows only the f8–g10 bridge when AR slides from m6 to g10 past AL", () => {
+        const game = arM6G10Fixture(2);
+        const piece = game.onBoard.find((p) => p.id === "p4")!;
+        expect(
+            legalBoardMoveOrients(game.graph, game.stacks, piece, 2, "m6", "g10", piece.orient),
+        ).to.deep.equal([0]);
+        expect(game.validateMove("AR@m6>g10/f8/f9").valid).to.equal(true);
+        expect(game.validateMove("AR@m6>g10/f11/g11").valid).to.equal(false);
+        expect(game.validateMove("AR@m6>g10/h11/h12").valid).to.equal(false);
+        expect(game.validateMove("AR@m6>g10/e9/f10").valid).to.equal(false);
+    });
+
+    it("keeps staging when partial preview toggles AR orientations at m6", () => {
+        const game = arG4M6RotateFixture(2);
+        const piece = game.onBoard.find((p) => p.id === "p4")!;
+        expect(
+            legalBoardMoveOrients(game.graph, game.stacks, piece, 2, "g4", "m6", piece.orient),
+        ).to.deep.equal([0, 4]);
+        let move = "AR@g4>m6/l5/l6";
+        game.move(move, { partial: true, trusted: true });
+        const r = game.handleClick(move, -1, -1, "_btn_cw");
+        expect(r.valid).to.equal(true);
+        move = r.move;
+        game.move(move, { partial: true, trusted: true });
+        expect(
+            legalBoardMoveOrients(game.graph, game.stacks, piece, 2, "g4", "m6", 1),
+        ).to.deep.equal([0, 4]);
+        const rep = game.render({ view: "player", overview: false, display: [], userDisplay: [] });
+        expect(rep.areas?.some((a) => a.type === "polyomino")).to.equal(true);
+        const r2 = game.handleClick(move, -1, -1, "_btn_cw");
+        expect(r2.valid).to.equal(true);
+        expect(r2.move).to.equal("AR@g4>m6/l5/l6");
     });
 
     it("destination click yields complete 0", () => {

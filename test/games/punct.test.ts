@@ -19,6 +19,7 @@ import {
 } from "../../src/games/punct/moveLegality.js";
 import { punctArG13InvalidBridgeGame } from "../fixtures/punct/ar-g13-bridge.js";
 import { punctArG13OpenE11Game } from "../fixtures/punct/ar-g13-open-e11.js";
+import { punctTf11SlideGame } from "../fixtures/punct/t-f11-slide.js";
 import { punctBridgeL11State } from "../fixtures/punct-bridge-l11.js";
 import { punctBridgeMinimalGame } from "../fixtures/punct-bridge-minimal.js";
 import { buildPunctRender } from "../../src/games/punct/render.js";
@@ -450,8 +451,10 @@ describe("PÜNCT board move staging", () => {
         const targets = legalMovePunctTargets(game.graph, game.stacks, piece, 0, 1);
         expect(targets.length).to.be.greaterThan(0);
         const dest = targets[0]!;
-        const landed = formatFromPiece(game.graph, piece.code, 0, dest, { fromPunct: piece.punct });
-        game.move(landed, { partial: true, trusted: true });
+        const orient = legalBoardMoveOrients(game.graph, game.stacks, piece, 1, piece.punct, dest)[0]!;
+        const landed = formatFromPiece(game.graph, piece.code, orient, dest, { fromPunct: piece.punct });
+        expect(landed).to.be.a("string");
+        game.move(landed!, { partial: true, trusted: true });
         expect(piece.punct).to.equal(dest);
         const rep = buildPunctRender(game, { view: "player", overview: false, display: [], userDisplay: [] });
         expect(rep.annotations?.some((a) => a.type === "dots")).to.not.equal(true);
@@ -824,6 +827,21 @@ describe("PÜNCT stacking plans", () => {
         expect(plan).to.equal(undefined);
     });
 
+    it("allows T board slide to e10 or e11 when punct leaves f11 on the ray", () => {
+        const game = punctTf11SlideGame();
+        const piece = game.onBoard.find((p) => p.id === "p11")!;
+        const targets = legalMovePunctTargets(game.graph, game.stacks, piece, 0, 2, "f11");
+        expect(targets).to.include("e10");
+        expect(targets).to.include("e11");
+    });
+
+    it("allows level-0 slide re-orienting on open hexes (T@f11>e11/d10/d11)", () => {
+        const game = punctTf11SlideGame();
+        const move = "T@f11>e11/d10/d11";
+        expect(game.validateMove(move).valid).to.equal(true);
+        expect(game.moves(2)).to.include(move);
+    });
+
     it("vacated footprint still allows level-0 board slides", () => {
         const stacks = new StackModel();
         let punct = "";
@@ -837,8 +855,17 @@ describe("PÜNCT stacking plans", () => {
         const piece: PlacedPiece = { id: "t1", code: "T", owner: 1, punct, orient: 0 };
         stacks.placeOnSurface(graph, piece);
         const dest = legalMovePunctTargets(graph, stacks, piece, 0, 1)[0]!;
+        const orient = legalBoardMoveOrients(graph, stacks, piece, 1, piece.punct, dest)[0]!;
         const tmp = stacks.cloneWithoutPiece(piece.id);
-        const plan = planStackPlacement(graph, tmp, "T", 1, 0, dest, vacatedStackOptions(graph, piece));
+        const plan = planStackPlacement(
+            graph,
+            tmp,
+            "T",
+            1,
+            orient,
+            dest,
+            vacatedStackOptions(graph, piece),
+        );
         expect(plan).to.deep.equal({ level: 0, stacked: false });
     });
 

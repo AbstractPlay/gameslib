@@ -1,7 +1,56 @@
 import type { PunctGraph } from "./graph.js";
-import { canBridge, classifyBridgeDots, distinctOrients, pieceDots } from "./pieces.js";
+import {
+    canBridge,
+    classifyBridgeDots,
+    distinctOrients,
+    pieceDots,
+    type PieceDot,
+} from "./pieces.js";
 import type { StackModel } from "./stacks.js";
 import type { PieceCode, PlacedPiece, StackDot, playerid } from "./types.js";
+
+/** Triangles and other non-bridge pieces: same lintel on all three hexes or reject. */
+function planUniformFootprintPlacement(
+    stacks: StackModel,
+    dots: PieceDot[],
+    punctVacated: boolean,
+    topAtPunct: StackDot | undefined,
+    vacated: ReadonlySet<string> | undefined,
+): StackPlacementPlan | undefined {
+    const baseDisplay = (cell: string): number => stacks.displayHeight(cell);
+    const anchor = Math.max(...dots.map((d) => baseDisplay(d.cell)));
+    const footprintDisplay = dots.map((d) => {
+        if (vacated?.has(d.cell) === true) {
+            return Math.max(baseDisplay(d.cell), anchor);
+        }
+        return baseDisplay(d.cell);
+    });
+    const uniformDisplay = footprintDisplay.every((h) => h === footprintDisplay[0]);
+
+    const stacked =
+        topAtPunct !== undefined ||
+        punctVacated ||
+        footprintDisplay.some((h) => h > 0) ||
+        !stacks.surfaceFree(dots.map((d) => d.cell));
+
+    if (!stacked) {
+        if (!uniformDisplay || footprintDisplay[0]! !== 0) {
+            return undefined;
+        }
+        return { level: 0, stacked: false };
+    }
+
+    if (!uniformDisplay) {
+        return undefined;
+    }
+
+    const level = footprintDisplay[0]!;
+    if (!dots.every((d) => baseDisplay(d.cell) >= level)) {
+        return undefined;
+    }
+
+    return { level, stacked: level > 0 };
+}
 
 /** Bridge (a) same column height on both ends after vacating, (b) different pieces checked via end tops below. */
 function bridgeLintelLevel(endBase: [number, number]): number | undefined {
@@ -131,6 +180,17 @@ export function planStackPlacement(
     }
 
     const vacated = options?.vacatedFootprint;
+
+    if (!canBridge(code)) {
+        return planUniformFootprintPlacement(
+            stacks,
+            dots,
+            punctVacated,
+            topAtPunct,
+            vacated,
+        );
+    }
+
     const bridgeShape = classifyBridgeDots(graph, dots);
     if (bridgeShape === undefined) {
         return undefined;
@@ -159,8 +219,16 @@ export function planStackPlacement(
         if (top !== undefined) {
             return top;
         }
-        if (cell === punctDot.cell && punctVacated && options?.vacatedPieceId !== undefined) {
-            return { pieceId: options.vacatedPieceId, owner, level: 0, punct: true };
+        if (vacated?.has(cell) === true && options?.vacatedPieceId !== undefined) {
+            const ghost: StackDot = {
+                pieceId: options.vacatedPieceId,
+                owner,
+                level: 0,
+            };
+            if (cell === punctDot.cell) {
+                ghost.punct = true;
+            }
+            return ghost;
         }
         return undefined;
     };
@@ -188,11 +256,7 @@ export function planStackPlacement(
         endTops[0] !== undefined &&
         endTops[1] !== undefined
     ) {
-        return { level: uniformLevel, stacked: true };
-    }
-
-    if (!canBridge(code)) {
-        return undefined;
+        return { level: uniformLevel, stacked: uniformLevel > 0 };
     }
 
     const bridgeLevel = bridgeLintelLevel(endBase);
@@ -253,36 +317,45 @@ export function legalBoardMoveOrients(
     return out;
 }
 
-/** Playable PÜNCT landing cells for a board piece at the given orientation. */
+/** Playable PÜNCT landing cells for a board piece (any legal orientation at each destination). */
 export function legalMovePunctTargets(
     graph: PunctGraph,
     stacks: StackModel,
     piece: PlacedPiece,
-    orient: number,
+    _orient: number,
     player: playerid,
     fromPunct?: string,
 ): string[] {
     const origin = fromPunct ?? piece.punct;
+    const vacated = vacatedStackOptions(graph, piece);
     const out: string[] = [];
     for (const dest of graph.punctRayTargets(origin)) {
         if (!punctOnLine(graph, origin, dest)) {
             continue;
         }
-        const dots = pieceDots(graph, piece.code, orient, dest);
-        if (!dotsPlayable(graph, dots.map((d) => d.cell))) {
-            continue;
+        let legal = false;
+        for (const orient of distinctOrients(piece.code)) {
+            const dots = pieceDots(graph, piece.code, orient, dest);
+            if (!dotsPlayable(graph, dots.map((d) => d.cell))) {
+                continue;
+            }
+            const tmpStacks = stacks.cloneWithoutPiece(piece.id);
+            if (
+                planStackPlacement(
+                    graph,
+                    tmpStacks,
+                    piece.code,
+                    player,
+                    orient,
+                    dest,
+                    vacated,
+                ) !== undefined
+            ) {
+                legal = true;
+                break;
+            }
         }
-        const tmpStacks = stacks.cloneWithoutPiece(piece.id);
-        const trialPlan = planStackPlacement(
-            graph,
-            tmpStacks,
-            piece.code,
-            player,
-            orient,
-            dest,
-            vacatedStackOptions(graph, piece),
-        );
-        if (trialPlan !== undefined) {
+        if (legal) {
             out.push(dest);
         }
     }

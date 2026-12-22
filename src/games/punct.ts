@@ -871,6 +871,27 @@ export class PunctGame extends GameBase {
                 const piece = this.onBoard.find((p) => p.id === this.movePieceId);
                 if (piece !== undefined) {
                     const fromPunct = this.moveFromPunct ?? piece.punct;
+                    const legal = legalBoardMoveOrients(
+                        this.graph,
+                        this.stacks,
+                        piece,
+                        this.currplayer,
+                        fromPunct,
+                        cell,
+                    );
+                    if (legal.length === 0) {
+                        return {
+                            move,
+                            valid: false,
+                            complete: -1,
+                            canrender: true,
+                            message: i18next.t("apgames:validation.punct.BAD_STACK"),
+                            opts: { hideLayer: this.hideLayer },
+                        };
+                    }
+                    if (!legal.includes(this.selectedOrient)) {
+                        this.selectedOrient = legal[0]!;
+                    }
                     const formed = formatFromPiece(this.graph, piece.code, this.selectedOrient, cell, {
                         fromPunct,
                     });

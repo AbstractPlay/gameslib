@@ -2334,6 +2334,8 @@
       "NOT_YOUR_PIECE": "{{where}} ist keiner deiner Steine.",
       "NO_DESTINATIONS": "Dieser Stein hat keinen gültigen Wischzug.",
       "ILLEGAL_PLACEMENT": "Du darfst nicht bei {{where}} platzieren.",
+      "EDGE_PLACEMENT": "{{where}} befindet sich am Rand. Platziere auf einem inneren Feld.",
+      "SINGLETON_TOUCHES_ENEMY": "Ein einzelner Stein bei {{where}} darf nicht an einen Gegner angrenzen. Verbinde ihn mit einer eigenen Gruppe oder platziere ihn abseits von Gegnern.",
       "ILLEGAL_SWIPE": "Dieser Wischzug ist nicht erlaubt.",
       "PICK_FLIP": "Wähle eine gegnerische Gruppe zum Umdrehen aus.",
       "INVALID_FLIP": "Dies ist keine gültige Gruppe zum Umdrehen."

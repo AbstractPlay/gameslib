@@ -2334,6 +2334,8 @@
       "NOT_YOUR_PIECE": "{{where}} is not one of your pieces.",
       "NO_DESTINATIONS": "That piece has no legal swipe.",
       "ILLEGAL_PLACEMENT": "You may not place at {{where}}.",
+      "EDGE_PLACEMENT": "{{where}} is on the border. Place on an interior cell.",
+      "SINGLETON_TOUCHES_ENEMY": "A lone stone at {{where}} cannot be placed next to an enemy. Join a friendly group or place away from enemies.",
       "ILLEGAL_SWIPE": "That swipe is not legal.",
       "PICK_FLIP": "Choose which enemy group to flip.",
       "INVALID_FLIP": "That is not a legal group to flip."

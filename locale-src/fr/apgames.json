@@ -10979,6 +10979,10 @@
     "src": "Select an empty cell. If you select a perimeter cell, the mirror piece will be placed automatically.",
     "out": "Sélectionnez une case vide. Si vous sélectionnez une case du périmètre, la pièce miroir sera placée automatiquement."
   },
+  "validation.hinge.EDGE_PLACEMENT": {
+    "src": "{{where}} is on the border. Place on an interior cell.",
+    "out": "{{where}} est sur le bord. Placez sur une case intérieure."
+  },
   "validation.hinge.ILLEGAL_PLACEMENT": {
     "src": "You may not place at {{where}}.",
     "out": "Vous ne pouvez pas placer en {{where}}."
@@ -11006,6 +11010,10 @@
   "validation.hinge.PICK_FLIP": {
     "src": "Choose which enemy group to flip.",
     "out": "Choisissez quel groupe ennemi retourner."
+  },
+  "validation.hinge.SINGLETON_TOUCHES_ENEMY": {
+    "src": "A lone stone at {{where}} cannot be placed next to an enemy. Join a friendly group or place away from enemies.",
+    "out": "Une pierre isolée en {{where}} ne peut pas être placée à côté d'un ennemi. Rejoignez un groupe allié ou placez-la à l'écart des ennemis."
   },
   "validation.homeworlds.CMD_ATK_OWNER": {
     "src": "In games with more than two players, you have to always specify the owner of the ship you are attacking.",

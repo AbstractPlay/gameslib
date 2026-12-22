@@ -2334,6 +2334,8 @@
       "NOT_YOUR_PIECE": "{{where}} no es una de tus piezas.",
       "NO_DESTINATIONS": "Esa pieza no tiene ningún deslizamiento válido.",
       "ILLEGAL_PLACEMENT": "No puedes colocar en {{where}}.",
+      "EDGE_PLACEMENT": "{{where}} está en el borde. Colócala en una casilla interior.",
+      "SINGLETON_TOUCHES_ENEMY": "Una piedra aislada en {{where}} no se puede colocar junto a un enemigo. Únete a un grupo aliado o colócala lejos de los enemigos.",
       "ILLEGAL_SWIPE": "Ese deslizamiento no es válido.",
       "PICK_FLIP": "Elige qué grupo enemigo voltear.",
       "INVALID_FLIP": "Ese no es un grupo válido para voltear."

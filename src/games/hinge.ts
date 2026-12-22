@@ -21,7 +21,7 @@ import {
     groupRep,
 } from "./hinge/groups.js";
 import { canonicalCommittedSwipe, parseWire } from "./hinge/notation.js";
-import { isLegalPlacement } from "./hinge/placement.js";
+import { isLegalPlacement, placementRejectReason } from "./hinge/placement.js";
 import { type playerid, hexSide, makeGraph, isInteriorCell } from "./hinge/layout.js";
 import { legalSwipeDestinations, swipeDisplayPath, swipeOutcomesFor } from "./hinge/swipe.js";
 
@@ -31,6 +31,9 @@ export const gameApgamesEn = {
         NOT_YOUR_PIECE: "{{where}} is not one of your pieces.",
         NO_DESTINATIONS: "That piece has no legal swipe.",
         ILLEGAL_PLACEMENT: "You may not place at {{where}}.",
+        EDGE_PLACEMENT: "{{where}} is on the border. Place on an interior cell.",
+        SINGLETON_TOUCHES_ENEMY:
+            "A lone stone at {{where}} cannot be placed next to an enemy. Join a friendly group or place away from enemies.",
         ILLEGAL_SWIPE: "That swipe is not legal.",
         PICK_FLIP: "Choose which enemy group to flip.",
         INVALID_FLIP: "That is not a legal group to flip.",
@@ -224,6 +227,20 @@ export class HingeGame extends GameBase {
         }
     }
 
+    private placementValidationMessage(cell: string): string {
+        const reason = placementRejectReason(this.board, this.graph, this.currplayer, cell);
+        switch (reason) {
+            case "edge":
+                return i18next.t("apgames:validation.hinge.EDGE_PLACEMENT", { where: cell });
+            case "occupied":
+                return i18next.t("apgames:validation._general.OCCUPIED", { where: cell });
+            case "singleton_touches_enemy":
+                return i18next.t("apgames:validation.hinge.SINGLETON_TOUCHES_ENEMY", { where: cell });
+            default:
+                return i18next.t("apgames:validation.hinge.ILLEGAL_PLACEMENT", { where: cell });
+        }
+    }
+
     private resolveCanonical(m: string): string | undefined {
         const p = parseWire(m);
         if (p.kind === "placement") {
@@ -267,9 +284,7 @@ export class HingeGame extends GameBase {
 
             if (parsed.kind === "empty" || (parsed.kind !== "swipe_partial" && parsed.kind !== "swipe_partial_from")) {
                 if (!this.board.has(cell)) {
-                    if (isLegalPlacement(this.board, this.graph, player, cell)) {
-                        newmove = cell;
-                    }
+                    newmove = cell;
                 } else if (this.board.get(cell) === player) {
                     newmove = `${cell}-`;
                 }
@@ -408,7 +423,7 @@ export class HingeGame extends GameBase {
             if (parsed.kind === "swipe") {
                 result.message = i18next.t("apgames:validation.hinge.INVALID_FLIP");
             } else if (parsed.kind === "placement") {
-                result.message = i18next.t("apgames:validation.hinge.ILLEGAL_PLACEMENT", { where: parsed.cell });
+                result.message = this.placementValidationMessage(parsed.cell);
             } else {
                 result.message = i18next.t("apgames:validation.hinge.ILLEGAL_SWIPE");
             }

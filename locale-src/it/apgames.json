@@ -10979,6 +10979,10 @@
     "src": "Select an empty cell. If you select a perimeter cell, the mirror piece will be placed automatically.",
     "out": "Seleziona una casella vuota. Se selezioni una casella perimetrale, il pezzo speculare verrà piazzato automaticamente."
   },
+  "validation.hinge.EDGE_PLACEMENT": {
+    "src": "{{where}} is on the border. Place on an interior cell.",
+    "out": "{{where}} è sul bordo. Posiziona su una casella interna."
+  },
   "validation.hinge.ILLEGAL_PLACEMENT": {
     "src": "You may not place at {{where}}.",
     "out": "Non puoi piazzare in {{where}}."
@@ -11006,6 +11010,10 @@
   "validation.hinge.PICK_FLIP": {
     "src": "Choose which enemy group to flip.",
     "out": "Scegli quale gruppo nemico ribaltare."
+  },
+  "validation.hinge.SINGLETON_TOUCHES_ENEMY": {
+    "src": "A lone stone at {{where}} cannot be placed next to an enemy. Join a friendly group or place away from enemies.",
+    "out": "Una pietra isolata in {{where}} non può essere posizionata accanto a un nemico. Uniscila a un gruppo amico o posizionala lontano dai nemici."
   },
   "validation.homeworlds.CMD_ATK_OWNER": {
     "src": "In games with more than two players, you have to always specify the owner of the ship you are attacking.",

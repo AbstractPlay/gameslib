@@ -51,6 +51,32 @@ describe("Hinge", () => {
             const cell = "d4";
             expect(isLegalPlacement(g.board, graph7, 1, cell)).to.equal(true);
         });
+
+        it("validateMove names an edge placement", () => {
+            const g = hingeWithBoard([]);
+            const edge = (graph7.listCells() as string[]).find((c) => !isInteriorCell(graph7, c))!;
+            const v = g.validateMove(edge);
+            expect(v.valid).to.equal(false);
+            expect(v.message).to.include(edge);
+            expect(v.message.toLowerCase()).to.include("border");
+        });
+
+        it("validateMove names a singleton placement touching an enemy", () => {
+            const g = hingeWithBoard([["d4", 2]], 1);
+            const v = g.validateMove("e4");
+            expect(v.valid).to.equal(false);
+            expect(v.message).to.include("e4");
+            expect(v.message.toLowerCase()).to.match(/lone|enemy/);
+        });
+
+        it("handleClick on an illegal empty cell returns a placement reason", () => {
+            const g = hingeWithBoard([["d4", 2]], 1);
+            const [x, y] = graph7.algebraic2coords("e4");
+            const click = g.handleClick("", y, x);
+            expect(click.valid).to.equal(false);
+            expect(click.message).to.include("e4");
+            expect(click.message!.toLowerCase()).to.match(/lone|enemy/);
+        });
     });
 
     describe("notation and moves()", () => {

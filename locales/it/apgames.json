@@ -2334,6 +2334,8 @@
       "NOT_YOUR_PIECE": "{{where}} non è uno dei tuoi pezzi.",
       "NO_DESTINATIONS": "Quel pezzo non ha alcuno scorrimento valido.",
       "ILLEGAL_PLACEMENT": "Non puoi piazzare in {{where}}.",
+      "EDGE_PLACEMENT": "{{where}} è sul bordo. Posiziona su una casella interna.",
+      "SINGLETON_TOUCHES_ENEMY": "Una pietra isolata in {{where}} non può essere posizionata accanto a un nemico. Uniscila a un gruppo amico o posizionala lontano dai nemici.",
       "ILLEGAL_SWIPE": "Questo scorrimento non è valido.",
       "PICK_FLIP": "Scegli quale gruppo nemico ribaltare.",
       "INVALID_FLIP": "Questo non è un gruppo valido da ribaltare."

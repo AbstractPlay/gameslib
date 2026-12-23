@@ -3,6 +3,7 @@ import { addResource } from "../../src/index.js";
 import { HingeGame } from "../../src/games/hinge.js";
 import { allLegalMoves } from "../../src/games/hinge/moves.js";
 import { isLegalPlacement, legalPlacements } from "../../src/games/hinge/placement.js";
+import { legalSwipeDestinations } from "../../src/games/hinge/swipe.js";
 import { canonicalCommittedSwipe, parseWire } from "../../src/games/hinge/notation.js";
 import { enumerateSwipes } from "../../src/games/hinge/swipe.js";
 import { graph7, hingeWithBoard } from "../fixtures/hinge/helpers.js";
@@ -131,6 +132,28 @@ describe("Hinge", () => {
             expect(g.gameover).to.equal(false);
             expect(g.winner).to.deep.equal([]);
             expect(g.currplayer).to.equal(2);
+        });
+
+        it("handleClick abandons a hinge for placement on a non-swipe empty cell", () => {
+            const g = hingeWithBoard(
+                [
+                    ["j4", 1],
+                    ["i5", 1],
+                    ["k7", 2],
+                    ["h5", 2],
+                ],
+                1,
+            );
+            const dests = legalSwipeDestinations(g.board, graph7, 1, "j4");
+            const place = legalPlacements(g.board, graph7, 1).find(
+                (c) => !dests.includes(c) && isInteriorCell(graph7, c),
+            );
+            expect(place).to.be.a("string");
+            const [x, y] = g.algebraic2coords(place!);
+            const click = g.handleClick("j4-", y, x);
+            expect(click.valid).to.equal(true);
+            expect(click.complete).to.equal(1);
+            expect(click.move).to.equal(place);
         });
 
         it("handleClick completes a swipe onto the source cell", () => {

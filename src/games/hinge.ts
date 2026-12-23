@@ -301,10 +301,14 @@ export class HingeGame extends GameBase {
                         newmove = `${cell}-`;
                     }
                 } else if (!this.board.has(cell)) {
-                    newmove = `${from}-${cell}`;
                     const reps = swipeOutcomesFor(this.board, this.graph, player, from, cell);
-                    if (reps.length === 1) {
-                        newmove = canonicalCommittedSwipe(from, cell, reps[0]!);
+                    if (reps.length === 0) {
+                        newmove = cell;
+                    } else {
+                        newmove = `${from}-${cell}`;
+                        if (reps.length === 1) {
+                            newmove = canonicalCommittedSwipe(from, cell, reps[0]!);
+                        }
                     }
                 }
             } else if (parsed.kind === "swipe_partial") {
@@ -319,7 +323,7 @@ export class HingeGame extends GameBase {
                         }
                     }
                 } else if (!this.board.has(cell)) {
-                    // ignore
+                    newmove = cell;
                 } else if (this.board.get(cell) === player) {
                     newmove = `${cell}-`;
                 }

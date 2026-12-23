@@ -52,7 +52,7 @@ function planUniformFootprintPlacement(
     return { level, stacked: level > 0 };
 }
 
-/** Bridge (a) same column height on both ends after vacating, (b) different pieces checked via end tops below. */
+/** Bridge ends must share column height after vacating (both ends may rest on the same underlying piece). */
 function bridgeLintelLevel(endBase: [number, number]): number | undefined {
     if (endBase[0] !== endBase[1]) {
         return undefined;
@@ -279,9 +279,6 @@ export function planStackPlacement(
         return undefined;
     }
     if (endTops[0] === undefined || endTops[1] === undefined) {
-        return undefined;
-    }
-    if (endTops[0].pieceId === endTops[1].pieceId) {
         return undefined;
     }
     if (midDisplay >= bridgeLevel) {

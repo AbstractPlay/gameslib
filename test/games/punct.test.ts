@@ -405,15 +405,15 @@ describe("PÜNCT board move staging", () => {
         expect(parsePunctMove(turned!.move)?.kind).to.equal("move");
     });
 
-    it("allows only the f8–g10 bridge when AR slides from m6 to g10 past AL", () => {
+    it("allows f8–g10 and AL-span bridges when AR slides from m6 to g10", () => {
         const game = arM6G10Fixture(2);
         const piece = game.onBoard.find((p) => p.id === "p4")!;
         expect(
             legalBoardMoveOrients(game.graph, game.stacks, piece, 2, "m6", "g10", piece.orient),
-        ).to.deep.equal([0]);
+        ).to.deep.equal([0, 3]);
         expect(game.validateMove("AR@m6>g10/f8/f9").valid).to.equal(true);
+        expect(game.validateMove("AR@m6>g10/h11/h12").valid).to.equal(true);
         expect(game.validateMove("AR@m6>g10/f11/g11").valid).to.equal(false);
-        expect(game.validateMove("AR@m6>g10/h11/h12").valid).to.equal(false);
         expect(game.validateMove("AR@m6>g10/e9/f10").valid).to.equal(false);
     });
 
@@ -788,7 +788,7 @@ describe("PÜNCT stacking plans", () => {
         expect(plan).to.deep.equal({ level: 1, stacked: true });
     });
 
-    it("rejects bridge when both ends rest on the same piece", () => {
+    it("allows bridge when both ends rest on the same underlying piece", () => {
         const stacks = new StackModel();
         const { ends, middle, orient, punct, code } = stackBridge;
         const punctEnd = punct;
@@ -797,8 +797,7 @@ describe("PÜNCT stacking plans", () => {
         stacks.columns.set(otherEnd, [dot("solo", 1, 0, false)]);
         stacks.pieces.set("solo", supportAt(punctEnd, "solo", 1));
         const plan = planStackPlacement(graph, stacks, code, 1, orient, punct);
-        expect(plan).to.equal(undefined);
-        expect(middle).to.be.a("string");
+        expect(plan).to.deep.equal({ level: 1, stacked: true, bridgeGapCell: middle });
     });
 
     it("allows SE, AL, and AR bridges when end supports match height", () => {
@@ -973,7 +972,7 @@ describe("PÜNCT pinning and moves", () => {
         expect(game.moves(1)).to.not.include(move);
     });
 
-    it("rejects AR board bridge when bridge ends rest on the same underlying piece", () => {
+    it("rejects AR board bridge when vacated end and stacked end have unequal column height", () => {
         const game = punctArG13InvalidBridgeGame();
         const move = "AR@g13>f12/e10/e11";
         const piece = game.onBoard.find((p) => p.id === "p19")!;

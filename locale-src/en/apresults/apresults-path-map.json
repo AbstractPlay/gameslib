@@ -6893,6 +6893,186 @@
       "english": "The game has ended because an enemy stone was surrounded."
     },
     {
+      "oldPath": "CAPTURE_AGENT.sleepers",
+      "oldFullKey": "apresults:CAPTURE_AGENT.sleepers",
+      "uid": "sleepers",
+      "resultType": "CAPTURE_AGENT",
+      "newLeaf": "default",
+      "newPath": "sleepers.CAPTURE_AGENT.default",
+      "newFullKey": "apresults:sleepers.CAPTURE_AGENT.default",
+      "english": "{{agent}} was captured at {{where}}."
+    },
+    {
+      "oldPath": "CAPTURE_HIDDEN.sleepers",
+      "oldFullKey": "apresults:CAPTURE_HIDDEN.sleepers",
+      "uid": "sleepers",
+      "resultType": "CAPTURE_HIDDEN",
+      "newLeaf": "default",
+      "newPath": "sleepers.CAPTURE_HIDDEN.default",
+      "newFullKey": "apresults:sleepers.CAPTURE_HIDDEN.default",
+      "english": "A sleeper was captured at {{where}}."
+    },
+    {
+      "oldPath": "DESTROY_AGENTS.sleepers",
+      "oldFullKey": "apresults:DESTROY_AGENTS.sleepers",
+      "uid": "sleepers",
+      "resultType": "DESTROY_AGENTS",
+      "newLeaf": "default",
+      "newPath": "sleepers.DESTROY_AGENTS.default",
+      "newFullKey": "apresults:sleepers.DESTROY_AGENTS.default",
+      "english": "Agents were destroyed at {{where}}."
+    },
+    {
+      "oldPath": "EOG.sleepers_attrition",
+      "oldFullKey": "apresults:EOG.sleepers_attrition",
+      "uid": "sleepers",
+      "resultType": "EOG",
+      "newLeaf": "attrition",
+      "newPath": "sleepers.EOG.attrition",
+      "newFullKey": "apresults:sleepers.EOG.attrition",
+      "english": "{{player}} won because an opponent was eliminated by attrition."
+    },
+    {
+      "oldPath": "EOG.sleepers_capture",
+      "oldFullKey": "apresults:EOG.sleepers_capture",
+      "uid": "sleepers",
+      "resultType": "EOG",
+      "newLeaf": "capture",
+      "newPath": "sleepers.EOG.capture",
+      "newFullKey": "apresults:sleepers.EOG.capture",
+      "english": "{{player}} won because an opponent was eliminated by capture."
+    },
+    {
+      "oldPath": "EOG.sleepers_last_opponent",
+      "oldFullKey": "apresults:EOG.sleepers_last_opponent",
+      "uid": "sleepers",
+      "resultType": "EOG",
+      "newLeaf": "last_opponent",
+      "newPath": "sleepers.EOG.last_opponent",
+      "newFullKey": "apresults:sleepers.EOG.last_opponent",
+      "english": "{{player}} won as the last player in the game."
+    },
+    {
+      "oldPath": "EOG.sleepers_liberation",
+      "oldFullKey": "apresults:EOG.sleepers_liberation",
+      "uid": "sleepers",
+      "resultType": "EOG",
+      "newLeaf": "liberation",
+      "newPath": "sleepers.EOG.liberation",
+      "newFullKey": "apresults:sleepers.EOG.liberation",
+      "english": "{{player}} won by liberation."
+    },
+    {
+      "oldPath": "EOG.sleepers_morale",
+      "oldFullKey": "apresults:EOG.sleepers_morale",
+      "uid": "sleepers",
+      "resultType": "EOG",
+      "newLeaf": "morale",
+      "newPath": "sleepers.EOG.morale",
+      "newFullKey": "apresults:sleepers.EOG.morale",
+      "english": "{{player}} won because an opponent was eliminated by morale."
+    },
+    {
+      "oldPath": "EOG.sleepers_success",
+      "oldFullKey": "apresults:EOG.sleepers_success",
+      "uid": "sleepers",
+      "resultType": "EOG",
+      "newLeaf": "success",
+      "newPath": "sleepers.EOG.success",
+      "newFullKey": "apresults:sleepers.EOG.success",
+      "english": "{{player}} won by success."
+    },
+    {
+      "oldPath": "FLIP_DOWN.sleepers",
+      "oldFullKey": "apresults:FLIP_DOWN.sleepers",
+      "uid": "sleepers",
+      "resultType": "FLIP_DOWN",
+      "newLeaf": "default",
+      "newPath": "sleepers.FLIP_DOWN.default",
+      "newFullKey": "apresults:sleepers.FLIP_DOWN.default",
+      "english": "{{player}} flips {{where}} face down."
+    },
+    {
+      "oldPath": "FLIP_WAKE.sleepers",
+      "oldFullKey": "apresults:FLIP_WAKE.sleepers",
+      "uid": "sleepers",
+      "resultType": "FLIP_WAKE",
+      "newLeaf": "default",
+      "newPath": "sleepers.FLIP_WAKE.default",
+      "newFullKey": "apresults:sleepers.FLIP_WAKE.default",
+      "english": "{{player}} flips {{where}}, revealing {{agent}}."
+    },
+    {
+      "oldPath": "IMMIGRATION_RETURN.sleepers",
+      "oldFullKey": "apresults:IMMIGRATION_RETURN.sleepers",
+      "uid": "sleepers",
+      "resultType": "IMMIGRATION_RETURN",
+      "newLeaf": "default",
+      "newPath": "sleepers.IMMIGRATION_RETURN.default",
+      "newFullKey": "apresults:sleepers.IMMIGRATION_RETURN.default",
+      "english": "{{agent}} was returned from {{where}}."
+    },
+    {
+      "oldPath": "IMMIGRATION_RETURN_HIDDEN.sleepers",
+      "oldFullKey": "apresults:IMMIGRATION_RETURN_HIDDEN.sleepers",
+      "uid": "sleepers",
+      "resultType": "IMMIGRATION_RETURN_HIDDEN",
+      "newLeaf": "default",
+      "newPath": "sleepers.IMMIGRATION_RETURN_HIDDEN.default",
+      "newFullKey": "apresults:sleepers.IMMIGRATION_RETURN_HIDDEN.default",
+      "english": "A sleeper was returned from {{where}}."
+    },
+    {
+      "oldPath": "MOVE_AGENT.sleepers",
+      "oldFullKey": "apresults:MOVE_AGENT.sleepers",
+      "uid": "sleepers",
+      "resultType": "MOVE_AGENT",
+      "newLeaf": "default",
+      "newPath": "sleepers.MOVE_AGENT.default",
+      "newFullKey": "apresults:sleepers.MOVE_AGENT.default",
+      "english": "{{player}} moved {{agent}} from {{from}} to {{to}}."
+    },
+    {
+      "oldPath": "RECRUIT.sleepers",
+      "oldFullKey": "apresults:RECRUIT.sleepers",
+      "uid": "sleepers",
+      "resultType": "RECRUIT",
+      "newLeaf": "default",
+      "newPath": "sleepers.RECRUIT.default",
+      "newFullKey": "apresults:sleepers.RECRUIT.default",
+      "english": "{{player}} recruited {{agent}} at {{where}}."
+    },
+    {
+      "oldPath": "RECRUIT_HIDDEN.sleepers",
+      "oldFullKey": "apresults:RECRUIT_HIDDEN.sleepers",
+      "uid": "sleepers",
+      "resultType": "RECRUIT_HIDDEN",
+      "newLeaf": "default",
+      "newPath": "sleepers.RECRUIT_HIDDEN.default",
+      "newFullKey": "apresults:sleepers.RECRUIT_HIDDEN.default",
+      "english": "{{player}} recruited a sleeper at {{where}}."
+    },
+    {
+      "oldPath": "SWAP.sleepers",
+      "oldFullKey": "apresults:SWAP.sleepers",
+      "uid": "sleepers",
+      "resultType": "SWAP",
+      "newLeaf": "default",
+      "newPath": "sleepers.SWAP.default",
+      "newFullKey": "apresults:sleepers.SWAP.default",
+      "english": "{{player}} swapped {{where}} with {{with}}."
+    },
+    {
+      "oldPath": "USE.sleepers",
+      "oldFullKey": "apresults:USE.sleepers",
+      "uid": "sleepers",
+      "resultType": "USE",
+      "newLeaf": "default",
+      "newPath": "sleepers.USE.default",
+      "newFullKey": "apresults:sleepers.USE.default",
+      "english": "{{player}} used {{agent}}."
+    },
+    {
       "oldPath": "MOVE.slyde",
       "oldFullKey": "apresults:MOVE.slyde",
       "uid": "slyde",

@@ -1,6 +1,6 @@
 {
   "name": "@abstractplay/gameslib",
-  "version": "1.0.0-ci-51370966065.0",
+  "version": "1.0.0-ci-51120142005.0",
   "description": "TypeScript implementations of the core Abstract Play games, intended to be wrapped by the front- and backends",
   "type": "module",
   "main": "build/index.js",
@@ -44,7 +44,7 @@
     "replay:ordo-prod": "tsx scripts/replay-ordo-prod-records.ts",
     "test:cubeo": "mocha --no-config --require tsx/cjs --extension ts test/games/cubeo.test.ts test/games/cubeo.moves-golden.test.ts test/games/cubeo.slide-parity.test.ts",
     "test:cubeo-gates": "mocha --no-config --require tsx/cjs --extension ts test/games/cubeo.moves-golden.test.ts test/games/cubeo.slide-parity.test.ts",
-    "test0": "mocha --no-config --require tsx/cjs --extension ts test/games/gipf.test.ts test/games/gipfCaptureNotation.test.ts",
+    "test0": "mocha --no-config --require tsx/cjs --extension ts test/games/sleepers.test.ts",
     "test": "mocha && node --test test/scripts/locale-catalog-missing.test.mjs",
     "test:scripts": "node --test test/scripts/*.test.mjs",
     "test:postbuild": "node scripts/smoke-package-entry.mjs",

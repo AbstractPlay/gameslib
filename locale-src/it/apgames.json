@@ -2339,6 +2339,10 @@
     "src": "Surround one enemy stone with a single group to win: cut it off from half of the board's edge.",
     "out": "Circonda una pedina avversaria con un singolo gruppo per vincere: isolala da metà del bordo del tabellone."
   },
+  "descriptions.sleepers": {
+    "src": "Hidden-role hex game of recruitment, sleeper activation, and elimination — place agents face-down or wake them to unleash unique abilities.",
+    "out": "Gioco a ruoli nascosti su griglia esagonale basato su reclutamento, attivazione di dormienti ed eliminazione — posiziona gli agenti a faccia in giù o svegliali per scatenare le loro abilità uniche."
+  },
   "descriptions.slimetrail": {
     "src": "Push the ball piece to an adjacent empty cell and bring it to your goal, or stalemate the adversary.",
     "out": "Spingi la palla in una casella vuota adiacente e portala al tuo obiettivo, oppure manda l'avversario in stallo."
@@ -4643,6 +4647,10 @@
     "src": "Skisma",
     "out": "Skisma"
   },
+  "names.sleepers": {
+    "src": "Sleepers",
+    "out": "Sleepers"
+  },
   "names.slimetrail": {
     "src": "Slimetrail",
     "out": "Slimetrail"
@@ -5279,6 +5287,10 @@
     "src": "A stone is surrounded when, because of a single enemy group, it can reach fewer than half of the edge cells. Paths may go through any cell except that group's stones. You may not place a stone where it would be surrounded, unless that placement wins. A player with no legal move loses, also when the board is full: whoever fills the last cell wins, and there are no draws. On square boards, stones connect into groups diagonally as well as orthogonally, but paths only go orthogonally, so a diagonal chain is a wall.",
     "out": "Una pedina è circondata quando, a causa di un singolo gruppo avversario, può raggiungere meno della metà delle caselle di bordo. I percorsi possono passare attraverso qualsiasi casella tranne le pedine di quel gruppo. Non puoi piazzare una pedina dove verrebbe circondata, a meno che tale piazzamento non porti alla vittoria. Un giocatore senza mosse legali perde, anche quando il tabellone è pieno: chi riempie l'ultima casella vince e non ci sono patte. Sui tabelloni quadrati, le pedine si collegano in gruppi sia in diagonale che in ortogonale, ma i percorsi vanno solo in ortogonale, quindi una catena diagonale costituisce un muro."
   },
+  "notes.sleepers": {
+    "src": "Sleepers was designed by Stephen Tavener and published by nestorgames.\n\nEach turn, recruit one agent from your hand to the board as a sleeper, or wake up to two of your own sleepers and resolve their abilities. Win by morale, liberation, success across the board, attrition, capture, or being the last player in the game.",
+    "out": "Sleepers è stato progettato da Stephen Tavener e pubblicato da nestorgames.\n\nIn ogni turno, recluta un agente dalla tua mano sul tabellone come dormiente, oppure sveglia fino a due dei tuoi dormienti e risolvi le loro abilità. Vinci per morale, liberazione, successo sul tabellone, logoramento, cattura o rimanendo l'ultimo giocatore in gioco."
+  },
   "notes.slimetrail": {
     "src": "Slimetrail was designed by Bill Taylor in 1992. Initially the game was played on the Hex board and a stalemate was a draw. The game evolved to be played on a 8x8 board, where a stalemated player loses the match. This version was used in the Portuguese Tournament of Board Games for several years. There are some 1970s precursors of this theme, like Knight Chase, Blokeo, ZigZag, and Tesoro (cf. WAG's page in the links).",
     "out": "Slimetrail è stato progettato da Bill Taylor nel 1992. Inizialmente il gioco veniva giocato su un tabellone esagonale (Hex) e lo stallo era una patta. Il gioco si è poi evoluto per essere giocato su un tabellone 8x8, in cui il giocatore in stallo perde la partita. Questa versione è stata utilizzata nel Torneo Portoghese di Giochi da Tavolo per diversi anni. Esistono alcuni precursori degli anni '70 con questo tema, come Knight Chase, Blokeo, ZigZag e Tesoro (cfr. la pagina di WAG nei link)."
@@ -5842,6 +5854,10 @@
   "status.scribe.MINI_GRIDS": {
     "src": "Mini grids won",
     "out": "Mini-griglie vinte"
+  },
+  "status.sleepers.SUPPLY": {
+    "src": "Supply (hand + reserve)",
+    "out": "Scorta (mano + riserva)"
   },
   "status.squares.COMBAT": {
     "src": "Combat",
@@ -15075,6 +15091,242 @@
     "src": "You may not place a stone at {{where}}: it would be surrounded.",
     "out": "Non puoi piazzare una pedina su {{where}}: verrebbe circondata."
   },
+  "validation.sleepers.BAD_HAND_INDEX": {
+    "src": "Hand slot {{index}} is empty.",
+    "out": "Lo slot della mano {{index}} è vuoto."
+  },
+  "validation.sleepers.DISGUISE_NOT_ACTIVE": {
+    "src": "You may only copy an active agent's ability.",
+    "out": "Puoi copiare solo l'abilità di un agente attivo."
+  },
+  "validation.sleepers.DISGUISE_NOT_ADJACENT": {
+    "src": "The copied agent must be adjacent to the Master of Disguise.",
+    "out": "L'agente copiato deve essere adiacente al Maestro del Travestimento."
+  },
+  "validation.sleepers.DISGUISE_NO_AGENT": {
+    "src": "There is no agent at {{where}} to copy.",
+    "out": "Non c'è alcun agente in {{where}} da copiare."
+  },
+  "validation.sleepers.DISGUISE_PASSIVE": {
+    "src": "Scientist and militia have no activation ability — choose an adjacent agent with an activatable power.",
+    "out": "Lo scienziato e la milizia non hanno un'abilità di attivazione — scegli un agente adiacente con un potere attivabile."
+  },
+  "validation.sleepers.DISGUISE_SELF": {
+    "src": "The Master of Disguise cannot copy itself.",
+    "out": "Il Maestro del Travestimento non può copiare se stesso."
+  },
+  "validation.sleepers.DIVERSION_NO_AGENT": {
+    "src": "There is no agent at {{where}} to move.",
+    "out": "Non c'è alcun agente in {{where}} da spostare."
+  },
+  "validation.sleepers.DIVERSION_SAME_CELL": {
+    "src": "Choose a different empty destination cell.",
+    "out": "Scegli una casella di destinazione vuota diversa."
+  },
+  "validation.sleepers.DOUBLE_NO_AGENT": {
+    "src": "There is no agent at {{where}} to swap with.",
+    "out": "Non c'è alcun agente in {{where}} con cui scambiarsi."
+  },
+  "validation.sleepers.DOUBLE_SAME_CELL": {
+    "src": "Choose a different agent to swap with.",
+    "out": "Scegli un agente diverso con cui scambiarsi."
+  },
+  "validation.sleepers.DUPLICATE_WAKE": {
+    "src": "You already activated {{where}} this turn.",
+    "out": "Hai già attivato {{where}} in questo turno."
+  },
+  "validation.sleepers.ELIMINATED_OWNER": {
+    "src": "That sleeper cannot be activated.",
+    "out": "Quel dormiente non può essere attivato."
+  },
+  "validation.sleepers.FINISH_DISGUISE": {
+    "src": "Choose an adjacent active agent with an activation ability: use disguise@cell (scientist and militia cannot be copied).",
+    "out": "Scegli un agente attivo adiacente con un'abilità di attivazione: usa disguise@cell (scienziato e milizia non possono essere copiati)."
+  },
+  "validation.sleepers.FINISH_DIVERSION": {
+    "src": "An adjacent agent can be relocated: use diversion@from,to to move any agent to an empty cell.",
+    "out": "Un agente adiacente può essere riposizionato: usa diversion@from,to per spostare qualsiasi agente in una casella vuota."
+  },
+  "validation.sleepers.FINISH_DOUBLE": {
+    "src": "Choose an agent to swap with: use double@cell to exchange position and identity.",
+    "out": "Scegli un agente con cui scambiarsi: usa double@cell per scambiare posizione e identità."
+  },
+  "validation.sleepers.FINISH_IMMIGRATION": {
+    "src": "Click up to two agents on the board to return them to their owners' hands. If you only want one return, click that agent, then click an empty cell.",
+    "out": "Fai clic su un massimo di due agenti sul tabellone per farli tornare nella mano dei rispettivi proprietari. Se desideri farne tornare solo uno, fai clic su quell'agente, quindi fai clic su una casella vuota."
+  },
+  "validation.sleepers.FINISH_INFORMANT": {
+    "src": "Choose an agent to flip: use informant@cell to toggle face-up or face-down.",
+    "out": "Scegli un agente da girare: usa informant@cell per alternare tra a faccia in su e a faccia in giù."
+  },
+  "validation.sleepers.FINISH_POLICE": {
+    "src": "Capture jumps are available: use police@start,land1,... along a full jump path until no more captures remain.",
+    "out": "I salti di cattura sono disponibili: usa police@start,land1,... lungo un percorso di salto completo fino a quando non rimangono più catture."
+  },
+  "validation.sleepers.FINISH_RECRUITER": {
+    "src": "Recruit one sleeper from your hand to an empty cell: use recruiter@cell,handIndex.",
+    "out": "Recluta un dormiente dalla tua mano in una casella vuota: usa recruiter@cell,handIndex."
+  },
+  "validation.sleepers.FINISH_RINGLEADER": {
+    "src": "Wake up to two friendly sleepers: use ringleader@cell for each sleeper you activate.",
+    "out": "Sveglia fino a due dormienti alleati: usa ringleader@cell per ogni dormiente che attivi."
+  },
+  "validation.sleepers.FINISH_SECOND_WAKE": {
+    "src": "Finish or correct the second activation before submitting.",
+    "out": "Completa o correggi la seconda attivazione prima di confermare."
+  },
+  "validation.sleepers.GAMEOVER": {
+    "src": "The game is already over.",
+    "out": "La partita è già terminata."
+  },
+  "validation.sleepers.IMMIGRATION_DUPLICATE": {
+    "src": "Each agent can only be returned once per immigration.",
+    "out": "Ogni agente può essere fatto tornare solo una volta per immigrazione."
+  },
+  "validation.sleepers.IMMIGRATION_NO_AGENT": {
+    "src": "There is no agent at {{where}} to return.",
+    "out": "Non c'è alcun agente in {{where}} da far tornare."
+  },
+  "validation.sleepers.INACTIVE_SEAT": {
+    "src": "That player is eliminated and cannot act.",
+    "out": "Quel giocatore è stato eliminato e non può agire."
+  },
+  "validation.sleepers.INFORMANT_NO_AGENT": {
+    "src": "There is no agent at {{where}} to flip.",
+    "out": "Non c'è alcun agente in {{where}} da girare."
+  },
+  "validation.sleepers.INITIAL_INSTRUCTIONS": {
+    "src": "Recruit a sleeper from your hand to an empty cell, or wake up to two of your own sleepers and resolve their abilities.",
+    "out": "Recluta un dormiente dalla tua mano in una casella vuota, oppure sveglia fino a due dei tuoi dormienti e risolvi le loro abilità."
+  },
+  "validation.sleepers.INVALID_ACTION": {
+    "src": "That action is not valid in this activation.",
+    "out": "Quella mossa non è valida in questa attivazione."
+  },
+  "validation.sleepers.INVALID_DISGUISE": {
+    "src": "Use disguise@cell (for example disguise@b2).",
+    "out": "Usa disguise@cell (ad esempio disguise@b2)."
+  },
+  "validation.sleepers.INVALID_DIVERSION": {
+    "src": "Use diversion@from,to (for example diversion@b2,e4).",
+    "out": "Usa diversion@from,to (ad esempio diversion@b2,e4)."
+  },
+  "validation.sleepers.INVALID_DOUBLE": {
+    "src": "Use double@cell (for example double@b2).",
+    "out": "Usa double@cell (ad esempio double@b2)."
+  },
+  "validation.sleepers.INVALID_IMMIGRATION": {
+    "src": "Click one or two agents to return, or click an agent and then an empty cell to finish with a single return.",
+    "out": "Fai clic su uno o due agenti da far tornare, oppure fai clic su un agente e poi su una casella vuota per terminare con un unico rientro."
+  },
+  "validation.sleepers.INVALID_INFORMANT": {
+    "src": "Use informant@cell (for example informant@b2).",
+    "out": "Usa informant@cell (ad esempio informant@b2)."
+  },
+  "validation.sleepers.INVALID_POLICE": {
+    "src": "Use police@start,land1,... (for example police@b2,d4).",
+    "out": "Usa police@start,land1,... (ad esempio police@b2,d4)."
+  },
+  "validation.sleepers.INVALID_RECRUIT": {
+    "src": "Use recruit@cell,handIndex (for example recruit@a3,0).",
+    "out": "Usa recruit@cell,handIndex (ad esempio recruit@a3,0)."
+  },
+  "validation.sleepers.INVALID_RECRUITER": {
+    "src": "Use recruiter@cell,handIndex (for example recruiter@a3,0).",
+    "out": "Usa recruiter@cell,handIndex (ad esempio recruiter@a3,0)."
+  },
+  "validation.sleepers.INVALID_RINGLEADER": {
+    "src": "Use ringleader@cell (for example ringleader@b2).",
+    "out": "Usa ringleader@cell (ad esempio ringleader@b2)."
+  },
+  "validation.sleepers.INVALID_WAKE": {
+    "src": "Use wake@cell to activate one of your sleeper agents.",
+    "out": "Usa wake@cell per attivare uno dei tuoi agenti dormienti."
+  },
+  "validation.sleepers.LABEL_GRAVEYARD": {
+    "src": "Graveyard",
+    "out": "Cimitero"
+  },
+  "validation.sleepers.LABEL_HAND": {
+    "src": "{{player}} hand",
+    "out": "Mano di {{player}}"
+  },
+  "validation.sleepers.LABEL_RESERVE": {
+    "src": "{{player}} reserve",
+    "out": "Riserva di {{player}}"
+  },
+  "validation.sleepers.MIXED_RECRUIT_WAKE": {
+    "src": "Recruit and wake cannot be combined in the same turn.",
+    "out": "Reclutamento e risveglio non possono essere combinati nello stesso turno."
+  },
+  "validation.sleepers.NOT_IMPLEMENTED": {
+    "src": "This move is not valid yet.",
+    "out": "Questa mossa non è ancora valida."
+  },
+  "validation.sleepers.NOT_IN_HAND": {
+    "src": "That tile is not in your hand.",
+    "out": "Quella tessera non è nella tua mano."
+  },
+  "validation.sleepers.NOT_SLEEPER": {
+    "src": "There is no friendly sleeper at {{where}}.",
+    "out": "Non c'è alcun dormiente alleato in {{where}}."
+  },
+  "validation.sleepers.NOT_YOUR_SLEEPER": {
+    "src": "{{where}} is not one of your sleepers.",
+    "out": "{{where}} non è uno dei tuoi dormienti."
+  },
+  "validation.sleepers.OPTIONAL_SECOND_IMMIGRATION": {
+    "src": "Click another agent to return it, or click an empty cell to finish without a second return.",
+    "out": "Fai clic su un altro agente per farlo tornare, oppure fai clic su una casella vuota per terminare senza un secondo rientro."
+  },
+  "validation.sleepers.OPTIONAL_SECOND_RINGLEADER": {
+    "src": "You may wake one more friendly sleeper with ringleader@cell or submit now.",
+    "out": "Puoi svegliare un altro dormiente alleato con ringleader@cell o confermare ora."
+  },
+  "validation.sleepers.OPTIONAL_SECOND_WAKE": {
+    "src": "You may submit now or activate one more sleeper.",
+    "out": "Puoi confermare ora o attivare un altro dormiente."
+  },
+  "validation.sleepers.PARTIAL_RECRUIT": {
+    "src": "Choose an empty cell to recruit your sleeper.",
+    "out": "Scegli una casella vuota per reclutare il tuo dormiente."
+  },
+  "validation.sleepers.PARTIAL_RECRUITER": {
+    "src": "Choose an empty cell to place the sleeper from your hand.",
+    "out": "Scegli una casella vuota in cui posizionare il dormiente dalla tua mano."
+  },
+  "validation.sleepers.POLICE_NO_PIECE": {
+    "src": "There is no friendly police agent at {{where}} to jump.",
+    "out": "Non c'è alcun agente di polizia alleato in {{where}} per saltare."
+  },
+  "validation.sleepers.POLICE_WRONG_START": {
+    "src": "The police jump path must start at the activated cell ({{start}}).",
+    "out": "Il percorso del salto di polizia deve iniziare dalla casella attivata ({{start}})."
+  },
+  "validation.sleepers.RECRUIT_ONLY_PLY": {
+    "src": "Complete recruit as a single action (wake and other steps come later).",
+    "out": "Completa il reclutamento come un'unica azione (il risveglio e le altre fasi avverranno in seguito)."
+  },
+  "validation.sleepers.RINGLEADER_DUPLICATE": {
+    "src": "You already activated {{where}} via the ringleader.",
+    "out": "Hai già attivato {{where}} tramite il capobanda."
+  },
+  "validation.sleepers.RINGLEADER_NO_SLEEPER": {
+    "src": "There is no friendly sleeper at {{where}}.",
+    "out": "Non c'è alcun dormiente alleato in {{where}}."
+  },
+  "validation.sleepers.RINGLEADER_SELF": {
+    "src": "The ringleader cannot target itself.",
+    "out": "Il capobanda non può bersagliare se stesso."
+  },
+  "validation.sleepers.RINGLEADER_TOO_MANY": {
+    "src": "The ringleader may activate at most two friendly sleepers per turn.",
+    "out": "Il capobanda può attivare al massimo due dormienti alleati per turno."
+  },
+  "validation.sleepers.TOO_MANY_ACTIVATIONS": {
+    "src": "You may activate at most two sleepers per turn.",
+    "out": "Puoi attivare al massimo due dormienti per turno."
+  },
   "validation.slimetrail.INITIAL_INSTRUCTIONS": {
     "src": "Move the ball to an adjacent empty cell.",
     "out": "Muovi la pallina in una casella adiacente vuota."
@@ -22946,6 +23198,14 @@
   "variants.skisma.square-9.name": {
     "src": "Square 9x9",
     "out": "Quadrato 9x9"
+  },
+  "variants.sleepers.memory.description": {
+    "src": "You do not see the types on your own face-down sleepers during play.",
+    "out": "Non vedi i tipi dei tuoi dormienti a faccia in giù durante la partita."
+  },
+  "variants.sleepers.memory.name": {
+    "src": "Memory",
+    "out": "Memoria"
   },
   "variants.slimetrail.#board.description": {
     "src": "8x8 board game",

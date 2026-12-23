@@ -2755,6 +2755,78 @@
     "src": "The game has ended because an enemy stone was surrounded.",
     "out": "La partida ha terminado porque una piedra enemiga fue rodeada."
   },
+  "sleepers.CAPTURE_AGENT.default": {
+    "src": "{{agent}} was captured at {{where}}.",
+    "out": "{{agent}} fue capturado en {{where}}."
+  },
+  "sleepers.CAPTURE_HIDDEN.default": {
+    "src": "A sleeper was captured at {{where}}.",
+    "out": "Un agente durmiente fue capturado en {{where}}."
+  },
+  "sleepers.DESTROY_AGENTS.default": {
+    "src": "Agents were destroyed at {{where}}.",
+    "out": "Se destruyeron agentes en {{where}}."
+  },
+  "sleepers.EOG.attrition": {
+    "src": "{{player}} won because an opponent was eliminated by attrition.",
+    "out": "{{player}} ganó porque un oponente fue eliminado por desgaste."
+  },
+  "sleepers.EOG.capture": {
+    "src": "{{player}} won because an opponent was eliminated by capture.",
+    "out": "{{player}} ganó porque un oponente fue eliminado por captura."
+  },
+  "sleepers.EOG.last_opponent": {
+    "src": "{{player}} won as the last player in the game.",
+    "out": "{{player}} ganó por ser el último jugador en la partida."
+  },
+  "sleepers.EOG.liberation": {
+    "src": "{{player}} won by liberation.",
+    "out": "{{player}} ganó por liberación."
+  },
+  "sleepers.EOG.morale": {
+    "src": "{{player}} won because an opponent was eliminated by morale.",
+    "out": "{{player}} ganó porque un oponente fue eliminado por moral."
+  },
+  "sleepers.EOG.success": {
+    "src": "{{player}} won by success.",
+    "out": "{{player}} ganó por éxito."
+  },
+  "sleepers.FLIP_DOWN.default": {
+    "src": "{{player}} flips {{where}} face down.",
+    "out": "{{player}} voltea {{where}} boca abajo."
+  },
+  "sleepers.FLIP_WAKE.default": {
+    "src": "{{player}} flips {{where}}, revealing {{agent}}.",
+    "out": "{{player}} voltea {{where}}, revelando a {{agent}}."
+  },
+  "sleepers.IMMIGRATION_RETURN.default": {
+    "src": "{{agent}} was returned from {{where}}.",
+    "out": "{{agent}} fue devuelto desde {{where}}."
+  },
+  "sleepers.IMMIGRATION_RETURN_HIDDEN.default": {
+    "src": "A sleeper was returned from {{where}}.",
+    "out": "Un agente durmiente fue devuelto desde {{where}}."
+  },
+  "sleepers.MOVE_AGENT.default": {
+    "src": "{{player}} moved {{agent}} from {{from}} to {{to}}.",
+    "out": "{{player}} movió a {{agent}} desde {{from}} a {{to}}."
+  },
+  "sleepers.RECRUIT.default": {
+    "src": "{{player}} recruited {{agent}} at {{where}}.",
+    "out": "{{player}} reclutó a {{agent}} en {{where}}."
+  },
+  "sleepers.RECRUIT_HIDDEN.default": {
+    "src": "{{player}} recruited a sleeper at {{where}}.",
+    "out": "{{player}} reclutó un agente durmiente en {{where}}."
+  },
+  "sleepers.SWAP.default": {
+    "src": "{{player}} swapped {{where}} with {{with}}.",
+    "out": "{{player}} intercambió {{where}} con {{with}}."
+  },
+  "sleepers.USE.default": {
+    "src": "{{player}} used {{agent}}.",
+    "out": "{{player}} usó a {{agent}}."
+  },
   "slyde.MOVE.default": {
     "src": "{{player}} slid a piece from {{from}} to {{to}}.",
     "out": "{{player}} deslizó una pieza de {{from}} a {{to}}."

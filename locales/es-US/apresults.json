@@ -1658,6 +1658,52 @@
       "surround": "La partida ha terminado porque una piedra enemiga fue rodeada."
     }
   },
+  "sleepers": {
+    "EOG": {
+      "morale": "{{player}} ganó porque un oponente fue eliminado por moral.",
+      "capture": "{{player}} ganó porque un oponente fue eliminado por captura.",
+      "attrition": "{{player}} ganó porque un oponente fue eliminado por desgaste.",
+      "liberation": "{{player}} ganó por liberación.",
+      "success": "{{player}} ganó por éxito.",
+      "last_opponent": "{{player}} ganó por ser el último jugador en la partida."
+    },
+    "RECRUIT": {
+      "default": "{{player}} reclutó a {{agent}} en {{where}}."
+    },
+    "RECRUIT_HIDDEN": {
+      "default": "{{player}} reclutó un agente durmiente en {{where}}."
+    },
+    "FLIP_WAKE": {
+      "default": "{{player}} voltea {{where}}, revelando a {{agent}}."
+    },
+    "FLIP_DOWN": {
+      "default": "{{player}} voltea {{where}} boca abajo."
+    },
+    "MOVE_AGENT": {
+      "default": "{{player}} movió a {{agent}} desde {{from}} a {{to}}."
+    },
+    "CAPTURE_AGENT": {
+      "default": "{{agent}} fue capturado en {{where}}."
+    },
+    "CAPTURE_HIDDEN": {
+      "default": "Un agente durmiente fue capturado en {{where}}."
+    },
+    "IMMIGRATION_RETURN": {
+      "default": "{{agent}} fue devuelto desde {{where}}."
+    },
+    "IMMIGRATION_RETURN_HIDDEN": {
+      "default": "Un agente durmiente fue devuelto desde {{where}}."
+    },
+    "DESTROY_AGENTS": {
+      "default": "Se destruyeron agentes en {{where}}."
+    },
+    "USE": {
+      "default": "{{player}} usó a {{agent}}."
+    },
+    "SWAP": {
+      "default": "{{player}} intercambió {{where}} con {{with}}."
+    }
+  },
   "slyde": {
     "MOVE": {
       "default": "{{player}} deslizó una pieza de {{from}} a {{to}}."

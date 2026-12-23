@@ -1658,6 +1658,52 @@
       "surround": "The game has ended because an enemy stone was surrounded."
     }
   },
+  "sleepers": {
+    "EOG": {
+      "morale": "{{player}} won because an opponent was eliminated by morale.",
+      "capture": "{{player}} won because an opponent was eliminated by capture.",
+      "attrition": "{{player}} won because an opponent was eliminated by attrition.",
+      "liberation": "{{player}} won by liberation.",
+      "success": "{{player}} won by success.",
+      "last_opponent": "{{player}} won as the last player in the game."
+    },
+    "RECRUIT": {
+      "default": "{{player}} recruited {{agent}} at {{where}}."
+    },
+    "RECRUIT_HIDDEN": {
+      "default": "{{player}} recruited a sleeper at {{where}}."
+    },
+    "FLIP_WAKE": {
+      "default": "{{player}} flips {{where}}, revealing {{agent}}."
+    },
+    "FLIP_DOWN": {
+      "default": "{{player}} flips {{where}} face down."
+    },
+    "MOVE_AGENT": {
+      "default": "{{player}} moved {{agent}} from {{from}} to {{to}}."
+    },
+    "CAPTURE_AGENT": {
+      "default": "{{agent}} was captured at {{where}}."
+    },
+    "CAPTURE_HIDDEN": {
+      "default": "A sleeper was captured at {{where}}."
+    },
+    "IMMIGRATION_RETURN": {
+      "default": "{{agent}} was returned from {{where}}."
+    },
+    "IMMIGRATION_RETURN_HIDDEN": {
+      "default": "A sleeper was returned from {{where}}."
+    },
+    "DESTROY_AGENTS": {
+      "default": "Agents were destroyed at {{where}}."
+    },
+    "USE": {
+      "default": "{{player}} used {{agent}}."
+    },
+    "SWAP": {
+      "default": "{{player}} swapped {{where}} with {{with}}."
+    }
+  },
   "slyde": {
     "MOVE": {
       "default": "{{player}} slid a piece from {{from}} to {{to}}."

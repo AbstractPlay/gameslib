@@ -745,6 +745,9 @@
     "scribe": {
       "MINI_GRIDS": "Gewonnene Minigitter"
     },
+    "sleepers": {
+      "SUPPLY": "Vorrat (Hand + Reserve)"
+    },
     "squares": {
       "COMBAT": "Kampf",
       "DOUBLE_one": "Doppelzug, {{count}} Aktion verbleibend",
@@ -3577,6 +3580,67 @@
       "INSTRUCTIONS": "Wähle ein leeres Feld, um einen Stein zu platzieren.",
       "SUICIDE": "Du darfst keinen Stein auf {{where}} platzieren: Er wäre umringt."
     },
+    "sleepers": {
+      "INITIAL_INSTRUCTIONS": "Rekrutiere einen Schläfer aus deiner Hand auf ein leeres Feld oder wecke bis zu zwei deiner eigenen Schläfer auf und führe ihre Fähigkeiten aus.",
+      "GAMEOVER": "Das Spiel ist bereits beendet.",
+      "NOT_IMPLEMENTED": "Dieser Zug ist noch nicht gültig.",
+      "INACTIVE_SEAT": "Dieser Spieler ist ausgeschieden und kann nicht handeln.",
+      "RECRUIT_ONLY_PLY": "Schließe das Rekrutieren als einzelne Aktion ab (Aufwecken und andere Schritte folgen später).",
+      "INVALID_RECRUIT": "Nutze recruit@cell,handIndex (zum Beispiel recruit@a3,0).",
+      "PARTIAL_RECRUIT": "Wähle ein leeres Feld, um deinen Schläfer zu rekrutieren.",
+      "NOT_IN_HAND": "Dieses Plättchen befindet sich nicht auf deiner Hand.",
+      "BAD_HAND_INDEX": "Hand-Slot {{index}} ist leer.",
+      "INVALID_WAKE": "Nutze wake@cell, um einen deiner Schläfer-Agenten zu aktivieren.",
+      "NOT_SLEEPER": "An {{where}} befindet sich kein eigener Schläfer.",
+      "NOT_YOUR_SLEEPER": "{{where}} ist keiner deiner Schläfer.",
+      "ELIMINATED_OWNER": "Dieser Schläfer kann nicht aktiviert werden.",
+      "MIXED_RECRUIT_WAKE": "Rekrutieren und Aufwecken können nicht im selben Zug kombiniert werden.",
+      "TOO_MANY_ACTIVATIONS": "Du darfst höchstens zwei Schläfer pro Zug aktivieren.",
+      "DUPLICATE_WAKE": "Du hast {{where}} in diesem Zug bereits aktiviert.",
+      "FINISH_SECOND_WAKE": "Schließe die zweite Aktivierung ab oder korrigiere sie vor dem Absenden.",
+      "OPTIONAL_SECOND_WAKE": "Du kannst jetzt bestätigen oder einen weiteren Schläfer aktivieren.",
+      "FINISH_DIVERSION": "Ein angrenzender Agent kann versetzt werden: Nutze diversion@from,to, um einen beliebigen Agenten auf ein leeres Feld zu bewegen.",
+      "INVALID_DIVERSION": "Nutze diversion@from,to (zum Beispiel diversion@b2,e4).",
+      "INVALID_ACTION": "Diese Aktion ist in dieser Aktivierung nicht gültig.",
+      "DIVERSION_NO_AGENT": "An {{where}} befindet sich kein Agent zum Bewegen.",
+      "DIVERSION_SAME_CELL": "Wähle ein anderes leeres Zielfeld.",
+      "FINISH_INFORMANT": "Wähle einen Agenten zum Umdrehen: Nutze informant@cell, um ihn offen oder verdeckt zu legen.",
+      "INVALID_INFORMANT": "Nutze informant@cell (zum Beispiel informant@b2).",
+      "INFORMANT_NO_AGENT": "An {{where}} befindet sich kein Agent zum Umdrehen.",
+      "FINISH_POLICE": "Schlagsprünge sind verfügbar: Nutze police@start,land1,... entlang eines vollständigen Sprungpfads, bis keine weiteren Sprünge mehr möglich sind.",
+      "INVALID_POLICE": "Nutze police@start,land1,... (zum Beispiel police@b2,d4).",
+      "POLICE_WRONG_START": "Der Sprungpfad der Polizei muss auf dem aktivierten Feld ({{start}}) beginnen.",
+      "POLICE_NO_PIECE": "An {{where}} befindet sich kein eigener Polizist-Agent für den Sprung.",
+      "FINISH_RECRUITER": "Rekrutiere einen Schläfer aus deiner Hand auf ein leeres Feld: Nutze recruiter@cell,handIndex.",
+      "INVALID_RECRUITER": "Nutze recruiter@cell,handIndex (zum Beispiel recruiter@a3,0).",
+      "PARTIAL_RECRUITER": "Wähle ein leeres Feld, um den Schläfer aus deiner Hand zu platzieren.",
+      "FINISH_IMMIGRATION": "Klicke auf bis zu zwei Agenten auf dem Spielbrett, um sie auf die Hand ihrer Besitzer zurückzuschicken. Wenn du nur einen zurückschicken möchtest, klicke auf diesen Agenten und danach auf ein leeres Feld.",
+      "INVALID_IMMIGRATION": "Klicke auf einen oder zwei Agenten zum Zurückschicken oder klicke auf einen Agenten und dann auf ein leeres Feld, um mit einem einzelnen Zurückschicken zu beenden.",
+      "IMMIGRATION_NO_AGENT": "An {{where}} befindet sich kein Agent zum Zurückschicken.",
+      "IMMIGRATION_DUPLICATE": "Jeder Agent kann pro Einwanderung nur einmal zurückgeschickt werden.",
+      "OPTIONAL_SECOND_IMMIGRATION": "Klicke auf einen weiteren Agenten, um ihn zurückzuschicken, oder klicke auf ein leeres Feld, um ohne ein zweites Zurückschicken zu beenden.",
+      "FINISH_DOUBLE": "Wähle einen Agenten zum Tauschen: Nutze double@cell, um Position und Identität zu tauschen.",
+      "INVALID_DOUBLE": "Nutze double@cell (zum Beispiel double@b2).",
+      "DOUBLE_NO_AGENT": "An {{where}} befindet sich kein Agent zum Tauschen.",
+      "DOUBLE_SAME_CELL": "Wähle einen anderen Agenten zum Tauschen.",
+      "FINISH_RINGLEADER": "Wecke bis zu zwei eigene Schläfer auf: Nutze ringleader@cell für jeden Schläfer, den du aktivierst.",
+      "INVALID_RINGLEADER": "Nutze ringleader@cell (zum Beispiel ringleader@b2).",
+      "OPTIONAL_SECOND_RINGLEADER": "Du kannst einen weiteren eigenen Schläfer mit ringleader@cell aufwecken oder jetzt bestätigen.",
+      "RINGLEADER_NO_SLEEPER": "An {{where}} befindet sich kein eigener Schläfer.",
+      "RINGLEADER_DUPLICATE": "Du hast {{where}} bereits über den Anführer aktiviert.",
+      "RINGLEADER_SELF": "Der Anführer kann sich nicht selbst zum Ziel haben.",
+      "RINGLEADER_TOO_MANY": "Der Anführer darf höchstens zwei eigene Schläfer pro Zug aktivieren.",
+      "FINISH_DISGUISE": "Wähle einen angrenzenden aktiven Agenten mit einer Aktivierungsfähigkeit: Nutze disguise@cell (Wissenschaftler und Miliz können nicht kopiert werden).",
+      "INVALID_DISGUISE": "Nutze disguise@cell (zum Beispiel disguise@b2).",
+      "DISGUISE_NO_AGENT": "An {{where}} befindet sich kein Agent zum Kopieren.",
+      "DISGUISE_NOT_ADJACENT": "Der kopierte Agent muss an den Meister der Tarnung angrenzen.",
+      "DISGUISE_NOT_ACTIVE": "Du kannst nur die Fähigkeit eines aktiven Agenten kopieren.",
+      "DISGUISE_PASSIVE": "Wissenschaftler und Miliz haben keine Aktivierungsfähigkeit – wähle einen angrenzenden Agenten mit einer aktivierbaren Fähigkeit.",
+      "DISGUISE_SELF": "Der Meister der Tarnung kann sich nicht selbst kopieren.",
+      "LABEL_HAND": "{{player}}s Hand",
+      "LABEL_RESERVE": "{{player}}-Reserve",
+      "LABEL_GRAVEYARD": "Friedhof"
+    },
     "slimetrail": {
       "INITIAL_INSTRUCTIONS": "Bewege den Ball auf ein angrenzendes leeres Feld.",
       "INVALID_MOVE": "Das gewählte Feld muss leer sein und an den Ball angrenzen."
@@ -4766,6 +4830,7 @@
     "shifty": "Ein Verbindungsspiel, bei dem Sie entweder einen Stein orthogonal angrenzend an einen eigenen Stein platzieren oder einen Ihrer Steine mit einem Schachdamenzug orthogonal angrenzend an einen eigenen Stein bewegen, und zwar an einen Ort, der an keinen anderen eigenen Stein orthogonal angrenzt. Kreuzschnitte sind unzulässig. Der Spieler, der einen orthogonalen oder diagonalen Pfad bildet, der seine zwei Seiten verbindet, gewinnt.",
     "siegeofj": "Platzieren Sie Karten, die Armeen darstellen, um Druck auf Abschnitte der Mauer um die Stadt Jacynth auszuüben. Üben Sie den größten Druck auf die meisten Abschnitte aus, um zu gewinnen.",
     "skisma": "Umringe einen gegnerischen Stein mit einer einzigen Gruppe, um zu gewinnen: Schneide ihn von der Hälfte des Brettrands ab.",
+    "sleepers": "Hexagonales Spiel mit verdeckten Rollen um Rekrutierung, Schläferaktivierung und Eliminierung – platziere Agenten verdeckt oder wecke sie auf, um einzigartige Fähigkeiten freizusetzen.",
     "slimetrail": "Schieben Sie den Ballstein auf ein benachbartes freies Feld und bringen Sie ihn in Ihr Ziel, oder machen Sie den Gegner zugunfähig.",
     "slither": "Quadratbrett-Verbindungsspiel mit aktualisierten Regeln aus dem Jahr 2018. Sie können optional einen Stein bewegen und dann einen Stein platzieren, so dass keine zwei Steine einer Farbe diagonal zueinander benachbart sind, es sei denn, sie sind durch einen gleichfarbigen Stein orthogonal verbunden. In Advanced Slither darf sich ein Stein nur bewegen, wenn er Teil einer zusammenhängenden orthogonalen Gruppe ist, die aus Steinen beider Farben besteht.",
     "slyde": "In Slyde ist es das Ziel, die größte orthogonale Gruppe Ihrer Farbe zu bilden. Steine können fixiert oder beweglich sein. Das Spiel beginnt in einer Schachbrett-Aufstellung und alle Steine sind zu Beginn beweglich. In Ihrem Zug können Sie einen beweglichen Stein mit einem benachbarten beweglichen Stein Ihres Gegners tauschen, woraufhin Ihr Stein fixiert wird. Das Spiel endet, wenn einem Spieler die Züge ausgehen. Wenn sich das Brett nach dem ersten Zug in einer spiegelsymmetrischen Position befindet, können Sie den Zustand eines Steins ändern, anstatt den Standardtausch durchzuführen.",
@@ -5088,6 +5153,7 @@
     "shifty": "Shifty",
     "siegeofj": "Siege of Jacynth",
     "skisma": "Skisma",
+    "sleepers": "Sleepers",
     "slimetrail": "Slimetrail",
     "slither": "Advanced Slither",
     "slyde": "Slyde",
@@ -5249,6 +5315,7 @@
     "shapechess": "Shape Chess, 形棋 (Form-Brettspiel), wurde um 2010 von 日出 (Richu) aus Guangzhou, China, entworfen. Das Spiel hat sich durch jahrelange Verfeinerung innerhalb der chinesischen Spieledesign-Community zu seiner heutigen Form entwickelt (zitiert nach Kanare_Abstract). Dies ist kein schachähnliches Spiel, sondern eines, das ein sehr originelles Konzept verwendet, indem es die Spieler achsensymmetrische Formen bauen lässt. Diese Implementierung enthält mehrere Brettgrößen und auch verschiedene Siegpunktzahlen für Spieler, die kürzere oder längere Partien bevorzugen.",
     "siegeofj": "Weitere Informationen zum Decktet-System finden Sie auf der [offiziellen Decktet-Website](https://www.decktet.com). Karten auf den Händen der Spieler sind vor Beobachtern verborgen, und sie sind vor Gegnern verborgen, bis das Deck leer ist. Ab diesem Zeitpunkt haben die Spieler perfekte Informationen, sodass die Hände aufgedeckt werden.",
     "skisma": "Ein Stein ist umringt, wenn er aufgrund einer einzelnen gegnerischen Gruppe weniger als die Hälfte der Randfelder erreichen kann. Pfade können über jedes Feld verlaufen, außer über die Steine dieser Gruppe. Du darfst keinen Stein dort platzieren, wo er umringt wäre, es sei denn, dieser Zug gewinnt das Spiel. Ein Spieler ohne legalen Zug verliert, auch wenn das Brett voll ist: Wer das letzte Feld besetzt, gewinnt, und es gibt keine Unentschieden. Auf quadratischen Brettern verbinden sich Steine sowohl diagonal als auch orthogonal zu Gruppen, aber Pfade verlaufen nur orthogonal, sodass eine diagonale Kette eine Wand darstellt.",
+    "sleepers": "Sleepers wurde von Stephen Tavener entworfen und von nestorgames veröffentlicht.\n\nIn jedem Zug rekrutierst du entweder einen Agenten aus deiner Hand als Schläfer auf das Spielbrett oder weckst bis zu zwei deiner eigenen Schläfer auf und führst ihre Fähigkeiten aus. Gewinne durch Moral, Befreiung, flächendeckenden Erfolg, Erschöpfung, Schlagen oder als letzter verbleibender Spieler im Spiel.",
     "slimetrail": "Slimetrail wurde 1992 von Bill Taylor entworfen. Ursprünglich wurde das Spiel auf dem Hex-Brett gespielt und ein Patt war ein Unentschieden. Das Spiel entwickelte sich weiter und wird nun auf einem 8x8-Brett gespielt, wo ein pattgesetzter Spieler die Partie verliert. Diese Version wurde mehrere Jahre lang im portugiesischen Brettspielturnier verwendet. Es gibt einige Vorläufer dieses Themas aus den 1970er Jahren wie Knight Chase, Blokeo, ZigZag und Tesoro (vgl. WAGs Seite in den Links).",
     "soccolot": "Soccolot ist ein Spiel aus dem Jahr 1972 von David Wilson. Das ursprüngliche Spiel wurde auf einem 8x8-Brett mit sechs Figuren pro Team gespielt. Die Spieler können sich bewegen oder mit dem Ball interagieren, indem sie ihn schießen (Kick) oder ihn zusammen mit einer Figur bewegen (Dribbeln). Es gibt einen ständigen Kampf um die Kontrolle des Bretts und um eine Lücke zu finden, um den Ball in die Grundlinie des Gegners zu bewegen oder zu schießen. Die Hauptvariante ist schneller und wird auf einem 7x7-Brett für eine bessere Interaktion der Figuren gespielt. Robert A. Kraus hat beide Varianten für [Zillions](https://www.zillions-of-games.com/cgi-bin/zilligames/submissions.cgi?do=show;id=802) implementiert.",
     "spire": "Wenn du in dieser Implementierung nur ein Feld auswählst, wird davon ausgegangen, dass du die Kugel deiner Farbe platziert hast. Wenn du zwei Felder auswählst, ist das erste Feld für die neutrale Kugel und das zweite Feld für die Kugel deiner Farbe. Wenn der erste Klick auf ein Feld erfolgt, auf dem nur die neutrale Kugel oder die Kugel deiner Farbe gültig ist, wird diese Kugel automatisch gesetzt.",
@@ -9191,6 +9258,12 @@
       },
       "square-15": {
         "name": "Quadrat 15x15"
+      }
+    },
+    "sleepers": {
+      "memory": {
+        "name": "Memory",
+        "description": "Du siehst die Typen deiner eigenen verdeckten Schläfer während des Spiels nicht."
       }
     },
     "slimetrail": {

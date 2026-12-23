@@ -745,6 +745,9 @@
     "scribe": {
       "MINI_GRIDS": "Mini grids won"
     },
+    "sleepers": {
+      "SUPPLY": "Supply (hand + reserve)"
+    },
     "squares": {
       "COMBAT": "Combat",
       "DOUBLE_one": "Double turn, {{count}} action left",
@@ -3577,6 +3580,67 @@
       "INSTRUCTIONS": "Select an empty cell to place a stone.",
       "SUICIDE": "You may not place a stone at {{where}}: it would be surrounded."
     },
+    "sleepers": {
+      "INITIAL_INSTRUCTIONS": "Recruit a sleeper from your hand to an empty cell, or wake up to two of your own sleepers and resolve their abilities.",
+      "GAMEOVER": "The game is already over.",
+      "NOT_IMPLEMENTED": "This move is not valid yet.",
+      "INACTIVE_SEAT": "That player is eliminated and cannot act.",
+      "RECRUIT_ONLY_PLY": "Complete recruit as a single action (wake and other steps come later).",
+      "INVALID_RECRUIT": "Use recruit@cell,handIndex (for example recruit@a3,0).",
+      "PARTIAL_RECRUIT": "Choose an empty cell to recruit your sleeper.",
+      "NOT_IN_HAND": "That tile is not in your hand.",
+      "BAD_HAND_INDEX": "Hand slot {{index}} is empty.",
+      "INVALID_WAKE": "Use wake@cell to activate one of your sleeper agents.",
+      "NOT_SLEEPER": "There is no friendly sleeper at {{where}}.",
+      "NOT_YOUR_SLEEPER": "{{where}} is not one of your sleepers.",
+      "ELIMINATED_OWNER": "That sleeper cannot be activated.",
+      "MIXED_RECRUIT_WAKE": "Recruit and wake cannot be combined in the same turn.",
+      "TOO_MANY_ACTIVATIONS": "You may activate at most two sleepers per turn.",
+      "DUPLICATE_WAKE": "You already activated {{where}} this turn.",
+      "FINISH_SECOND_WAKE": "Finish or correct the second activation before submitting.",
+      "OPTIONAL_SECOND_WAKE": "You may submit now or activate one more sleeper.",
+      "FINISH_DIVERSION": "An adjacent agent can be relocated: use diversion@from,to to move any agent to an empty cell.",
+      "INVALID_DIVERSION": "Use diversion@from,to (for example diversion@b2,e4).",
+      "INVALID_ACTION": "That action is not valid in this activation.",
+      "DIVERSION_NO_AGENT": "There is no agent at {{where}} to move.",
+      "DIVERSION_SAME_CELL": "Choose a different empty destination cell.",
+      "FINISH_INFORMANT": "Choose an agent to flip: use informant@cell to toggle face-up or face-down.",
+      "INVALID_INFORMANT": "Use informant@cell (for example informant@b2).",
+      "INFORMANT_NO_AGENT": "There is no agent at {{where}} to flip.",
+      "FINISH_POLICE": "Capture jumps are available: use police@start,land1,... along a full jump path until no more captures remain.",
+      "INVALID_POLICE": "Use police@start,land1,... (for example police@b2,d4).",
+      "POLICE_WRONG_START": "The police jump path must start at the activated cell ({{start}}).",
+      "POLICE_NO_PIECE": "There is no friendly police agent at {{where}} to jump.",
+      "FINISH_RECRUITER": "Recruit one sleeper from your hand to an empty cell: use recruiter@cell,handIndex.",
+      "INVALID_RECRUITER": "Use recruiter@cell,handIndex (for example recruiter@a3,0).",
+      "PARTIAL_RECRUITER": "Choose an empty cell to place the sleeper from your hand.",
+      "FINISH_IMMIGRATION": "Click up to two agents on the board to return them to their owners' hands. If you only want one return, click that agent, then click an empty cell.",
+      "INVALID_IMMIGRATION": "Click one or two agents to return, or click an agent and then an empty cell to finish with a single return.",
+      "IMMIGRATION_NO_AGENT": "There is no agent at {{where}} to return.",
+      "IMMIGRATION_DUPLICATE": "Each agent can only be returned once per immigration.",
+      "OPTIONAL_SECOND_IMMIGRATION": "Click another agent to return it, or click an empty cell to finish without a second return.",
+      "FINISH_DOUBLE": "Choose an agent to swap with: use double@cell to exchange position and identity.",
+      "INVALID_DOUBLE": "Use double@cell (for example double@b2).",
+      "DOUBLE_NO_AGENT": "There is no agent at {{where}} to swap with.",
+      "DOUBLE_SAME_CELL": "Choose a different agent to swap with.",
+      "FINISH_RINGLEADER": "Wake up to two friendly sleepers: use ringleader@cell for each sleeper you activate.",
+      "INVALID_RINGLEADER": "Use ringleader@cell (for example ringleader@b2).",
+      "OPTIONAL_SECOND_RINGLEADER": "You may wake one more friendly sleeper with ringleader@cell or submit now.",
+      "RINGLEADER_NO_SLEEPER": "There is no friendly sleeper at {{where}}.",
+      "RINGLEADER_DUPLICATE": "You already activated {{where}} via the ringleader.",
+      "RINGLEADER_SELF": "The ringleader cannot target itself.",
+      "RINGLEADER_TOO_MANY": "The ringleader may activate at most two friendly sleepers per turn.",
+      "FINISH_DISGUISE": "Choose an adjacent active agent with an activation ability: use disguise@cell (scientist and militia cannot be copied).",
+      "INVALID_DISGUISE": "Use disguise@cell (for example disguise@b2).",
+      "DISGUISE_NO_AGENT": "There is no agent at {{where}} to copy.",
+      "DISGUISE_NOT_ADJACENT": "The copied agent must be adjacent to the Master of Disguise.",
+      "DISGUISE_NOT_ACTIVE": "You may only copy an active agent's ability.",
+      "DISGUISE_PASSIVE": "Scientist and militia have no activation ability — choose an adjacent agent with an activatable power.",
+      "DISGUISE_SELF": "The Master of Disguise cannot copy itself.",
+      "LABEL_HAND": "{{player}} hand",
+      "LABEL_RESERVE": "{{player}} reserve",
+      "LABEL_GRAVEYARD": "Graveyard"
+    },
     "slimetrail": {
       "INITIAL_INSTRUCTIONS": "Move the ball to an adjacent empty cell.",
       "INVALID_MOVE": "The chosen cell must be empty and adjacent to the ball."
@@ -4766,6 +4830,7 @@
     "shifty": "A connection game where you either place a piece orthogonally adjacent to a friendly piece, or move one of your pieces orthogonally adjacent to a friendly piece, by a chess queen's move, to a location not orthogonally adjacent to any other friendly pieces. Crosscuts are illegal. The player that forms an orthogonal or diagonal path connecting their two sides wins.",
     "siegeofj": "Place cards, representing armies, to exert pressure on segments of the wall around the city of Jacynth. Exert the most pressure on the most segments to win.",
     "skisma": "Surround one enemy stone with a single group to win: cut it off from half of the board's edge.",
+    "sleepers": "Hidden-role hex game of recruitment, sleeper activation, and elimination — place agents face-down or wake them to unleash unique abilities.",
     "slimetrail": "Push the ball piece to an adjacent empty cell and bring it to your goal, or stalemate the adversary.",
     "slither": "Square-board connection game with updated rules from 2018. Optionally move a piece and then place a piece, such that no two pieces of a colour are diagonally adjacent to each other unless they are orthogonally connected by a like-coloured stone. In Advanced Slither, a piece may only move if it is part of a contiguous orthogonal group consisting of pieces of both colours.",
     "slyde": "In Slyde, the goal is to form the largest orthogonal group of your colour. Pieces can be fixed or mobile. The game starts in a checkerboard position and all pieces start mobile. On your turn, you may swap a mobile piece with an adjacent mobile piece of your opponent, and your piece becomes fixed. The game ends when one player runs out of moves. If the board is in a mirror-symmetric position after the first turn, you may change the state of a piece instead of performing the standard swap.",
@@ -5088,6 +5153,7 @@
     "shifty": "Shifty",
     "siegeofj": "Siege of Jacynth",
     "skisma": "Skisma",
+    "sleepers": "Sleepers",
     "slimetrail": "Slimetrail",
     "slither": "Advanced Slither",
     "slyde": "Slyde",
@@ -5249,6 +5315,7 @@
     "shapechess": "Shape Chess, 形棋 (shape - board game), was designed c.2010 by 日出 (Richu) from Guangzhou, China. The game has evolved into its current form through years of refinement within the Chinese game design community (quoted from Kanare_Abstract). This is not a Chess-like game, but one that uses a very original concept by making players build reflectional symmetric shapes. This implementation includes several board sizes, and also different winning scores, for players who prefer shorter or longer matches.",
     "siegeofj": "More information on the Decktet system can be found on the [official Decktet website](https://www.decktet.com). Cards in players' hands are hidden from observers, and they are hidden from opponents until the deck is empty, at which point the players have perfect information, so the hands are revealed.",
     "skisma": "A stone is surrounded when, because of a single enemy group, it can reach fewer than half of the edge cells. Paths may go through any cell except that group's stones. You may not place a stone where it would be surrounded, unless that placement wins. A player with no legal move loses, also when the board is full: whoever fills the last cell wins, and there are no draws. On square boards, stones connect into groups diagonally as well as orthogonally, but paths only go orthogonally, so a diagonal chain is a wall.",
+    "sleepers": "Sleepers was designed by Stephen Tavener and published by nestorgames.\n\nEach turn, recruit one agent from your hand to the board as a sleeper, or wake up to two of your own sleepers and resolve their abilities. Win by morale, liberation, success across the board, attrition, capture, or being the last player in the game.",
     "slimetrail": "Slimetrail was designed by Bill Taylor in 1992. Initially the game was played on the Hex board and a stalemate was a draw. The game evolved to be played on a 8x8 board, where a stalemated player loses the match. This version was used in the Portuguese Tournament of Board Games for several years. There are some 1970s precursors of this theme, like Knight Chase, Blokeo, ZigZag, and Tesoro (cf. WAG's page in the links).",
     "soccolot": "Soccolot is a 1972 game by David Wilson. The original game was played on a 8x8 board with six men per team. Players can move or can interact with the ball either by shooting it (kick) or by moving it together with one team men (dribble). There is a constant struggle to gain control of the board and to find an opening to move or shoot the ball to the opponent's home row. The main variant is faster, played on a 7x7 board for better piece interaction. Robert A. Kraus implemented both variants for [Zillions](https://www.zillions-of-games.com/cgi-bin/zilligames/submissions.cgi?do=show;id=802).",
     "spire": "In this implementation, if you select only one space, it assumes that you placed the ball of your colour, and if you select two spaces, the first space is for the neutral ball and the second space is for the ball of your colour. If the first click is on a space where only one of the neutral ball or the ball of your colour is valid, it will automatically commit that ball.",
@@ -9191,6 +9258,12 @@
       },
       "square-15": {
         "name": "Square 15x15"
+      }
+    },
+    "sleepers": {
+      "memory": {
+        "name": "Memory",
+        "description": "You do not see the types on your own face-down sleepers during play."
       }
     },
     "slimetrail": {

@@ -1658,6 +1658,52 @@
       "surround": "La partie est terminée car une pierre adverse a été encerclée."
     }
   },
+  "sleepers": {
+    "EOG": {
+      "morale": "{{player}} a gagné car un adversaire a été éliminé par le moral.",
+      "capture": "{{player}} a gagné car un adversaire a été éliminé par capture.",
+      "attrition": "{{player}} a gagné car un adversaire a été éliminé par attrition.",
+      "liberation": "{{player}} a gagné par libération.",
+      "success": "{{player}} a gagné par succès.",
+      "last_opponent": "{{player}} a gagné en tant que dernier joueur en jeu."
+    },
+    "RECRUIT": {
+      "default": "{{player}} a recruté {{agent}} à {{where}}."
+    },
+    "RECRUIT_HIDDEN": {
+      "default": "{{player}} a recruté un agent dormeur à {{where}}."
+    },
+    "FLIP_WAKE": {
+      "default": "{{player}} retourne {{where}}, révélant {{agent}}."
+    },
+    "FLIP_DOWN": {
+      "default": "{{player}} retourne {{where}} face cachée."
+    },
+    "MOVE_AGENT": {
+      "default": "{{player}} a déplacé {{agent}} de {{from}} vers {{to}}."
+    },
+    "CAPTURE_AGENT": {
+      "default": "{{agent}} a été capturé à {{where}}."
+    },
+    "CAPTURE_HIDDEN": {
+      "default": "Un agent dormeur a été capturé à {{where}}."
+    },
+    "IMMIGRATION_RETURN": {
+      "default": "{{agent}} a été renvoyé de {{where}}."
+    },
+    "IMMIGRATION_RETURN_HIDDEN": {
+      "default": "Un agent dormeur a été renvoyé de {{where}}."
+    },
+    "DESTROY_AGENTS": {
+      "default": "Des agents ont été détruits à {{where}}."
+    },
+    "USE": {
+      "default": "{{player}} a utilisé {{agent}}."
+    },
+    "SWAP": {
+      "default": "{{player}} a échangé {{where}} avec {{with}}."
+    }
+  },
   "slyde": {
     "MOVE": {
       "default": "{{player}} a fait glisser une pièce de {{from}} vers {{to}}."

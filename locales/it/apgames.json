@@ -745,6 +745,9 @@
     "scribe": {
       "MINI_GRIDS": "Mini-griglie vinte"
     },
+    "sleepers": {
+      "SUPPLY": "Scorta (mano + riserva)"
+    },
     "squares": {
       "COMBAT": "Combattimento",
       "DOUBLE_one": "Turno doppio, {{count}} azione rimasta",
@@ -3577,6 +3580,67 @@
       "INSTRUCTIONS": "Seleziona una casella vuota per posizionare una pietra.",
       "SUICIDE": "Non puoi piazzare una pedina su {{where}}: verrebbe circondata."
     },
+    "sleepers": {
+      "INITIAL_INSTRUCTIONS": "Recluta un dormiente dalla tua mano in una casella vuota, oppure sveglia fino a due dei tuoi dormienti e risolvi le loro abilità.",
+      "GAMEOVER": "La partita è già terminata.",
+      "NOT_IMPLEMENTED": "Questa mossa non è ancora valida.",
+      "INACTIVE_SEAT": "Quel giocatore è stato eliminato e non può agire.",
+      "RECRUIT_ONLY_PLY": "Completa il reclutamento come un'unica azione (il risveglio e le altre fasi avverranno in seguito).",
+      "INVALID_RECRUIT": "Usa recruit@cell,handIndex (ad esempio recruit@a3,0).",
+      "PARTIAL_RECRUIT": "Scegli una casella vuota per reclutare il tuo dormiente.",
+      "NOT_IN_HAND": "Quella tessera non è nella tua mano.",
+      "BAD_HAND_INDEX": "Lo slot della mano {{index}} è vuoto.",
+      "INVALID_WAKE": "Usa wake@cell per attivare uno dei tuoi agenti dormienti.",
+      "NOT_SLEEPER": "Non c'è alcun dormiente alleato in {{where}}.",
+      "NOT_YOUR_SLEEPER": "{{where}} non è uno dei tuoi dormienti.",
+      "ELIMINATED_OWNER": "Quel dormiente non può essere attivato.",
+      "MIXED_RECRUIT_WAKE": "Reclutamento e risveglio non possono essere combinati nello stesso turno.",
+      "TOO_MANY_ACTIVATIONS": "Puoi attivare al massimo due dormienti per turno.",
+      "DUPLICATE_WAKE": "Hai già attivato {{where}} in questo turno.",
+      "FINISH_SECOND_WAKE": "Completa o correggi la seconda attivazione prima di confermare.",
+      "OPTIONAL_SECOND_WAKE": "Puoi confermare ora o attivare un altro dormiente.",
+      "FINISH_DIVERSION": "Un agente adiacente può essere riposizionato: usa diversion@from,to per spostare qualsiasi agente in una casella vuota.",
+      "INVALID_DIVERSION": "Usa diversion@from,to (ad esempio diversion@b2,e4).",
+      "INVALID_ACTION": "Quella mossa non è valida in questa attivazione.",
+      "DIVERSION_NO_AGENT": "Non c'è alcun agente in {{where}} da spostare.",
+      "DIVERSION_SAME_CELL": "Scegli una casella di destinazione vuota diversa.",
+      "FINISH_INFORMANT": "Scegli un agente da girare: usa informant@cell per alternare tra a faccia in su e a faccia in giù.",
+      "INVALID_INFORMANT": "Usa informant@cell (ad esempio informant@b2).",
+      "INFORMANT_NO_AGENT": "Non c'è alcun agente in {{where}} da girare.",
+      "FINISH_POLICE": "I salti di cattura sono disponibili: usa police@start,land1,... lungo un percorso di salto completo fino a quando non rimangono più catture.",
+      "INVALID_POLICE": "Usa police@start,land1,... (ad esempio police@b2,d4).",
+      "POLICE_WRONG_START": "Il percorso del salto di polizia deve iniziare dalla casella attivata ({{start}}).",
+      "POLICE_NO_PIECE": "Non c'è alcun agente di polizia alleato in {{where}} per saltare.",
+      "FINISH_RECRUITER": "Recluta un dormiente dalla tua mano in una casella vuota: usa recruiter@cell,handIndex.",
+      "INVALID_RECRUITER": "Usa recruiter@cell,handIndex (ad esempio recruiter@a3,0).",
+      "PARTIAL_RECRUITER": "Scegli una casella vuota in cui posizionare il dormiente dalla tua mano.",
+      "FINISH_IMMIGRATION": "Fai clic su un massimo di due agenti sul tabellone per farli tornare nella mano dei rispettivi proprietari. Se desideri farne tornare solo uno, fai clic su quell'agente, quindi fai clic su una casella vuota.",
+      "INVALID_IMMIGRATION": "Fai clic su uno o due agenti da far tornare, oppure fai clic su un agente e poi su una casella vuota per terminare con un unico rientro.",
+      "IMMIGRATION_NO_AGENT": "Non c'è alcun agente in {{where}} da far tornare.",
+      "IMMIGRATION_DUPLICATE": "Ogni agente può essere fatto tornare solo una volta per immigrazione.",
+      "OPTIONAL_SECOND_IMMIGRATION": "Fai clic su un altro agente per farlo tornare, oppure fai clic su una casella vuota per terminare senza un secondo rientro.",
+      "FINISH_DOUBLE": "Scegli un agente con cui scambiarsi: usa double@cell per scambiare posizione e identità.",
+      "INVALID_DOUBLE": "Usa double@cell (ad esempio double@b2).",
+      "DOUBLE_NO_AGENT": "Non c'è alcun agente in {{where}} con cui scambiarsi.",
+      "DOUBLE_SAME_CELL": "Scegli un agente diverso con cui scambiarsi.",
+      "FINISH_RINGLEADER": "Sveglia fino a due dormienti alleati: usa ringleader@cell per ogni dormiente che attivi.",
+      "INVALID_RINGLEADER": "Usa ringleader@cell (ad esempio ringleader@b2).",
+      "OPTIONAL_SECOND_RINGLEADER": "Puoi svegliare un altro dormiente alleato con ringleader@cell o confermare ora.",
+      "RINGLEADER_NO_SLEEPER": "Non c'è alcun dormiente alleato in {{where}}.",
+      "RINGLEADER_DUPLICATE": "Hai già attivato {{where}} tramite il capobanda.",
+      "RINGLEADER_SELF": "Il capobanda non può bersagliare se stesso.",
+      "RINGLEADER_TOO_MANY": "Il capobanda può attivare al massimo due dormienti alleati per turno.",
+      "FINISH_DISGUISE": "Scegli un agente attivo adiacente con un'abilità di attivazione: usa disguise@cell (scienziato e milizia non possono essere copiati).",
+      "INVALID_DISGUISE": "Usa disguise@cell (ad esempio disguise@b2).",
+      "DISGUISE_NO_AGENT": "Non c'è alcun agente in {{where}} da copiare.",
+      "DISGUISE_NOT_ADJACENT": "L'agente copiato deve essere adiacente al Maestro del Travestimento.",
+      "DISGUISE_NOT_ACTIVE": "Puoi copiare solo l'abilità di un agente attivo.",
+      "DISGUISE_PASSIVE": "Lo scienziato e la milizia non hanno un'abilità di attivazione — scegli un agente adiacente con un potere attivabile.",
+      "DISGUISE_SELF": "Il Maestro del Travestimento non può copiare se stesso.",
+      "LABEL_HAND": "Mano di {{player}}",
+      "LABEL_RESERVE": "Riserva di {{player}}",
+      "LABEL_GRAVEYARD": "Cimitero"
+    },
     "slimetrail": {
       "INITIAL_INSTRUCTIONS": "Muovi la pallina in una casella adiacente vuota.",
       "INVALID_MOVE": "La casella scelta deve essere vuota e adiacente alla pallina."
@@ -4766,6 +4830,7 @@
     "shifty": "Un gioco di connessione in cui posizioni un pezzo ortogonalmente adiacente a un pezzo alleato, oppure muovi uno dei tuoi pezzi ortogonalmente adiacente a un pezzo alleato, con la mossa della donna degli scacchi, in una posizione non adiacente ortogonalmente a nessun altro pezzo alleato. I crosscut sono illegali. Il giocatore che forma un percorso ortogonale o diagonale che collega i suoi due lati vince.",
     "siegeofj": "Posiziona carte, che rappresentano eserciti, per esercitare pressione sui segmenti delle mura attorno alla città di Jacynth. Esercita la pressione maggiore sul maggior numero di segmenti per vincere.",
     "skisma": "Circonda una pedina avversaria con un singolo gruppo per vincere: isolala da metà del bordo del tabellone.",
+    "sleepers": "Gioco a ruoli nascosti su griglia esagonale basato su reclutamento, attivazione di dormienti ed eliminazione — posiziona gli agenti a faccia in giù o svegliali per scatenare le loro abilità uniche.",
     "slimetrail": "Spingi la palla in una casella vuota adiacente e portala al tuo obiettivo, oppure manda l'avversario in stallo.",
     "slither": "Gioco di connessione su tabellone quadrato con regole aggiornate del 2018. Facoltativamente muovi un pezzo e poi posiziona un pezzo, in modo tale che nessun paio di pezzi dello stesso colore siano adiacenti in diagonale a meno che non siano collegati ortogonalmente da una pietra dello stesso colore. In Advanced Slither, un pezzo può muoversi solo se fa parte di un gruppo ortogonale contiguo composto da pezzi di entrambi i colori.",
     "slyde": "In Slyde, l'obiettivo è formare il gruppo ortogonale più grande del tuo colore. I pezzi possono essere fissi o mobili. Il gioco inizia in una posizione a scacchiera e tutti i pezzi iniziano mobili. Nel tuo turno, puoi scambiare un pezzo mobile con un pezzo mobile adiacente dell'avversario, e il tuo pezzo diventa fisso. La partita termina quando un giocatore rimane senza mosse. Se il tabellone si trova in una posizione simmetrica a specchio dopo il primo turno, puoi cambiare lo stato di un pezzo invece di eseguire lo scambio standard.",
@@ -5088,6 +5153,7 @@
     "shifty": "Shifty",
     "siegeofj": "Siege of Jacynth",
     "skisma": "Skisma",
+    "sleepers": "Sleepers",
     "slimetrail": "Slimetrail",
     "slither": "Advanced Slither",
     "slyde": "Slyde",
@@ -5249,6 +5315,7 @@
     "shapechess": "Shape Chess, 形棋 (forma - gioco da tavolo), è stato progettato c.2010 da 日出 (Richu) di Guangzhou, Cina. Il gioco si è evoluto nella sua forma attuale attraverso anni di perfezionamento all'interno della comunità cinese di game design (citato da Kanare_Abstract). Non è un gioco di tipo scacchistico, ma sfrutta un concetto molto originale facendo costruire ai giocatori forme a simmetria speculare. Questa implementazione include diverse dimensioni del tabellone e anche diversi punteggi di vittoria, per i giocatori che preferiscono partite più brevi o più lunghe.",
     "siegeofj": "Maggiori informazioni sul sistema Decktet sono disponibili sul [sito ufficiale del Decktet](https://www.decktet.com). Le carte nella mano dei giocatori sono nascoste agli osservatori e sono nascoste agli avversari finché il mazzo non è vuoto, momento in cui i giocatori dispongono di informazione perfetta e le mani vengono rivelate.",
     "skisma": "Una pedina è circondata quando, a causa di un singolo gruppo avversario, può raggiungere meno della metà delle caselle di bordo. I percorsi possono passare attraverso qualsiasi casella tranne le pedine di quel gruppo. Non puoi piazzare una pedina dove verrebbe circondata, a meno che tale piazzamento non porti alla vittoria. Un giocatore senza mosse legali perde, anche quando il tabellone è pieno: chi riempie l'ultima casella vince e non ci sono patte. Sui tabelloni quadrati, le pedine si collegano in gruppi sia in diagonale che in ortogonale, ma i percorsi vanno solo in ortogonale, quindi una catena diagonale costituisce un muro.",
+    "sleepers": "Sleepers è stato progettato da Stephen Tavener e pubblicato da nestorgames.\n\nIn ogni turno, recluta un agente dalla tua mano sul tabellone come dormiente, oppure sveglia fino a due dei tuoi dormienti e risolvi le loro abilità. Vinci per morale, liberazione, successo sul tabellone, logoramento, cattura o rimanendo l'ultimo giocatore in gioco.",
     "slimetrail": "Slimetrail è stato progettato da Bill Taylor nel 1992. Inizialmente il gioco veniva giocato su un tabellone esagonale (Hex) e lo stallo era una patta. Il gioco si è poi evoluto per essere giocato su un tabellone 8x8, in cui il giocatore in stallo perde la partita. Questa versione è stata utilizzata nel Torneo Portoghese di Giochi da Tavolo per diversi anni. Esistono alcuni precursori degli anni '70 con questo tema, come Knight Chase, Blokeo, ZigZag e Tesoro (cfr. la pagina di WAG nei link).",
     "soccolot": "Soccolot è un gioco del 1972 di David Wilson. Il gioco originale veniva giocato su un tabellone 8x8 con sei pedine per squadra. I giocatori possono muovere o interagire con la palla sia calciandola (kick) sia muovendola insieme a una pedina della squadra (dribble). C'è una lotta costante per conquistare il controllo del tabellone e trovare un varco per muovere o calciare la palla nella riga di base dell'avversario. La variante principale è più veloce, giocata su un tabellone 7x7 per una migliore interazione tra i pezzi. Robert A. Kraus ha implementato entrambe le varianti per [Zillions](https://www.zillions-of-games.com/cgi-bin/zilligames/submissions.cgi?do=show;id=802).",
     "spire": "In questa implementazione, se selezioni uno solo spazio, si presuppone che tu abbia posizionato la sfera del tuo colore; se selezioni due spazi, il primo spazio è per la sfera neutrale e il secondo spazio è per la sfera del tuo colore. Se il primo clic viene effettuato su uno spazio in cui è valida solo la sfera neutrale o la sfera del tuo colore, quella sfera verrà confermata automaticamente.",
@@ -9191,6 +9258,12 @@
       },
       "square-15": {
         "name": "Quadrato 15x15"
+      }
+    },
+    "sleepers": {
+      "memory": {
+        "name": "Memoria",
+        "description": "Non vedi i tipi dei tuoi dormienti a faccia in giù durante la partita."
       }
     },
     "slimetrail": {

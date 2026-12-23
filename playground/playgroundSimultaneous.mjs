@@ -89,8 +89,11 @@ export function engineSupportsPlayerStrip(engine) {
  * @param {boolean} isSimultaneous from playground `gameIsSimultaneous`
  * @param {number} activeSeat 1-based perspective / acting seat
  */
-export function liveStripPlayer(_engine, _isSimultaneous, activeSeat) {
-    return activeSeat;
+export function liveStripPlayer(engine, isSimultaneous, activeSeat) {
+    if (isSimultaneous) {
+        return activeSeat;
+    }
+    return engine.currplayer;
 }
 
 export function shouldStripForLiveView(engine) {

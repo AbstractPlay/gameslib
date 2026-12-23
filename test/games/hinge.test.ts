@@ -1,4 +1,5 @@
 import { expect } from "chai";
+import type { APRenderRep } from "@abstractplay/renderer/build/schemas/schema";
 import { addResource } from "../../src/index.js";
 import { HingeGame } from "../../src/games/hinge.js";
 import { allLegalMoves } from "../../src/games/hinge/moves.js";
@@ -7,6 +8,7 @@ import { legalSwipeDestinations } from "../../src/games/hinge/swipe.js";
 import { canonicalCommittedSwipe, parseWire } from "../../src/games/hinge/notation.js";
 import { enumerateSwipes } from "../../src/games/hinge/swipe.js";
 import { graph7, hingeWithBoard } from "../fixtures/hinge/helpers.js";
+import { s7TwoFlipGroups } from "../fixtures/hinge/oracles.js";
 import { isInteriorCell } from "../../src/games/hinge/layout.js";
 import { assertChatLogParity } from "../fixtures/chat/helpers.js";
 
@@ -172,6 +174,25 @@ describe("Hinge", () => {
             expect(click.valid).to.equal(true);
             expect(click.complete).to.equal(1);
             expect(click.move).to.equal(canonical);
+        });
+
+        function enterCellsFromRender(g: HingeGame, rep: APRenderRep): string[] {
+            return (rep.annotations ?? [])
+                .filter((a) => a.type === "enter")
+                .flatMap((a) =>
+                    (a as { targets: Array<{ row: number; col: number }> }).targets.map((t) =>
+                        g.coords2algebraic(t.col, t.row),
+                    ),
+                );
+        }
+
+        it("partial swipe does not keep the previous turn place enter annotation", () => {
+            const g = hingeWithBoard(new Map(s7TwoFlipGroups), 1);
+            g.results = [{ type: "place", where: "f6" }];
+            g.move("d4-d4", { partial: true, trusted: true });
+            const cells = enterCellsFromRender(g, g.render());
+            expect(cells).to.not.include("f6");
+            expect(cells.length).to.be.greaterThan(0);
         });
 
         it("partial from-only swipe shows destination dots", () => {

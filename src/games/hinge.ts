@@ -670,6 +670,13 @@ export class HingeGame extends GameBase {
                 targets: unique.map((c) => this.rowCol(c)) as [RowCol, ...RowCol[]],
             });
         }
+        const partialUiActive = this.dotHighlights.length > 0 || this.enterHighlights.length > 0;
+        if (partialUiActive) {
+            if (ann.length > 0) {
+                rep.annotations = ann;
+            }
+            return rep;
+        }
         for (const r of this.results) {
             if (r.type === "move" && r.from && r.to) {
                 const path =

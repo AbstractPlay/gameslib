@@ -78,10 +78,11 @@ export function vacatedFootprintForBoardSlide(
     fromOrient?: number,
 ): StackPlacementOptions {
     const slideOrigin = fromPunct ?? piece.punct;
-    const slideOrient =
-        fromPunct !== undefined && fromPunct !== piece.punct
-            ? (fromOrient ?? piece.orient)
-            : piece.orient;
+    const slidingFromElsewhere = fromPunct !== undefined && fromPunct !== piece.punct;
+    if (slidingFromElsewhere && fromOrient === undefined) {
+        return { vacatedPieceId: piece.id };
+    }
+    const slideOrient = slidingFromElsewhere ? fromOrient! : piece.orient;
     return {
         vacatedFootprint: new Set(
             pieceDots(graph, piece.code, slideOrient, slideOrigin).map((d) => d.cell),

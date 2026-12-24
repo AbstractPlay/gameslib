@@ -156,7 +156,7 @@ export class LyngkGame extends GameBase {
         version: "20261123",
         dateAdded: "2026-11-23",
         description:
-            "Claim two of five colours, stack and slide pieces on a hex board, chain through your colour with the LYNGK rule, and score by capturing completed stacks of five.",
+            "Claim two of five colours, stack and slide pieces on a hex board, and score by capturing completed stacks of five.",
         notes:
             "Claiming uses palette numbers 1–5 in the move log and chat (optional claim prefix, then a comma, then the cell chain, e.g. `4,e7-d8`). By default, 1 is red, 2 is blue, 3 is green, 4 is yellow, and 5 is purple. Jokers are palette 6 (dots pattern by default) and are not claimed. One active colour remains neutral for the whole game.",
         urls: [

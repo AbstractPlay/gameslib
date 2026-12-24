@@ -98,7 +98,8 @@ export class PolypodsGame extends GameBase {
         playercounts: [2],
         version: "20261111",
         dateAdded: "2026-11-11",
-        description: "Polypods are creatures of the snub-square grid. They are composed of connected pieces of 2 types: core and feet. Feet are the extremities, i.e. the pieces with only one similarly-colored adjacent piece, or with exactly 2 that fill the other points of a small triangle of the grid. Core are the other pieces that connect all the feet together. Cores are toxic to the feet of adjacent opponent polypods. Polypods need to have at least as many feet as cores to stay alive. The game of Polypods is about growing and protecting polypods of your colour so that you have the most polypod cores when the game ends. Some removed pieces leave remains. Variants differ in when exactly remains are generated, and how they affect further play.",
+        description: "Polypods are creatures of the snub-square grid. Grow and protect polypods of your colour so that you have the most polypod cores when the game ends",
+        notes: "Polypods are creatures of the snub-square grid. They are composed of connected pieces of 2 types: core and feet. Feet are the extremities, i.e. the pieces with only one similarly-colored adjacent piece, or with exactly 2 that fill the other points of a small triangle of the grid. Core are the other pieces that connect all the feet together. Cores are toxic to the feet of adjacent opponent polypods. Polypods need to have at least as many feet as cores to stay alive. The game of Polypods is about growing and protecting polypods of your colour so that you have the most polypod cores when the game ends. Some removed pieces leave remains. Variants differ in when exactly remains are generated, and how they affect further play.",
         urls: [
             "https://boardgamegeek.com/boardgame/466344/polypods"
         ],
@@ -508,7 +509,7 @@ export class PolypodsGame extends GameBase {
             const [cores, feet] = this.newCoresFeet(board, cell);
             return {valid: false, message: i18next.t("apgames:validation.polypods.DEADPOLYPOD", {cores: cores, feet: feet})};
         }
-        
+
         return {valid: true, message: i18next.t("apgames:validation._general.VALID_MOVE")};
     }
 
@@ -618,7 +619,7 @@ export class PolypodsGame extends GameBase {
         if (this.variants.includes("energized") && this.remains.has(cell)) {
             // This move energizes the piece, check that a valid followup move is available
             const [boardAfter, remainsAfter] = this.applyMove(cell, this.board, this.remains);
-            
+
             const polypod = this.polypodAt(boardAfter, cell);
             let validBonusMove = false;
             for (const cell of polypod) {
@@ -828,7 +829,7 @@ export class PolypodsGame extends GameBase {
                 validCells.add(cell);
             }
         }
-        
+
         if (this.variants.includes("scavenging")) {
             // 1. make sets of all cells that generate a capture and that don't
             // 2. for non-captures, if there are remains adjacent, add separate moves for each of them
@@ -984,7 +985,7 @@ export class PolypodsGame extends GameBase {
     }
 
     public render(): APRenderRep {
-    
+
         const p1 = this.getPlayerColour(1);
         const p2 = this.getPlayerColour(2);
 

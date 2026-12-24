@@ -212,7 +212,7 @@ export class DvonnGame extends GameBaseSequenced {
     version: "20261122",
     dateAdded: "2026-11-22",
     description:
-      "Stack pieces on a hex grid and stay linked to the red DVONN pieces. Isolate enemy stacks, control the most discs when neither player can move, and win.",
+      "Stack pieces on a hex grid and stay linked to the red DVONN pieces. Control the most discs when neither player can move to win.",
     urls: [
       "https://www.gipf.com/dvonn/rules/rules.html",
       "https://boardgamegeek.com/boardgame/2346/dvonn",
@@ -246,6 +246,7 @@ export class DvonnGame extends GameBaseSequenced {
       "mechanic>stack",
       "mechanic>place",
       "mechanic>move",
+      "mechanic>capture",
       "board>shape>hex",
       "board>connect>hex",
       "components>simple>1per",

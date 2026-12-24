@@ -60,9 +60,7 @@ export class DodoGame extends GameBase {
         version: "20261220",
         dateAdded: "2026-12-20",
         description:
-            "Advance your checkers one step at a time on a hexagonal board. Each move goes to an empty cell, directly or diagonally forward. If you begin your turn with no legal move, you win.",
-        notes:
-            "Dodo was designed by Mark Steere in May 2021.\n\nRed and Blue take turns moving one checker of their own colour. Passing is not allowed when you have a legal move. If at the beginning of your turn you have no available move, you win immediately.",
+            "Advance your checkers one step at a time on a hexagonal board. If you begin your turn with no legal move, you win.",
         urls: [
             "https://www.marksteeregames.com/Dodo_rules.pdf",
             "https://www.marksteeregames.com",
@@ -72,6 +70,7 @@ export class DodoGame extends GameBase {
                 type: "designer",
                 name: "Mark Steere",
                 urls: ["https://www.marksteeregames.com"],
+                apid: "e7a3ebf6-5b05-4548-ae95-299f75527b3f",
             },
             {
                 type: "coder",
@@ -81,7 +80,7 @@ export class DodoGame extends GameBase {
             },
         ],
         categories: ["goal>immobilize", "mechanic>move", "board>shape>hex", "board>connect>hex", "components>simple>1per"],
-        flags: ["experimental"],
+        flags: ["experimental", "automove"],
     };
 
     public numplayers = 2;

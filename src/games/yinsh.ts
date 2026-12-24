@@ -101,7 +101,7 @@ export class YinshGame extends GameBaseSequenced {
         version: "20261121",
         dateAdded: "2026-11-21",
         description:
-            "Place rings, then each turn drop a marker into a ring and slide the ring along a line, flipping jumped markers. Form rows of five of your colour to remove markers and score a ring.",
+            "Place rings, then each turn drop a marker into a ring and jump the ring along a line, flipping jumped markers. Form rows of five of your colour to remove markers and score a ring.",
         urls: [
             "https://www.gipf.com/yinsh/rules/rules.html",
             "https://boardgamegeek.com/boardgame/7854/yinsh",
@@ -128,10 +128,10 @@ export class YinshGame extends GameBaseSequenced {
             { num: 4, default: YINSH_BORDER, explanation: "Player 2 ring and marker border", player: 2 },
         ],
         categories: [
-            "goal>score",
+            "goal>score>race",
             "mechanic>place",
             "mechanic>move",
-            "mechanic>flip",
+            "mechanic>convert",
             "board>shape>hex",
             "board>connect>hex",
             "components>special",

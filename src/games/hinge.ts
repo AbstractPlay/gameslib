@@ -79,7 +79,7 @@ export class HingeGame extends GameBase {
         version: "20261221",
         dateAdded: "2026-12-21",
         description:
-            "Exnihilation on a hexhex board: place interior stones or swipe around a friendly pivot to land next to enemies and flip a whole enemy group.",
+            "Exnihilation on a hexhex board: place interior stones or swipe around a friendly pivot to land next to and flip enemy groups.",
         urls: [
             "https://www.iggamecenter.com/en/rules/hinge",
             "https://boardgamegeek.com/boardgame/432665/hinge",
@@ -108,6 +108,7 @@ export class HingeGame extends GameBase {
         categories: [
             "goal>annihilate",
             "mechanic>place",
+            "mechanic>move",
             "mechanic>convert",
             "board>shape>hex",
             "board>connect>hex",

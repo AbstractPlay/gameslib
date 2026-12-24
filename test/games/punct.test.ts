@@ -21,6 +21,7 @@ import { punctArG13InvalidBridgeGame } from "../fixtures/punct/ar-g13-bridge.js"
 import { punctArG13OpenE11Game } from "../fixtures/punct/ar-g13-open-e11.js";
 import { arG4M6RotateFixture } from "../fixtures/punct/ar-g4-m6-rotate.js";
 import { arM6G10Fixture } from "../fixtures/punct/ar-m6-g10.js";
+import { tE5M9Fixture } from "../fixtures/punct/t-e5-m9.js";
 import { punctTf11SlideGame } from "../fixtures/punct/t-f11-slide.js";
 import { punctBridgeL11State } from "../fixtures/punct-bridge-l11.js";
 import { punctBridgeMinimalGame } from "../fixtures/punct-bridge-minimal.js";
@@ -403,6 +404,40 @@ describe("PÜNCT board move staging", () => {
         expect(turned?.valid).to.equal(true);
         expect(turned?.complete).to.equal(0);
         expect(parsePunctMove(turned!.move)?.kind).to.equal("move");
+    });
+
+    it("keeps four T orients at m9 while rotating through partial preview", () => {
+        const game = tE5M9Fixture(2);
+        const piece = game.onBoard.find((p) => p.id === "p6")!;
+        expect(
+            legalBoardMoveOrients(game.graph, game.stacks, piece, 2, "e5", "m9", piece.orient),
+        ).to.deep.equal([0, 1, 2, 3]);
+        game.move("T@e5>m9/l10/l9", { partial: true, trusted: true });
+        const g2 = game.clone();
+        (g2 as { moveFromOrient?: number }).moveFromOrient = undefined;
+        g2.move("T@e5>m9/m8/n8", { partial: true, trusted: true });
+        expect(
+            legalBoardMoveOrients(
+                g2.graph,
+                g2.stacks,
+                piece,
+                2,
+                "e5",
+                "m9",
+                (g2 as { moveFromOrient?: number }).moveFromOrient,
+            ),
+        ).to.deep.equal([0, 1, 2, 3]);
+        let move = "T@e5>m9/m8/n8";
+        const seen = new Set<string>();
+        for (let i = 0; i < 4; i++) {
+            const r = game.handleClick(move, -1, -1, "_btn_cw");
+            expect(r.valid).to.equal(true);
+            seen.add(r.move);
+            move = r.move;
+        }
+        expect(seen.size).to.equal(4);
+        const rep = game.render({ view: "player", overview: false, display: [], userDisplay: [] });
+        expect(rep.areas?.some((a) => a.type === "polyomino")).to.equal(true);
     });
 
     it("allows f8–g10 and AL-span bridges when AR slides from m6 to g10", () => {

@@ -24,7 +24,8 @@ import {
     planStackPlacement,
     punctOnLine,
     dotsPlayable,
-    vacatedStackOptions,
+    vacatedFootprintForBoardSlide,
+    type StackPlacementOptions,
 } from "./punct/moveLegality.js";
 import {
     formatFromPiece,
@@ -353,6 +354,16 @@ export class PunctGame extends GameBase {
         this.syncSelectedMatrix();
     }
 
+    /** Cells the moving piece clears at the slide origin (preview may show it already at the destination). */
+    private vacatedForBoardMove(parsed: ParsedMove, piece: PlacedPiece): StackPlacementOptions {
+        return vacatedFootprintForBoardSlide(
+            this.graph,
+            piece,
+            parsed.fromPunct,
+            this.moveFromOrient ?? (piece.punct === parsed.fromPunct ? piece.orient : undefined),
+        );
+    }
+
     private findBoardPieceForMove(parsed: ParsedMove): PlacedPiece | undefined {
         if (this.movePieceId !== undefined) {
             const byId = this.onBoard.find((p) => p.id === this.movePieceId);
@@ -388,6 +399,12 @@ export class PunctGame extends GameBase {
         this.moveFromPunct = parsed.fromPunct;
         if (parsed.kind === "move") {
             this.moveToPunct = parsed.toPunct;
+            if (
+                this.moveFromOrient === undefined &&
+                boardPiece.punct === parsed.fromPunct
+            ) {
+                this.moveFromOrient = boardPiece.orient;
+            }
         }
         this.syncSelectedMatrix();
     }
@@ -397,7 +414,10 @@ export class PunctGame extends GameBase {
         if (boardPiece === undefined) {
             return;
         }
-        if (this.moveFromOrient === undefined) {
+        if (
+            this.moveFromOrient === undefined &&
+            boardPiece.punct === parsed.fromPunct
+        ) {
             this.moveFromOrient = boardPiece.orient;
         }
         const orient = orientFromCells(
@@ -419,7 +439,7 @@ export class PunctGame extends GameBase {
             boardPiece.owner,
             orient,
             parsed.toPunct,
-            vacatedStackOptions(this.graph, boardPiece),
+            this.vacatedForBoardMove(parsed, boardPiece),
         );
         if (plan === undefined) {
             this.stacks.loadPieces(this.graph, this.onBoard);
@@ -545,7 +565,7 @@ export class PunctGame extends GameBase {
                 player,
                 orient,
                 dest,
-                vacatedStackOptions(this.graph, piece),
+                vacatedFootprintForBoardSlide(this.graph, piece, piece.punct, piece.orient),
             ) === undefined
         ) {
             return undefined;
@@ -1106,7 +1126,7 @@ export class PunctGame extends GameBase {
             player,
             orient,
             parsed.toPunct,
-            vacatedStackOptions(this.graph, boardPiece),
+            this.vacatedForBoardMove(parsed, boardPiece),
         );
         if (plan === undefined) {
             result.message = i18next.t("apgames:validation.punct.BAD_STACK");
@@ -1205,7 +1225,12 @@ export class PunctGame extends GameBase {
                 player,
                 orient,
                 parsed.toPunct,
-                vacatedStackOptions(this.graph, piece),
+                vacatedFootprintForBoardSlide(
+                    this.graph,
+                    piece,
+                    parsed.fromPunct,
+                    piece.orient,
+                ),
             )!;
             piece.punct = parsed.toPunct;
             piece.orient = orient;

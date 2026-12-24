@@ -1724,8 +1724,8 @@
     "out": "Un gioco di anti-corsa in cui perdi inesorabilmente pezzi, ma cerchi di essere l'ultimo a rimanere senza."
   },
   "descriptions.dodo": {
-    "src": "Advance your checkers one step at a time on a hexagonal board. Each move goes to an empty cell, directly or diagonally forward. If you begin your turn with no legal move, you win.",
-    "out": "Fai avanzare le tue pedine un passo alla volta su un tabellone esagonale. Ogni mossa si effettua su una casella vuota, direttamente in avanti o in diagonale avanti. Se inizi il tuo turno senza mosse legali, vinci."
+    "src": "Advance your checkers one step at a time on a hexagonal board. If you begin your turn with no legal move, you win.",
+    "out": "Avanza le tue pedine un passo alla volta su una plancia esagonale. Se inizi il tuo turno senza mosse legali, vinci."
   },
   "descriptions.domineering": {
     "src": "Players place dominoes, one vertically, another horizontally, until one cannot play, thus losing the game.",
@@ -1740,8 +1740,8 @@
     "out": "Posiziona sarsen e architravi per connettere i tuoi bordi del tavoliere. Sul tavoliere rettangolare standard, il Giocatore 1 connette est e ovest; il Giocatore 2 connette nord e sud. Su Druid's Y, connetti tutti e tre i lati (gli angoli contano per entrambi i bordi adiacenti). Su Druid's Hex, connetti tre lati alternati qualsiasi (non adiacenti). Solo la pietra più in alto su ciascuna cella conta ai fini della connessione."
   },
   "descriptions.dvonn": {
-    "src": "Stack pieces on a hex grid and stay linked to the red DVONN pieces. Isolate enemy stacks, control the most discs when neither player can move, and win.",
-    "out": "Impila i pezzi su una griglia esagonale e mantieni il collegamento con i pezzi rossi DVONN. Isola le pile nemiche, controlla il maggior numero di dischi quando nessun giocatore può più muovere e vinci."
+    "src": "Stack pieces on a hex grid and stay linked to the red DVONN pieces. Control the most discs when neither player can move to win.",
+    "out": "Impila i pezzi su una griglia esagonale e rimani collegato ai pezzi DVONN rossi. Controlla il maggior numero di dischi quando nessuno dei giocatori può più muovere per vincere."
   },
   "descriptions.elOso": {
     "src": "A solitaire game from the world of Carrisor. Move your stacks off the top of the board into the Sky while the Bear rolls dice and advances from above. Score ten or more pieces in the Sky to win.",
@@ -1920,8 +1920,8 @@
     "out": "Un adattamento di Y su un esagono regolare in cui i giocatori gareggiano per controllare la maggior parte del perimetro del tabellone."
   },
   "descriptions.hinge": {
-    "src": "Exnihilation on a hexhex board: place interior stones or swipe around a friendly pivot to land next to enemies and flip a whole enemy group.",
-    "out": "Exnihilation su una plancia hexhex: posiziona pedine interne o scorri attorno a un perno amico per atterrare vicino ai nemici e ribaltare un intero gruppo nemico."
+    "src": "Exnihilation on a hexhex board: place interior stones or swipe around a friendly pivot to land next to and flip enemy groups.",
+    "out": "Exnihilation su una plancia hexhex: posiziona pietre interne o ruota attorno a un perno amico per atterrare vicino a gruppi nemici e capovolgerli."
   },
   "descriptions.homeworlds": {
     "src": "An Icehouse game for 2 to 4 players. Players are interstellar civilizations vying for dominance. Each of the four colours of pyramid gives access to different actions. Amass a fleet, explore the galaxy, and ultimately destroy your opponent.",
@@ -2004,8 +2004,8 @@
     "out": "Un gioco di connessione esagonale con catture ispirato a Tumbleweed. Una casella è controllata da un giocatore se ha più linee di vista verso i pezzi del giocatore rispetto a metà del numero di vicini che possiede. Se un pezzo avversario si trova su una casella controllata da te, puoi catturarlo sostituendolo con un tuo pezzo durante il tuo turno. Il giocatore che possiede una connessione solida tra i suoi due lati all'inizio del proprio turno vince."
   },
   "descriptions.lyngk": {
-    "src": "Claim two of five colours, stack and slide pieces on a hex board, chain through your colour with the LYNGK rule, and score by capturing completed stacks of five.",
-    "out": "Rivendica due dei cinque colori, impila e fai scorrere i pezzi su una plancia esagonale, crea catene passando per il tuo colore con la regola LYNGK e segna punti catturando le pile completate di cinque pezzi."
+    "src": "Claim two of five colours, stack and slide pieces on a hex board, and score by capturing completed stacks of five.",
+    "out": "Rivendica due dei cinque colori, impila e fai scivolare i pezzi su una plancia esagonale e fai punti catturando pile completate da cinque pezzi."
   },
   "descriptions.magnate": {
     "src": "An economic game for the Decktet in which players vie for control of five districts by developing sequences of cards.  Higher ranked cards cost more, but contribute more towards your income (even while only partly developed) and your score. The (taxable) currency of the land is suit tokens, collected by selling unwanted cards, or earned from partly or fully developed cards on a roll of the dice, as in Catan.",
@@ -2168,8 +2168,8 @@
     "out": "In Pente, i giocatori, a turno, posizionano pietre sulle intersezioni del tabellone. Il primo giocatore che allinea cinque pietre in fila o cattura dieci pietre vince."
   },
   "descriptions.petrary": {
-    "src": "Each side's soldiers, general and sovereign advance across a hexagonal board. Pair soldiers into stacks and launch the bottom soldier of a stack at an enemy piece in a straight line, removing both. Hit the enemy sovereign, or begin your turn with your own sovereign on the far row, to win.",
-    "out": "I soldati, il generale e il sovrano di ciascun giocatore avanzano su una scacchiera esagonale. Unisci i soldati in pile e lancia il soldato alla base di una pila contro un pezzo nemico in linea retta, eliminandoli entrambi. Colpisci il sovrano nemico o inizia il tuo turno con il tuo sovrano sulla riga opposta per vincere."
+    "src": "Each side's soldiers, general, and sovereign advance across a hexagonal board. Pair soldiers into stacks and launch the bottom soldier of a stack at an enemy piece in a straight line, removing both. Hit the enemy sovereign, or begin your turn with your own sovereign on the far row, to win.",
+    "out": "I soldati, il generale e il sovrano di ciascun giocatore avanzano su una plancia esagonale. Unisci i soldati in pile e lancia il soldato alla base di una pila contro un pezzo nemico in linea retta, rimuovendoli entrambi. Colpisci il sovrano nemico, o inizia il tuo turno con il tuo sovrano sulla riga opposta, per vincere."
   },
   "descriptions.phutball": {
     "src": "Phutball (short for philosopher's football) is a classic two-player soccer-esque board game of shared pieces where you attempt to get the ball across your opponent's goal line.",
@@ -2216,8 +2216,8 @@
     "out": "Una miscela di Hex e Amazons: spara per collegare i tuoi bordi o bloccare l'avversario."
   },
   "descriptions.polypods": {
-    "src": "Polypods are creatures of the snub-square grid. They are composed of connected pieces of 2 types: core and feet. Feet are the extremities, i.e. the pieces with only one similarly-colored adjacent piece, or with exactly 2 that fill the other points of a small triangle of the grid. Core are the other pieces that connect all the feet together. Cores are toxic to the feet of adjacent opponent polypods. Polypods need to have at least as many feet as cores to stay alive. The game of Polypods is about growing and protecting polypods of your colour so that you have the most polypod cores when the game ends. Some removed pieces leave remains. Variants differ in when exactly remains are generated, and how they affect further play.",
-    "out": "I Polipodi sono creature della griglia snub-square. Sono composti da pezzi collegati di 2 tipi: nuclei e piedi. I piedi sono le estremità, ovvero i pezzi con un solo pezzo adiacente dello stesso colore, o con esattamente 2 che riempiono gli altri punti di un piccolo triangolo della griglia. I nuclei sono gli altri pezzi che collegano tutti i piedi tra loro. I nuclei sono tossici per i piedi dei polipodi avversari adiacenti. I polipodi devono avere almeno tanti piedi quanti nuclei per rimanere in vita. Il gioco dei Polipodi consiste nel far crescere e proteggere i polipodi del tuo colore in modo da avere il maggior numero di nuclei di polipodo alla fine della partita. Alcuni pezzi rimossi lasciano dei resti. Le varianti differiscono su quando esattamente i resti vengono generati e su come influenzano il prosieguo del gioco."
+    "src": "Polypods are creatures of the snub-square grid. Grow and protect polypods of your colour so that you have the most polypod cores when the game ends",
+    "out": "I polipodi sono creature della griglia a quadrati smussati. Fai crescere e proteggi i polipodi del tuo colore in modo da avere il maggior numero di nuclei di polipode al termine della partita"
   },
   "descriptions.pontedd": {
     "src": "Players build islands and attempt to connect as many of them as possible by bridge. Most points wins.",
@@ -2620,8 +2620,8 @@
     "out": "Forma una linea di quattro o più pezzi del tuo colore *senza* prima formare una linea di tre pezzi."
   },
   "descriptions.yinsh": {
-    "src": "Place rings, then each turn drop a marker into a ring and slide the ring along a line, flipping jumped markers. Form rows of five of your colour to remove markers and score a ring.",
-    "out": "Posiziona gli anelli, poi a ogni turno inserisci un marcatore in un anello e fai scorrere l'anello lungo una linea, capovolgendo i marcatori scavalcati. Forma file di cinque marcatori del tuo colore per rimuoverli e segnare un anello."
+    "src": "Place rings, then each turn drop a marker into a ring and jump the ring along a line, flipping jumped markers. Form rows of five of your colour to remove markers and score a ring.",
+    "out": "Posiziona gli anelli, poi a ogni turno inserisci un marcatore in un anello e fai saltare l'anello lungo una linea, capovolgendo i marcatori scavalcati. Forma file di cinque del tuo colore per rimuovere i marcatori e conquistare un anello."
   },
   "descriptions.yodd": {
     "src": "Pass or place one or two stones of either colour. After your turn there must be an odd number of groups on the board. When both players pass in succession, the player with fewer groups of their colour wins.",
@@ -5039,10 +5039,6 @@
     "src": "More information on the Decktet system can be found on the [official Decktet website](https://www.decktet.com).\n\nThe suit powers (token movement abilities) are:\n* Moons: Jump orthogonally over gaps. \n* Suns: Move one or two cards diagonally. \n* Waves: Move orthogonally until the last unobstructed card. \n* Leaves: Move orthogonally onto any card with no neighboring obstacles.\n* Wyrms: Move orthogonally onto the first occupied card, bumping that piece to the next card.\n* Knots: Make three orthogonal one-card moves, without backtracking.\n\nIn the rules, the \"first\" player is the player who places second in the placement phase but moves first in the movement phase, but here the first player is the one who places first but moves second. This is implemented using an automatic pass for the appropriate player.\n\nThe rule is enforced that, even when the last player is already winning, he must continue playing until he is out of moves.",
     "out": "Maggiori informazioni sul sistema Decktet si possono trovare sul [sito ufficiale di Decktet](https://www.decktet.com).\n\nI poteri dei semi (abilità di movimento dei segnalini) sono:\n* Lune: Salta ortogonalmente sopra gli spazi vuoti.\n* Soli: Sposta una o due carte in diagonale.\n* Onde: Muovi ortogonalmente fino all'ultima carta non ostruita.\n* Foglie: Muovi ortogonalmente su qualsiasi carta senza ostacoli adiacenti.\n* Wyrm: Muovi ortogonalmente sulla prima carta occupata, spingendo quel pezzo sulla carta successiva.\n* Nodi: Esegui tre mosse ortogonali di una carta, senza tornare indietro.\n\nNel regolamento, il \"primo\" giocatore è colui che piazza per secondo nella fase di piazzamento ma muove per primo nella fase di movimento, ma qui il primo giocatore è colui che piazza per primo ma muove per secondo. Questo è implementato mediante un passo automatico per il giocatore appropriato.\n\nViene applicata la regola secondo cui, anche quando l'ultimo giocatore sta già vincendo, deve continuare a giocare finché non esaurisce le mosse."
   },
-  "notes.dodo": {
-    "src": "Dodo was designed by Mark Steere in May 2021.\n\nRed and Blue take turns moving one checker of their own colour. Passing is not allowed when you have a legal move. If at the beginning of your turn you have no available move, you win immediately.",
-    "out": "Dodo è stato progettato da Mark Steere nel maggio 2021.\n\nIl Rosso e il Blu muovono a turno una pedina del proprio colore. Passare non è consentito quando si ha una mossa legale. Se all'inizio del tuo turno non hai mosse disponibili, vinci immediatamente."
-  },
   "notes.domineering": {
     "src": "Domineering, aka, Stop-Gate, is a partisan combinatorial game. The game was designed by Göran Andersson, c.1973, and was presented in the seminal CGT book *Winning Ways for Your Mathematical Plays*. There is an impartial version, called Cram, where players can both place horizontal or vertical dominoes. The variant \"Quelhas\" was proposed by Carlos P. Santos and Alfie Davies in 2025, being a misère version (the player without options wins the game) and using longer domino-like polyominoes.",
     "out": "Domineering, noto anche come Stop-Gate, è un gioco combinatorio di tipo partisan. Il gioco è stato progettato da Göran Andersson intorno al 1973 ed è stato presentato nel fondamentale libro di CGT *Winning Ways for Your Mathematical Plays*. Esiste una versione imparziale, chiamata Cram, in cui i giocatori possono piazzare entrambi tessere del domino orizzontali o verticali. La variante \"Quelhas\" è stata proposta da Carlos P. Santos e Alfie Davies nel 2025: si tratta di una versione misère (il giocatore senza opzioni vince la partita) e utilizza poliamini simili a domino più lunghi."
@@ -5238,6 +5234,10 @@
   "notes.plurality": {
     "src": "Plurality is a finite territorial game. The concept of territory exist disconnected from concepts like groups or liberty. Territories' ownership depend on the most represented color in their perimeters. On their turn, players drop two friendly stones and one adversary stone as a single orthogonally connected group (a tromino). It is forbidden to make a 2x2 shape of stones of any color configuration.",
     "out": "Plurality è un gioco territoriale finito. Il concetto di territorio esiste scollegato da concetti come gruppi o libertà. La proprietà dei territori dipende dal colore maggiormente rappresentato nei loro perimetri. Nel proprio turno, i giocatori collocano due pedine amiche e una pedina avversaria come un unico gruppo ortogonalmente connesso (un tromino). È vietato formare una configurazione 2x2 di pedine di qualsiasi combinazione di colore."
+  },
+  "notes.polypods": {
+    "src": "Polypods are creatures of the snub-square grid. They are composed of connected pieces of 2 types: core and feet. Feet are the extremities, i.e. the pieces with only one similarly-colored adjacent piece, or with exactly 2 that fill the other points of a small triangle of the grid. Core are the other pieces that connect all the feet together. Cores are toxic to the feet of adjacent opponent polypods. Polypods need to have at least as many feet as cores to stay alive. The game of Polypods is about growing and protecting polypods of your colour so that you have the most polypod cores when the game ends. Some removed pieces leave remains. Variants differ in when exactly remains are generated, and how they affect further play.",
+    "out": "I polipodi sono creature della griglia a quadrati smussati. Sono composti da pezzi collegati di 2 tipi: nucleo e piedi. I piedi sono le estremità, ovvero i pezzi con un solo pezzo adiacente dello stesso colore, oppure con esattamente 2 che riempiono gli altri vertici di un piccolo triangolo della griglia. I nuclei sono gli altri pezzi che collegano tutti i piedi tra loro. I nuclei sono tossici per i piedi dei polipodi avversari adiacenti. I polipodi devono avere almeno tanti piedi quanti nuclei per rimanere in vita. Il gioco Polypods consiste nel far crescere e proteggere i polipodi del tuo colore in modo da avere il maggior numero di nuclei di polipode al termine della partita. Alcuni pezzi rimossi lasciano resti. Le varianti differiscono nel momento esatto in cui i resti vengono generati e nel modo in cui influenzano il seguito della partita."
   },
   "notes.posit": {
     "src": "Posit was designed by Shinichi Tobita in 1991. The game was published by Yonezawa corp. as a videogame called **Posit: 3-D board**.\n\nPosit is played on a 6x6 square board. Each player has a pawn. Initially, the pawns are placed on the c6 and d1 squares. In each turn, players move their pawn to an adjacent square (orthogonally or diagonally), and then place a neutral piece in any square that does not have a pawn. Neutral pieces can be stacked up to three levels. Pawns can climb one level up, but cannot go down, climb two levels at once, or climb on top of three levels. A player wins by stalemating the adversary.",

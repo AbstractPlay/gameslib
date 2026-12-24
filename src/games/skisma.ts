@@ -74,7 +74,7 @@ export class SkismaGame extends GameBase {
         uid: "skisma",
         playercounts: [2],
         version: "20261123",
-        dateAdded: "2026-11-22",
+        dateAdded: "2026-12-25",
         description: "Surround one enemy stone with a single group to win: cut it off from half of the board's edge.",
         notes: "A stone is surrounded when, because of a single enemy group, it can reach fewer than half of the edge cells. Paths may go through any cell except that group's stones. You may not place a stone where it would be surrounded, unless that placement wins. A player with no legal move loses, also when the board is full: whoever fills the last cell wins, and there are no draws. On square boards, stones connect into groups diagonally as well as orthogonally, but paths only go orthogonally, so a diagonal chain is a wall.",
         urls: ["https://snake-eyes.io/board-games/skisma/"],
@@ -103,7 +103,6 @@ export class SkismaGame extends GameBase {
             { uid: "square-15", group: "board" },
         ],
         categories: ["goal>cripple", "goal>isolate", "goal>immobilize", "mechanic>place", "mechanic>enclose", "board>shape>hex", "board>shape>rect", "board>connect>hex", "board>connect>rect", "components>simple>1per"],
-        flags: ["experimental"],
         displays: [{ uid: "hide-enclosed" }],
     };
 

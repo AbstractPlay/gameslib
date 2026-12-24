@@ -97,7 +97,7 @@ export class PolypodsGame extends GameBase {
         uid: "polypods",
         playercounts: [2],
         version: "20261111",
-        dateAdded: "2026-11-11",
+        dateAdded: "2026-12-25",
         description: "Polypods are creatures of the snub-square grid. Grow and protect polypods of your colour so that you have the most polypod cores when the game ends",
         notes: "Polypods are creatures of the snub-square grid. They are composed of connected pieces of 2 types: core and feet. Feet are the extremities, i.e. the pieces with only one similarly-colored adjacent piece, or with exactly 2 that fill the other points of a small triangle of the grid. Core are the other pieces that connect all the feet together. Cores are toxic to the feet of adjacent opponent polypods. Polypods need to have at least as many feet as cores to stay alive. The game of Polypods is about growing and protecting polypods of your colour so that you have the most polypod cores when the game ends. Some removed pieces leave remains. Variants differ in when exactly remains are generated, and how they affect further play.",
         urls: [
@@ -180,7 +180,7 @@ export class PolypodsGame extends GameBase {
             }
         ],
         categories: ["goal>score>eog", "goal>majority", "mechanic>place", "board>shape>rect", "board>connect>snub"],
-        flags: ["scores", "automove", "experimental"]
+        flags: ["scores", "automove"]
     };
 
     public numplayers = 2;

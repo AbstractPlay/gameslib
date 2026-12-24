@@ -202,6 +202,14 @@ Area and board `label` fields may be plain strings or structured `RenderLabel` o
 
 Returned by `handleClick`: `valid`, `message`, `move`, optional `complete` and `canrender`. Same `complete` semantics as `validateMove` (below).
 
+### `handleClick` and `validateMove`
+
+**`validateMove(m)` is the authoritative validation path.** Front, lab, and designer logic classify partial vs full applies, “Complete move,” and exploration persistence from **`validateMove` on the move string**, not from ad hoc fields on the last click payload.
+
+`handleClick` should stay thin: interpret the click (update staging if needed), choose the resulting move string, then return **`validateMove`’s result for that string** with `move` set to the wire value. Do **not** override `complete`, `canrender`, or `message` after validation unless the string you validate is not the string you return (avoid that — validate the string you emit).
+
+`move()` and other helpers should call `validateMove` the same way. A game is wrong if `handleClick` reports `complete: 0` while `validateMove` on `result.move` returns `complete: 1`, or the reverse.
+
 ## `validateMove` and `complete`
 
 `validateMove(m)` returns `IValidationResult`. When `valid` is true, `complete` tells the UI whether the move box holds a submittable turn and whether more clicks are expected.

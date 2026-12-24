@@ -85,7 +85,7 @@ export class MorelliGame extends GameBase {
     uid: "morelli",
     playercounts: [2],
     version: "20261219",
-    dateAdded: "2026-12-19",
+    dateAdded: "2026-12-25",
     description:
       "Morelli is a game of custodial conversion on a rainbow square board. Slide pieces inward toward the throne, flip sandwiched enemies, complete a frame to enthrone your king, and win if your king occupies the throne when the opponent has no legal move.",
     notes:
@@ -121,7 +121,7 @@ export class MorelliGame extends GameBase {
       "board>connect>rect",
       "components>simple>1per",
     ],
-    flags: ["experimental", "custom-colours", "random-start"],
+    flags: ["custom-colours", "random-start"],
     customizations: [
       { num: 1, default: MORELLI_P1, explanation: "Player 1 piece fill (black)", player: 1 },
       { num: 2, default: MORELLI_P2, explanation: "Player 2 piece fill (white)", player: 2 },

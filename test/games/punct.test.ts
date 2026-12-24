@@ -474,6 +474,41 @@ describe("PÜNCT board move staging", () => {
         expect(r2.move).to.equal("AR@g4>m6/l5/l6");
     });
 
+    it("validateMove defers commit on legal board slides (complete 0)", () => {
+        const game = arM6G10Fixture(2);
+        const v = game.validateMove("AR@m6>g10/f8/f9");
+        expect(v.valid).to.equal(true);
+        expect(v.complete).to.equal(0);
+        expect(v.canrender).to.equal(true);
+    });
+
+    it("handleClick matches validateMove for complete and canrender", () => {
+        const game = new PunctGame(undefined, ["basic"]);
+        const punct = game.graph.coords2algebraic(5, game.graph.midrow + 3);
+        game.move(formatFromPiece(game.graph, "T", 0, punct), { trusted: true });
+        const piece = game.onBoard[0]!;
+        game.currplayer = 1;
+        const targets = legalMovePunctTargets(game.graph, game.stacks, piece, 0, 1);
+        const dest = targets[0]!;
+        const cells = game.graph.listCells(true) as string[][];
+        let row = -1;
+        let col = -1;
+        for (let r = 0; r < cells.length; r++) {
+            for (let c = 0; c < cells[r]!.length; c++) {
+                if (cells[r]![c] === dest) {
+                    row = r;
+                    col = c;
+                }
+            }
+        }
+        game.move(formatMoveSelectPartial(piece, 0), { partial: true, trusted: true });
+        const click = game.handleClick(formatMoveSelectPartial(piece, 0), row, col);
+        const v = game.validateMove(click.move);
+        expect(click.complete).to.equal(v.complete);
+        expect(click.canrender).to.equal(v.canrender);
+        expect(click.valid).to.equal(v.valid);
+    });
+
     it("destination click yields complete 0", () => {
         const game = new PunctGame(undefined, ["basic"]);
         const punct = game.graph.coords2algebraic(5, game.graph.midrow + 3);
@@ -607,8 +642,8 @@ describe("PÜNCT rules (surface)", () => {
         const { row, col } = game.graph.rowCol(center);
         const r = game.handleClick("T/2", row, col);
         expect(r.valid).to.equal(false);
-        expect(r.move).to.equal("T/2");
-        expect(r.canrender).to.equal(true);
+        expect(r.move).to.not.equal("T/2");
+        expect(parsePunctMove(r.move)?.kind).to.equal("place");
         expect(game.phase).to.equal("stash");
         expect(game.selectedCode).to.equal("T");
         expect(game.selectedOrient).to.equal(2);

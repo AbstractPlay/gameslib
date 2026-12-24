@@ -66,7 +66,7 @@ export class PetraryGame extends GameBase {
         uid: "petrary",
         playercounts: [2],
         version: "20261208",
-        dateAdded: "2026-12-08",
+        dateAdded: "2026-12-25",
         description: "Each side's soldiers, general, and sovereign advance across a hexagonal board. Pair soldiers into stacks and launch the bottom soldier of a stack at an enemy piece in a straight line, removing both. Hit the enemy sovereign, or begin your turn with your own sovereign on the far row, to win.",
         notes: "Red moves first. Forward means the two directions toward the far edge; sideways means along the row. Notation: `c3-d3` steps (or stacks onto a friendly soldier), `c3xf6` launches the bottom soldier of the stack on c3 at the enemy piece on f6. If you have no legal action you must pass; if both players pass in a row, the game is a draw.",
         urls: [
@@ -89,7 +89,7 @@ export class PetraryGame extends GameBase {
             }
         ],
         categories: ["goal>royal-capture", "goal>breakthrough", "mechanic>capture", "mechanic>move", "mechanic>stack", "mechanic>differentiate", "board>shape>hex", "board>connect>hex", "components>special"],
-        flags: ["experimental", "custom-buttons"],
+        flags: ["custom-buttons"],
     };
 
     public numplayers = 2;

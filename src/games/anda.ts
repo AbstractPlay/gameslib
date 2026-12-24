@@ -112,7 +112,7 @@ export class AndaGame extends GameBase {
         uid: "anda",
         playercounts: [2],
         version: "20261220",
-        dateAdded: "2026-12-20",
+        dateAdded: "2026-12-25",
         description:
             "Smother captures, komi pie, and prison stones on a hex or square board. Pass to spend opponent stones from the prison when available.",
         urls: ["https://boardgamegeek.com/boardgame/400788/anda"],
@@ -150,7 +150,7 @@ export class AndaGame extends GameBase {
             "board>connect>rect",
             "components>simple>1per",
         ],
-        flags: ["custom-buttons", "pie", "no-moves", "custom-randomization", "custom-colours", "experimental"],
+        flags: ["custom-buttons", "pie", "no-moves", "custom-randomization", "custom-colours"],
         displays: [{ uid: "swap-prison" }],
     };
 

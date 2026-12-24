@@ -161,7 +161,9 @@ Full field reference, examples ([LOA](https://play.abstractplay.com/games/loa), 
 
 ## `validateMove` and `complete`
 
-Implement `validateMove` when the UI needs live feedback beyond `handleClick`. Return `IValidationResult`; when `valid` is true, set `complete` so the front end knows whether to auto-commit.
+Implement `validateMove` for every move string the UI or `move()` can see. Return `IValidationResult`; when `valid` is true, set `complete` so the front end knows whether to auto-commit.
+
+**`handleClick` should almost always return `validateMove(finalMove)`** (with `move` set to the wire string). Do not maintain a separate `complete` policy in click handlers — integrators never treat click metadata as authoritative. See **[Game object — `handleClick` and `validateMove`](/gameslib/game-object/#handleclick-and-validatemove)**.
 
 | `complete` | Use when |
 |------------|----------|

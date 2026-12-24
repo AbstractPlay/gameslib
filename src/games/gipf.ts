@@ -142,7 +142,7 @@ export class GipfGame extends GameBaseSequenced {
         uid: "gipf",
         playercounts: [2],
         version: "20261120",
-        dateAdded: "2026-11-20",
+        dateAdded: "2026-12-25",
         description:
             "Players push pieces from dots onto a hex line board, forming rows of four to capture. Win by emptying the opponent's reserve or removing their last GIPF piece.",
         urls: [
@@ -207,7 +207,7 @@ export class GipfGame extends GameBaseSequenced {
             "components>simple>1per",
             "family>gipf",
         ],
-        flags: ["custom-colours", "automove", "experimental"],
+        flags: ["custom-colours", "automove"],
     };
 
     public readonly graph = new GipfGraph();

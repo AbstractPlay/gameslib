@@ -77,7 +77,7 @@ export class HingeGame extends GameBase {
         uid: "hinge",
         playercounts: [2],
         version: "20261221",
-        dateAdded: "2026-12-21",
+        dateAdded: "2026-12-25",
         description:
             "Exnihilation on a hexhex board: place interior stones or swipe around a friendly pivot to land next to and flip enemy groups.",
         urls: [
@@ -114,7 +114,6 @@ export class HingeGame extends GameBase {
             "board>connect>hex",
             "components>simple>1per",
         ],
-        flags: ["experimental"],
     };
 
     public numplayers = 2;

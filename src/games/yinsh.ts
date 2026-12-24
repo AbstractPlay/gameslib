@@ -99,7 +99,7 @@ export class YinshGame extends GameBaseSequenced {
         uid: "yinsh",
         playercounts: [2],
         version: "20261121",
-        dateAdded: "2026-11-21",
+        dateAdded: "2026-12-25",
         description:
             "Place rings, then each turn drop a marker into a ring and jump the ring along a line, flipping jumped markers. Form rows of five of your colour to remove markers and score a ring.",
         urls: [
@@ -137,7 +137,7 @@ export class YinshGame extends GameBaseSequenced {
             "components>special",
             "family>gipf",
         ],
-        flags: ["custom-colours", "automove", "experimental"],
+        flags: ["custom-colours", "automove"],
     };
 
     public readonly graph = new YinshGraph();

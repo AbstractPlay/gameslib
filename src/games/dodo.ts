@@ -58,7 +58,7 @@ export class DodoGame extends GameBase {
         uid: "dodo",
         playercounts: [2],
         version: "20261220",
-        dateAdded: "2026-12-20",
+        dateAdded: "2026-12-25",
         description:
             "Advance your checkers one step at a time on a hexagonal board. If you begin your turn with no legal move, you win.",
         urls: [
@@ -80,7 +80,7 @@ export class DodoGame extends GameBase {
             },
         ],
         categories: ["goal>immobilize", "mechanic>move", "board>shape>hex", "board>connect>hex", "components>simple>1per"],
-        flags: ["experimental", "automove"],
+        flags: ["automove"],
     };
 
     public numplayers = 2;

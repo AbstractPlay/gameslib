@@ -154,7 +154,7 @@ export class LyngkGame extends GameBase {
         uid: "lyngk",
         playercounts: [2],
         version: "20261123",
-        dateAdded: "2026-11-23",
+        dateAdded: "2026-12-25",
         description:
             "Claim two of five colours, stack and slide pieces on a hex board, and score by capturing completed stacks of five.",
         notes:
@@ -198,7 +198,7 @@ export class LyngkGame extends GameBase {
             "board>connect>hex",
             "components>simple>1per",
         ],
-        flags: ["shared-pieces", "automove", "scores", "random-start", "experimental"],
+        flags: ["shared-pieces", "automove", "scores", "random-start"],
         displays: [{ uid: "hide-stack-owner" }],
     };
 

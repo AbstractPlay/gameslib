@@ -13,7 +13,21 @@ Since the `1.0.0-beta` release, the version in `package.json` has stayed at `1.0
 
 ### Added
 
-- **New games (dev / experimental only):** Agents of MARS, Anda (hex + square Anatla), Eneda (Anadil), Bagh Chal, Colorfield, Dodo, DVONN, GIPF, Golomb's Game, Hinge, Ice Palace, LYNGK, Morelli, Petrary, Polypods, PÜNCT, Residuel, Skisma, Sleepers, Squares, TZAAR, YINSH, ZERTZ.
+- **New games (dev / experimental only):** Bagh Chal, Colorfield, Golomb's Game, Ice Palace, Sleepers, Squares.
+
+## [1.0.0-ci] - 2026-12-24
+
+### Added
+
+- **New games:** Agents of M.A.R.S., Anda, Dodo, DVONN, Eneda, GIPF, Hinge, LYNGK, Morelli, Petrary, Polypods, PÜNCT, Residuel, Skisma, TZAAR, YINSH, ZERTZ — production catalogue (`dateAdded` 2026-12-25).
+
+### Changed
+
+- **Docs:** document that `validateMove` is authoritative and `handleClick` should return validation for the emitted move string ([game object](/gameslib/game-object/), [creating games](/gameslib/creating-games/)).
+
+### Fixed
+
+- **PÜNCT:** legal board slides use `validateMove` `complete: 0` (confirm or rotate before commit); `handleClick` no longer overrides `complete` after validation.
 
 ## [1.0.0-ci] - 2026-12-20
 

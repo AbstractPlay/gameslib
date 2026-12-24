@@ -177,7 +177,7 @@ export class ZertzGame extends GameBase {
         uid: "zertz",
         playercounts: [2],
         version: "20261122",
-        dateAdded: "2026-11-22",
+        dateAdded: "2026-12-25",
         description:
             "Players share a pool of marbles on a shrinking hex board. Capture sets by jumping or isolating groups, or by collecting enough marbles of one colour.",
         urls: [
@@ -222,7 +222,7 @@ export class ZertzGame extends GameBase {
             "board>dynamic",
             "components>special",
         ],
-        flags: ["shared-pieces", "automove", "experimental"],
+        flags: ["shared-pieces", "automove"],
     };
 
     public numplayers = 2;

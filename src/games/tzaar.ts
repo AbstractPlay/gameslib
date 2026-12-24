@@ -293,7 +293,7 @@ export class TzaarGame extends GameBase {
         uid: "tzaar",
         playercounts: [2],
         version: "20261122",
-        dateAdded: "2026-11-22",
+        dateAdded: "2026-12-25",
         description:
             "Stack and capture on a hex board. Keep at least one Tzaar, Tzarra, and Tott on top, or trap the opponent with no legal capture.",
         urls: [
@@ -344,7 +344,7 @@ export class TzaarGame extends GameBase {
             "components>special",
             "family>gipf",
         ],
-        flags: ["custom-colours", "automove", "custom-buttons", "experimental"],
+        flags: ["custom-colours", "automove", "custom-buttons"],
     };
 
     public static resolveFlags(context: FlagContext = {}): readonly GameFlag[] {

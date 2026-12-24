@@ -158,7 +158,7 @@ export class PunctGame extends GameBase {
         uid: "punct",
         playercounts: [2],
         version: "20261124",
-        dateAdded: "2026-11-24",
+        dateAdded: "2026-12-25",
         description:
             "Connect opposite sides of the board with a chain of your dots. Three-hex pieces slide, rotate, and stack to cut connections and pin the opponent.",
         urls: [
@@ -191,9 +191,6 @@ export class PunctGame extends GameBase {
             "board>connect>hex",
             "board>3d",
             "components>poly",
-        ],
-        flags: [
-            "experimental",
         ],
     };
 
@@ -305,6 +302,14 @@ export class PunctGame extends GameBase {
 
     private refreshStacks(): void {
         this.stacks.loadPieces(this.graph, this.onBoard);
+    }
+
+    /** `validateMove` is authoritative; click handlers set `move` then delegate here. */
+    private clickResult(m: string): IClickResult {
+        const result = this.validateMove(m) as IClickResult;
+        result.move = m;
+        result.opts = { hideLayer: this.hideLayer };
+        return result;
     }
 
     private syncSelectedMatrix(): void {
@@ -773,15 +778,7 @@ export class PunctGame extends GameBase {
                                     opts: { hideLayer: this.hideLayer },
                                 };
                             }
-                            const v = this.validateMove(rotated);
-                            return {
-                                move: rotated,
-                                valid: v.valid,
-                                complete: v.valid ? 0 : -1,
-                                canrender: true,
-                                message: v.message,
-                                opts: { hideLayer: this.hideLayer },
-                            };
+                            return this.clickResult(rotated);
                         }
                         if (this.selectedCode === undefined && this.selectedMatrix === undefined) {
                             throw new UserFacingError(
@@ -815,14 +812,7 @@ export class PunctGame extends GameBase {
                             );
                             newmove = formatStagingMove(this.selectedCode!, this.selectedOrient);
                         }
-                        return {
-                            move: newmove,
-                            valid: true,
-                            complete: -1,
-                            canrender: true,
-                            message: "",
-                            opts: { hideLayer: this.hideLayer },
-                        };
+                        return this.clickResult(newmove);
                     }
                     default:
                         throw new Error(`Unknown button ${piece}`);
@@ -858,13 +848,7 @@ export class PunctGame extends GameBase {
                 this.selectedMatrix = matrixForRender(code, 0, this.currplayer);
                 this.phase = "stash";
                 this.movePieceId = undefined;
-                return {
-                    move: formatStagingMove(code, 0),
-                    valid: true,
-                    complete: -1,
-                    canrender: true,
-                    message: i18next.t("apgames:validation.punct.SELECT_STASH"),
-                };
+                return this.clickResult(formatStagingMove(code, 0));
                 }
             }
 
@@ -882,13 +866,7 @@ export class PunctGame extends GameBase {
                     this.selectedCode = hit.code;
                     this.selectedOrient = hit.orient;
                     this.syncSelectedMatrix();
-                    return {
-                        move: formatMoveSelectPending(hit),
-                        valid: true,
-                        complete: -1,
-                        canrender: true,
-                        message: i18next.t("apgames:validation.punct.SELECT_DEST"),
-                    };
+                    return this.clickResult(formatMoveSelectPending(hit));
                 }
             }
 
@@ -942,23 +920,17 @@ export class PunctGame extends GameBase {
                     newmove = formed;
                     this.moveToPunct = cell;
                     this.syncSelectedMatrix();
-                    const result = this.validateMove(newmove) as IClickResult;
-                    if (result.valid) {
-                        result.move = newmove;
-                        result.complete = 0;
-                        result.canrender = true;
-                    } else {
-                        this.moveToPunct = undefined;
-                        const selected = this.selectedBoardPiece();
-                        result.move =
-                            selected !== undefined
-                                ? formatMoveSelectPartial(selected, this.selectedOrient)
-                                : move;
-                        result.canrender = true;
-                        result.complete = -1;
+                    const formedResult = this.validateMove(newmove);
+                    if (formedResult.valid) {
+                        return this.clickResult(newmove);
                     }
-                    result.opts = { hideLayer: this.hideLayer };
-                    return result;
+                    this.moveToPunct = undefined;
+                    const selected = this.selectedBoardPiece();
+                    return this.clickResult(
+                        selected !== undefined
+                            ? formatMoveSelectPartial(selected, this.selectedOrient)
+                            : move,
+                    );
                 }
             }
 
@@ -967,22 +939,23 @@ export class PunctGame extends GameBase {
                 newmove = formed ?? newmove;
             }
 
-            const result = this.validateMove(newmove) as IClickResult;
-            if (result.valid) {
-                result.move = newmove;
-            } else if (this.phase === "stash" && this.selectedCode !== undefined) {
-                result.move = formatStagingMove(this.selectedCode, this.selectedOrient);
-                result.canrender = true;
-                result.complete = -1;
-            } else if (this.phase === "move-select" && this.selectedBoardPiece() !== undefined) {
-                result.move = formatMoveSelectPartial(this.selectedBoardPiece()!, this.selectedOrient);
-                result.canrender = true;
-                result.complete = -1;
-            } else {
-                result.move = newmove.length > 0 ? newmove : move;
+            const validated = this.validateMove(newmove);
+            if (validated.valid) {
+                return this.clickResult(newmove);
             }
-            result.opts = { hideLayer: this.hideLayer };
-            return result;
+            const parsedAttempt = parsePunctMove(newmove);
+            if (parsedAttempt !== undefined) {
+                return this.clickResult(newmove);
+            }
+            if (this.phase === "stash" && this.selectedCode !== undefined) {
+                return this.clickResult(formatStagingMove(this.selectedCode, this.selectedOrient));
+            }
+            if (this.phase === "move-select" && this.selectedBoardPiece() !== undefined) {
+                return this.clickResult(
+                    formatMoveSelectPartial(this.selectedBoardPiece()!, this.selectedOrient),
+                );
+            }
+            return this.clickResult(newmove.length > 0 ? newmove : move);
         } catch (e) {
             return {
                 move,
@@ -1133,7 +1106,7 @@ export class PunctGame extends GameBase {
             return result;
         }
         result.valid = true;
-        result.complete = 1;
+        result.complete = 0;
         result.canrender = true;
         result.message = i18next.t("apgames:validation._general.VALID_MOVE");
         return result;

@@ -100,7 +100,7 @@ export class EnedaGame extends GameBase {
         uid: "eneda",
         playercounts: [2],
         version: "20261221",
-        dateAdded: "2026-12-21",
+        dateAdded: "2026-12-25",
         description:
             "Territorial smother game on a square board with komi pie and prison stones. Pass to take an enemy stone from the prison when available.",
         urls: [
@@ -138,7 +138,7 @@ export class EnedaGame extends GameBase {
             "board>connect>rect",
             "components>simple>1per",
         ],
-        flags: ["custom-buttons", "pie", "no-moves", "custom-randomization", "custom-colours", "experimental"],
+        flags: ["custom-buttons", "pie", "no-moves", "custom-randomization", "custom-colours"],
         displays: [{ uid: "swap-prison" }],
     };
 

@@ -147,9 +147,9 @@ export class GipfGame extends GameBaseSequenced {
             "Players push pieces from dots onto a hex line board, forming rows of four to capture. Win by emptying the opponent's reserve or removing their last GIPF piece.",
         urls: [
             "https://www.gipf.com/gipf/rules/complete_rules.html",
-            "https://boardgamegeek.com/boardgame/40295/gipf",
+            "https://boardgamegeek.com/boardgame/527/gipf",
         ],
-        bggid: "40295",
+        bggid: "527",
         people: [
             {
                 type: "designer",

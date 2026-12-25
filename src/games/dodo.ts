@@ -65,6 +65,7 @@ export class DodoGame extends GameBase {
             "https://www.marksteeregames.com/Dodo_rules.pdf",
             "https://www.marksteeregames.com",
         ],
+        bggid: "344017",
         people: [
             {
                 type: "designer",

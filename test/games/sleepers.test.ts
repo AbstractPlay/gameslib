@@ -383,18 +383,28 @@ describe("Sleepers", () => {
         });
 
         it("completes partial recruit when the client still passes a board legend key as piece", () => {
-            const g = new SleepersGame(2);
-            const uid = g.hands[0]![1]!;
+            const g = gameFrom(
+                {
+                    hands: [
+                        ["1/scientist/0", "1/police/1", "1/militia/2", "1/ringleader/3"],
+                        ["2/scientist/4", "2/police/5", "2/militia/6", "2/ringleader/7"],
+                    ],
+                    bags: [[], []],
+                },
+                2,
+            );
+            const handIndex = 1;
+            const uid = g.hands[0]![handIndex]!;
             const type = parseAgentUid(uid).type;
             const handKey = agentPieceKey(1, type, "active");
             const pick = g.handleClick("", -1, -1, handKey);
-            expect(pick.move).to.equal("recruit@,1");
+            expect(pick.move).to.equal(`recruit@,${handIndex}`);
             const cell = (SLEEPERS_GRAPH.listCells() as string[]).find((c) => !g.board.has(c))!;
             const [col, row] = SLEEPERS_GRAPH.algebraic2coords(cell);
             const boardPieceKey = agentPieceKey(2, "militia", "sleeper");
             const place = g.handleClick(pick.move, row, col, boardPieceKey);
             expect(place.valid).to.equal(true);
-            expect(place.move).to.equal(`recruit@${cell},1`);
+            expect(place.move).to.equal(`recruit@${cell},${handIndex}`);
         });
 
         function clickCell(g: ReturnType<typeof gameFrom>, move: string, cell: string, piece?: string) {

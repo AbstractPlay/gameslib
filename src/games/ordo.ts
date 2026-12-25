@@ -89,7 +89,7 @@ export class OrdoGame extends GameBase {
         categories: ["goal>breakthrough", "mechanic>capture",  "mechanic>move", "board>shape>rect", "board>connect>rect", "components>simple>1per"],
         flags: ["perspective", "no-moves", "custom-randomization"],
         variants: [
-            { uid: "ordox", group: "rules", experimental: true },
+            { uid: "ordox", group: "rules", default: true },
             { uid: "#rules" },
         ],
     };

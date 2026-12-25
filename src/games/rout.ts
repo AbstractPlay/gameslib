@@ -67,7 +67,14 @@ export class RoutGame extends GameBase {
             { uid: "size-6", group: "board" },
             { uid: "size-7", group: "board" },
         ],
-        categories: ["goal>annihilate", "mechanic>place", "mechanic>capture", "board>shape>hex", "board>connect>hex", "components>simple>1per"],
+        categories: [
+            "goal>annihilate",
+            "mechanic>place",
+            "mechanic>capture",
+            "board>shape>hex",
+            "board>connect>hex",
+            "components>simple>1per",
+        ],
         flags: ["experimental", "pie", "no-moves", "custom-randomization", "custom-colours"],
         customizations: [
             { num: 1, player: 1, default: "#151b23", explanation: "Black stones" },

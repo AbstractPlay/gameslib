@@ -27,5 +27,11 @@ When editing [`CHANGELOG.md`](CHANGELOG.md):
 
 - Copy the entire changelog from another branch commit without applying monthly consolidation.
 - Put production-shipped items only under `[Unreleased]` when `main` already carries them.
+- **Add dated `[1.0.0-ci]` bullets for games that are still experimental** (`"experimental"` in `gameinfo.flags`, or named only in the `[Unreleased]` new-games list). Those changes are not production-changelog material until the game leaves the experimental catalogue (see intro paragraph in `CHANGELOG.md`: ship window / left experimental). Do not log PÜNCT, LYNGK, or other dev-only catalogue fixes under `### Fixed` / `### Added` in monthly sections.
+
+## Experimental vs shipped (games)
+
+- **`[Unreleased]`** — update only the consolidated **New games (dev / experimental only)** bullet when adding an experimental game to the catalogue.
+- **Dated monthly sections** — game-specific Added/Changed/Fixed/Removed bullets only when the game is **no longer experimental** on `main` (or for non-game / cross-cutting integrator changes that are not tied to a single experimental game).
 
 See also [`AGENTS.md`](AGENTS.md) (Changelog) and the intro paragraph at the top of `CHANGELOG.md`.

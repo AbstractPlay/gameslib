@@ -713,7 +713,8 @@
     },
     "lyngk": {
       "CLAIMED": "Colori rivendicati",
-      "CAPTURED": "Pile catturate"
+      "CAPTURED": "Pile catturate",
+      "TIEBREAK_SCORE": "Punteggio di spareggio"
     },
     "meg": {
       "OFFENSE": "Giocatore in attacco",
@@ -743,6 +744,9 @@
     },
     "scribe": {
       "MINI_GRIDS": "Mini-griglie vinte"
+    },
+    "sleepers": {
+      "SUPPLY": "Scorta (mano + riserva)"
     },
     "squares": {
       "COMBAT": "Combattimento",
@@ -1032,6 +1036,21 @@
       "SUPERKO": "Superko: non puoi ripetere uno stato della plancia precedente.",
       "TOO_MANY": "Puoi selezionare solo fino a {{count}} pezzi da muovere in gruppo.",
       "TOO_MANY_MOVES": "Puoi muovere solo due gruppi in un turno normale."
+    },
+    "anda": {
+      "BAD_KOMI": "La prima mossa della partita deve essere un numero intero per il komi della prigione (pezzi del giocatore 1). Non puoi offrire più del numero di caselle sul tabellone più una.",
+      "BAD_PASS": "Devi rimuovere un pezzo nemico dalla prigione per passare.",
+      "BAD_PIE": "Non puoi accettare la regola della torta in questo momento della partita.",
+      "INITIAL_INSTRUCTIONS_komi": "Inserisci il numero di pezzi del giocatore 1 da collocare nella prigione iniziale. Il giocatore 2 sceglierà quindi un posto.",
+      "INITIAL_INSTRUCTIONS_pie": "Passa per accettare il komi e giocare per secondo, oppure posiziona due pedine di apertura sul tabellone per prendere il giocatore 1.",
+      "INITIAL_INSTRUCTIONS_play": "Piazza su un punto vuoto, oppure passa per prendere un pezzo nemico dalla prigione (quando disponibile).",
+      "INITIAL_INSTRUCTIONS_play2": "Piazza due pietre separate da almeno due caselle vuote.",
+      "INITIAL_INSTRUCTIONS_play3": "Posiziona due pietre separate da almeno tre punti vuoti.",
+      "SUICIDE": "Non puoi collocare una pietra in modo che sia l'unica del tuo colore a essere soffocata alla fine del tuo turno.",
+      "TOO_CLOSE": "Le pietre di apertura devono essere separate da almeno due caselle vuote.",
+      "TOO_CLOSE_SQUARE": "Le pietre di apertura devono essere distanti almeno tre punti vuoti.",
+      "SUPERKO": "Quella collocazione ripeterebbe una posizione precedente (tavoliere, prigione e turno).",
+      "NEGATIVE_KOMI": "Sei sicuro? Il komi negativo serve solo per gli handicap."
     },
     "archimedes": {
       "FLEET_FULL": "Non puoi avere più di 12 pezzi.",
@@ -1813,6 +1832,14 @@
       "TOOFAR": "Puoi muoverti solo fino all'altezza della tua pila.",
       "TOOFAR_edge": "La pila su {{from}} non può raggiungere il bordo da lì."
     },
+    "dodo": {
+      "INITIAL_INSTRUCTIONS": "Seleziona una delle tue pedine, quindi fai clic su una casella vuota per muoverla in avanti.",
+      "PARTIAL": "Seleziona la casella vuota in cui muoverti o seleziona una pedina diversa.",
+      "NOT_YOURS": "Puoi muovere solo le tue pedine.",
+      "OCCUPIED": "Le mosse sono consentite solo su caselle vuote.",
+      "FORWARD": "Le pedine possono muoversi solo di una casella direttamente in avanti o in diagonale avanti.",
+      "GAMEOVER": "La partita è già terminata."
+    },
     "domineering": {
       "INITIAL_INSTRUCTIONS": "Il primo giocatore deve posizionare due pezzi verticalmente adiacenti su caselle vuote, il secondo giocatore deve posizionare due pezzi orizzontalmente adiacenti su caselle vuote. Il giocatore senza mosse legali perde la partita.",
       "INITIAL_INSTRUCTIONS_QUELHAS": "Il primo giocatore deve posizionare due pedine su caselle vuote nella stessa colonna (senza altre pedine nel mezzo); poi tutte le caselle intermedie verranno occupate da pietre amiche. Il secondo giocatore fa lo stesso, ma per le righe. Il giocatore senza mosse legali vince la partita.",
@@ -1875,6 +1902,21 @@
       "LABEL_DISCARD": "Pila degli scarti",
       "SELECT_DEST": "Seleziona il segno più per aggiungere la carta a un uccello esistente o per farne nascere uno nuovo, oppure fai clic sulla pila degli scarti per scartare la carta.",
       "SELECT_SRC": "Fai clic sul mazzo di pesca per pescare una carta coperta, oppure fai clic sulla carta scoperta nella pila degli scarti per pescare quella."
+    },
+    "eneda": {
+      "BAD_KOMI": "La prima mossa della partita deve essere un numero intero per il komi della prigione (pezzi del giocatore 1). Non puoi offrire più del numero di caselle sul tabellone più una.",
+      "BAD_PASS": "Devi rimuovere un pezzo nemico dalla prigione per passare.",
+      "BAD_PIE": "Non puoi accettare la regola della torta in questo momento della partita.",
+      "INITIAL_INSTRUCTIONS_komi": "Inserisci il numero di pezzi del giocatore 1 da collocare nella prigione iniziale. Il giocatore 2 sceglierà quindi un posto.",
+      "INITIAL_INSTRUCTIONS_pie": "Passa per accettare il komi e giocare per secondo, oppure posiziona due pedine di apertura sul tabellone per prendere il giocatore 1.",
+      "INITIAL_INSTRUCTIONS_play": "Piazza su un punto vuoto, oppure passa per prendere un pezzo nemico dalla prigione (quando disponibile).",
+      "INITIAL_INSTRUCTIONS_square2": "Posiziona due pietre su bordi opposti del tavoliere.",
+      "SUICIDE": "Non puoi collocare una pietra in modo che sia l'unica del tuo colore a essere soffocata alla fine del tuo turno.",
+      "NEW_GROUP": "Non puoi creare un nuovo gruppo a meno che il tavoliere non cambi.",
+      "BLOCKED_SMOTHER": "Non puoi soffocare un gruppo che ha eliminato tutti i tuoi gruppi nel turno precedente.",
+      "NOT_OPPOSITE": "Le pietre di apertura devono trovarsi su bordi opposti del tavoliere.",
+      "NOT_EDGE": "Le pietre di apertura devono essere posizionate su un bordo del tavoliere.",
+      "NEGATIVE_KOMI": "Sei sicuro? Il komi negativo serve solo per gli handicap."
     },
     "enso": {
       "INITIAL_INSTRUCTIONS": "Seleziona una pedina da muovere.",
@@ -2153,8 +2195,8 @@
       "INITIAL_INSTRUCTIONS": "Fai clic su un punto vuoto per posizionare un pezzo dalla tua riserva, poi fai clic sulla prima casella lungo una linea per spingerlo in gioco.",
       "INITIAL_INSTRUCTIONS_TOURNAMENT": "Su un punto: viene piazzato prima un pezzo GIPF; fai di nuovo clic sul punto per passare a un pezzo singolo o per svuotarlo. Poi spingi lungo una linea. Le mosse GIPF terminano con G (es. e1-e2G).",
       "INITIAL_INSTRUCTIONS_PUSH": "Fai clic sulla prima casella lungo una linea per completare la mossa.",
-      "INITIAL_INSTRUCTIONS_CAPTURE": "I pezzi contrassegnati devono essere rimossi. Fai clic su qualsiasi pezzo obbligatorio evidenziato per inserire la linea di cattura nel riquadro della mossa, quindi inviala.",
-      "INITIAL_INSTRUCTIONS_CAPTURE_OPTIONAL": "Fai clic su un pezzo obbligatorio evidenziato per catturare la linea completa, oppure fai clic su un pezzo GIPF opzionale per lasciarlo sul tabellone. Invia la notazione di cattura al termine.",
+      "INITIAL_INSTRUCTIONS_CAPTURE": "Le pedine evidenziate verranno catturate per impostazione predefinita. Fai clic su una pedina obbligatoria per avviare la cattura predefinita (o per ripristinarla), quindi fai clic sulle pedine opzionali per attivarle o disattivarle. Completa la mossa per catturare tutte le pedine evidenziate.",
+      "INITIAL_INSTRUCTIONS_CAPTURE_OPTIONAL": "Le pedine evidenziate verranno catturate per impostazione predefinita. Fai clic su una pedina obbligatoria per avviare la cattura predefinita (o per ripristinarla), quindi fai clic sulle pedine opzionali per attivarle o disattivarle. Completa la mossa per catturare tutte le pedine evidenziate.",
       "INITIAL_INSTRUCTIONS_CHOOSE_ROW": "Fai clic su una fila evidenziata per rimuoverla prima di continuare.",
       "BLOCKED_LINE": "Quella linea è bloccata; non puoi spingere un pezzo fuori dal tabellone.",
       "DOT_OCCUPIED": "Quel punto contiene già un pezzo.",
@@ -2289,6 +2331,17 @@
     },
     "hexy": {
       "INITIAL_INSTRUCTIONS": "Seleziona una casella vuota. Se selezioni una casella perimetrale, il pezzo speculare verrà piazzato automaticamente."
+    },
+    "hinge": {
+      "INITIAL_INSTRUCTIONS": "Posiziona su una casella interna vuota, oppure fai clic sul tuo pezzo e scorri fino a una casella evidenziata.",
+      "NOT_YOUR_PIECE": "{{where}} non è uno dei tuoi pezzi.",
+      "NO_DESTINATIONS": "Quel pezzo non ha alcuno scorrimento valido.",
+      "ILLEGAL_PLACEMENT": "Non puoi piazzare in {{where}}.",
+      "EDGE_PLACEMENT": "{{where}} è sul bordo. Posiziona su una casella interna.",
+      "SINGLETON_TOUCHES_ENEMY": "Una pietra isolata in {{where}} non può essere posizionata accanto a un nemico. Uniscila a un gruppo amico o posizionala lontano dai nemici.",
+      "ILLEGAL_SWIPE": "Questo scorrimento non è valido.",
+      "PICK_FLIP": "Scegli quale gruppo nemico ribaltare.",
+      "INVALID_FLIP": "Questo non è un gruppo valido da ribaltare."
     },
     "homeworlds": {
       "attack": {
@@ -2753,6 +2806,12 @@
       "PARTIAL_PLACE2": "Nella prima mossa della partita, piazza due pezzi rossi e un pezzo blu. Fai clic su uno spazio vuoto per piazzare il pezzo blu.",
       "LABEL_ORE": "Minerale di {{player}}"
     },
+    "morelli": {
+      "INITIAL_INSTRUCTIONS": "Clicca su uno dei tuoi pezzi, poi clicca su una casella evidenziata per muoverlo.",
+      "NOT_YOUR_PIECE": "{{where}} non è uno dei tuoi pezzi.",
+      "NO_DESTINATIONS": "Quel pezzo non ha mosse legali.",
+      "INVALID_DESTINATION": "Non puoi muoverti lì."
+    },
     "morphos": {
       "BAD_PASS": "Non puoi passare se hai mosse legali disponibili.",
       "CAP_OR_PLACE": "Nel doppio piazzamento, puoi piazzare due pietre oppure catturare una singola pietra. Non puoi fare entrambe le cose.",
@@ -3001,6 +3060,20 @@
     "pente": {
       "OVERLINE_FORBIDDEN": "In questa variante, non puoi effettuare un piazzamento che crei un soprallinea."
     },
+    "petrary": {
+      "INITIAL_INSTRUCTIONS": "Seleziona uno dei tuoi pezzi o pile per muoverlo, oppure una pila per lanciarne il soldato alla base.",
+      "MUST_PASS": "Non hai mosse legali e devi passare.",
+      "PARTIAL": "Seleziona uno spazio vuoto o un soldato alleato singolo su cui spostarti, oppure un pezzo nemico in linea retta verso cui effettuare il lancio (solo per le pile).",
+      "NOT_YOURS": "Puoi muovere solo i tuoi pezzi.",
+      "BACKWARD": "I pezzi e le pile possono muoversi solo in avanti o lateralmente, mai all'indietro.",
+      "NOT_ADJACENT": "I passi possono essere effettuati solo verso uno spazio adiacente.",
+      "BAD_STACK": "Puoi impilare un pezzo singolo solo su un soldato alleato singolo adiacente.",
+      "LAUNCH_LONE": "Solo il soldato alla base di una pila può essere lanciato.",
+      "LAUNCH_LINE": "Un lancio deve muoversi in linea retta attraverso spazi vuoti.",
+      "LAUNCH_TARGET": "Un lancio deve terminare su un pezzo nemico.",
+      "LAUNCH_GENERAL": "Un generale, e qualsiasi pila sormontata da un generale, non può essere colpito.",
+      "CANNOT_PASS": "Puoi passare solo quando non hai altre mosse legali."
+    },
     "phutball": {
       "BAD_DIRECTION": "Puoi saltare solo in orizzontale/verticale o in diagonale. Il salto da {{from}} a {{to}} non è valido.",
       "CAN_JUMP": "Seleziona la destinazione del tuo salto.",
@@ -3118,17 +3191,17 @@
     },
     "polypods": {
       "INITIAL_INSTRUCTIONS": "Posiziona un pezzo su uno spazio vuoto.",
-      "DEADPOLYPOD": "Posizionamento non valido: il polipodo risultante avrebbe più nuclei che piedi.",
+      "DEADPOLYPOD": "Il polipode risultante sarebbe morto: {{cores}} nuclei, {{feet}} piedi.",
       "ENEMYCORE": "Non puoi posizionare un pezzo accanto a un nucleo avversario.",
-      "NOFOLLOWUP": "Polipodi Energizzati: quando si mangia un segnalino resti, deve essere disponibile una mossa bonus valida accanto allo stesso polipodo.",
-      "BONUS": "Energizzato: devi effettuare un posizionamento aggiuntivo su una casella vuota adiacente al polipodo attivo.",
+      "NOFOLLOWUP": "Energizzato: nessuna seconda mossa disponibile dopo aver mangiato un segnalino.",
+      "BONUS": "Energizzato: effettua un piazzamento aggiuntivo su una casella vuota adiacente al polypod attivo.",
       "BONUS_INVALID": "Seconda azione non valida: ",
-      "BONUSNOREMAINS": "Il secondo posizionamento di un turno multi-azione non può essere effettuato su un segnalino resti.",
+      "BONUSNOREMAINS": "Il secondo posizionamento non può essere effettuato su un segnalino resti.",
       "BONUS_NOT_ADJACENT": "Il secondo posizionamento deve essere adiacente al polipodo attivo.",
       "MUSTEAT": "Il primo posizionamento di un turno multi-azione deve essere effettuato su un segnalino resti.",
-      "SCAVENGING_MARKER": "Sciacallaggio: puoi posizionare su un segnalino resti solo se non si verifica alcun attacco.",
+      "SCAVENGING_MARKER": "Sciacallaggio: non è consentito attaccare quando si posiziona su un segnalino.",
       "SELECTREMAINS": "Sciacallaggio: dopo una mossa senza attacco, seleziona un segnalino resti adiacente da rimuovere (se disponibile).",
-      "SELECTREMAINSINVALID": "Sciacallaggio: devi selezionare uno dei segnalini resti adiacenti al pezzo posizionato.",
+      "SELECTREMAINSINVALID": "Sciacallaggio: seleziona uno dei segnalini resti adiacenti al pezzo posizionato.",
       "SCAVENGEDOUBLE": "Sciacallaggio: una mossa doppia può avvenire solo quando non si attacca, e mangiando un segnalino resti adiacente."
     },
     "pontedd": {
@@ -3506,6 +3579,67 @@
     "skisma": {
       "INSTRUCTIONS": "Seleziona una casella vuota per posizionare una pietra.",
       "SUICIDE": "Non puoi piazzare una pedina su {{where}}: verrebbe circondata."
+    },
+    "sleepers": {
+      "INITIAL_INSTRUCTIONS": "Recluta un dormiente dalla tua mano in una casella vuota, oppure sveglia fino a due dei tuoi dormienti e risolvi le loro abilità.",
+      "GAMEOVER": "La partita è già terminata.",
+      "NOT_IMPLEMENTED": "Questa mossa non è ancora valida.",
+      "INACTIVE_SEAT": "Quel giocatore è stato eliminato e non può agire.",
+      "RECRUIT_ONLY_PLY": "Completa il reclutamento come un'unica azione (il risveglio e le altre fasi avverranno in seguito).",
+      "INVALID_RECRUIT": "Usa recruit@cell,handIndex (ad esempio recruit@a3,0).",
+      "PARTIAL_RECRUIT": "Scegli una casella vuota per reclutare il tuo dormiente.",
+      "NOT_IN_HAND": "Quella tessera non è nella tua mano.",
+      "BAD_HAND_INDEX": "Lo slot della mano {{index}} è vuoto.",
+      "INVALID_WAKE": "Usa wake@cell per attivare uno dei tuoi agenti dormienti.",
+      "NOT_SLEEPER": "Non c'è alcun dormiente alleato in {{where}}.",
+      "NOT_YOUR_SLEEPER": "{{where}} non è uno dei tuoi dormienti.",
+      "ELIMINATED_OWNER": "Quel dormiente non può essere attivato.",
+      "MIXED_RECRUIT_WAKE": "Reclutamento e risveglio non possono essere combinati nello stesso turno.",
+      "TOO_MANY_ACTIVATIONS": "Puoi attivare al massimo due dormienti per turno.",
+      "DUPLICATE_WAKE": "Hai già attivato {{where}} in questo turno.",
+      "FINISH_SECOND_WAKE": "Completa o correggi la seconda attivazione prima di confermare.",
+      "OPTIONAL_SECOND_WAKE": "Puoi confermare ora o attivare un altro dormiente.",
+      "FINISH_DIVERSION": "Un agente adiacente può essere riposizionato: usa diversion@from,to per spostare qualsiasi agente in una casella vuota.",
+      "INVALID_DIVERSION": "Usa diversion@from,to (ad esempio diversion@b2,e4).",
+      "INVALID_ACTION": "Quella mossa non è valida in questa attivazione.",
+      "DIVERSION_NO_AGENT": "Non c'è alcun agente in {{where}} da spostare.",
+      "DIVERSION_SAME_CELL": "Scegli una casella di destinazione vuota diversa.",
+      "FINISH_INFORMANT": "Scegli un agente da girare: usa informant@cell per alternare tra a faccia in su e a faccia in giù.",
+      "INVALID_INFORMANT": "Usa informant@cell (ad esempio informant@b2).",
+      "INFORMANT_NO_AGENT": "Non c'è alcun agente in {{where}} da girare.",
+      "FINISH_POLICE": "I salti di cattura sono disponibili: usa police@start,land1,... lungo un percorso di salto completo fino a quando non rimangono più catture.",
+      "INVALID_POLICE": "Usa police@start,land1,... (ad esempio police@b2,d4).",
+      "POLICE_WRONG_START": "Il percorso del salto di polizia deve iniziare dalla casella attivata ({{start}}).",
+      "POLICE_NO_PIECE": "Non c'è alcun agente di polizia alleato in {{where}} per saltare.",
+      "FINISH_RECRUITER": "Recluta un dormiente dalla tua mano in una casella vuota: usa recruiter@cell,handIndex.",
+      "INVALID_RECRUITER": "Usa recruiter@cell,handIndex (ad esempio recruiter@a3,0).",
+      "PARTIAL_RECRUITER": "Scegli una casella vuota in cui posizionare il dormiente dalla tua mano.",
+      "FINISH_IMMIGRATION": "Fai clic su un massimo di due agenti sul tabellone per farli tornare nella mano dei rispettivi proprietari. Se desideri farne tornare solo uno, fai clic su quell'agente, quindi fai clic su una casella vuota.",
+      "INVALID_IMMIGRATION": "Fai clic su uno o due agenti da far tornare, oppure fai clic su un agente e poi su una casella vuota per terminare con un unico rientro.",
+      "IMMIGRATION_NO_AGENT": "Non c'è alcun agente in {{where}} da far tornare.",
+      "IMMIGRATION_DUPLICATE": "Ogni agente può essere fatto tornare solo una volta per immigrazione.",
+      "OPTIONAL_SECOND_IMMIGRATION": "Fai clic su un altro agente per farlo tornare, oppure fai clic su una casella vuota per terminare senza un secondo rientro.",
+      "FINISH_DOUBLE": "Scegli un agente con cui scambiarsi: usa double@cell per scambiare posizione e identità.",
+      "INVALID_DOUBLE": "Usa double@cell (ad esempio double@b2).",
+      "DOUBLE_NO_AGENT": "Non c'è alcun agente in {{where}} con cui scambiarsi.",
+      "DOUBLE_SAME_CELL": "Scegli un agente diverso con cui scambiarsi.",
+      "FINISH_RINGLEADER": "Sveglia fino a due dormienti alleati: usa ringleader@cell per ogni dormiente che attivi.",
+      "INVALID_RINGLEADER": "Usa ringleader@cell (ad esempio ringleader@b2).",
+      "OPTIONAL_SECOND_RINGLEADER": "Puoi svegliare un altro dormiente alleato con ringleader@cell o confermare ora.",
+      "RINGLEADER_NO_SLEEPER": "Non c'è alcun dormiente alleato in {{where}}.",
+      "RINGLEADER_DUPLICATE": "Hai già attivato {{where}} tramite il capobanda.",
+      "RINGLEADER_SELF": "Il capobanda non può bersagliare se stesso.",
+      "RINGLEADER_TOO_MANY": "Il capobanda può attivare al massimo due dormienti alleati per turno.",
+      "FINISH_DISGUISE": "Scegli un agente attivo adiacente con un'abilità di attivazione: usa disguise@cell (scienziato e milizia non possono essere copiati).",
+      "INVALID_DISGUISE": "Usa disguise@cell (ad esempio disguise@b2).",
+      "DISGUISE_NO_AGENT": "Non c'è alcun agente in {{where}} da copiare.",
+      "DISGUISE_NOT_ADJACENT": "L'agente copiato deve essere adiacente al Maestro del Travestimento.",
+      "DISGUISE_NOT_ACTIVE": "Puoi copiare solo l'abilità di un agente attivo.",
+      "DISGUISE_PASSIVE": "Lo scienziato e la milizia non hanno un'abilità di attivazione — scegli un agente adiacente con un potere attivabile.",
+      "DISGUISE_SELF": "Il Maestro del Travestimento non può copiare se stesso.",
+      "LABEL_HAND": "Mano di {{player}}",
+      "LABEL_RESERVE": "Riserva di {{player}}",
+      "LABEL_GRAVEYARD": "Cimitero"
     },
     "slimetrail": {
       "INITIAL_INSTRUCTIONS": "Muovi la pallina in una casella adiacente vuota.",
@@ -4463,6 +4597,7 @@
     "amazons": "Un gioco per due giocatori giocato su un tavoliere 10x10. Ogni giocatore ha quattro donne (le amazzoni che danno il nome al gioco). Ad ogni turno, muovi una delle donne e poi spari una freccia dalla tua casella di arrivo. La freccia blocca quella casella per il resto della partita. Le donne e le frecce non possono attraversare le caselle bloccate o occupate da altre donne. Vince l'ultimo giocatore in grado di muovere.",
     "amoeba": "Manipola pile di pezzi per intrappolare il nucleo del tuo avversario o lasciarlo senza mosse legali.",
     "anache": "In Anache, l'obiettivo è occupare le caselle d'angolo dell'avversario coordinando i tuoi pezzi.",
+    "anda": "Catture per soffocamento, komi pie e pietre in prigione su un tavoliere esagonale o quadrato. Passa per spendere le pietre dell'avversario dalla prigione quando disponibili.",
     "archimedes": "Un gioco basato sulla leggenda di Archimede che insegna ai soldati siracusani a focalizzare i raggi del sole con i loro scudi per incendiare le navi. L'obiettivo è iniziare il proprio turno con un pezzo nel porto nemico. Alla fine di ogni turno, qualsiasi nave nemica a portata di vista di tre dei tuoi pezzi viene distrutta dal fuoco. Le navi distrutte possono eventualmente essere ricostruite.",
     "arimaa": "I pezzi sono animali di varia forza che lottano per la posizione, cercando di portare uno dei propri conigli sulla fila opposta. Ma attenzione alle trappole!",
     "armadas": "Un gioco in stile miniature giocato con piramidi Looney in cui capitaneggi una flotta di navi in mare aperto, cercando di affondare chiunque ti si opponga.",
@@ -4541,13 +4676,15 @@
     "deckfish": "Un gioco per due giocatori di riduzione della mappa e collezione di semi dove il giocatore con la maggior quantità del proprio seme Decktet meno raccolto vince.",
     "diffusion": "Diffusion è un moderno gioco in stile mancala in cui l'obiettivo è svuotare le proprie buche.",
     "dipole": "Un gioco di anti-corsa in cui perdi inesorabilmente pezzi, ma cerchi di essere l'ultimo a rimanere senza.",
+    "dodo": "Avanza le tue pedine un passo alla volta su una plancia esagonale. Se inizi il tuo turno senza mosse legali, vinci.",
     "domineering": "I giocatori posizionano tessere del domino, una in verticale e un'altra in orizzontale, finché uno dei due non può più giocare, perdendo così la partita.",
     "dragoneyes": "Una variante della dama con informazione incompleta, caselle magiche \"occhio di drago\", e giocata su un tavoliere esagonale.",
     "druid": "Posiziona sarsen e architravi per connettere i tuoi bordi del tavoliere. Sul tavoliere rettangolare standard, il Giocatore 1 connette est e ovest; il Giocatore 2 connette nord e sud. Su Druid's Y, connetti tutti e tre i lati (gli angoli contano per entrambi i bordi adiacenti). Su Druid's Hex, connetti tre lati alternati qualsiasi (non adiacenti). Solo la pietra più in alto su ciascuna cella conta ai fini della connessione.",
-    "dvonn": "Impila i pezzi su una griglia esagonale e mantieni il collegamento con i pezzi rossi DVONN. Isola le pile nemiche, controlla il maggior numero di dischi quando nessun giocatore può più muovere e vinci.",
+    "dvonn": "Impila i pezzi su una griglia esagonale e rimani collegato ai pezzi DVONN rossi. Controlla il maggior numero di dischi quando nessuno dei giocatori può più muovere per vincere.",
     "elOso": "Un solitario ambientato nel mondo di Carrisor. Muovi le tue pile fuori dalla parte superiore della plancia verso il Cielo mentre l'Orso lancia i dadi e avanza dall'alto. Porta dieci o più pezzi nel Cielo per vincere.",
     "emergo": "Una variante della Dama in cui i pezzi catturati rimangono sul tavoliere e possono essere liberati in seguito. Cattura tutti i pezzi avversari per vincere. Derivato da Lasca ma con due fasi di gioco e catture massime obbligatorie.",
     "emu": "Ogni uccello nel tuo allevamento è rappresentato da una pila di carte. Alla fine della mano, il valore di un uccello è determinato dalla somma delle carte numeriche nella pila. Lo scopo, ovviamente, è allevare uccelli redditizi. Vince il punteggio più alto dopo un determinato numero di \"anni\".",
+    "eneda": "Gioco territoriale di soffocamento su un tavoliere quadrato con komi pie e pietre in prigione. Passa per prendere una pietra nemica dalla prigione quando disponibile.",
     "enso": "Un gioco d'ispirazione Zen di movimento e cattura in cui tenti di circondare completamente uno dei tuoi pezzi con il vuoto.",
     "entrapment": "Lo scopo di Entrapment è eliminare i girovaghi dell'avversario circondandoli con ostacoli impenetrabili e rendendoli così incapaci di muoversi. Un girovago che non può muoversi è considerato catturato ed viene eliminato dal tavoliere. Quando tutti i girovaghi di un giocatore sono stati \"intrappolati\" in questo modo, la partita finisce e il suo avversario viene dichiarato vincitore.",
     "entropy": "Entropy è un gioco per 2 giocatori che rappresenta la lotta tra Ordine e Caos. Il giocatore Ordine cerca di organizzare il proprio tavoliere in modo da ottenere il punteggio più alto. Ma il giocatore Caos sceglie dove *posizionare* i pezzi e tenta di ostacolare l'Ordine ogni volta che è possibile.",
@@ -4588,6 +4725,7 @@
     "hex": "In Hex, due giocatori cercano di collegare i lati opposti di un tabellone a forma di rombo composto da caselle esagonali.",
     "hexentafl": "heXentafl è una variante esagonale di Hnefatafl in cui gli attaccanti cercano di catturare il re e i difensori cercano di guidare il re verso uno dei sei angoli.",
     "hexy": "Un adattamento di Y su un esagono regolare in cui i giocatori gareggiano per controllare la maggior parte del perimetro del tabellone.",
+    "hinge": "Exnihilation su una plancia hexhex: posiziona pietre interne o ruota attorno a un perno amico per atterrare vicino a gruppi nemici e capovolgerli.",
     "homeworlds": "Un gioco Icehouse per 2-4 giocatori. I giocatori impersonano civiltà interstellari che lottano per il dominio. Ciascuno dei quattro colori di piramidi dà accesso ad azioni diverse. Accumula una flotta, esplora la galassia e infine distruggi il tuo avversario.",
     "hula": "Due giocatori cercano di formare un anello attorno al centro di un tabellone esagonale regolare, usando le proprie pietre e, eventualmente, un certo numero di pietre neutrali.",
     "icepalace": "Da tre a sei giocatori competono per vincere le mani giocando piramidi in un Yard condiviso, costruendo nidi. Il vincitore di ogni mano costruisce tutto ciò che ha vinto nel Palazzo di Ghiaccio, dove le piramidi formano invece alberi. Ogni albero del Palazzo assegna punti pari alla sua altezza a chi possiede la piramide in cima, quindi le piramidi piccole sono la chiave per fare punti. Quasi tutto è aperto alla negoziazione.",
@@ -4608,7 +4746,7 @@
     "loa": "Un gioco classico in cui cerchi di raccogliere tutti i tuoi pezzi in un unico gruppo connesso. I pezzi possono muoversi solo dell'esatto numero di caselle pari al numero di pezzi presenti lungo la linea di movimento. È supportata la variante con la configurazione iniziale \"Uova Strapazzate\".",
     "logger": "Un gioco di piramidi Looney in cui i giocatori gareggiano per far crescere e raccogliere più alberi dei loro avversari.",
     "lox": "Un gioco di connessione esagonale con catture ispirato a Tumbleweed. Una casella è controllata da un giocatore se ha più linee di vista verso i pezzi del giocatore rispetto a metà del numero di vicini che possiede. Se un pezzo avversario si trova su una casella controllata da te, puoi catturarlo sostituendolo con un tuo pezzo durante il tuo turno. Il giocatore che possiede una connessione solida tra i suoi due lati all'inizio del proprio turno vince.",
-    "lyngk": "Rivendica due dei cinque colori, impila e fai scorrere i pezzi su una plancia esagonale, crea catene passando per il tuo colore con la regola LYNGK e segna punti catturando le pile completate di cinque pezzi.",
+    "lyngk": "Rivendica due dei cinque colori, impila e fai scivolare i pezzi su una plancia esagonale e fai punti catturando pile completate da cinque pezzi.",
     "magnate": "Un gioco economico per Decktet in cui i giocatori gareggiano per il controllo di cinque quartieri sviluppando sequenze di carte. Le carte di rango più alto costano di più, ma contribuiscono maggiormente alle tue entrate (anche se solo parzialmente sviluppate) e al tuo punteggio. La valuta (tassabile) del regno è rappresentata da gettoni seme, raccolti vendendo carte indesiderate o guadagnati da carte parzialmente o completamente sviluppate con un tiro di dadi, come in Catan.",
     "majorities": "Un gioco di maggioranze. La maggioranza dei pezzi su una linea vince quella linea. La maggioranza delle linee parallele in una direzione vince quella direzione. La maggioranza delle direzioni vince la partita. Il primo giocatore posiziona un pezzo e, successivamente, ogni giocatore posiziona due pezzi per turno.",
     "manalath": "Manalath è un gioco su griglia esagonale in cui puoi posizionare pezzi di entrambi i colori. Vinci se alla fine del tuo turno c'è un gruppo di cinque pezzi del tuo colore, ma *perdi* se c'è un gruppo di quattro pietre del tuo colore. Come farai a riuscirci?!",
@@ -4624,6 +4762,7 @@
     "mixtour": "Due giocatori creano torri con l'obiettivo di formarne una alta almeno cinque elementi con il proprio colore in cima. Il risvolto qui è duplice: (1) puoi muovere i pezzi dell'avversario e (2) il raggio di movimento è determinato dall'altezza della pila di *destinazione* e non dall'altezza della pila che si muove.",
     "monkey": "Inizi con una singola regina, composta da una pila di dame. Quando fai mosse senza cattura, la regina lascia indietro un singolo pezzo. Le regine e i pezzi singoli si muovono e catturano come le donne negli scacchi. Per vincere, cattura la regina avversaria o lasciala senza mosse legali.",
     "moonsquad": "La tua compagnia mineraria ha trovato un ricco minerale su questa piccola luna, ma hai bisogno di acquirenti. Collega la tua miniera a tutti e 3 gli insediamenti superficiali e ingaggia squadre per difendere la tua miniera e attaccare il tuo rivale.",
+    "morelli": "Morelli è un gioco di conversione per custodia su un tavoliere quadrato arcobaleno. Fai scorrere i pezzi verso l'interno in direzione del trono, ribalta i nemici presi a tenaglia, completa una cornice per insediare il tuo re e vinci se il tuo re occupa il trono quando l'avversario non ha mosse legali.",
     "morphos": "Gioco di connessione su griglia quadrata solo ortogonale. Nel tuo turno, posiziona una pietra alleata o ribalta una pietra nemica in uno dei tre schemi predeterminati. Vinci collegando i due lati opposti del tabellone con una catena di pietre del tuo colore.",
     "murus": "Murus Gallicus è un gioco di sfondamento per due giocatori in cui i giocatori cercano di creare mura di pietra impenetrabili mentre si avvicinano formazioni minacciose, ricordando le guerre galliche di Giulio Cesare.",
     "mutternland": "Un tabellone dinamico di dadi e pile alla ricerca di torri.",
@@ -4638,7 +4777,7 @@
     "onyx": "Un gioco di connessione su una plancia a quadretti smussati modificata con una regola di cattura.",
     "oonpia": "Un gioco simile al Go su griglia esagonale in cui i pezzi sono di due tipi. Solo i pezzi di tipo opposto sono connessi, e un arco di 4 pezzi dello stesso tipo (indipendentemente dal colore) è proibito.",
     "orb": "Generatorb è un gioco per 2 giocatori giocato su una scacchiera standard. I giocatori iniziano negli angoli opposti e tentano di raggiungere il nucleo generatore dell'avversario o di occupare la maggior parte delle caselle sulla prima linea. Durante il gioco, puoi impilare fino a tre pedine in uno spazio. Pile di altezze diverse si comportano diversamente, offrendo opzioni strategiche avvincenti.",
-    "ordo": "Ordo è un gioco di connessione e sfondamento su una scacchiera 10×8: raggiungi la riga di partenza dell'avversario mantenendo connesse le tue pedine. Le regole predefinite sono quelle di Ordo Classic (2009). Seleziona la variante sperimentale Ordo X per le regole standard attuali di Dieter Stein su spielstein.com.",
+    "ordo": "Ordo è un gioco di connessione breakthrough su una scacchiera 10×8: raggiungi la riga di base dell'avversario mantenendo connessi i tuoi pezzi.",
     "oust": "Oust è il classico gioco di \"annientamento\" in cui la partita inizia con un tabellone vuoto e l'obiettivo è eliminare tutti i pezzi del tuo avversario. Nel tuo turno, puoi effettuare più posizionamenti di cattura se disponibili, ma devi terminare con un posizionamento senza cattura. Devi passare se non sei in grado di effettuare alcun posizionamento.",
     "outbound": "Un gioco asimmetrico su un tavoliere da Go. Il Difensore fa crescere gruppi di pedine, una pedina per gruppo a turno, e vince portando il gruppo incoronato al bordo; il Cacciatore fa scivolare le pedine sul tavoliere e converte le pedine singole del Difensore per intrappolarlo.",
     "oware": "Un gioco di semina tradizionale dell'Africa occidentale in cui cerchi di catturare il maggior numero di pezzi.",
@@ -4648,6 +4787,7 @@
     "paintbucket": "Un gioco di eliminazione in cui ribalti gruppi di pezzi avversari finché non rimangono solo i tuoi.",
     "penguin": "È una verità universalmente riconosciuta che a tutti piace vedere i pinguini scivolare sul ghiaccio. E il calcio è il gioco del mondo, giusto? Quindi prendi alcune simpatiche famiglie di pinguini, dai loro un campo da calcio ghiacciato e un pallone, e goditi la scivolosa meraviglia che ne consegue.",
     "pente": "In Pente, i giocatori, a turno, posizionano pietre sulle intersezioni del tabellone. Il primo giocatore che allinea cinque pietre in fila o cattura dieci pietre vince.",
+    "petrary": "I soldati, il generale e il sovrano di ciascun giocatore avanzano su una plancia esagonale. Unisci i soldati in pile e lancia il soldato alla base di una pila contro un pezzo nemico in linea retta, rimuovendoli entrambi. Colpisci il sovrano nemico, o inizia il tuo turno con il tuo sovrano sulla riga opposta, per vincere.",
     "phutball": "Phutball (abbreviazione di philosopher's football) è un classico gioco da tavolo di tipo calcistico per due giocatori con pezzi condivisi in cui cerchi di far superare la linea di porta avversaria al pallone.",
     "pigs": "Questa è la versione con regole base di Robo Battle Pigs, un gioco di combattimento tra robot in cui programmi una serie di mosse nel tentativo di distruggere tutti i maiali avversari. Questa implementazione supporta da 2 a 4 giocatori e ogni giocatore programma cinque mosse a ogni turno.",
     "pigs2": "Questa è la versione a feedback continuo di Robo Battle Pigs, un gioco di combattimento tra robot in cui programmi una serie di mosse nel tentativo di distruggere tutti i maiali avversari. Questa implementazione supporta da 2 a 8 giocatori e ogni giocatore programma solo una mossa per turno.",
@@ -4659,7 +4799,7 @@
     "plurality": "Gioco territoriale in cui i giocatori posizionano tromini per racchiudere aree. Il giocatore con più pietre sul perimetro di una data area possiede quell'area.",
     "pods": "Natal Seas - Pods è un gioco territoriale in cui i giocatori assumono il ruolo metaforico di balene in competizione che gareggiano per lo spazio per proteggere i loro piccoli. Giocato su un tabellone esagonale, utilizza un meccanismo innovativo di posizionamenti e movimenti.",
     "pollux": "Una miscela di Hex e Amazons: spara per collegare i tuoi bordi o bloccare l'avversario.",
-    "polypods": "I Polipodi sono creature della griglia snub-square. Sono composti da pezzi collegati di 2 tipi: nuclei e piedi. I piedi sono le estremità, ovvero i pezzi con un solo pezzo adiacente dello stesso colore, o con esattamente 2 che riempiono gli altri punti di un piccolo triangolo della griglia. I nuclei sono gli altri pezzi che collegano tutti i piedi tra loro. I nuclei sono tossici per i piedi dei polipodi avversari adiacenti. I polipodi devono avere almeno tanti piedi quanti nuclei per rimanere in vita. Il gioco dei Polipodi consiste nel far crescere e proteggere i polipodi del tuo colore in modo da avere il maggior numero di nuclei di polipodo alla fine della partita. Alcuni pezzi rimossi lasciano dei resti. Le varianti differiscono su quando esattamente i resti vengono generati e su come influenzano il prosieguo del gioco.",
+    "polypods": "I polipodi sono creature della griglia a quadrati smussati. Fai crescere e proteggi i polipodi del tuo colore in modo da avere il maggior numero di nuclei di polipode al termine della partita",
     "pontedd": "I giocatori costruiscono isole e cercano di collegarne il maggior numero possibile tramite ponti. Il maggior numero di punti vince.",
     "posit": "Cerca di mandare in stallo l'avversario costruendo pile inaccessibili.",
     "product": "I giocatori segnano punti moltiplicando i loro due gruppi più grandi. Il punteggio più alto vince. In caso di parità, vince il secondo giocatore.",
@@ -4690,6 +4830,7 @@
     "shifty": "Un gioco di connessione in cui posizioni un pezzo ortogonalmente adiacente a un pezzo alleato, oppure muovi uno dei tuoi pezzi ortogonalmente adiacente a un pezzo alleato, con la mossa della donna degli scacchi, in una posizione non adiacente ortogonalmente a nessun altro pezzo alleato. I crosscut sono illegali. Il giocatore che forma un percorso ortogonale o diagonale che collega i suoi due lati vince.",
     "siegeofj": "Posiziona carte, che rappresentano eserciti, per esercitare pressione sui segmenti delle mura attorno alla città di Jacynth. Esercita la pressione maggiore sul maggior numero di segmenti per vincere.",
     "skisma": "Circonda una pedina avversaria con un singolo gruppo per vincere: isolala da metà del bordo del tabellone.",
+    "sleepers": "Gioco a ruoli nascosti su griglia esagonale basato su reclutamento, attivazione di dormienti ed eliminazione — posiziona gli agenti a faccia in giù o svegliali per scatenare le loro abilità uniche.",
     "slimetrail": "Spingi la palla in una casella vuota adiacente e portala al tuo obiettivo, oppure manda l'avversario in stallo.",
     "slither": "Gioco di connessione su tabellone quadrato con regole aggiornate del 2018. Facoltativamente muovi un pezzo e poi posiziona un pezzo, in modo tale che nessun paio di pezzi dello stesso colore siano adiacenti in diagonale a meno che non siano collegati ortogonalmente da una pietra dello stesso colore. In Advanced Slither, un pezzo può muoversi solo se fa parte di un gruppo ortogonale contiguo composto da pezzi di entrambi i colori.",
     "slyde": "In Slyde, l'obiettivo è formare il gruppo ortogonale più grande del tuo colore. I pezzi possono essere fissi o mobili. Il gioco inizia in una posizione a scacchiera e tutti i pezzi iniziano mobili. Nel tuo turno, puoi scambiare un pezzo mobile con un pezzo mobile adiacente dell'avversario, e il tuo pezzo diventa fisso. La partita termina quando un giocatore rimane senza mosse. Se il tabellone si trova in una posizione simmetrica a specchio dopo il primo turno, puoi cambiare lo stato di un pezzo invece di eseguire lo scambio standard.",
@@ -4759,7 +4900,7 @@
     "xana": "Un gioco di impilamento in cui i giocatori hanno un numero limitato di pezzi e un numero illimitato di muri per conquistare territorio.",
     "y": "Il classico gioco di connessione. Connetti tutti e tre i lati per vincere.",
     "yavalath": "Forma una linea di quattro o più pezzi del tuo colore *senza* prima formare una linea di tre pezzi.",
-    "yinsh": "Posiziona gli anelli, poi a ogni turno inserisci un marcatore in un anello e fai scorrere l'anello lungo una linea, capovolgendo i marcatori scavalcati. Forma file di cinque marcatori del tuo colore per rimuoverli e segnare un anello.",
+    "yinsh": "Posiziona gli anelli, poi a ogni turno inserisci un marcatore in un anello e fai saltare l'anello lungo una linea, capovolgendo i marcatori scavalcati. Forma file di cinque del tuo colore per rimuovere i marcatori e conquistare un anello.",
     "yodd": "Passa o posiziona una o due pietre di qualsiasi colore. Dopo il tuo turno ci deve essere un numero dispari di gruppi sul tabellone. Quando entrambi i giocatori passano di seguito, vince il giocatore con meno gruppi del proprio colore.",
     "yonkoma": "Due pedine rosse e due blu su una scacchiera. Una pedina si muove lungo una diagonale come un alfiere, e ogni mossa deve avvicinare la pedina mossa alle due pedine avversarie, oppure mantenere tale distanza e allontanarla dalla propria compagna. Chiunque completi un crosscut, un blocco 2x2 contenente tutte e quattro le pedine, perde.",
     "yonmoque": "Cerca di formare un quattro in linea in un gioco in cui non tutti gli spazi sono uguali e i pezzi avversari possono essere convertiti.",
@@ -4779,6 +4920,7 @@
     "amazons": "Amazons",
     "amoeba": "Amoeba",
     "anache": "Anache",
+    "anda": "Anda",
     "archimedes": "Archimedes",
     "arimaa": "Arimaa",
     "armadas": "Armadas",
@@ -4857,6 +4999,7 @@
     "deckfish": "Deckfish",
     "diffusion": "Diffusion",
     "dipole": "Dipole",
+    "dodo": "Dodo",
     "domineering": "Domineering",
     "dragoneyes": "Dragon Eyes",
     "druid": "Druid",
@@ -4864,6 +5007,7 @@
     "elOso": "El Oso",
     "emergo": "Emergo",
     "emu": "Emu Ranchers",
+    "eneda": "Eneda",
     "enso": "Enso",
     "entrapment": "Entrapment",
     "entropy": "Entropy",
@@ -4904,6 +5048,7 @@
     "hex": "Hex",
     "hexentafl": "heXentafl",
     "hexy": "Hexagonal Y",
+    "hinge": "Hinge",
     "homeworlds": "Homeworlds",
     "hula": "Hula",
     "icepalace": "Ice Palace",
@@ -4940,6 +5085,7 @@
     "mixtour": "Mixtour",
     "monkey": "Monkey Queen",
     "moonsquad": "Moon Squad",
+    "morelli": "Morelli",
     "morphos": "Morphos",
     "murus": "Murus Gallicus",
     "mutternland": "Mutternland",
@@ -4964,6 +5110,7 @@
     "paintbucket": "Paintbucket",
     "penguin": "Penguin Soccer",
     "pente": "Pente",
+    "petrary": "Petrary",
     "phutball": "Phutball",
     "pigs": "Robo Battle Pigs",
     "pigs2": "Robo Battle Pigs (Continuous)",
@@ -5006,6 +5153,7 @@
     "shifty": "Shifty",
     "siegeofj": "Siege of Jacynth",
     "skisma": "Skisma",
+    "sleepers": "Sleepers",
     "slimetrail": "Slimetrail",
     "slither": "Advanced Slither",
     "slyde": "Slyde",
@@ -5101,7 +5249,7 @@
     "catsdogs": "Il gioco originale, *SNORT*, è stato progettato da Simon Norton nel 1970. L'unica regola era impedire che pedine di colore diverso fossero ortogonalmente adiacenti. Il giocatore in stallo perde la partita. Norton propose anche la versione misère (lo stallo è una vittoria). Il gioco originale, tuttavia, è risolto tramite una strategia specchio. Chris Huntoon ha proposto un tabellone 11x11 più grande in cui il giocatore non può iniziare dal centro (per evitare l'effetto specchio), che ha chiamato *Cats and Dogs*, ed è il gioco principale qui presente. È inoltre disponibile il regolamento da torneo portoghese, giocato sul tabellone 8x8 più piccolo, ma in cui il primo giocatore deve iniziare nell'area centrale 2x2 e il secondo giocatore deve rispondere fuori da tale area. Ciò consente di rompere la strategia specchio continuando a giocare sul tabellone originale più piccolo. Consulta anche l'articolo su Snort su [AGM#15](https://www.abstractgames.org/uploads/1/1/6/4/116462923/abstract_games_issue_15.pdf).",
     "chase": "Attualmente, la maggior parte delle mosse di scambio dovrà essere modificata manualmente. Stiamo lavorando per risolvere questo problema.",
     "circleOfLife": "Le specie sono numerate da 0 a 11 in senso antiorario sull'anello, a partire dalla specie a singolo esagono in alto. La specie 0 mangia la 11; ogni altra specie mangia quella con il numero immediatamente inferiore. La predazione avviene solo quando posizioni una pietra che forma una specie adiacente alla preda. I gruppi non possono superare le quattro pietre. Vince il primo giocatore che cattura 20 pietre avversarie, oppure vince il giocatore che non può posizionare nel proprio turno (avendo riempito l'ecosistema).",
-    "clearpath": "Clear Path è stato progettato da Mark Steere nel settembre 2026, in collaborazione con Claude Fable 5.1, un modello di IA realizzato da Anthropic.\n\nI pallini indicano i punti in cui il giocatore di turno non può posizionare. Ogni punto contrassegnato da un pallino è vitale per l'avversario (ogni possibile connessione dell'avversario vi passa attraverso), non vitale per il giocatore di turno e non rappresenta una mossa vincente. Un punto vitale per entrambi i giocatori non reca alcun pallino, poiché ciascun giocatore può occuparlo, e non lo reca nemmeno un punto in cui il giocatore di turno completa un percorso vincente. I pallini sono disegnati nel colore dell'avversario. Un giocatore che non ha più alcuna connessione possibile non ha punti vitali.\n\nUn posizionamento che lascia l'avversario senza alcun percorso di connessione possibile termina immediatamente la partita e il giocatore che ha mosso vince: l'avversario non potrà mai connettersi e non potrà mai occupare i punti vitali del vincitore, quindi la connessione del vincitore non può più essere fermata. Un percorso vincente completato viene tracciato come una linea continua attraverso le sue pedine. Dopo un'interruzione non c'è ancora un percorso vincente. Una linea tratteggiata mostra quindi una delle rimanenti connessioni possibili del vincitore, quella che richiede il minor numero di ulteriori pedine, con tali pedine disegnate in modo tenue.\n\nPassare non è consentito, ma un giocatore senza mosse legali vedrà saltato il proprio turno. Il passo viene inviato automaticamente.",
+    "clearpath": "Clear Path è stato progettato da Mark Steere nel settembre 2026, in collaborazione con Claude Fable 5.1, un modello di IA realizzato da Anthropic.\n\nI pallini indicano in ogni momento i punti vitali di entrambi i giocatori, indipendentemente da chi debba muovere. Un pallino rosso indica un punto vitale per il Rosso (ogni possibile connessione del Rosso vi passa attraverso), un pallino blu un punto vitale per il Blu e un pallino viola più grande un punto vitale per entrambi i giocatori, che ciascun giocatore può occupare. Un giocatore non può posizionare su un punto contrassegnato solo dal colore dell'avversario, tranne che per completare un percorso vincente. Un giocatore che non ha più alcuna connessione possibile non ha punti vitali.\n\nUn posizionamento che lascia l'avversario senza alcun possibile percorso di connessione fa terminare immediatamente la partita e il giocatore che ha posizionato vince: l'avversario non potrà mai connettersi e non potrà mai prendere i punti vitali del vincitore, quindi la connessione del vincitore non può più essere fermata. Un percorso vincente completato viene tracciato come una linea continua attraverso le sue pietre. Dopo un'interruzione non è ancora presente un percorso vincente. Una linea tratteggiata mostra quindi una delle possibili connessioni rimanenti del vincitore, quella che richiede il minor numero di pietre aggiuntive, con tali pietre disegnate in modo tenue.\n\nPassare non è consentito, ma a un giocatore che non ha posizionamenti legali viene saltato il turno. Il passo viene effettuato automaticamente.",
     "conspirateurs": "Nel gioco base, i pezzi possono attraversare i santuari come parte di un salto a più passaggi. Non vengono congelati finché non terminano la mossa in un santuario. Nella variante rigida, i pezzi vengono congelati non appena entrano in un santuario.\n\nNelle partite a quattro giocatori, i giocatori 1 e 2 giocano in squadra, così come i giocatori 3 e 4.",
     "counterflow": "Counterflow è stato progettato da Mark Steere nel novembre 2026, in collaborazione con Claude, un modello di IA realizzato da Anthropic.\n\nCounterflow si gioca su una scacchiera quadrata con un numero dispari di caselle per lato. All'inizio la riga centrale è vuota. Le pedine blu riempiono l'area sopra la riga centrale, mentre le pedine rosse riempiono l'area sottostante. Il Rosso e il Blu si alternano a muovere le pedine del proprio colore, una pedina per turno, iniziando dal Rosso. Se hai una mossa disponibile, devi effettuarla. In caso contrario, il tuo turno viene saltato. Almeno un giocatore avrà sempre una mossa disponibile. Un turno saltato viene inserito automaticamente e registrato come passo.\n\nUn gruppo è un insieme di una o più pedine dello stesso colore interconnesse ortogonalmente. Vinci se tutti i tuoi gruppi hanno almeno una pedina nella tua riga di fondo.\n\nLe pedine si muovono come regine degli scacchi senza cattura, direttamente in avanti, in diagonale in avanti o lateralmente, attraverso un qualsiasi numero di caselle vuote consecutive. Le mosse laterali sono soggette a una restrizione descritta di seguito.\n\nUn muro è una riga interamente occupata da pedine dello stesso colore. Non devi completare un muro eccetto quando: 1) la tua mossa vince la partita, 2) il muro si trova nella tua riga di fondo, o 3) c'è un altro muro del tuo colore nella riga immediatamente successiva al muro.\n\nUn'apertura di una pedina è una casella vuota nella riga immediatamente avanti ad essa, con un'unica eccezione. Una casella non è un'apertura di una pedina se tutte e tre le seguenti condizioni sono vere: 1) una pedina di quel colore su quella casella completerebbe un muro, 2) il muro non sarebbe nella riga di fondo di quel colore, e 3) non ci sarebbe un muro del colore del muro nella riga immediatamente successiva al muro. Un'apertura non deve necessariamente trovarsi davanti a una casella su cui la pedina può muoversi.\n\nLa distanza di una pedina è il numero di colonne dalla colonna della pedina alla colonna della sua apertura più vicina. Un'apertura direttamente davanti alla pedina è a distanza 0. Una pedina senza apertura non ha distanza.\n\nLa distanza minima è la distanza minima di tutte le pedine di entrambi i colori sulla scacchiera. Una mossa laterale è legale solo se 1) la distanza minima dopo la mossa è inferiore alla distanza minima prima della mossa, o 2) la mossa vince la partita. Se la distanza minima è 0, nessuna mossa laterale è legale, tranne una mossa laterale vincente.\n\nUn pallino verde contrassegna ogni pedina che ha una mossa legale. Seleziona una pedina e le caselle in cui può muoversi verranno contrassegnate in verde. L'ultima pedina mossa presenta un anello bianco, e un pallino bianco indica la casella da cui proviene. A fine partita, un contorno dorato circonda ogni gruppo di pedine del vincitore.",
     "deckfish": "Maggiori informazioni sul sistema Decktet si possono trovare sul [sito ufficiale di Decktet](https://www.decktet.com).\n\nI poteri dei semi (abilità di movimento dei segnalini) sono:\n* Lune: Salta ortogonalmente sopra gli spazi vuoti.\n* Soli: Sposta una o due carte in diagonale.\n* Onde: Muovi ortogonalmente fino all'ultima carta non ostruita.\n* Foglie: Muovi ortogonalmente su qualsiasi carta senza ostacoli adiacenti.\n* Wyrm: Muovi ortogonalmente sulla prima carta occupata, spingendo quel pezzo sulla carta successiva.\n* Nodi: Esegui tre mosse ortogonali di una carta, senza tornare indietro.\n\nNel regolamento, il \"primo\" giocatore è colui che piazza per secondo nella fase di piazzamento ma muove per primo nella fase di movimento, ma qui il primo giocatore è colui che piazza per primo ma muove per secondo. Questo è implementato mediante un passo automatico per il giocatore appropriato.\n\nViene applicata la regola secondo cui, anche quando l'ultimo giocatore sta già vincendo, deve continuare a giocare finché non esaurisce le mosse.",
@@ -5137,20 +5285,24 @@
     "magnate": "La terminologia di alcune azioni di Magnate è stata modificata per chiarezza e brevità. Lo sviluppo completo di una nuova proprietà è chiamato azione \"Acquista\" (Buy); l'acquisto del titolo di proprietà per una nuova proprietà è chiamato \"Atto\" (Deed); lo sviluppo dei titoli (ovvero l'aggiunta di segnalini a una proprietà con atto, indipendentemente dal fatto che renda l'atto completamente sviluppato o meno) è chiamato \"Aggiungi\" (Add). (La vendita di una carta e lo scambio di 3 a 1 dei segnalini seme rimangono invariati.)\n\nPer velocizzare il processo di lancio dei dadi per le risorse, ci sono due azioni aggiuntive:\n* \"Preferisci\" serve a impostare la preferenza su quale segnalino seme prendere quando un atto paga sul lancio dell'avversario. Se non imposti una preferenza esplicita, il codice sceglierà per te il segnalino più raro in base ai tuoi semi non-corona e alla tua riserva attuale di segnalini. Il segnalino attualmente preferito è cerchiato nell'interfaccia, ma la tua preferenza personale non è mai visibile all'altro giocatore.\n* \"Scegli\" è un'azione iniziale obbligatoria per raccogliere i segnalini seme quando un atto paga sul tuo stesso lancio. (In tutti i casi in cui devi scegliere un segnalino seme non ancora presente tra i tuoi segnalini, fai comunque clic sulla pila di segnalini appropriata.)\n\nPoiché puoi eseguire diverse azioni durante una semimossa in qualsiasi ordine, c'è anche un'azione \"Annulla\" per annullare l'azione più recente, indipendentemente dal fatto che fosse completa o meno.\n\nNota che viene visualizzato solo il risultato finale del dado risorsa, ma la distribuzione dei risultati attesi è comunque quella di un lancio di 2d10 prendendo il valore più alto. La tassazione avviene quando il valore più basso di 2d10 è 1; viene lanciato un dado seme (o due, nella variante a doppia tassazione) e i semi verranno mostrati sotto il risultato della risorsa. Il lancio viene registrato alla fine del turno di un giocatore ed è attribuito al giocatore successivo (che avrebbe lanciato il dado nel gioco fisico). A eccezione di \"Scegli\", non è richiesta alcuna azione dell'utente; le risorse vengono aggiunte o rimosse automaticamente dal server tra un turno e l'altro.\n\nQuando un giocatore è in vantaggio in un distretto, la Pedina o la Scusa per quel distretto è contornata con il colore di quel giocatore. Il primo punteggio di spareggio (valore totale della proprietà) è mostrato tra parentesi dopo il punteggio del distretto. Il secondo criterio di spareggio è il numero totale di segnalini rimanenti.",
     "mchess": "Se ci sono stati sette turni consecutivi senza alcuna cattura, qualcuno può \"chiamare l'orologio\" aggiungendo un asterisco (*) alla fine della propria mossa. Questo può essere fatto solo selezionando la mossa dall'elenco a discesa. Dopo altri sette turni senza catture, la partita terminerà e si procederà al calcolo del punteggio.",
     "mirador": "Dichiarare occupa l'intero turno. Completa prima la tua connessione inattaccabile, poi dichiara nel tuo turno successivo; non puoi posizionare un mirador e dichiarare nello stesso turno.",
+    "morelli": "Il Morelli di Richard Moxham (chiamato così da un personaggio di _Hopscotch_ di Cortázar) si gioca su bande cromatiche concentriche. La configurazione iniziale dispone eserciti uguali in modo casuale sulla banda esterna con abbinamenti cromatici diametrici.\n\nFonte delle regole: Richard Moxham, regole revisionate (2015).",
     "murus": "Il regolamento predefinito è \"Advanced Murus Gallicus\" (con catapulte). Per impostazione predefinita, la tua prima mossa consiste nel ridistribuire una delle tue torri iniziali come mura sulla tua seconda riga. Inoltre, è disponibile anche la regola della torta (pie rule) standard. Ci sono tre varianti che puoi combinare tra loro:\n\n* \"Base\" riporta il gioco allo stato \"senza catapulte\".\n* \"Estatico\" disabilita la ridistribuzione iniziale delle torri.\n* \"Fuga\" elimina la condizione di vittoria per sfondamento.",
     "mutternland": "Mutternland è stato progettato da Hartmut Witt nel 1997. Questa implementazione gestisce il posizionamento iniziale dei pezzi in modo diverso. Mentre nel gioco originale i giocatori, durante la preparazione, piazzavano un pezzo _nemico_ per turno, qui i giocatori piazzano un pezzo amico e poi un pezzo avversario (con alcune restrizioni per evitare avvii sbilanciati dovuti alla generazione casuale del campo di gioco). Ciò rende la preparazione più veloce e offre un certo controllo sui propri pezzi. Inoltre, i pezzi spinti fuori dal tabellone, che tornano nella riserva del giocatore, vengono piazzati di nuovo dal proprietario.",
     "narrows": "Narrows, progettato da Mark Steere nel 2026, è un gioco di unificazione ispirato all'antico gioco hawaiiano Kōnane. Fedele allo spirito di Kōnane, Ūnane inizia con uno schema di pedine a scacchiera ed è estremamente semplice. In questo caso, l'obiettivo di unificazione include l'uso di percorsi ortogonali di caselle vuote per collegare diversi gruppi di pezzi amici.",
     "neutron": "Ogni turno (tranne l'apertura del primo giocatore nel Neutron standard) consiste nel far scivolare il neutrone, quindi far scivolare una delle proprie pedine. Tutti i pezzi scivolano in linea retta il più lontano possibile senza saltare. **CoNeutron** scambia la riga di vittoria con la prima traversa dell'avversario e rimuove l'apertura di sola pedina del primo giocatore.\n\nLe restrizioni di **mobilità** si applicano solo ai movimenti delle pedine. Con mobilità **ristretta**, le pedine non possono finire sulla riga di partenza dell'avversario. Con mobilità **doppiamente ristretta**, le pedine non possono nemmeno rientrare nella propria riga di partenza dopo averla lasciata; le pedine ancora sulla riga di partenza possono scivolare lungo di essa.\n\nLe mosse sono annotate come `neutronDest,pawnFrom-pawnTo`, o `pawnFrom-pawnTo` nell'apertura del primo giocatore nel Neutron standard. Una mossa vincente di solo neutrone viene annotata semplicemente con la casa di destinazione.",
     "oonpia": "Usa la legenda per selezionare un pezzo, oppure fai clic sullo stesso punto più volte per scorrere tutti i pezzi possibili. Le caselle bloccate sono evidenziate: un punto traslucido significa che vi si può piazzare solo una pedina con punto (cioè bloccata per le pedine semplici), un pezzo traslucido significa che vi si può piazzare solo una pedina semplice (cioè bloccata per le pedine con punto). Se sono presenti entrambe le evidenziazioni, la casella è bloccata per tutti i pezzi.",
+    "ordo": "In Ordo Standard (in precedenza Ordo X), le regole non sono esplicite, ma il bot ufficiale chiarisce che gli ordo (sia verticali che orizzontali) possono muoversi lateralmente.",
     "outbound": "Il Difensore inizia con una pedina al centro, che porta la corona. Il re è il gruppo del Difensore che contiene la corona. Il Cacciatore inizia con pedine posizionate lungo il perimetro: i giocatori, a turno, aggiungono pedine del Cacciatore finché uno di essi, invece di piazzare, dichiara di poter fermare il Difensore ed effettua la prima mossa del Cacciatore.\n\nNel turno del Cacciatore, una pedina del Cacciatore scivola in linea retta, ortogonalmente o diagonalmente, attraverso spazi vuoti o del Cacciatore fino a uno spazio vuoto. Se la pedina mossa e un'altra pedina del Cacciatore stringono a tenaglia una singola pedina del Difensore, ortogonalmente o diagonalmente, quella pedina cambia fazione. Una singola mossa può convertire diverse pedine, ma la pedina che porta la corona non viene mai convertita. Il Cacciatore deve passare se non ci sono mosse legali.\n\nNel turno del Difensore, ogni gruppo del Difensore dotato di libertà deve crescere una volta mediante una pedina piazzata ortogonalmente ad esso. Un piazzamento consuma la crescita di ogni gruppo che tocca, quindi far crescere un altro gruppo potrebbe unire gruppi che sono già cresciuti. Alla fine del turno, la corona si sposta sulla pedina piazzata più di recente nel re.\n\nIl Difensore vince se il re raggiunge il bordo. Il Cacciatore vince se il re non ha libertà.",
     "oware": "Questa implementazione segue la comune regola da torneo secondo cui le mosse grand slam sono consentite, ma non viene catturato alcun pezzo. Rappresentare i cambiamenti di stato nei giochi di semina è complesso. La fossetta iniziale scelta viene contrassegnata, così come qualsiasi cattura. Piccoli numeri mostrano la variazione del numero di pedine in ciascuna fossetta. Se ritieni di aver riscontrato un bug, faccelo sapere su Discord.",
     "pacru": "Questa implementazione rispetta la modifica alle regole del 2011 che richiede che almeno un avversario abbia almeno nove tessere sul tabellone prima che gli incontri (meetings) possano attivarsi.",
+    "petrary": "Il Rosso muove per primo. Avanti indica le due direzioni verso il bordo opposto; lateralmente indica lungo la riga. Notazione: `c3-d3` muove di un passo (o si impila su un soldato alleato), `c3xf6` lancia il soldato alla base della pila su c3 contro il pezzo nemico su f6. Se non hai azioni legali devi passare; se entrambi i giocatori passano di seguito, la partita termina in pareggio.",
     "pigs": "A differenza della vecchia implementazione di Super Duper Games, questa applica il regolamento principale. Ogni giocatore inserisce tutte e cinque le mosse, che vengono risolte contemporaneamente.\n\nIl movimento viene risolto prima dell'applicazione dei danni.",
     "pigs2": "È uguale alla vecchia versione di Super Duper Games. La partita inizia programmando tre mosse, ma viene risolta e aggiunta solo una mossa a ogni turno.\n\nIl movimento viene risolto prima dell'applicazione dei danni. A differenza della maggior parte degli altri giochi su AP, se i giocatori si arrendono o vanno in timeout, la partita non finisce immediatamente. Vengono invece eliminati e il loro robot diventa inattivo, ma gli altri giocatori possono continuare a giocare.",
     "pinch": "Pinch è una riprogettazione del 2026 di un concetto originale del 2019, che propone una nuova prospettiva per il genere delle connessioni ortogonali. Al suo centro c'è la **cattura a pinza**: quando due pedine amiche affiancano un pezzo nemico a un angolo retto, la pedina catturata viene riposizionata anziché rimossa. Questa meccanica può innescare una cascata di ulteriori riposizionamenti, creando una reazione a catena che espande una singola cattura locale in modifiche su più sezioni del tabellone.",
     "pippinzip": "Inizialmente, ciascun giocatore piazza da 1 a 3 pedine bianche (G1) nella fase d'asta, finché un giocatore non 'accetta' e diventa 'Zip'. Zip giocherà una SINGOLA pedina bianca a turno. L'avversario diventa 'Pip' e giocherà DUE pedine nere (G2) a turno, che non possono essere ortogonalmente adiacenti. Subito dopo l'annuncio dell'accettazione, spetta a Pip muovere.\n\nZip vince collegando tutti e QUATTRO i lati del tabellone con una catena di pedine bianche ortogonalmente o diagonalmente adiacenti; Pip vince collegando DUE lati opposti qualsiasi con una catena di pedine nere ortogonalmente adiacenti.",
     "pletore": "Un'intersezione è controllata da un giocatore se la 'stringe' (pinch) mentre l'avversario non lo fa. 'Stringi' un'intersezione se possiedi pezzi in grado di vedere quell'intersezione da due assi differenti. Il tuo punteggio è dato dalla somma del numero di pedine del tuo colore sul tabellone e del numero di punti vuoti che controlli, più un bonus komi e un bonus bottone. Il bottone viene utilizzato quando il valore del komi più il numero di intersezioni sul tabellone è pari, e qualsiasi giocatore può rinunciare a un turno per reclamare il bottone se non è ancora stato reclamato. La partita termina quando entrambi i giocatori passano consecutivamente, ma reclamare il bottone non conta ai fini di questa sequenza. I giocatori non possono passare finché l'intero tabellone non è occupato o controllato.",
     "plurality": "Plurality è un gioco territoriale finito. Il concetto di territorio esiste scollegato da concetti come gruppi o libertà. La proprietà dei territori dipende dal colore maggiormente rappresentato nei loro perimetri. Nel proprio turno, i giocatori collocano due pedine amiche e una pedina avversaria come un unico gruppo ortogonalmente connesso (un tromino). È vietato formare una configurazione 2x2 di pedine di qualsiasi combinazione di colore.",
+    "polypods": "I polipodi sono creature della griglia a quadrati smussati. Sono composti da pezzi collegati di 2 tipi: nucleo e piedi. I piedi sono le estremità, ovvero i pezzi con un solo pezzo adiacente dello stesso colore, oppure con esattamente 2 che riempiono gli altri vertici di un piccolo triangolo della griglia. I nuclei sono gli altri pezzi che collegano tutti i piedi tra loro. I nuclei sono tossici per i piedi dei polipodi avversari adiacenti. I polipodi devono avere almeno tanti piedi quanti nuclei per rimanere in vita. Il gioco Polypods consiste nel far crescere e proteggere i polipodi del tuo colore in modo da avere il maggior numero di nuclei di polipode al termine della partita. Alcuni pezzi rimossi lasciano resti. Le varianti differiscono nel momento esatto in cui i resti vengono generati e nel modo in cui influenzano il seguito della partita.",
     "posit": "Posit è stato progettato da Shinichi Tobita nel 1991. Il gioco è stato pubblicato da Yonezawa Corp. come videogioco intitolato **Posit: 3-D board**.\n\nPosit si gioca su un tabellone quadrato 6x6. Ciascun giocatore possiede una pedina. Inizialmente, le pedine sono posizionate sulle caselle c6 e d1. In ogni turno, i giocatori muovono la propria pedina su una casella adiacente (ortogonalmente o diagonalmente) e poi piazzano un pezzo neutrale in qualsiasi casella priva di pedine. I pezzi neutrali possono essere impilati fino a tre livelli. Le pedine possono salire di un livello, ma non possono scendere, salire di due livelli contemporaneamente o salire in cima a tre livelli. Un giocatore vince riducendo l'avversario in stallo.",
     "qbf": "QBF, acronimo di Quantified Boolean Formula, è stato ideato da Mark Steere nel novembre 2026, in collaborazione con Claude, un modello di IA sviluppato da Anthropic.\n\nIl Rosso inizia posizionando la radice, una pila di due pedine rosse, su una casella qualsiasi. QBF utilizza la regola della torta: il Blu, durante il suo primo turno, può scegliere di scambiare i colori con il Rosso invece di posizionare una pedina. Se lo fa, la radice rimane rossa, ma il giocatore che l'ha posizionata diventa il Blu e posiziona una pedina blu. Successivamente, i giocatori si alternano posizionando una pedina a turno.\n\nDopo la radice, ogni pedina deve essere posizionata su una casella libera ortogonalmente adiacente a esattamente una pedina, di qualsiasi colore. Le adiacenze in diagonale sono irrilevanti. La pedina a cui viene affiancata è il suo padre, e la pedina posizionata è un figlio di quel padre. Le caselle su cui è possibile posizionare una pedina sono contrassegnate in verde. La partita termina quando non rimane più alcuna casella di questo tipo.\n\nQuando la partita termina, i giocatori rivendicano le pedine sulla scacchiera. Un giocatore può rivendicare la proprietà di pedine di uno o entrambi i colori. Si parte dalle pedine che non hanno figli e si procede verso l'interno, in direzione della radice: una pedina appartiene al proprio colore se tutti i suoi figli appartengono al suo stesso colore. In caso contrario, appartiene all'altro colore. Le pedine senza figli appartengono al proprio colore. Vince chi rivendica la radice.\n\nIl proprietario di ciascuna pedina è indicato durante tutta la partita dal contrassegno sulla pedina stessa: un anello nero contenente un disco del colore del proprietario (l'anello è d'argento sulle pedine troppo scure perché il nero sia visibile). I contrassegni sulla scacchiera mostrano chi possederebbe ciascuna pedina se la partita terminasse immediatamente. L'ultima pedina posizionata reca un anello bianco. La partita termina non appena nessuna mossa può più modificare il proprietario della radice, il che può avvenire prima che le caselle libere si esauriscano.",
     "queensland": "Al termine della prima partita, il tabellone viene ripristinato e si gioca una seconda partita, ma con il blu che gioca per primo. Vince il punteggio combinato più alto.",
@@ -5163,6 +5315,7 @@
     "shapechess": "Shape Chess, 形棋 (forma - gioco da tavolo), è stato progettato c.2010 da 日出 (Richu) di Guangzhou, Cina. Il gioco si è evoluto nella sua forma attuale attraverso anni di perfezionamento all'interno della comunità cinese di game design (citato da Kanare_Abstract). Non è un gioco di tipo scacchistico, ma sfrutta un concetto molto originale facendo costruire ai giocatori forme a simmetria speculare. Questa implementazione include diverse dimensioni del tabellone e anche diversi punteggi di vittoria, per i giocatori che preferiscono partite più brevi o più lunghe.",
     "siegeofj": "Maggiori informazioni sul sistema Decktet sono disponibili sul [sito ufficiale del Decktet](https://www.decktet.com). Le carte nella mano dei giocatori sono nascoste agli osservatori e sono nascoste agli avversari finché il mazzo non è vuoto, momento in cui i giocatori dispongono di informazione perfetta e le mani vengono rivelate.",
     "skisma": "Una pedina è circondata quando, a causa di un singolo gruppo avversario, può raggiungere meno della metà delle caselle di bordo. I percorsi possono passare attraverso qualsiasi casella tranne le pedine di quel gruppo. Non puoi piazzare una pedina dove verrebbe circondata, a meno che tale piazzamento non porti alla vittoria. Un giocatore senza mosse legali perde, anche quando il tabellone è pieno: chi riempie l'ultima casella vince e non ci sono patte. Sui tabelloni quadrati, le pedine si collegano in gruppi sia in diagonale che in ortogonale, ma i percorsi vanno solo in ortogonale, quindi una catena diagonale costituisce un muro.",
+    "sleepers": "Sleepers è stato progettato da Stephen Tavener e pubblicato da nestorgames.\n\nIn ogni turno, recluta un agente dalla tua mano sul tabellone come dormiente, oppure sveglia fino a due dei tuoi dormienti e risolvi le loro abilità. Vinci per morale, liberazione, successo sul tabellone, logoramento, cattura o rimanendo l'ultimo giocatore in gioco.",
     "slimetrail": "Slimetrail è stato progettato da Bill Taylor nel 1992. Inizialmente il gioco veniva giocato su un tabellone esagonale (Hex) e lo stallo era una patta. Il gioco si è poi evoluto per essere giocato su un tabellone 8x8, in cui il giocatore in stallo perde la partita. Questa versione è stata utilizzata nel Torneo Portoghese di Giochi da Tavolo per diversi anni. Esistono alcuni precursori degli anni '70 con questo tema, come Knight Chase, Blokeo, ZigZag e Tesoro (cfr. la pagina di WAG nei link).",
     "soccolot": "Soccolot è un gioco del 1972 di David Wilson. Il gioco originale veniva giocato su un tabellone 8x8 con sei pedine per squadra. I giocatori possono muovere o interagire con la palla sia calciandola (kick) sia muovendola insieme a una pedina della squadra (dribble). C'è una lotta costante per conquistare il controllo del tabellone e trovare un varco per muovere o calciare la palla nella riga di base dell'avversario. La variante principale è più veloce, giocata su un tabellone 7x7 per una migliore interazione tra i pezzi. Robert A. Kraus ha implementato entrambe le varianti per [Zillions](https://www.zillions-of-games.com/cgi-bin/zilligames/submissions.cgi?do=show;id=802).",
     "spire": "In questa implementazione, se selezioni uno solo spazio, si presuppone che tu abbia posizionato la sfera del tuo colore; se selezioni due spazi, il primo spazio è per la sfera neutrale e il secondo spazio è per la sfera del tuo colore. Se il primo clic viene effettuato su uno spazio in cui è valida solo la sfera neutrale o la sfera del tuo colore, quella sfera verrà confermata automaticamente.",
@@ -5241,6 +5394,12 @@
       "hide-frozen": {
         "description": "Non evidenziare i pezzi congelati.",
         "name": "Nascondi congelati"
+      }
+    },
+    "anda": {
+      "swap-prison": {
+        "description": "Scambia il colore dei pezzi nella prigione.",
+        "name": "Scambia colori della prigione"
       }
     },
     "archimedes": {
@@ -5415,6 +5574,12 @@
       "nums": {
         "description": "Pile mostrate come numeri",
         "name": "Numeri"
+      }
+    },
+    "eneda": {
+      "swap-prison": {
+        "description": "Scambia il colore dei pezzi nella prigione.",
+        "name": "Scambia colori della prigione"
       }
     },
     "entropy": {
@@ -6072,6 +6237,32 @@
       "size-15": {
         "description": "Tavoliere 15x15 con 5 file di 13 pezzi per giocatore.",
         "name": "Tavoliere Dimensione 15"
+      }
+    },
+    "anda": {
+      "hex-5": {
+        "name": "Esagonale dimensione 5"
+      },
+      "#board": {
+        "name": "Esagonale dimensione 7"
+      },
+      "hex-9": {
+        "name": "Esagonale dimensione 9"
+      },
+      "size-11": {
+        "name": "Tavoliere 11×11"
+      },
+      "size-13": {
+        "name": "Tavoliere 13×13"
+      },
+      "size-15": {
+        "name": "Tabellone 15×15"
+      },
+      "size-17": {
+        "name": "Tabellone 17×17"
+      },
+      "size-19": {
+        "name": "Tabellone 19×19"
       }
     },
     "archimedes": {
@@ -7129,6 +7320,31 @@
         "description": "Nessuna carta del mazzo esteso. Ne risulta un gioco molto meno permissivo e con punteggi più bassi."
       }
     },
+    "eneda": {
+      "#rules": {
+        "name": "Eneda",
+        "description": "Le libertà si connettono solo lungo linee ortogonali."
+      },
+      "anadil": {
+        "name": "Anadil",
+        "description": "Le libertà possono connettersi anche lungo linee diagonali."
+      },
+      "size-11": {
+        "name": "Tavoliere 11×11"
+      },
+      "size-13": {
+        "name": "Tavoliere 13×13"
+      },
+      "#board": {
+        "name": "Tabellone 15×15"
+      },
+      "size-17": {
+        "name": "Tabellone 17×17"
+      },
+      "size-19": {
+        "name": "Tabellone 19×19"
+      }
+    },
     "entrapment": {
       "#board": {
         "name": "Tabellone predefinito (6x7)"
@@ -7616,6 +7832,24 @@
         "name": "Hexhex 9 (217 caselle totali)"
       }
     },
+    "hinge": {
+      "#board": {
+        "name": "Esagonale dimensione 7",
+        "group": "tavoliere"
+      },
+      "hex-8": {
+        "name": "Esagonale dimensione 8",
+        "group": "tavoliere"
+      },
+      "hex-9": {
+        "name": "Esagonale dimensione 9",
+        "group": "tavoliere"
+      },
+      "hex-10": {
+        "name": "Esagonale dimensione 10",
+        "group": "tavoliere"
+      }
+    },
     "homeworlds": {
       "#rules": {
         "name": "Vieta il passo completo",
@@ -7896,6 +8130,12 @@
         "name": "Tabellone di dimensione 15."
       }
     },
+    "lyngk": {
+      "stack6": {
+        "name": "Pila da 6",
+        "description": "Variante per esperti: le pile da cinque rimangono sulla scacchiera; completa una pila da sei con il tuo colore in cima per vincere all'istante. Se nessuno dei due giocatori può muovere, vince chi ha il punteggio di spareggio più alto."
+      }
+    },
     "magnate": {
       "courtpawns": {
         "description": "Per varietà, i ruoli dei pedoni e delle corti possono essere invertiti.",
@@ -8089,6 +8329,23 @@
       "limping": {
         "name": "Zoppicante 5-6 (75 spazi)",
         "description": "Due colori avranno un cubo in più."
+      }
+    },
+    "morelli": {
+      "#board": {
+        "name": "Tavoliere 13×13"
+      },
+      "size-11": {
+        "name": "Tavoliere 11×11",
+        "group": "tavoliere"
+      },
+      "size-9": {
+        "name": "Tavoliere 9×9",
+        "group": "tavoliere"
+      },
+      "size-7": {
+        "name": "Tavoliere 7×7",
+        "group": "tavoliere"
       }
     },
     "morphos": {
@@ -8580,10 +8837,6 @@
         "description": "I piedi attaccati direttamente lasciano resti permanenti.",
         "name": "Polipodi - Gioco Base"
       },
-      "stoney-footed": {
-        "description": "Tutti i piedi rimossi lasciano resti permanenti.",
-        "name": "Polipodi dai Piedi di Pietra"
-      },
       "energized": {
         "description": "Mangiare resti fornisce una mossa doppia.",
         "name": "Polipodi Energizzati"
@@ -9005,6 +9258,12 @@
       },
       "square-15": {
         "name": "Quadrato 15x15"
+      }
+    },
+    "sleepers": {
+      "memory": {
+        "name": "Memoria",
+        "description": "Non vedi i tipi dei tuoi dormienti a faccia in giù durante la partita."
       }
     },
     "slimetrail": {

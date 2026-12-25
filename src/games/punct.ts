@@ -19,17 +19,20 @@ import { PunctGraph } from "./punct/graph.js";
 import { connectionWinner } from "./punct/connection.js";
 import {
     centrePlacementAllowed,
+    legalBoardMoveOrients,
     orientFromCells,
     planStackPlacement,
     punctOnLine,
     dotsPlayable,
-    vacatedStackOptions,
+    vacatedFootprintForBoardSlide,
+    type StackPlacementOptions,
 } from "./punct/moveLegality.js";
 import {
     formatFromPiece,
     formatMoveSelectPartial,
     formatMoveSelectPending,
     formatStagingMove,
+    parseBoardPieceGlyph,
     parseMoveSelectPartial,
     parsePunctMove,
     parseStagingMove,
@@ -44,8 +47,10 @@ import {
     pieceDots,
     PIECE_TEMPLATES,
     stepOrient,
+    stepOrientAmongLegal,
 } from "./punct/pieces.js";
 import { StackModel } from "./punct/stacks.js";
+import { compactStackDot, normalizeStackDot } from "./punct/stackDot.js";
 import type { PieceCode, PlacedPiece, StackDot, playerid } from "./punct/types.js";
 import {
     PUNCT_CENTER_ZONE_HIGHLIGHT_DEFAULT,
@@ -153,7 +158,7 @@ export class PunctGame extends GameBase {
         uid: "punct",
         playercounts: [2],
         version: "20261124",
-        dateAdded: "2026-11-24",
+        dateAdded: "2026-12-25",
         description:
             "Connect opposite sides of the board with a chain of your dots. Three-hex pieces slide, rotate, and stack to cut connections and pin the opponent.",
         urls: [
@@ -187,9 +192,6 @@ export class PunctGame extends GameBase {
             "board>3d",
             "components>poly",
         ],
-        flags: [
-            "experimental",
-        ],
     };
 
     public readonly graph = new PunctGraph();
@@ -209,6 +211,10 @@ export class PunctGame extends GameBase {
     public selectedOrient = 0;
     public movePieceId?: string;
     public moveFromPunct?: string;
+    /** Orient at {@link moveFromPunct} when a slide preview has moved the piece on the board (not serialized). */
+    private moveFromOrient?: number;
+    /** Destination PÜNCT while a board move is staged (not serialized). */
+    private moveToPunct?: string;
     public firstPlaced = false;
     /** Scroll-bar slice; ephemeral (see {@link IClickResult.opts}), not serialized. */
     private hideLayer: number | undefined;
@@ -277,7 +283,10 @@ export class PunctGame extends GameBase {
                 this.stacks.pieces.set(p.id, p);
             }
             for (const [cell, col] of state.columns) {
-                this.stacks.columns.set(cell, col.map((d) => ({ ...d })));
+                this.stacks.columns.set(
+                    cell,
+                    col.map((d) => normalizeStackDot(d as StackDot)),
+                );
             }
         } else {
             this.refreshStacks();
@@ -295,16 +304,51 @@ export class PunctGame extends GameBase {
         this.stacks.loadPieces(this.graph, this.onBoard);
     }
 
+    /** `validateMove` is authoritative; click handlers set `move` then delegate here. */
+    private clickResult(m: string): IClickResult {
+        const result = this.validateMove(m) as IClickResult;
+        result.move = m;
+        result.opts = { hideLayer: this.hideLayer };
+        return result;
+    }
+
     private syncSelectedMatrix(): void {
-        if (this.selectedCode !== undefined) {
-            this.selectedMatrix = matrixForRender(
-                this.selectedCode,
-                this.selectedOrient,
-                this.currplayer,
-            );
-        } else {
+        if (this.selectedCode === undefined) {
             this.selectedMatrix = undefined;
+            return;
         }
+        if (this.phase === "move-select" && this.movePieceId !== undefined) {
+            const legal = this.legalOrientationsForStaging();
+            if (legal.length <= 1) {
+                this.selectedMatrix = undefined;
+                if (legal.length === 1) {
+                    this.selectedOrient = legal[0]!;
+                }
+                return;
+            }
+        }
+        this.selectedMatrix = matrixForRender(
+            this.selectedCode,
+            this.selectedOrient,
+            this.currplayer,
+        );
+    }
+
+    private legalOrientationsForStaging(): number[] {
+        const piece = this.selectedBoardPiece();
+        if (piece === undefined) {
+            return [];
+        }
+        const fromPunct = this.moveFromPunct ?? piece.punct;
+        return legalBoardMoveOrients(
+            this.graph,
+            this.stacks,
+            piece,
+            this.currplayer,
+            fromPunct,
+            this.moveToPunct,
+            this.moveFromOrient,
+        );
     }
 
     private applyStashStaging(code: PieceCode, orient: number): void {
@@ -313,6 +357,16 @@ export class PunctGame extends GameBase {
         this.phase = "stash";
         this.movePieceId = undefined;
         this.syncSelectedMatrix();
+    }
+
+    /** Cells the moving piece clears at the slide origin (preview may show it already at the destination). */
+    private vacatedForBoardMove(parsed: ParsedMove, piece: PlacedPiece): StackPlacementOptions {
+        return vacatedFootprintForBoardSlide(
+            this.graph,
+            piece,
+            parsed.fromPunct,
+            this.moveFromOrient ?? (piece.punct === parsed.fromPunct ? piece.orient : undefined),
+        );
     }
 
     private findBoardPieceForMove(parsed: ParsedMove): PlacedPiece | undefined {
@@ -348,6 +402,15 @@ export class PunctGame extends GameBase {
         this.selectedCode = parsed.code;
         this.selectedOrient = orient;
         this.moveFromPunct = parsed.fromPunct;
+        if (parsed.kind === "move") {
+            this.moveToPunct = parsed.toPunct;
+            if (
+                this.moveFromOrient === undefined &&
+                boardPiece.punct === parsed.fromPunct
+            ) {
+                this.moveFromOrient = boardPiece.orient;
+            }
+        }
         this.syncSelectedMatrix();
     }
 
@@ -355,6 +418,12 @@ export class PunctGame extends GameBase {
         const boardPiece = this.findBoardPieceForMove(parsed);
         if (boardPiece === undefined) {
             return;
+        }
+        if (
+            this.moveFromOrient === undefined &&
+            boardPiece.punct === parsed.fromPunct
+        ) {
+            this.moveFromOrient = boardPiece.orient;
         }
         const orient = orientFromCells(
             this.graph,
@@ -375,7 +444,7 @@ export class PunctGame extends GameBase {
             boardPiece.owner,
             orient,
             parsed.toPunct,
-            vacatedStackOptions(this.graph, boardPiece),
+            this.vacatedForBoardMove(parsed, boardPiece),
         );
         if (plan === undefined) {
             this.stacks.loadPieces(this.graph, this.onBoard);
@@ -388,6 +457,7 @@ export class PunctGame extends GameBase {
         this.selectedCode = boardPiece.code;
         this.selectedOrient = orient;
         this.moveFromPunct = parsed.fromPunct;
+        this.moveToPunct = parsed.toPunct;
         this.stacks.applyStackedPiece(this.graph, boardPiece, plan);
         this.syncSelectedMatrix();
     }
@@ -401,13 +471,46 @@ export class PunctGame extends GameBase {
         this.movePieceId = id;
         this.selectedCode = piece.code;
         this.moveFromPunct = piece.punct;
+        this.moveFromOrient = piece.orient;
+        this.moveToPunct = undefined;
         this.selectedOrient =
             orient === undefined ? piece.orient : normalizeOrient(piece.code, orient);
         this.syncSelectedMatrix();
     }
 
-    private pieceAtPunct(cell: string): PlacedPiece | undefined {
-        return this.onBoard.find((p) => p.punct === cell);
+    /** Movable piece the player clicked on this hex (top of stack, not buried at same PÜNCT). */
+    private selectablePieceAtCell(cell: string, glyphPieceId?: string): PlacedPiece | undefined {
+        if (glyphPieceId !== undefined) {
+            const byGlyph = this.onBoard.find((p) => p.id === glyphPieceId);
+            if (
+                byGlyph !== undefined &&
+                byGlyph.owner === this.currplayer &&
+                !this.stacks.isPinned(byGlyph.id)
+            ) {
+                return byGlyph;
+            }
+        }
+        const top = this.stacks.topDot(cell);
+        if (top !== undefined) {
+            const piece = this.onBoard.find((p) => p.id === top.pieceId);
+            if (
+                piece !== undefined &&
+                piece.owner === this.currplayer &&
+                !this.stacks.isPinned(piece.id)
+            ) {
+                return piece;
+            }
+        }
+        for (const piece of this.onBoard) {
+            if (
+                piece.punct === cell &&
+                piece.owner === this.currplayer &&
+                !this.stacks.isPinned(piece.id)
+            ) {
+                return piece;
+            }
+        }
+        return undefined;
     }
 
     private selectedBoardPiece(): PlacedPiece | undefined {
@@ -467,7 +570,7 @@ export class PunctGame extends GameBase {
                 player,
                 orient,
                 dest,
-                vacatedStackOptions(this.graph, piece),
+                vacatedFootprintForBoardSlide(this.graph, piece, piece.punct, piece.orient),
             ) === undefined
         ) {
             return undefined;
@@ -591,18 +694,13 @@ export class PunctGame extends GameBase {
                 this.syncBoardMoveStaging(pendingBoardMove);
             }
             if (row === -1 && col === -1 && piece?.startsWith("scroll_newval_")) {
-                const maxLayer = Math.max(
-                    0,
-                    ...[...this.stacks.columns.values()].map((c) =>
-                        c.length > 0 ? c[c.length - 1]!.level : 0,
-                    ),
-                );
+                const maxHeight = this.stacks.maxDisplayHeight();
                 const n = parseInt(piece.split("_").pop() ?? "", 10);
                 if (Number.isNaN(n)) {
                     throw new Error(`Could not parse scroll value '${piece}'.`);
                 }
-                // Scroll `current` is lowest level shown solid; at/above cutoff (and at 0) render as wireframe shells.
-                if (n > maxLayer) {
+                // Scroll value is display height: lintels in slots below n draw solid; at/above n (or 0) draw as shells.
+                if (n > maxHeight) {
                     this.hideLayer = undefined;
                 } else {
                     this.hideLayer = n;
@@ -624,6 +722,8 @@ export class PunctGame extends GameBase {
                         this.selectedMatrix = undefined;
                         this.movePieceId = undefined;
                         this.moveFromPunct = undefined;
+                        this.moveFromOrient = undefined;
+                        this.moveToPunct = undefined;
                         this.selectedOrient = 0;
                         return {
                             move: "",
@@ -635,16 +735,32 @@ export class PunctGame extends GameBase {
                         };
                     case "_btn_ccw":
                     case "_btn_cw": {
+                        const delta = piece === "_btn_ccw" ? -1 : 1;
                         const pendingBoard = parsePunctMove(move);
                         if (pendingBoard?.kind === "move") {
                             this.syncBoardMoveStaging(pendingBoard);
-                            const delta = piece === "_btn_ccw" ? -1 : 1;
-                            this.selectedOrient = stepOrient(
+                            const boardPiece = this.selectedBoardPiece();
+                            const fromPunct = this.moveFromPunct ?? pendingBoard.fromPunct;
+                            const legal =
+                                boardPiece === undefined
+                                    ? []
+                                    : legalBoardMoveOrients(
+                                          this.graph,
+                                          this.stacks,
+                                          boardPiece,
+                                          this.currplayer,
+                                          fromPunct,
+                                          pendingBoard.toPunct,
+                                          this.moveFromOrient,
+                                      );
+                            this.selectedOrient = stepOrientAmongLegal(
                                 pendingBoard.code,
                                 this.selectedOrient,
                                 delta,
+                                legal,
                             );
-                            const fromPunct = this.moveFromPunct ?? pendingBoard.fromPunct;
+                            this.moveToPunct = pendingBoard.toPunct;
+                            this.syncSelectedMatrix();
                             const rotated = formatFromPiece(
                                 this.graph,
                                 pendingBoard.code,
@@ -652,15 +768,17 @@ export class PunctGame extends GameBase {
                                 pendingBoard.toPunct,
                                 { fromPunct },
                             );
-                            const v = this.validateMove(rotated);
-                            return {
-                                move: rotated,
-                                valid: v.valid,
-                                complete: v.valid ? 0 : -1,
-                                canrender: true,
-                                message: v.message,
-                                opts: { hideLayer: this.hideLayer },
-                            };
+                            if (rotated === undefined) {
+                                return {
+                                    move,
+                                    valid: false,
+                                    complete: -1,
+                                    canrender: true,
+                                    message: i18next.t("apgames:validation.punct.BAD_ORIENT"),
+                                    opts: { hideLayer: this.hideLayer },
+                                };
+                            }
+                            return this.clickResult(rotated);
                         }
                         if (this.selectedCode === undefined && this.selectedMatrix === undefined) {
                             throw new UserFacingError(
@@ -668,32 +786,33 @@ export class PunctGame extends GameBase {
                                 i18next.t("apgames:validation.punct.SELECT_STASH"),
                             );
                         }
-                        if (piece === "_btn_ccw") {
-                            this.selectedOrient = stepOrient(this.selectedCode!, this.selectedOrient, -1);
-                        } else {
-                            this.selectedOrient = stepOrient(this.selectedCode!, this.selectedOrient, 1);
-                        }
-                        this.selectedMatrix = matrixForRender(
-                            this.selectedCode!,
-                            this.selectedOrient,
-                            this.currplayer,
-                        );
                         if (this.phase === "move-select" && this.selectedBoardPiece() !== undefined) {
+                            const legal = this.legalOrientationsForStaging();
+                            this.selectedOrient = stepOrientAmongLegal(
+                                this.selectedCode!,
+                                this.selectedOrient,
+                                delta,
+                                legal,
+                            );
+                            this.syncSelectedMatrix();
                             newmove = formatMoveSelectPartial(
                                 this.selectedBoardPiece()!,
                                 this.selectedOrient,
                             );
                         } else {
+                            if (piece === "_btn_ccw") {
+                                this.selectedOrient = stepOrient(this.selectedCode!, this.selectedOrient, -1);
+                            } else {
+                                this.selectedOrient = stepOrient(this.selectedCode!, this.selectedOrient, 1);
+                            }
+                            this.selectedMatrix = matrixForRender(
+                                this.selectedCode!,
+                                this.selectedOrient,
+                                this.currplayer,
+                            );
                             newmove = formatStagingMove(this.selectedCode!, this.selectedOrient);
                         }
-                        return {
-                            move: newmove,
-                            valid: true,
-                            complete: -1,
-                            canrender: true,
-                            message: "",
-                            opts: { hideLayer: this.hideLayer },
-                        };
+                        return this.clickResult(newmove);
                     }
                     default:
                         throw new Error(`Unknown button ${piece}`);
@@ -729,32 +848,25 @@ export class PunctGame extends GameBase {
                 this.selectedMatrix = matrixForRender(code, 0, this.currplayer);
                 this.phase = "stash";
                 this.movePieceId = undefined;
-                return {
-                    move: formatStagingMove(code, 0),
-                    valid: true,
-                    complete: -1,
-                    canrender: true,
-                    message: i18next.t("apgames:validation.punct.SELECT_STASH"),
-                };
+                return this.clickResult(formatStagingMove(code, 0));
                 }
             }
 
             if (cell !== undefined && this.phase === "idle") {
-                const hit = this.pieceAtPunct(cell);
-                if (hit !== undefined && hit.owner === this.currplayer && !this.stacks.isPinned(hit.id)) {
+                const glyphPieceId =
+                    piece !== undefined && piece !== "SPACER"
+                        ? parseBoardPieceGlyph(piece)?.pieceId
+                        : undefined;
+                const hit = this.selectablePieceAtCell(cell, glyphPieceId);
+                if (hit !== undefined) {
                     this.phase = "move-select";
                     this.movePieceId = hit.id;
                     this.moveFromPunct = hit.punct;
+                    this.moveFromOrient = hit.orient;
                     this.selectedCode = hit.code;
                     this.selectedOrient = hit.orient;
                     this.syncSelectedMatrix();
-                    return {
-                        move: formatMoveSelectPending(hit),
-                        valid: true,
-                        complete: -1,
-                        canrender: true,
-                        message: i18next.t("apgames:validation.punct.SELECT_DEST"),
-                    };
+                    return this.clickResult(formatMoveSelectPending(hit));
                 }
             }
 
@@ -767,48 +879,83 @@ export class PunctGame extends GameBase {
                 const piece = this.onBoard.find((p) => p.id === this.movePieceId);
                 if (piece !== undefined) {
                     const fromPunct = this.moveFromPunct ?? piece.punct;
-                    newmove = formatFromPiece(this.graph, piece.code, this.selectedOrient, cell, {
+                    if (this.moveFromOrient === undefined) {
+                        this.moveFromOrient = piece.orient;
+                    }
+                    const legal = legalBoardMoveOrients(
+                        this.graph,
+                        this.stacks,
+                        piece,
+                        this.currplayer,
+                        fromPunct,
+                        cell,
+                        this.moveFromOrient,
+                    );
+                    if (legal.length === 0) {
+                        return {
+                            move,
+                            valid: false,
+                            complete: -1,
+                            canrender: true,
+                            message: i18next.t("apgames:validation.punct.BAD_STACK"),
+                            opts: { hideLayer: this.hideLayer },
+                        };
+                    }
+                    if (!legal.includes(this.selectedOrient)) {
+                        this.selectedOrient = legal[0]!;
+                    }
+                    const formed = formatFromPiece(this.graph, piece.code, this.selectedOrient, cell, {
                         fromPunct,
                     });
-                    const result = this.validateMove(newmove) as IClickResult;
-                    if (result.valid) {
-                        result.move = newmove;
-                        result.complete = 0;
-                        result.canrender = true;
-                    } else {
-                        const selected = this.selectedBoardPiece();
-                        result.move =
-                            selected !== undefined
-                                ? formatMoveSelectPartial(selected, this.selectedOrient)
-                                : move;
-                        result.canrender = true;
-                        result.complete = -1;
+                    if (formed === undefined) {
+                        return {
+                            move,
+                            valid: false,
+                            complete: -1,
+                            canrender: true,
+                            message: i18next.t("apgames:validation.punct.BAD_ORIENT"),
+                            opts: { hideLayer: this.hideLayer },
+                        };
                     }
-                    result.opts = { hideLayer: this.hideLayer };
-                    return result;
+                    newmove = formed;
+                    this.moveToPunct = cell;
+                    this.syncSelectedMatrix();
+                    const formedResult = this.validateMove(newmove);
+                    if (formedResult.valid) {
+                        return this.clickResult(newmove);
+                    }
+                    this.moveToPunct = undefined;
+                    const selected = this.selectedBoardPiece();
+                    return this.clickResult(
+                        selected !== undefined
+                            ? formatMoveSelectPartial(selected, this.selectedOrient)
+                            : move,
+                    );
                 }
             }
 
             if (cell !== undefined && this.phase === "stash" && this.selectedCode !== undefined) {
-                newmove = formatFromPiece(this.graph, this.selectedCode, this.selectedOrient, cell);
+                const formed = formatFromPiece(this.graph, this.selectedCode, this.selectedOrient, cell);
+                newmove = formed ?? newmove;
             }
 
-            const result = this.validateMove(newmove) as IClickResult;
-            if (result.valid) {
-                result.move = newmove;
-            } else if (this.phase === "stash" && this.selectedCode !== undefined) {
-                result.move = formatStagingMove(this.selectedCode, this.selectedOrient);
-                result.canrender = true;
-                result.complete = -1;
-            } else if (this.phase === "move-select" && this.selectedBoardPiece() !== undefined) {
-                result.move = formatMoveSelectPartial(this.selectedBoardPiece()!, this.selectedOrient);
-                result.canrender = true;
-                result.complete = -1;
-            } else {
-                result.move = newmove.length > 0 ? newmove : move;
+            const validated = this.validateMove(newmove);
+            if (validated.valid) {
+                return this.clickResult(newmove);
             }
-            result.opts = { hideLayer: this.hideLayer };
-            return result;
+            const parsedAttempt = parsePunctMove(newmove);
+            if (parsedAttempt !== undefined) {
+                return this.clickResult(newmove);
+            }
+            if (this.phase === "stash" && this.selectedCode !== undefined) {
+                return this.clickResult(formatStagingMove(this.selectedCode, this.selectedOrient));
+            }
+            if (this.phase === "move-select" && this.selectedBoardPiece() !== undefined) {
+                return this.clickResult(
+                    formatMoveSelectPartial(this.selectedBoardPiece()!, this.selectedOrient),
+                );
+            }
+            return this.clickResult(newmove.length > 0 ? newmove : move);
         } catch (e) {
             return {
                 move,
@@ -952,14 +1099,14 @@ export class PunctGame extends GameBase {
             player,
             orient,
             parsed.toPunct,
-            vacatedStackOptions(this.graph, boardPiece),
+            this.vacatedForBoardMove(parsed, boardPiece),
         );
         if (plan === undefined) {
             result.message = i18next.t("apgames:validation.punct.BAD_STACK");
             return result;
         }
         result.valid = true;
-        result.complete = 1;
+        result.complete = 0;
         result.canrender = true;
         result.message = i18next.t("apgames:validation._general.VALID_MOVE");
         return result;
@@ -1051,7 +1198,12 @@ export class PunctGame extends GameBase {
                 player,
                 orient,
                 parsed.toPunct,
-                vacatedStackOptions(this.graph, piece),
+                vacatedFootprintForBoardSlide(
+                    this.graph,
+                    piece,
+                    parsed.fromPunct,
+                    piece.orient,
+                ),
             )!;
             piece.punct = parsed.toPunct;
             piece.orient = orient;
@@ -1069,6 +1221,8 @@ export class PunctGame extends GameBase {
         this.selectedMatrix = undefined;
         this.movePieceId = undefined;
         this.moveFromPunct = undefined;
+        this.moveFromOrient = undefined;
+        this.moveToPunct = undefined;
         this.selectedOrient = 0;
         this.lastmove = m;
         this.hideLayer = undefined;
@@ -1138,7 +1292,10 @@ export class PunctGame extends GameBase {
             movePieceId: this.movePieceId,
             moveFromPunct: this.moveFromPunct,
             firstPlaced: this.firstPlaced,
-            columns: [...this.stacks.columns.entries()],
+            columns: [...this.stacks.columns.entries()].map(([cell, col]) => [
+                cell,
+                col.map((d) => compactStackDot(d)),
+            ]),
         };
     }
 

@@ -216,7 +216,7 @@ export class AgofmarsGame extends GameBaseSequenced {
         uid: "agofmars",
         playercounts: [2],
         version: "20260928",
-        dateAdded: "2026-09-28",
+        dateAdded: "2026-12-25",
         description: "Assign secret colour objectives to scoring columns, then draw pyramids from a shared pool and place them on the board. Orthogonally connected groups score pip values multiplied by your objective for that colour. Highest total when the board is full wins.",
         notes: "Each play turn is submitted in two or three steps, not as one combined action.\n\nFirst, choose whether to swap objective columns (**No objective swap**) or complete an objective swap when it is legal. You must submit this step even when you are only passing on a swap.\n\nSecond, take your main action: **Draw** from the bag, move a pyramid on the board, or **swap** two pyramids on the board. If you draw, everyone sees the drawn piece after you submit this step; your turn is not finished yet.\n\nThird (draw only): place the drawn pyramid on an empty cell, then your turn ends.\n\nDuring manual setup, click one of your objective pyramids, then click a multiplier column. Moves are recorded as colour/multiplier pairs (for example `RD1,BU2,GN-1,YE0`). The event log only notes that a player chose their objectives; assignments stay hidden until swaps or the end of the game.",
         urls: [
@@ -244,7 +244,7 @@ export class AgofmarsGame extends GameBaseSequenced {
             "board>connect>rect",
             "components>pyramids",
         ],
-        flags: ["scores", "shared-pieces", "custom-buttons", "no-moves", "custom-randomization", "no-explore", "experimental"],
+        flags: ["scores", "shared-pieces", "custom-buttons", "no-moves", "custom-randomization", "no-explore"],
         displays: [{ uid: "hide-bag-pool" }],
         variants: [
             { uid: "five-colour-plus3", group: "rules" },

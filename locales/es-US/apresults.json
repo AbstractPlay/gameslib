@@ -250,6 +250,19 @@
       "man": "{{player}} movió un grupo de tamaño {{count}} desde {{from}} en la dirección {{dir}}."
     }
   },
+  "anda": {
+    "CAPTURE": {
+      "default": "{{player}} ahogó fichas en {{where}}."
+    },
+    "PASS": {
+      "default": "{{player}} tomó una ficha del oponente de la prisión y pasó.",
+      "pie": "{{player}} aceptó la oferta de komi y juega en segundo lugar."
+    },
+    "EOG": {
+      "annihilate": "Se han eliminado todos los grupos del oponente.",
+      "no_moves": "El jugador con el turno no tiene ninguna colocación legal."
+    }
+  },
   "arimaa": {
     "ANNOUNCE": {
       "default": "Esta posición ya ha ocurrido antes. Quedan prohibidas más repeticiones de esta posición."
@@ -686,6 +699,11 @@
       "default": "{{player}} intercambió {{what}} del mercado por {{with}} en {{where}}."
     }
   },
+  "dodo": {
+    "EOG": {
+      "immobilize": "{{player}} no tiene movimientos legales y gana la partida."
+    }
+  },
   "druid": {
     "HEX_EDGE": {
       "N": "norte (N)",
@@ -759,6 +777,18 @@
       "discard": "{{player}} descartó la carta {{what}}.",
       "existing": "{{player}} usó la {{what}} para hacer crecer el ave #{{where}}.",
       "new": "{{player}} eclosionó un ave nueva con la {{what}}."
+    }
+  },
+  "eneda": {
+    "CAPTURE": {
+      "default": "{{player}} ahogó fichas en {{where}}."
+    },
+    "PASS": {
+      "default": "{{player}} tomó una ficha del oponente de la prisión y pasó.",
+      "pie": "{{player}} aceptó la oferta de komi y juega en segundo lugar."
+    },
+    "EOG": {
+      "immobilize": "El oponente no tiene ningún turno legal."
     }
   },
   "entrapment": {
@@ -988,6 +1018,19 @@
       "repetition": "El juego ha terminado porque la misma posición ocurrió tres veces por el mismo jugador."
     }
   },
+  "hinge": {
+    "MOVE": {
+      "default": "{{player}} deslizó {{from}} a {{to}}."
+    },
+    "CONVERT": {
+      "default_one": "{{player}} volteó la pieza en {{where}}.",
+      "default_other": "{{player}} volteó las piezas en {{where}}."
+    },
+    "EOG": {
+      "annihilate": "Todas las fichas del oponente fueron capturadas.",
+      "immobilize": "El oponente no tiene movimientos legales."
+    }
+  },
   "homeworlds": {
     "BUILD": {
       "build": "{{player}} construyó un {{what}} en el sistema {{where}}."
@@ -1141,6 +1184,8 @@
       "score": "{{player}} gana con la mayor cantidad de pilas capturadas.",
       "score_log": "{{player}} gana con {{count}} pilas capturadas.",
       "tiebreak": "{{player}} gana por desempate.",
+      "stack6": "{{player}} gana al completar una pila de seis.",
+      "stack6_tiebreak": "{{player}} gana con un puntaje de desempate de {{count}}.",
       "draw": "La partida terminó en empate."
     }
   },
@@ -1248,6 +1293,23 @@
     },
     "TAKE": {
       "default": "{{player}} tomó un mineral ({{ore}})."
+    }
+  },
+  "morelli": {
+    "CONVERT": {
+      "default_one": "{{player}} convirtió la pieza en {{where}}.",
+      "default_other": "{{player}} convirtió piezas en {{where}}."
+    },
+    "SET": {
+      "default_one": "{{player}} completó el marco {{frames}}.",
+      "default_other": "{{player}} completó los marcos {{frames}}."
+    },
+    "CLAIM": {
+      "default": "{{player}} reclamó el trono."
+    },
+    "EOG": {
+      "no_moves": "La partida ha terminado porque el jugador al que le toca mover no tiene ningún movimiento legal.",
+      "draw": "La partida es un empate; el trono nunca fue reclamado."
     }
   },
   "murus": {
@@ -1363,6 +1425,22 @@
     "CAPTURE": {
       "default": "{{player}} capturó {{count}} piezas.",
       "self": "{{player}} capturó {{count}} de sus propias piezas."
+    }
+  },
+  "petrary": {
+    "STEP": {
+      "stack": "{{player}} movió una pila de {{from}} a {{to}}."
+    },
+    "STACK": {
+      "default": "{{player}} apiló un {{what}} desde {{from}} sobre el soldado en {{to}}."
+    },
+    "LAUNCH": {
+      "default": "{{player}} lanzó un soldado desde {{from}} y alcanzó al {{what}} enemigo en {{to}}."
+    },
+    "EOG": {
+      "sovereign": "La partida ha terminado porque un soberano fue alcanzado.",
+      "farrow": "La partida ha terminado porque un soberano comenzó su turno en la fila más lejana.",
+      "consecutive_passes": "La partida ha terminado en empate porque ambos jugadores pasaron de forma consecutiva."
     }
   },
   "phutball": {
@@ -1578,6 +1656,52 @@
   "skisma": {
     "EOG": {
       "surround": "La partida ha terminado porque una piedra enemiga fue rodeada."
+    }
+  },
+  "sleepers": {
+    "EOG": {
+      "morale": "{{player}} ganó porque un oponente fue eliminado por moral.",
+      "capture": "{{player}} ganó porque un oponente fue eliminado por captura.",
+      "attrition": "{{player}} ganó porque un oponente fue eliminado por desgaste.",
+      "liberation": "{{player}} ganó por liberación.",
+      "success": "{{player}} ganó por éxito.",
+      "last_opponent": "{{player}} ganó por ser el último jugador en la partida."
+    },
+    "RECRUIT": {
+      "default": "{{player}} reclutó a {{agent}} en {{where}}."
+    },
+    "RECRUIT_HIDDEN": {
+      "default": "{{player}} reclutó un agente durmiente en {{where}}."
+    },
+    "FLIP_WAKE": {
+      "default": "{{player}} voltea {{where}}, revelando a {{agent}}."
+    },
+    "FLIP_DOWN": {
+      "default": "{{player}} voltea {{where}} boca abajo."
+    },
+    "MOVE_AGENT": {
+      "default": "{{player}} movió a {{agent}} desde {{from}} a {{to}}."
+    },
+    "CAPTURE_AGENT": {
+      "default": "{{agent}} fue capturado en {{where}}."
+    },
+    "CAPTURE_HIDDEN": {
+      "default": "Un agente durmiente fue capturado en {{where}}."
+    },
+    "IMMIGRATION_RETURN": {
+      "default": "{{agent}} fue devuelto desde {{where}}."
+    },
+    "IMMIGRATION_RETURN_HIDDEN": {
+      "default": "Un agente durmiente fue devuelto desde {{where}}."
+    },
+    "DESTROY_AGENTS": {
+      "default": "Se destruyeron agentes en {{where}}."
+    },
+    "USE": {
+      "default": "{{player}} usó a {{agent}}."
+    },
+    "SWAP": {
+      "default": "{{player}} intercambió {{where}} con {{with}}."
     }
   },
   "slyde": {

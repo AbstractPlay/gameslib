@@ -515,6 +515,26 @@
     "src": "{{player}} moved a group of size {{count}} from {{from}} in the direction {{dir}}.",
     "out": "{{player}} movió un grupo de tamaño {{count}} desde {{from}} en la dirección {{dir}}."
   },
+  "anda.CAPTURE.default": {
+    "src": "{{player}} smothered stones at {{where}}.",
+    "out": "{{player}} ahogó fichas en {{where}}."
+  },
+  "anda.EOG.annihilate": {
+    "src": "All opposing groups have been removed.",
+    "out": "Se han eliminado todos los grupos del oponente."
+  },
+  "anda.EOG.no_moves": {
+    "src": "The player to move has no legal placement.",
+    "out": "El jugador con el turno no tiene ninguna colocación legal."
+  },
+  "anda.PASS.default": {
+    "src": "{{player}} took an opposing piece from the prison and passed.",
+    "out": "{{player}} tomó una ficha del oponente de la prisión y pasó."
+  },
+  "anda.PASS.pie": {
+    "src": "{{player}} accepted the komi offer and plays second.",
+    "out": "{{player}} aceptó la oferta de komi y juega en segundo lugar."
+  },
   "arimaa.ANNOUNCE.default": {
     "src": "This position has occurred before. Further repeats of this position are forbidden.",
     "out": "Esta posición ya ha ocurrido antes. Quedan prohibidas más repeticiones de esta posición."
@@ -1187,6 +1207,10 @@
     "src": "{{player}} swapped {{what}} from the market with {{with}} at {{where}}.",
     "out": "{{player}} intercambió {{what}} del mercado por {{with}} en {{where}}."
   },
+  "dodo.EOG.immobilize": {
+    "src": "{{player}} has no legal move and wins the game.",
+    "out": "{{player}} no tiene movimientos legales y gana la partida."
+  },
   "druid.BEAROFF.default": {
     "src": "{{player}} bore their Druid off from {{from}}.",
     "out": "{{player}} sacó a su Druida de {{from}}."
@@ -1334,6 +1358,22 @@
   "emu.PLACE.new": {
     "src": "{{player}} hatched a new bird with the {{what}}.",
     "out": "{{player}} eclosionó un ave nueva con la {{what}}."
+  },
+  "eneda.CAPTURE.default": {
+    "src": "{{player}} smothered stones at {{where}}.",
+    "out": "{{player}} ahogó fichas en {{where}}."
+  },
+  "eneda.EOG.immobilize": {
+    "src": "The opponent has no legal turn.",
+    "out": "El oponente no tiene ningún turno legal."
+  },
+  "eneda.PASS.default": {
+    "src": "{{player}} took an opposing piece from the prison and passed.",
+    "out": "{{player}} tomó una ficha del oponente de la prisión y pasó."
+  },
+  "eneda.PASS.pie": {
+    "src": "{{player}} accepted the komi offer and plays second.",
+    "out": "{{player}} aceptó la oferta de komi y juega en segundo lugar."
   },
   "entrapment.CAPTURE.opponent": {
     "src": "{{player}} captured an opponent's roamer at {{where}}.",
@@ -1683,6 +1723,26 @@
     "src": "{{player}} moved the king from {{from}} to {{to}}.",
     "out": "{{player}} movió al rey de {{from}} a {{to}}."
   },
+  "hinge.CONVERT.default_one": {
+    "src": "{{player}} flipped the piece at {{where}}.",
+    "out": "{{player}} volteó la pieza en {{where}}."
+  },
+  "hinge.CONVERT.default_other": {
+    "src": "{{player}} flipped pieces at {{where}}.",
+    "out": "{{player}} volteó las piezas en {{where}}."
+  },
+  "hinge.EOG.annihilate": {
+    "src": "All opposing tokens were captured.",
+    "out": "Todas las fichas del oponente fueron capturadas."
+  },
+  "hinge.EOG.immobilize": {
+    "src": "The opponent has no legal move.",
+    "out": "El oponente no tiene movimientos legales."
+  },
+  "hinge.MOVE.default": {
+    "src": "{{player}} swiped {{from}} to {{to}}.",
+    "out": "{{player}} deslizó {{from}} a {{to}}."
+  },
   "homeworlds.BUILD.build": {
     "src": "{{player}} build a {{what}} in the {{where}} system.",
     "out": "{{player}} construyó un {{what}} en el sistema {{where}}."
@@ -1899,6 +1959,14 @@
     "src": "{{player}} wins with {{count}} captured stacks.",
     "out": "{{player}} gana con {{count}} pilas capturadas."
   },
+  "lyngk.EOG.stack6": {
+    "src": "{{player}} wins by completing a stack of six.",
+    "out": "{{player}} gana al completar una pila de seis."
+  },
+  "lyngk.EOG.stack6_tiebreak": {
+    "src": "{{player}} wins with tiebreak score {{count}}.",
+    "out": "{{player}} gana con un puntaje de desempate de {{count}}."
+  },
   "lyngk.EOG.tiebreak": {
     "src": "{{player}} wins on tiebreak.",
     "out": "{{player}} gana por desempate."
@@ -2066,6 +2134,34 @@
   "moonsquad.TAKE.default": {
     "src": "{{player}} took an ore ({{ore}}).",
     "out": "{{player}} tomó un mineral ({{ore}})."
+  },
+  "morelli.CLAIM.default": {
+    "src": "{{player}} claimed the throne.",
+    "out": "{{player}} reclamó el trono."
+  },
+  "morelli.CONVERT.default_one": {
+    "src": "{{player}} converted the piece at {{where}}.",
+    "out": "{{player}} convirtió la pieza en {{where}}."
+  },
+  "morelli.CONVERT.default_other": {
+    "src": "{{player}} converted pieces at {{where}}.",
+    "out": "{{player}} convirtió piezas en {{where}}."
+  },
+  "morelli.EOG.draw": {
+    "src": "The game is a draw; the throne was never claimed.",
+    "out": "La partida es un empate; el trono nunca fue reclamado."
+  },
+  "morelli.EOG.no_moves": {
+    "src": "The game has ended because the player to move has no legal move.",
+    "out": "La partida ha terminado porque el jugador al que le toca mover no tiene ningún movimiento legal."
+  },
+  "morelli.SET.default_one": {
+    "src": "{{player}} completed frame {{frames}}.",
+    "out": "{{player}} completó el marco {{frames}}."
+  },
+  "morelli.SET.default_other": {
+    "src": "{{player}} completed frames {{frames}}.",
+    "out": "{{player}} completó los marcos {{frames}}."
   },
   "murus.CAPTURE.double": {
     "src": "{{player}} captured two pieces at {{where}}.",
@@ -2246,6 +2342,30 @@
   "pente.CAPTURE.self": {
     "src": "{{player}} captured {{count}} of their own pieces.",
     "out": "{{player}} capturó {{count}} de sus propias piezas."
+  },
+  "petrary.EOG.consecutive_passes": {
+    "src": "The game has ended in a draw because both players passed in a row.",
+    "out": "La partida ha terminado en empate porque ambos jugadores pasaron de forma consecutiva."
+  },
+  "petrary.EOG.farrow": {
+    "src": "The game has ended because a sovereign began its turn on the far row.",
+    "out": "La partida ha terminado porque un soberano comenzó su turno en la fila más lejana."
+  },
+  "petrary.EOG.sovereign": {
+    "src": "The game has ended because a sovereign was hit.",
+    "out": "La partida ha terminado porque un soberano fue alcanzado."
+  },
+  "petrary.LAUNCH.default": {
+    "src": "{{player}} launched a soldier from {{from}} and hit the enemy {{what}} at {{to}}.",
+    "out": "{{player}} lanzó un soldado desde {{from}} y alcanzó al {{what}} enemigo en {{to}}."
+  },
+  "petrary.STACK.default": {
+    "src": "{{player}} stacked a {{what}} from {{from}} onto the soldier at {{to}}.",
+    "out": "{{player}} apiló un {{what}} desde {{from}} sobre el soldado en {{to}}."
+  },
+  "petrary.STEP.stack": {
+    "src": "{{player}} moved a stack from {{from}} to {{to}}.",
+    "out": "{{player}} movió una pila de {{from}} a {{to}}."
   },
   "phutball.MOVE.default": {
     "src": "{{player}} moved the ball from {{from}} to {{to}},",
@@ -2634,6 +2754,78 @@
   "skisma.EOG.surround": {
     "src": "The game has ended because an enemy stone was surrounded.",
     "out": "La partida ha terminado porque una piedra enemiga fue rodeada."
+  },
+  "sleepers.CAPTURE_AGENT.default": {
+    "src": "{{agent}} was captured at {{where}}.",
+    "out": "{{agent}} fue capturado en {{where}}."
+  },
+  "sleepers.CAPTURE_HIDDEN.default": {
+    "src": "A sleeper was captured at {{where}}.",
+    "out": "Un agente durmiente fue capturado en {{where}}."
+  },
+  "sleepers.DESTROY_AGENTS.default": {
+    "src": "Agents were destroyed at {{where}}.",
+    "out": "Se destruyeron agentes en {{where}}."
+  },
+  "sleepers.EOG.attrition": {
+    "src": "{{player}} won because an opponent was eliminated by attrition.",
+    "out": "{{player}} ganó porque un oponente fue eliminado por desgaste."
+  },
+  "sleepers.EOG.capture": {
+    "src": "{{player}} won because an opponent was eliminated by capture.",
+    "out": "{{player}} ganó porque un oponente fue eliminado por captura."
+  },
+  "sleepers.EOG.last_opponent": {
+    "src": "{{player}} won as the last player in the game.",
+    "out": "{{player}} ganó por ser el último jugador en la partida."
+  },
+  "sleepers.EOG.liberation": {
+    "src": "{{player}} won by liberation.",
+    "out": "{{player}} ganó por liberación."
+  },
+  "sleepers.EOG.morale": {
+    "src": "{{player}} won because an opponent was eliminated by morale.",
+    "out": "{{player}} ganó porque un oponente fue eliminado por moral."
+  },
+  "sleepers.EOG.success": {
+    "src": "{{player}} won by success.",
+    "out": "{{player}} ganó por éxito."
+  },
+  "sleepers.FLIP_DOWN.default": {
+    "src": "{{player}} flips {{where}} face down.",
+    "out": "{{player}} voltea {{where}} boca abajo."
+  },
+  "sleepers.FLIP_WAKE.default": {
+    "src": "{{player}} flips {{where}}, revealing {{agent}}.",
+    "out": "{{player}} voltea {{where}}, revelando a {{agent}}."
+  },
+  "sleepers.IMMIGRATION_RETURN.default": {
+    "src": "{{agent}} was returned from {{where}}.",
+    "out": "{{agent}} fue devuelto desde {{where}}."
+  },
+  "sleepers.IMMIGRATION_RETURN_HIDDEN.default": {
+    "src": "A sleeper was returned from {{where}}.",
+    "out": "Un agente durmiente fue devuelto desde {{where}}."
+  },
+  "sleepers.MOVE_AGENT.default": {
+    "src": "{{player}} moved {{agent}} from {{from}} to {{to}}.",
+    "out": "{{player}} movió a {{agent}} desde {{from}} a {{to}}."
+  },
+  "sleepers.RECRUIT.default": {
+    "src": "{{player}} recruited {{agent}} at {{where}}.",
+    "out": "{{player}} reclutó a {{agent}} en {{where}}."
+  },
+  "sleepers.RECRUIT_HIDDEN.default": {
+    "src": "{{player}} recruited a sleeper at {{where}}.",
+    "out": "{{player}} reclutó un agente durmiente en {{where}}."
+  },
+  "sleepers.SWAP.default": {
+    "src": "{{player}} swapped {{where}} with {{with}}.",
+    "out": "{{player}} intercambió {{where}} con {{with}}."
+  },
+  "sleepers.USE.default": {
+    "src": "{{player}} used {{agent}}.",
+    "out": "{{player}} usó a {{agent}}."
   },
   "slyde.MOVE.default": {
     "src": "{{player}} slid a piece from {{from}} to {{to}}.",

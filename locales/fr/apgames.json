@@ -713,7 +713,8 @@
     },
     "lyngk": {
       "CLAIMED": "Couleurs revendiquées",
-      "CAPTURED": "Piles capturées"
+      "CAPTURED": "Piles capturées",
+      "TIEBREAK_SCORE": "Score de départage"
     },
     "meg": {
       "OFFENSE": "Joueur offensif",
@@ -743,6 +744,9 @@
     },
     "scribe": {
       "MINI_GRIDS": "Mini-grilles remportées"
+    },
+    "sleepers": {
+      "SUPPLY": "Réserve (main + réserve)"
     },
     "squares": {
       "COMBAT": "Combat",
@@ -1032,6 +1036,21 @@
       "SUPERKO": "Superko : vous ne pouvez pas répéter un état antérieur du plateau.",
       "TOO_MANY": "Vous ne pouvez sélectionner que {{count}} pièces au maximum pour les déplacer en groupe.",
       "TOO_MANY_MOVES": "Vous ne pouvez déplacer que deux groupes lors d'un tour normal."
+    },
+    "anda": {
+      "BAD_KOMI": "Le premier coup de la partie doit être un nombre entier pour le komi de prison (pièces du joueur 1). Vous ne pouvez pas proposer plus que le nombre de cases du plateau plus une.",
+      "BAD_PASS": "Vous devez retirer une pièce ennemie de la prison pour passer.",
+      "BAD_PIE": "Vous ne pouvez pas accepter la règle du gâteau à ce stade de la partie.",
+      "INITIAL_INSTRUCTIONS_komi": "Entrez le nombre de pièces du joueur 1 à placer dans la prison de départ. Le joueur 2 choisira ensuite sa place.",
+      "INITIAL_INSTRUCTIONS_pie": "Passez pour accepter le komi et jouer en second, ou placez deux pierres d'ouverture sur le plateau pour devenir le joueur 1.",
+      "INITIAL_INSTRUCTIONS_play": "Placez une pièce sur une case vide, ou passez votre tour pour prendre une pièce ennemie dans la prison (si disponible).",
+      "INITIAL_INSTRUCTIONS_play2": "Placez deux pierres séparées d'au moins deux cases vides.",
+      "INITIAL_INSTRUCTIONS_play3": "Placez deux pierres séparées par au moins trois points vides.",
+      "SUICIDE": "Vous ne pouvez pas placer une pierre de manière à ce qu me elle soit la seule de votre couleur étouffée à la fin de votre tour.",
+      "TOO_CLOSE": "Les pierres d'ouverture doivent être séparées d'au moins deux cases vides.",
+      "TOO_CLOSE_SQUARE": "Les pierres d'ouverture doivent être séparées d'au moins trois points vides.",
+      "SUPERKO": "Ce placement répéterait une position antérieure (plateau, prison et tour).",
+      "NEGATIVE_KOMI": "Êtes-vous sûr ? Un komi négatif est uniquement réservé aux handicaps."
     },
     "archimedes": {
       "FLEET_FULL": "Vous ne pouvez pas avoir plus de 12 pièces.",
@@ -1813,6 +1832,14 @@
       "TOOFAR": "Vous ne pouvez vous déplacer que d'une distance égale à la hauteur de votre pile.",
       "TOOFAR_edge": "La pile en {{from}} ne peut pas atteindre le bord depuis cet endroit."
     },
+    "dodo": {
+      "INITIAL_INSTRUCTIONS": "Sélectionnez l'un de vos pions, puis cliquez sur une case vide pour le faire avancer.",
+      "PARTIAL": "Sélectionnez la case vide vers laquelle déplacer le pion, ou sélectionnez un autre pion.",
+      "NOT_YOURS": "Vous ne pouvez déplacer que vos propres pions.",
+      "OCCUPIED": "Les déplacements ne se font que vers des cases vides.",
+      "FORWARD": "Les pions ne peuvent se déplacer que d'une case directement vers l'avant ou diagonalement vers l'avant.",
+      "GAMEOVER": "La partie est déjà terminée."
+    },
     "domineering": {
       "INITIAL_INSTRUCTIONS": "Le premier joueur doit placer deux pièces adjacentes verticalement sur des cases vides, le second joueur doit placer deux pièces adjacentes horizontalement sur des cases vides. Le joueur n'ayant plus de coups légaux perd la partie.",
       "INITIAL_INSTRUCTIONS_QUELHAS": "Le premier joueur doit placer deux pièces sur des cases vides dans la même colonne (sans autres pièces entre elles) ; ensuite, toutes les cases intermédiaires seront également occupées par des pierres alliées. Le second joueur fait de même, mais pour les rangées. Le joueur qui n'a plus de coups légaux remporte la partie.",
@@ -1875,6 +1902,21 @@
       "LABEL_DISCARD": "Défausse",
       "SELECT_DEST": "Sélectionnez le signe plus pour ajouter la carte à un oiseau existant ou pour en faire éclore un nouveau, ou cliquez sur la défausse pour jeter la carte.",
       "SELECT_SRC": "Cliquez sur la pioche pour tirer une carte face cachée, ou cliquez sur la carte face visible de la défausse pour la piocher à la place."
+    },
+    "eneda": {
+      "BAD_KOMI": "Le premier coup de la partie doit être un nombre entier pour le komi de prison (pièces du joueur 1). Vous ne pouvez pas proposer plus que le nombre de cases du plateau plus une.",
+      "BAD_PASS": "Vous devez retirer une pièce ennemie de la prison pour passer.",
+      "BAD_PIE": "Vous ne pouvez pas accepter la règle du gâteau à ce stade de la partie.",
+      "INITIAL_INSTRUCTIONS_komi": "Entrez le nombre de pièces du joueur 1 à placer dans la prison de départ. Le joueur 2 choisira ensuite sa place.",
+      "INITIAL_INSTRUCTIONS_pie": "Passez pour accepter le komi et jouer en second, ou placez deux pierres d'ouverture sur le plateau pour devenir le joueur 1.",
+      "INITIAL_INSTRUCTIONS_play": "Placez une pièce sur une case vide, ou passez votre tour pour prendre une pièce ennemie dans la prison (si disponible).",
+      "INITIAL_INSTRUCTIONS_square2": "Placez deux pierres sur des bords opposés du plateau.",
+      "SUICIDE": "Vous ne pouvez pas placer une pierre de manière à ce qu me elle soit la seule de votre couleur étouffée à la fin de votre tour.",
+      "NEW_GROUP": "Vous ne pouvez pas créer de nouveau groupe à moins que le plateau ne change.",
+      "BLOCKED_SMOTHER": "Vous ne pouvez pas étouffer un groupe qui a éliminé tous vos groupes au tour précédent.",
+      "NOT_OPPOSITE": "Les pierres d'ouverture doivent se trouver sur des bords opposés du plateau.",
+      "NOT_EDGE": "Les pierres d'ouverture doivent être placées sur un bord du plateau.",
+      "NEGATIVE_KOMI": "Êtes-vous sûr ? Un komi négatif est uniquement réservé aux handicaps."
     },
     "enso": {
       "INITIAL_INSTRUCTIONS": "Sélectionnez une pièce à déplacer.",
@@ -2153,8 +2195,8 @@
       "INITIAL_INSTRUCTIONS": "Cliquez sur un point vide pour placer une pièce de votre réserve, puis cliquez sur la première case d'une ligne pour la pousser sur le plateau.",
       "INITIAL_INSTRUCTIONS_TOURNAMENT": "Sur un point : une pièce GIPF est d'abord placée ; cliquez à nouveau sur le point pour passer à une pièce simple ou l'effacer. Poussez ensuite le long d'une ligne. Les entrées de GIPF se terminent par G (ex. e1-e2G).",
       "INITIAL_INSTRUCTIONS_PUSH": "Cliquez sur la première case le long d'une ligne pour terminer votre coup.",
-      "INITIAL_INSTRUCTIONS_CAPTURE": "Les pièces marquées doivent être retirées. Cliquez sur n'importe quelle pièce obligatoire en surbrillance pour remplir la ligne de capture dans la zone de coup, puis validez.",
-      "INITIAL_INSTRUCTIONS_CAPTURE_OPTIONAL": "Cliquez sur une pièce obligatoire en surbrillance pour capturer toute la ligne, ou cliquez sur une pièce GIPF optionnelle pour la laisser sur le plateau. Validez la notation de capture une fois terminé.",
+      "INITIAL_INSTRUCTIONS_CAPTURE": "Les pièces en surbrillance seront capturées par défaut. Cliquez sur une pièce obligatoire pour commencer la capture par défaut (ou pour la réinitialiser), puis cliquez sur n'importe quelle pièce optionnelle pour basculer sa sélection. Terminez votre coup pour capturer toutes les pièces en surbrillance.",
+      "INITIAL_INSTRUCTIONS_CAPTURE_OPTIONAL": "Les pièces en surbrillance seront capturées par défaut. Cliquez sur une pièce obligatoire pour commencer la capture par défaut (ou pour la réinitialiser), puis cliquez sur n'importe quelle pièce optionnelle pour basculer sa sélection. Terminez votre coup pour capturer toutes les pièces en surbrillance.",
       "INITIAL_INSTRUCTIONS_CHOOSE_ROW": "Cliquez sur une rangée en surbrillance pour la retirer en premier.",
       "BLOCKED_LINE": "Cette ligne est bloquée ; vous ne pouvez pas pousser une pièce hors du plateau.",
       "DOT_OCCUPIED": "Ce point contient déjà une pièce.",
@@ -2289,6 +2331,17 @@
     },
     "hexy": {
       "INITIAL_INSTRUCTIONS": "Sélectionnez une case vide. Si vous sélectionnez une case du périmètre, la pièce miroir sera placée automatiquement."
+    },
+    "hinge": {
+      "INITIAL_INSTRUCTIONS": "Placez une pièce sur une case intérieure vide, ou cliquez sur votre pièce et pivotez vers une case en surbrillance.",
+      "NOT_YOUR_PIECE": "{{where}} n'est pas l'une de vos pièces.",
+      "NO_DESTINATIONS": "Cette pièce n'a aucun pivotement valide.",
+      "ILLEGAL_PLACEMENT": "Vous ne pouvez pas placer en {{where}}.",
+      "EDGE_PLACEMENT": "{{where}} est sur le bord. Placez sur une case intérieure.",
+      "SINGLETON_TOUCHES_ENEMY": "Une pierre isolée en {{where}} ne peut pas être placée à côté d'un ennemi. Rejoignez un groupe allié ou placez-la à l'écart des ennemis.",
+      "ILLEGAL_SWIPE": "Ce pivotement n'est pas valide.",
+      "PICK_FLIP": "Choisissez quel groupe ennemi retourner.",
+      "INVALID_FLIP": "Ce n'est pas un groupe valide à retourner."
     },
     "homeworlds": {
       "attack": {
@@ -2753,6 +2806,12 @@
       "PARTIAL_PLACE2": "Au premier coup de la partie, placez deux pièces rouges et une pièce bleue. Cliquez sur un espace vide pour placer la pièce bleue.",
       "LABEL_ORE": "Minerai de {{player}}"
     },
+    "morelli": {
+      "INITIAL_INSTRUCTIONS": "Cliquez sur l'une de vos pièces, puis cliquez sur une case en surbrillance pour la déplacer.",
+      "NOT_YOUR_PIECE": "{{where}} n'est pas l'une de vos pièces.",
+      "NO_DESTINATIONS": "Cette pièce n'a aucun coup légal.",
+      "INVALID_DESTINATION": "Vous ne pouvez pas vous déplacer là."
+    },
     "morphos": {
       "BAD_PASS": "Vous ne pouvez pas passer si des coups légaux sont disponibles.",
       "CAP_OR_PLACE": "Lors d'un double placement, vous pouvez soit placer deux pierres, soit capturer une seule pierre. Vous ne pouvez pas faire les deux.",
@@ -3001,6 +3060,20 @@
     "pente": {
       "OVERLINE_FORBIDDEN": "Dans cette variante, vous ne pouvez pas effectuer de placement qui crée un suralignement."
     },
+    "petrary": {
+      "INITIAL_INSTRUCTIONS": "Sélectionnez l'une de vos pièces ou piles pour la déplacer, ou une pile pour en lancer le soldat du bas.",
+      "MUST_PASS": "Vous n'avez aucun coup légal et devez passer.",
+      "PARTIAL": "Sélectionnez une case vide ou un soldat allié isolé vers lequel vous déplacer, ou une pièce ennemie en ligne droite à viser pour un lancer (piles uniquement).",
+      "NOT_YOURS": "Vous ne pouvez déplacer que vos propres pièces.",
+      "BACKWARD": "Les pièces et les piles ne peuvent se déplacer que vers l'avant ou latéralement, jamais vers l'arrière.",
+      "NOT_ADJACENT": "Les déplacements se font uniquement vers une case adjacente.",
+      "BAD_STACK": "Vous ne pouvez empiler une pièce isolée que sur un soldat allié isolé adjacent.",
+      "LAUNCH_LONE": "Seul le soldat du bas d'une pile peut être lancé.",
+      "LAUNCH_LINE": "Un lancer doit s'effectuer en ligne droite à travers des cases vides.",
+      "LAUNCH_TARGET": "Un lancer doit atteindre une pièce ennemie.",
+      "LAUNCH_GENERAL": "Un général, ainsi que toute pile surmontée d'un général, ne peut pas être touché.",
+      "CANNOT_PASS": "Vous ne pouvez passer que lorsque vous n'avez aucun autre coup légal."
+    },
     "phutball": {
       "BAD_DIRECTION": "Vous ne pouvez sauter qu'orthogonalement ou diagonalement. Le saut de {{from}} à {{to}} est invalide.",
       "CAN_JUMP": "Sélectionnez la destination de votre saut.",
@@ -3118,17 +3191,17 @@
     },
     "polypods": {
       "INITIAL_INSTRUCTIONS": "Placez une pièce sur un emplacement vide.",
-      "DEADPOLYPOD": "Placement non valide : le polypode résultant aurait plus de noyaux que de pieds.",
+      "DEADPOLYPOD": "Le polypode résultant serait mort : {{cores}} noyaux, {{feet}} pieds.",
       "ENEMYCORE": "Vous ne pouvez pas placer une pièce à côté d'un noyau adverse.",
-      "NOFOLLOWUP": "Polypodes énergisés : en dévorant un marqueur de restes, un coup bonus valide doit être disponible à côté du même polypode.",
-      "BONUS": "Énergisé : vous devez effectuer un placement supplémentaire sur une case vide adjacente au polypode actif.",
+      "NOFOLLOWUP": "Énergisé : aucun second coup disponible après avoir mangé un marqueur.",
+      "BONUS": "Énergisé : effectuez un placement supplémentaire sur une case vide adjacente au polypode actif.",
       "BONUS_INVALID": "Seconde action non valide : ",
-      "BONUSNOREMAINS": "Le second placement d'un tour multi-action ne peut pas se faire sur un marqueur de restes.",
+      "BONUSNOREMAINS": "Le second placement ne peut pas s'effectuer sur un marqueur de restes.",
       "BONUS_NOT_ADJACENT": "Le second placement doit être adjacent au polypode actif.",
       "MUSTEAT": "Le premier placement d'un tour multi-action doit être sur un marqueur de restes.",
-      "SCAVENGING_MARKER": "Nécrophagie : vous ne pouvez placer une pièce sur un marqueur de restes que si aucune attaque ne se produit.",
+      "SCAVENGING_MARKER": "Nécrophagie : l'attaque n'est pas autorisée lors d'un placement sur un marqueur.",
       "SELECTREMAINS": "Nécrophagie : après un coup sans attaque, sélectionnez un marqueur de restes adjacent à retirer (si disponible).",
-      "SELECTREMAINSINVALID": "Nécrophagie : vous devez sélectionner l'un des marqueurs de restes adjacents à la pièce placée.",
+      "SELECTREMAINSINVALID": "Nécrophagie : sélectionnez l'un des marqueurs de restes adjacents à la pièce placée.",
       "SCAVENGEDOUBLE": "Nécrophagie : un coup double ne peut se produire que sans attaquer, puis en dévorant un marqueur de restes adjacent."
     },
     "pontedd": {
@@ -3506,6 +3579,67 @@
     "skisma": {
       "INSTRUCTIONS": "Sélectionnez une case vide pour placer une pierre.",
       "SUICIDE": "Vous ne pouvez pas placer une pierre en {{where}} : elle serait encerclée."
+    },
+    "sleepers": {
+      "INITIAL_INSTRUCTIONS": "Recrutez un dormant depuis votre main vers une case vide, ou réveillez jusqu'à deux de vos propres agents dormants et résolvez leurs capacités.",
+      "GAMEOVER": "La partie est déjà terminée.",
+      "NOT_IMPLEMENTED": "Ce coup n'est pas encore valide.",
+      "INACTIVE_SEAT": "Ce joueur est éliminé et ne peut pas agir.",
+      "RECRUIT_ONLY_PLY": "Effectuez le recrutement en une seule action (le réveil et les autres étapes viennent ensuite).",
+      "INVALID_RECRUIT": "Utilisez recruit@cell,handIndex (par exemple recruit@a3,0).",
+      "PARTIAL_RECRUIT": "Choisissez une case vide pour recruter votre agent dormant.",
+      "NOT_IN_HAND": "Cette tuile n'est pas dans votre main.",
+      "BAD_HAND_INDEX": "L'emplacement de main {{index}} est vide.",
+      "INVALID_WAKE": "Utilisez wake@cell pour activer l'un de vos agents dormants.",
+      "NOT_SLEEPER": "Il n'y a pas d'agent dormant allié en {{where}}.",
+      "NOT_YOUR_SLEEPER": "{{where}} n'est pas l'un de vos agents dormants.",
+      "ELIMINATED_OWNER": "Ce dormant ne peut pas être activé.",
+      "MIXED_RECRUIT_WAKE": "Le recrutement et le réveil ne peuvent pas être combinés lors d'un même tour.",
+      "TOO_MANY_ACTIVATIONS": "Vous pouvez activer au maximum deux agents dormants par tour.",
+      "DUPLICATE_WAKE": "Vous avez déjà activé {{where}} ce tour-ci.",
+      "FINISH_SECOND_WAKE": "Terminez ou corrigez la seconde activation avant de valider.",
+      "OPTIONAL_SECOND_WAKE": "Vous pouvez valider dès maintenant ou activer un agent dormant supplémentaire.",
+      "FINISH_DIVERSION": "Un agent adjacent peut être replacé : utilisez diversion@from,to pour déplacer n'importe quel agent vers une case vide.",
+      "INVALID_DIVERSION": "Utilisez diversion@from,to (par exemple diversion@b2,e4).",
+      "INVALID_ACTION": "Cette action n'est pas valide pour cette activation.",
+      "DIVERSION_NO_AGENT": "Il n'y a aucun agent en {{where}} à déplacer.",
+      "DIVERSION_SAME_CELL": "Choisissez une case de destination vide différente.",
+      "FINISH_INFORMANT": "Choisissez un agent à retourner : utilisez informant@cell pour basculer entre face visible et face cachée.",
+      "INVALID_INFORMANT": "Utilisez informant@cell (par exemple informant@b2).",
+      "INFORMANT_NO_AGENT": "Il n'y a aucun agent en {{where}} à retourner.",
+      "FINISH_POLICE": "Des sauts de capture sont disponibles : utilisez police@start,land1,... le long d'un parcours de saut complet jusqu'à ce qu'il n'y ait plus de captures possibles.",
+      "INVALID_POLICE": "Utilisez police@start,land1,... (par exemple police@b2,d4).",
+      "POLICE_WRONG_START": "Le parcours de saut de la police doit commencer à la case activée ({{start}}).",
+      "POLICE_NO_PIECE": "Il n'y a pas d'agent de police allié en {{where}} pour sauter.",
+      "FINISH_RECRUITER": "Recrutez un dormant depuis votre main vers une case vide : utilisez recruiter@cell,handIndex.",
+      "INVALID_RECRUITER": "Utilisez recruiter@cell,handIndex (par exemple recruiter@a3,0).",
+      "PARTIAL_RECRUITER": "Choisissez une case vide pour placer l'agent dormant de votre main.",
+      "FINISH_IMMIGRATION": "Cliquez sur jusqu'à deux agents sur le plateau pour les renvoyer dans la main de leur propriétaire. Si vous ne souhaitez en renvoyer qu'un seul, cliquez sur cet agent, puis cliquez sur une case vide.",
+      "INVALID_IMMIGRATION": "Cliquez sur un ou deux agents à renvoyer, ou cliquez sur un agent puis sur une case vide pour terminer avec un seul retour.",
+      "IMMIGRATION_NO_AGENT": "Il n'y a aucun agent en {{where}} à renvoyer.",
+      "IMMIGRATION_DUPLICATE": "Chaque agent ne peut être renvoyé qu'une seule fois par immigration.",
+      "OPTIONAL_SECOND_IMMIGRATION": "Cliquez sur un autre agent pour le renvoyer, ou cliquez sur une case vide pour terminer sans second retour.",
+      "FINISH_DOUBLE": "Choisissez un agent avec qui échanger : utilisez double@cell pour échanger de position et d'identité.",
+      "INVALID_DOUBLE": "Utilisez double@cell (par exemple double@b2).",
+      "DOUBLE_NO_AGENT": "Il n'y a aucun agent en {{where}} avec qui échanger.",
+      "DOUBLE_SAME_CELL": "Choisissez un agent différent avec qui échanger.",
+      "FINISH_RINGLEADER": "Réveillez jusqu'à deux agents dormants alliés : utilisez ringleader@cell pour chaque dormant que vous activez.",
+      "INVALID_RINGLEADER": "Utilisez ringleader@cell (par exemple ringleader@b2).",
+      "OPTIONAL_SECOND_RINGLEADER": "Vous pouvez réveiller un autre agent dormant allié avec ringleader@cell ou valider dès maintenant.",
+      "RINGLEADER_NO_SLEEPER": "Il n'y a pas d'agent dormant allié en {{where}}.",
+      "RINGLEADER_DUPLICATE": "Vous avez déjà activé {{where}} via le meneur.",
+      "RINGLEADER_SELF": "Le meneur ne peut pas se cibler lui-même.",
+      "RINGLEADER_TOO_MANY": "Le meneur peut activer au maximum deux agents dormants alliés par tour.",
+      "FINISH_DISGUISE": "Choisissez un agent actif adjacent doté d'une capacité d'activation : utilisez disguise@cell (le scientifique et la milice ne peuvent pas être copiés).",
+      "INVALID_DISGUISE": "Utilisez disguise@cell (par exemple disguise@b2).",
+      "DISGUISE_NO_AGENT": "Il n'y a aucun agent en {{where}} à copier.",
+      "DISGUISE_NOT_ADJACENT": "L'agent copié doit être adjacent au Maître du déguisement.",
+      "DISGUISE_NOT_ACTIVE": "Vous ne pouvez copier que la capacité d'un agent actif.",
+      "DISGUISE_PASSIVE": "Le scientifique et la milice n'ont pas de capacité d'activation — choisissez un agent adjacent doté d'un pouvoir activable.",
+      "DISGUISE_SELF": "Le Maître du déguisement ne peut pas se copier lui-même.",
+      "LABEL_HAND": "Main de {{player}}",
+      "LABEL_RESERVE": "Réserve de {{player}}",
+      "LABEL_GRAVEYARD": "Cimetière"
     },
     "slimetrail": {
       "INITIAL_INSTRUCTIONS": "Déplacez la bille vers une case vide adjacente.",
@@ -4463,6 +4597,7 @@
     "amazons": "Un jeu pour deux joueurs joué sur un plateau de 10x10. Chaque joueur possède quatre dames (les amazones éponymes). À chaque tour, vous déplacez l'une des amazones puis tirez une flèche depuis sa case d'arrivée. La flèche bloque cette case pour le reste de la partie. Les amazones et les flèches ne peuvent pas traverser les cases bloquées ni les cases occupées par d'autres amazones. Le gagnant est le dernier joueur en mesure d'effectuer un coup.",
     "amoeba": "Manipulez des piles de pièces pour piéger le noyau de votre adversaire ou ne lui laisser aucun coup légal.",
     "anache": "Dans Anache, le but est d'occuper les cases de coin de l'adversaire en coordonnant vos pièces.",
+    "anda": "Captures par étouffement, règle du gâteau avec komi et pierres en prison sur un plateau hexagonal ou carré. Passez pour dépenser des pierres adverses de la prison lorsque c'est possible.",
     "archimedes": "Un jeu basé sur la légende d'Archimède enseignant aux soldats de Syracuse comment concentrer les rayons du soleil avec leurs boucliers pour enflammer les navires. Le but est de commencer votre tour avec une pièce dans le port ennemi. À la fin de chaque tour, tout navire ennemi à portée de vue de trois de vos pièces est détruit par le feu. Les navires détruits peuvent éventuellement être reconstruits.",
     "arimaa": "Les pièces sont des animaux de différentes forces qui manœuvrent pour se positionner, essayant de mener l'un de leurs lapins sur la dernière rangée. Mais attention aux pièges !",
     "armadas": "Un jeu de type figurines joué avec des pyramides Looney où vous commandez une flotte de navires en haute mer, essayant de couler tous ceux qui se dressent sur votre chemin.",
@@ -4541,13 +4676,15 @@
     "deckfish": "Un jeu pour deux joueurs de réduction de carte et de collection d'enseignes où le joueur possédant le plus de sa couleur Decktet la moins collectée l'emporte.",
     "diffusion": "Diffusion est un jeu moderne de style mancala dans lequel le but est de vider vos propres fosses.",
     "dipole": "Un jeu de course inversée où vous perdez inexorablement des pièces, mais tentez d'être le dernier à en posséder.",
+    "dodo": "Faites avancer vos pions d'une case à la fois sur un plateau hexagonal. Si vous commencez votre tour sans aucun coup légal, vous gagnez.",
     "domineering": "Les joueurs placent des dominos, l'un verticalement, l'autre horizontalement, jusqu'à ce que l'un d'eux ne puisse plus jouer et perde ainsi la partie.",
     "dragoneyes": "Une variante du jeu de dames à information incomplète, avec des cases enchantées « œil de dragon », jouée sur un plateau hexagonal.",
     "druid": "Placez des sarsens et des linteaux pour relier vos bords du plateau. Sur le plateau rectangulaire standard, le joueur 1 relie l'est et l'ouest ; le joueur 2 relie le nord et le sud. Sur Druid's Y, reliez les trois côtés (les coins comptent pour les deux bords adjacents). Sur Druid's Hex, reliez trois côtés alternés (non adjacents). Seule la pierre supérieure de chaque case compte pour la connexion.",
-    "dvonn": "Empilez des pièces sur une grille hexagonale et restez connecté aux pièces DVONN rouges. Isolez les piles adverses, contrôlez le plus grand nombre de disques quand plus aucun joueur ne peut bouger, et l'emportez.",
+    "dvonn": "Empilez des pièces sur une grille hexagonale et restez connecté aux pièces rouges DVONN. Contrôlez le plus de disques lorsque plus aucun joueur ne peut bouger pour gagner.",
     "elOso": "Un jeu en solitaire issu du monde de Carrisor. Déplacez vos piles hors du haut du plateau vers le Ciel pendant que l'Ours lance les dés et avance depuis le haut. Marquez dix pièces ou plus dans le Ciel pour gagner.",
     "emergo": "Une variante du jeu de dames où les pièces capturées restent sur le plateau et peuvent être libérées plus tard. Capturez toutes les pièces adverses pour l'emporter. Dérivé du Lasca mais avec deux phases de jeu et capture maximale obligatoire.",
     "emu": "Chaque oiseau de votre ranch est représenté par une pile de cartes. À la fin de la main, la valeur d'un oiseau est déterminée par la somme des cartes numérotées dans la pile. Le but est naturellement de faire prospérer des oiseaux rentables. Le score le plus élevé après un certain nombre d'« années » l'emporte.",
+    "eneda": "Jeu d'étouffement territorial sur un plateau carré avec règle du gâteau avec komi et pierres en prison. Passez pour prendre une pierre ennemie dans la prison lorsque c'est possible.",
     "enso": "Un jeu de déplacement et de capture d'inspiration zen dans lequel vous tentez d'encercler complètement l'une de vos pièces avec du vide.",
     "entrapment": "Le but d'Entrapment est d'éliminer les rôdeurs de votre adversaire en les entourant d'obstacles infranchissables, les rendant ainsi incapables de se déplacer. Un rôdeur qui ne peut plus bouger est considéré comme capturé et retiré du plateau. Lorsque tous les rôdeurs d'un joueur sont piégés de cette façon, la partie prend fin et son adversaire est déclaré vainqueur.",
     "entropy": "Entropy est un jeu pour 2 joueurs représentant la lutte entre l'Ordre et le Chaos. Le joueur Ordre tente d'organiser son plateau de manière à marquer le plus de points possible. Mais le joueur Chaos *place* les pièces et essaie de contrecarrer l'Ordre dès que possible.",
@@ -4588,6 +4725,7 @@
     "hex": "Au Hex, deux joueurs tentent de relier les côtés opposés d'un plateau en forme de losange composé de cases hexagonales.",
     "hexentafl": "heXentafl est une variante hexagonale du Hnefatafl où les attaquants tentent de capturer le roi et les défenseurs tentent de guider le roi vers l'un des six coins.",
     "hexy": "Une adaptation du jeu Y sur un hexagone régulier où les joueurs rivalisent pour contrôler la majeure partie du périmètre du plateau.",
+    "hinge": "Exnihilation sur un plateau hexhex : placez des pierres intérieures ou pivotez autour d'un pivot allié pour atterrir à côté de groupes ennemis et les retourner.",
     "homeworlds": "Un jeu Icehouse pour 2 à 4 joueurs. Les joueurs sont des civilisations interstellaires se disputant la dominance. Chacune des quatre couleurs de pyramides donne accès à différentes actions. Amassez une flotte, explorez la galaxie et détruisez votre adversaire.",
     "hula": "Deux joueurs cherchent à former une boucle autour du centre d'un plateau hexagonal régulier, en utilisant leurs propres pierres et, éventuellement, des pierres neutres.",
     "icepalace": "De trois à six joueurs s'affrontent pour gagner des manches en jouant des pyramides dans une Cour commune, formant des nids. Le gagnant de chaque manche place tout ce qu'il a gagné dans le Palais de Glace, où les pyramides forment des arbres à la place. Chaque arbre du Palais rapporte sa hauteur en points au propriétaire de la pyramide située au sommet, les petites pyramides sont donc la clé pour marquer. Presque tout fait l'objet de négociations.",
@@ -4608,7 +4746,7 @@
     "loa": "Un jeu classique où vous tentez de rassembler toutes vos pièces en un seul groupe connecté. Les pièces ne peuvent se déplacer que du nombre exact de cases correspondant au nombre de pièces situées le long de la ligne de déplacement. La variante de disposition initiale \"Scrambled Eggs\" est prise en charge.",
     "logger": "Un jeu de pyramides Looney où les joueurs rivalisent pour faire pousser et récolter plus d'arbres que leurs adversaires.",
     "lox": "Jeu de connexion Hex avec captures inspiré de Tumbleweed. Une case est contrôlée par un joueur si elle a plus de lignes de vue vers les pièces du joueur que la moitié de son nombre de voisins. Si une pièce adverse se trouve sur une case sous votre contrôle, vous pouvez la capturer en la remplaçant par une de vos pièces pendant votre tour. Le joueur disposant d'une connexion solide entre ses deux côtés au début de son tour gagne.",
-    "lyngk": "Revendiquez deux des cinq couleurs, empilez et faites glisser des pièces sur un plateau hexagonal, enchaînez à travers votre couleur grâce à la règle LYNGK, et marquez des points en capturant des piles complètes de cinq pièces.",
+    "lyngk": "Revendiquez deux des cinq couleurs, empilez et faites glisser des pièces sur un plateau hexagonal, et marquez des points en capturant des piles complètes de cinq pièces.",
     "magnate": "Un jeu économique pour Decktet dans lequel les joueurs luttent pour le contrôle de cinq quartiers en développant des séquences de cartes. Les cartes de rang supérieur coûtent plus cher, mais contribuent davantage à vos revenus (même si elles ne sont que partiellement développées) et à votre score. La monnaie (imposable) du territoire est matérialisée par des jetons de couleur, collectés en vendant des cartes indésirables, ou gagnés grâce à des cartes partiellement ou entièrement développées lors d'un lancer de dés, comme dans Catan.",
     "majorities": "Un jeu de majorités. Une majorité de pièces sur une ligne remporte cette ligne. Une majorité de lignes parallèles dans une direction remporte cette direction. Une majorité de directions remporte la partie. Le premier joueur place une pièce, puis chaque joueur place deux pièces par tour.",
     "manalath": "Manalath est un jeu sur grille hexagonale où vous pouvez placer des pièces de n'importe quelle couleur. Vous gagnez si à la fin de votre tour il y a un groupe de cinq pièces de votre couleur, mais vous *perdez* s'il y a un groupe de quatre pierres de votre couleur. Comment allez-vous réussir cela ?!",
@@ -4624,6 +4762,7 @@
     "mixtour": "Deux joueurs créent des tours dans le but de former une tour d'au moins cinq étages avec leur couleur au sommet. Le rebondissement est double : (1) vous pouvez déplacer les pièces adverses et (2) la portée de déplacement est déterminée par la hauteur de la pile *cible* et non par celle de la pile qui se déplace.",
     "monkey": "Vous commencez avec une seule reine, composée d'une pile de dames. Lorsque vous effectuez des déplacements sans capture, la reine laisse un pion isolé derrière elle. Les reines et les pions isolés se déplacent et capturent comme des dames d'échecs. Pour gagner, capturez la reine adverse ou laissez votre adversaire sans coup légal.",
     "moonsquad": "Votre compagnie minière a trouvé un minerai riche sur cette petite lune, mais vous avez besoin d'acheteurs. Reliez votre mine aux 3 colonies de la surface et engagez des escouades pour défendre votre mine et attaquer votre rival.",
+    "morelli": "Morelli est un jeu de conversion par encadrement sur un plateau carré arc-en-ciel. Faites glisser les pièces vers l'intérieur en direction du trône, retournez les pièces ennemies prises en sandwich, complétez un cadre pour couronner votre roi, et gagnez si votre roi occupe le trône lorsque l'adversaire n'a plus aucun coup légal.",
     "morphos": "Jeu de connexion sur grille carrée uniquement orthogonale. À votre tour, placez une pierre amie ou retournez une pierre ennemie selon l'un des trois motifs prédéterminés. Gagnez en reliant vos deux côtés opposés du plateau avec une chaîne de pierres de votre couleur.",
     "murus": "Murus Gallicus est un jeu de percée pour deux joueurs dans lequel les joueurs tentent de créer des murs de pierre impénétrables à mesure que des formations menaçantes approchent, rappelant la guerre des Gaules de Jules César.",
     "mutternland": "Un plateau changeant d'écrous et de piles à la recherche de tours.",
@@ -4638,7 +4777,7 @@
     "onyx": "Un jeu de connexion sur un plateau carré adouci modifié avec une règle de capture.",
     "oonpia": "Un jeu de type Go hexagonal où les pièces existent en deux types. Seules les pièces de type opposé sont connectées, et un arc de 4 pièces du même type (quelle que soit leur couleur) est interdit.",
     "orb": "Generatorb est un jeu pour 2 joueurs joué sur un échiquier standard. Les joueurs commencent dans des coins opposés et tentent d'atteindre le cœur du générateur adverse ou d'occuper la majorité des cases sur la ligne de front. Pendant le jeu, vous pouvez empiler jusqu'à trois pions sur une case. Les piles de hauteurs différentes se comportent différemment, offrant des options stratégiques captivantes.",
-    "ordo": "Ordo est un jeu de connexion et de percée sur un plateau de 10×8 : atteignez la rangée de départ adverse tout en maintenant vos pièces connectées. Les règles par défaut sont celles d'Ordo Classic (2009). Sélectionnez la variante expérimentale Ordo X pour les règles standards actuelles de Dieter Stein sur spielstein.com.",
+    "ordo": "Ordo est un jeu de connexion de type breakthrough sur un plateau de 10×8 : atteignez la rangée de départ de l'adversaire tout en gardant vos propres pièces connectées.",
     "oust": "Oust est le jeu d'« exnihilation » classique où la partie commence avec un plateau vide et le but est d'éliminer toutes les pièces de votre adversaire. À votre tour, vous pouvez effectuer plusieurs placements avec capture si possible, mais vous devez terminer votre tour par un placement sans capture. Vous devez passer si vous ne pouvez effectuer aucun placement.",
     "outbound": "Un jeu asymétrique sur un goban. Le Défenseur agrandit des groupes de pierres, une pierre par groupe et par tour, et gagne en amenant le groupe couronné jusqu'au bord ; le Chasseur fait glisser des pierres sur le plateau et retourne les pierres isolées du Défenseur pour le piéger.",
     "oware": "Un jeu de semailles traditionnel d'Afrique de l'Ouest où vous tentez de capturer le plus de pièces.",
@@ -4648,6 +4787,7 @@
     "paintbucket": "Un jeu d'élimination où vous retournez des groupes de pièces adverses jusqu'à ce qu'il ne reste que les vôtres.",
     "penguin": "C'est une vérité universellement reconnue que tout le monde aime voir des pingouins glisser sur la glace. Et le football est le jeu roi, n'est-ce pas ? Prenez donc quelques mignonnes familles de pingouins, donnez-leur un terrain de football glacé et un ballon, et observez le spectacle glissant qui s'ensuit.",
     "pente": "Au Pente, les joueurs placent à tour de rôle des pierres sur les intersections du plateau. Le premier joueur à aligner cinq pierres ou à en capturer dix gagne.",
+    "petrary": "Les soldats, le général et le souverain de chaque camp avancent sur un plateau hexagonal. Associez des soldats en piles et lancez le soldat du bas d'une pile sur une pièce ennemie en ligne droite, éliminant les deux. Touchez le souverain ennemi ou commencez votre tour avec votre propre souverain sur la rangée la plus éloignée pour gagner.",
     "phutball": "Phutball (court pour football des philosophes) est un jeu de plateau classique pour deux joueurs de style football avec des pièces partagées où vous tentez de faire franchir le ballon à la ligne de but adverse.",
     "pigs": "C'est la version avec règles de base de Robo Battle Pigs, un jeu de combat de robots où vous programmez une série de déplacements pour tenter de détruire tous les cochons adverses. Cette implémentation prend en charge de 2 à 4 joueurs, et chaque joueur programme cinq déplacements par tour.",
     "pigs2": "C'est la version à retour continu de Robo Battle Pigs, un jeu de combat de robots où vous programmez une série de déplacements pour tenter de détruire tous les cochons adverses. Cette implémentation prend en charge de 2 à 8 joueurs, et chaque joueur ne programme qu'un seul déplacement par tour.",
@@ -4659,7 +4799,7 @@
     "plurality": "Jeu territorial où les joueurs placent des trominos pour encercler des zones. Le joueur ayant le plus de pierres sur le périmètre d'une zone donnée possède cette zone.",
     "pods": "Natal Seas - Pods est un jeu territorial dans lequel les joueurs incarnent des baleines rivales se disputant l'espace pour protéger leurs petits. Joué sur un plateau hexagonal, il utilise un mécanisme innovant de placements et de déplacements.",
     "pollux": "Un mélange de Hex et d'Amazones : tirez pour connecter vos bords ou bloquer l'adversaire.",
-    "polypods": "Les polypodes sont des créatures de la grille carrée adoucie. Ils sont composés de pièces connectées de 2 types : noyaux et pieds. Les pieds sont les extrémités, c'est-à-dire les pièces avec une seule pièce adjacente de même couleur, ou exactement 2 qui remplissent les autres sommets d'un petit triangle de la grille. Les noyaux sont les autres pièces qui relient tous les pieds entre eux. Les noyaux sont toxiques pour les pieds des polypodes adverses adjacents. Les polypodes doivent avoir au moins autant de pieds que de noyaux pour rester en vie. Le jeu des Polypodes consiste à faire grandir et à protéger les polypodes de votre couleur afin d'avoir le plus de noyaux de polypode à la fin de la partie. Certaines pièces retirées laissent des restes. Les variantes diffèrent sur le moment exact où les restes sont générés et sur la façon dont ils affectent la suite du jeu.",
+    "polypods": "Les polypodes sont des créatures de la grille carrée adoucie. Faites grandir et protégez les polypodes de votre couleur afin d'avoir le plus de cœurs de polypode à la fin de la partie.",
     "pontedd": "Les joueurs construisent des îles et tentent d'en connecter autant que possible par des ponts. Le plus de points gagne.",
     "posit": "Essayez d'immobiliser l'adversaire en construisant des piles infranchissables.",
     "product": "Les joueurs marquent des points en multipliant leurs deux plus grands groupes. Le plus grand score gagne. En cas d'égalité, le second joueur gagne.",
@@ -4690,6 +4830,7 @@
     "shifty": "Un jeu de connexion où vous placez soit une pièce de manière orthogonale adjacente à une pièce amie, soit vous déplacez l'une de vos pièces de manière orthogonale adjacente à une pièce amie, par un déplacement de reine d'échecs, vers un emplacement qui n'est pas orthogonalement adjacent à d'autres pièces amies. Les coupes croisées sont interdites. Le joueur qui forme un chemin orthogonal ou diagonal reliant ses deux côtés gagne.",
     "siegeofj": "Placez des cartes, représentant des armées, pour exercer une pression sur des segments du mur autour de la cité de Jacynth. Exercez le plus de pression sur le plus de segments pour gagner.",
     "skisma": "Encerclez une pierre adverse avec un seul groupe pour gagner : isolez-la d'au moins la moitié du bord du plateau.",
+    "sleepers": "Jeu hexagonal à rôles cachés de recrutement, d'activation d'agents dormants et d'élimination — placez des agents face cachée ou réveillez-les pour déchaîner leurs capacités uniques.",
     "slimetrail": "Poussez le ballon vers une case vide adjacente et amenez-le vers votre but, ou pattez l'adversaire.",
     "slither": "Jeu de connexion sur plateau carré avec les règles mises à jour de 2018. Déplacez éventuellement une pièce puis placez une pièce, de sorte que deux pièces d'une couleur ne soient pas adjacentes en diagonale à moins d'être connectées orthogonalement par une pierre de même couleur. Dans Advanced Slither, une pièce ne peut se déplacer que si elle fait partie d'un groupe orthogonal contigu composé de pièces des deux couleurs.",
     "slyde": "Dans Slyde, le but est de former le plus grand groupe orthogonal de votre couleur. Les pièces peuvent être fixes ou mobiles. Le jeu commence dans une position en damier et toutes les pièces commencent mobiles. À votre tour, vous pouvez échanger une pièce mobile avec une pièce mobile adjacente de votre adversaire, et votre pièce devient fixe. La partie se termine lorsqu'un joueur n'a plus de coups possibles. Si le plateau est dans une position à symétrie miroir après le premier tour, vous pouvez changer l'état d'une pièce au lieu d'effectuer l'échange standard.",
@@ -4759,7 +4900,7 @@
     "xana": "Un jeu d'empilement où les joueurs disposent d'un nombre limité de pièces et d'un nombre illimité de murs pour conquérir du territoire.",
     "y": "Le jeu de connexion classique. Connectez les trois côtés pour gagner.",
     "yavalath": "Formez une ligne de quatre pièces ou plus de votre couleur *sans* former une ligne de trois pièces au préalable.",
-    "yinsh": "Placez des anneaux, puis à chaque tour, déposez un marqueur dans un anneau et faites glisser l'anneau le long d'une ligne en retournant les marqueurs sautés. Formez des rangées de cinq marqueurs de votre couleur pour les retirer et marquer un anneau.",
+    "yinsh": "Placez des anneaux, puis à chaque tour, déposez un marqueur dans un anneau et faites sauter l'anneau le long d'une ligne, en retournant les marqueurs sautés. Formez des alignements de cinq marqueurs de votre couleur pour les retirer et marquer un anneau.",
     "yodd": "Passez ou placez une ou deux pierres de n'importe quelle couleur. Après votre tour, il doit y avoir un nombre impair de groupes sur le plateau. Lorsque les deux joueurs passent consécutivement, le joueur ayant le moins de groupes de sa couleur gagne.",
     "yonkoma": "Deux pions rouges et deux pions bleus sur un damier. Un pion se déplace en diagonale comme un fou, et chaque coup doit rapprocher le pion déplacé des deux pions adverses, ou conserver cette distance tout en l'éloignant de son propre partenaire. Le joueur qui complète un « crosscut », un bloc de 2x2 contenant les quatre pions, perd la partie.",
     "yonmoque": "Essayez de former un alignement de quatre pièces dans un jeu où toutes les cases ne se valent pas et où les pièces adverses peuvent être converties.",
@@ -4779,6 +4920,7 @@
     "amazons": "Amazons",
     "amoeba": "Amoeba",
     "anache": "Anache",
+    "anda": "Anda",
     "archimedes": "Archimedes",
     "arimaa": "Arimaa",
     "armadas": "Armadas",
@@ -4857,6 +4999,7 @@
     "deckfish": "Deckfish",
     "diffusion": "Diffusion",
     "dipole": "Dipole",
+    "dodo": "Dodo",
     "domineering": "Domineering",
     "dragoneyes": "Dragon Eyes",
     "druid": "Druid",
@@ -4864,6 +5007,7 @@
     "elOso": "El Oso",
     "emergo": "Emergo",
     "emu": "Emu Ranchers",
+    "eneda": "Eneda",
     "enso": "Enso",
     "entrapment": "Entrapment",
     "entropy": "Entropy",
@@ -4904,6 +5048,7 @@
     "hex": "Hex",
     "hexentafl": "heXentafl",
     "hexy": "Hexagonal Y",
+    "hinge": "Hinge",
     "homeworlds": "Homeworlds",
     "hula": "Hula",
     "icepalace": "Ice Palace",
@@ -4940,6 +5085,7 @@
     "mixtour": "Mixtour",
     "monkey": "Monkey Queen",
     "moonsquad": "Moon Squad",
+    "morelli": "Morelli",
     "morphos": "Morphos",
     "murus": "Murus Gallicus",
     "mutternland": "Mutternland",
@@ -4964,6 +5110,7 @@
     "paintbucket": "Paintbucket",
     "penguin": "Penguin Soccer",
     "pente": "Pente",
+    "petrary": "Petrary",
     "phutball": "Phutball",
     "pigs": "Robo Battle Pigs",
     "pigs2": "Robo Battle Pigs (Continuous)",
@@ -5006,6 +5153,7 @@
     "shifty": "Shifty",
     "siegeofj": "Siege of Jacynth",
     "skisma": "Skisma",
+    "sleepers": "Sleepers",
     "slimetrail": "Slimetrail",
     "slither": "Advanced Slither",
     "slyde": "Slyde",
@@ -5101,7 +5249,7 @@
     "catsdogs": "Le jeu original, *SNORT*, a été conçu par Simon Norton en 1970. La seule règle était d'empêcher les pierres de couleurs différentes d'être adjacentes orthogonalement. Un joueur bloqué perd la partie. Norton a également proposé la version misère (le blocage est une victoire). Le jeu original est cependant cassé par une stratégie en miroir. Chris Huntoon a proposé un plateau 11x11 plus grand où le joueur ne peut pas commencer au centre (afin d'empêcher le miroir), qu'il a appelé *Cats and Dogs*, et c'est le jeu principal ici. La variante du règlement du tournoi portugais est également disponible, jouée sur le plateau plus petit 8x8, mais où le premier joueur doit commencer dans la zone centrale 2x2, et le second joueur doit répondre en dehors de cette zone. Cela permet au jeu de briser la stratégie du miroir tout en jouant sur le plateau d'origine plus petit. Consultez également l'article sur Snort dans [AGM#15](https://www.abstractgames.org/uploads/1/1/6/4/116462923/abstract_games_issue_15.pdf).",
     "chase": "Actuellement, la plupart des coups d'échange devront être édités à la main. Nous travaillons à résoudre cela.",
     "circleOfLife": "Les espèces sont numérotées de 0 à 11 dans le sens antihoraire sur l'anneau, en commençant par l'espèce à un seul hexagone en haut. L'espèce 0 mange la 11 ; chaque autre espèce mange celle dont le numéro est directement en dessous du sien. La prédation ne se produit que lorsque vous placez une pierre qui forme une espèce adjacente à une proie. Les groupes ne peuvent pas dépasser quatre pierres. Le premier joueur à capturer 20 pierres adverses gagne, ou le joueur qui ne peut pas poser de pierre à son tour gagne (ayant rempli l'écosystème).",
-    "clearpath": "Clear Path a été conçu par Mark Steere en septembre 2026, en collaboration avec Claude Fable 5.1, un modèle d'IA créé par Anthropic.\n\nLes puces indiquent les points où le joueur au trait ne peut pas poser de pierre. Chaque point marqué d'une puce est vital pour l'adversaire (toutes les connexions possibles de l'adversaire passent par lui), n'est pas vital pour le joueur au trait, et ne constitue pas un coup gagnant. Un point vital pour les deux joueurs ne porte pas de puce, car l'un ou l'autre joueur peut le jouer, tout comme un point où le joueur au trait complète un chemin gagnant. Les puces sont dessinées dans la couleur de l'adversaire. Un joueur qui n'a plus aucune connexion possible ne possède aucun point vital.\n\nUn coup qui laisse l'adversaire sans aucun chemin de connexion possible met immédiatement fin à la partie, et le joueur qui a joué l'emporte : l'adversaire ne pourra plus jamais se connecter ni prendre les points vitaux du gagnant, la connexion du gagnant ne peut donc plus être bloquée. Un chemin gagnant terminé est tracé sous la forme d'une ligne continue traversant ses pierres. Après une coupure, il n'y a pas encore de chemin gagnant. Une ligne en pointillés montre alors l'une des connexions possibles restantes du gagnant, celle nécessitant le moins de pierres supplémentaires, ces pierres étant dessinées en filigrane.\n\nPasser n'est pas autorisé, mais un joueur n'ayant aucun coup légal voit son tour sauté. Le passe est soumis automatiquement.",
+    "clearpath": "Clear Path a été conçu par Mark Steere en septembre 2026, en collaboration avec Claude Fable 5.1, un modèle d'IA créé par Anthropic.\n\nLes points indiquent à tout moment les points vitaux des deux joueurs, quel que soit le joueur à qui c'est le tour de jouer. Un point rouge indique un point vital pour Rouge (toute connexion possible de Rouge passe par celui-ci), un point bleu un point vital pour Bleu, et un point violet plus grand un point vital pour les deux joueurs, que l'un ou l'autre joueur peut occuper. Un joueur ne peut pas poser de pièce sur un point marqué uniquement de la couleur de l'adversaire, sauf pour compléter un chemin gagnant. Un joueur qui n'a plus aucune connexion possible n'a aucun point vital.\n\nUn placement qui laisse l'adversaire sans aucun chemin de connexion possible met immédiatement fin à la partie, et le joueur qui a placé sa pièce gagne : l'adversaire ne pourra plus jamais se connecter et ne pourra jamais prendre les points vitaux du gagnant, la connexion du gagnant ne pouvant donc plus être empêchée. Un chemin gagnant complété est représenté par une ligne continue reliant ses pierres. Après une coupure, il n'y a pas encore de chemin gagnant. Une ligne en pointillés montre alors l'une des connexions possibles restantes du gagnant, celle nécessitant le moins de pierres supplémentaires, ces pierres étant dessinées de façon estompée.\n\nPasser n'est pas autorisé, mais le tour d'un joueur qui n'a aucun placement légal est sauté. Le passe est effectué automatiquement.",
     "conspirateurs": "Dans le jeu de base, les pièces peuvent traverser les sanctuaires dans le cadre d'un saut en plusieurs étapes. Elles ne sont pas gelées tant qu'elles ne terminent pas leur déplacement dans un sanctuaire. Dans la variante stricte, les pièces sont gelées dès qu'elles entrent dans un sanctuaire.\n\nDans les parties à quatre joueurs, les joueurs 1 et 2 sont partenaires, tout comme les joueurs 3 et 4.",
     "counterflow": "Counterflow a été conçu par Mark Steere en novembre 2026, en collaboration avec Claude, un modèle d'IA créé par Anthropic.\n\nCounterflow se joue sur un plateau carré de taille impaire. Au début, la rangée centrale est vide. Les pions bleus remplissent la zone située au-dessus de la rangée centrale, et les pions rouges remplissent la zone située en dessous. Les Rouges et les Bleus jouent à tour de rôle en déplaçant un pion de leur propre couleur, un pion par tour, en commençant par les Rouges. Si vous avez un coup possible, vous devez en jouer un. Si ce n'est pas le cas, votre tour est passé. Au moins un joueur aura toujours un coup possible. Un tour passé est saisi automatiquement et enregistré comme une passe.\n\nUn groupe est un ensemble d'un ou plusieurs pions de même couleur interconnectés orthogonalement. Vous gagnez si tous vos groupes ont au moins un pion dans votre dernière rangée.\n\nLes pions se déplacent comme des dames d'échecs sans capture, directement vers l'avant, en diagonale vers l'avant ou latéralement, sur n'importe quel nombre de cases vides consécutives. Les déplacements latéraux sont soumis à une restriction décrite ci-dessous.\n\nUn mur est une rangée entièrement remplie de pions de la même couleur. Vous ne devez pas compléter un mur sauf si : 1) votre coup gagne la partie, 2) le mur est situé sur votre dernière rangée, ou 3) il y a un autre mur de votre couleur dans la rangée juste devant le mur.\n\nUne ouverture pour un pion est une case libre située dans la rangée juste devant lui, à une exception près. Une case n'est pas une ouverture pour un pion si les trois conditions suivantes sont réunies : 1) un pion de cette couleur sur cette case complèterait un mur, 2) le mur ne serait pas sur la dernière rangée de cette couleur, et 3) il n'y aurait pas de mur de la couleur du mur dans la rangée juste devant le mur. Une ouverture n'a pas besoin d'être devant une case sur laquelle le pion peut se déplacer.\n\nLa distance d'un pion est le nombre de colonnes entre la colonne du pion et la colonne de son ouverture la plus proche. Une ouverture située droit devant le pion est à une distance de 0. Un pion sans ouverture n'a pas de distance.\n\nLa plus courte distance est la plus petite distance parmi tous les pions des deux couleurs sur le plateau. Un déplacement latéral n'est autorisé que si 1) la plus courte distance après le coup est plus petite que la plus courte distance avant le coup, ou 2) le coup fait gagner la partie. Si la plus courte distance est de 0, aucun déplacement latéral n'est autorisé, sauf pour un coup latéral gagnant.\n\nUn point vert indique chaque pion disposant d'un coup autorisé. Sélectionnez un pion et les cases où il peut se déplacer s'affichent en vert. Le dernier pion déplacé porte un anneau blanc, et un point blanc indique la case dont il provient. Lorsque la partie est terminée, un contour doré entoure chaque groupe de pions du gagnant.",
     "deckfish": "Plus d'informations sur le système Decktet sont disponibles sur le [site officiel de Decktet](https://www.decktet.com).\n\nLes pouvoirs des enseignes (capacités de déplacement des jetons) sont :\n* Lunes : Sautez orthogonalement par-dessus les espaces.\n* Soleils : Déplacez une ou deux cartes en diagonale.\n* Vagues : Déplacez-vous orthogonalement jusqu'à la dernière carte sans obstacle.\n* Feuilles : Déplacez-vous orthogonalement sur n'importe quelle carte sans obstacle voisin.\n* Wyrms : Déplacez-vous orthogonalement sur la première carte occupée, poussant cette pièce vers la carte suivante.\n* Nœuds : Effectuez trois déplacements d'une carte orthogonalement, sans revenir sur vos pas.\n\nDans les règles, le \"premier\" joueur est celui qui place en second dans la phase de placement mais se déplace en premier dans la phase de déplacement, mais ici le premier joueur est celui qui place en premier mais se déplace en second. Cela est implémenté via une passe automatique pour le joueur approprié.\n\nLa règle selon laquelle, même lorsque le dernier joueur est déjà gagnant, il doit continuer à jouer jusqu'à ce qu'il n'ait plus de coups, est appliquée.",
@@ -5137,20 +5285,24 @@
     "magnate": "La terminologie de certaines actions de Magnate a été modifiée par souci de clarté et de concision. Développer complètement une nouvelle propriété est appelé l'action « Buy » ; acheter un titre de propriété pour une nouvelle propriété est appelé « Deed », développer des titres de propriété (c'est-à-dire ajouter des jetons à une propriété sous titre, que cela entraîne un développement complet ou non) est appelé « Add ». (Vendre une carte et échanger des jetons de couleur à 3 contre 1 restent inchangés.)\n\nAfin d'accélérer le processus de lancer pour les ressources, il existe deux actions supplémentaires :\n* « Prefer » sert à définir votre préférence sur le jeton de couleur à prendre lorsqu'un titre rapporte sur le lancer de votre adversaire. Si vous ne définissez pas de préférence explicite, le code choisira pour vous le jeton le plus rare en fonction de vos couleurs non-couronne et de votre réserve actuelle de jetons. Le jeton actuellement préféré est entouré dans l'interface, mais votre préférence personnelle n'est jamais visible par l'autre joueur.\n* « Choose » est une première action obligatoire pour collecter des jetons de couleur lorsqu'un titre rapporte sur votre propre lancer. (Dans tous les cas où vous devez choisir un jeton de couleur qui ne figure pas encore parmi vos jetons, vous cliquez toujours sur la pile de jetons appropriée.)\n\nComme vous pouvez effectuer plusieurs actions au cours d'un tour dans n'importe quel ordre, il existe également une action « Undo » pour annuler votre action la plus récente, qu'elle ait été terminée ou non.\n\nNotez que seul le résultat final du dé de ressources est affiché, mais la distribution des résultats attendus reste celle d'un lancer de 2d10 en retenant la valeur la plus élevée. La taxation a lieu lorsque le plus faible des 2d10 donne 1 ; un dé de couleur est lancé (ou deux, dans la variante de double taxation), et les couleurs seront affichées sous le résultat de la ressource. Le lancer est enregistré à la fin du tour d'un joueur, et est attribué au joueur suivant (qui aurait lancé dans le jeu physique). À l'exception d'un « Choose », aucune action de l'utilisateur n'est requise ; les ressources sont ajoutées ou retirées automatiquement par le serveur entre les tours.\n\nLorsqu'un joueur est en tête dans un quartier, le Pion ou l'Excuse de ce quartier est entouré de la couleur de ce joueur. Le premier score de départage (valeur totale de la propriété) est affiché entre parenthèses après le score du quartier. Le deuxième critère de départage est le nombre total de jetons restants.",
     "mchess": "S'il y a eu sept tours consécutifs sans capture, un joueur peut « réclamer l'horloge » en ajoutant un astérisque (*) à la fin de son coup. Cela ne peut se faire qu'en sélectionnant le coup dans la liste déroulante. Après sept autres tours sans capture, la partie se terminera et le score sera calculé.",
     "mirador": "Déclarer prend l'intégralité de votre tour. Complétez d'abord votre connexion inattaquable, puis déclarez lors de votre tour suivant ; vous ne pouvez pas placer un mirador et déclarer lors du même tour.",
+    "morelli": "Le Morelli de Richard Moxham (nommé d'après un personnage de _Marelle_ de Cortázar) se joue sur des bandes de couleur concentriques. La mise en place positionne des armées égales aléatoirement sur la bande extérieure avec un appariement diamétral des couleurs.\n\nSource des règles : Richard Moxham, règles révisées (2015).",
     "murus": "Le jeu de règles par défaut est « Advanced Murus Gallicus » (avec catapultes). Par défaut, votre premier coup consiste à redistribuer l'une de vos tours de départ sous forme de murs sur votre deuxième rangée. De plus, la règle du gâteau standard est également disponible. Il y a trois variantes que vous pouvez combiner :\n\n* « Basic » ramène le jeu à l'état « sans catapulte ».\n* « Static » désactive la redistribution initiale des tours.\n* « Escape » élimine la condition de victoire par percée.",
     "mutternland": "Mutternland a été conçu par Hartmut Witt en 1997. Cette implémentation traite les placements initiaux de pièces différemment. Alors que le jeu original demandait aux joueurs, lors de la mise en place, de placer une pièce _ennemie_ par tour, ici les joueurs placent une pièce alliée puis une pièce adverse (avec certaines restrictions pour éviter des départs déséquilibrés dus à la génération aléatoire du plateau). Cela rend la mise en place plus rapide et offre un certain contrôle sur ses propres pièces. De plus, les pièces expulsées qui retournent dans la réserve d'un joueur sont replacées par leur propriétaire.",
     "narrows": "Narrows, conçu par Mark Steere en 2026, est un jeu d'unification inspiré de l'ancien jeu hawaïen Kōnane. Fidèle à l'esprit de Kōnane, Ūnane commence avec une disposition de pierres en damier et reste extrêmement simple. Dans ce cas, l'objectif d'unification inclut l'utilisation de chemins orthogonaux de cases vides pour connecter différents groupes de pièces alliées.",
     "neutron": "Chaque tour (sauf l'ouverture du premier joueur dans le Neutron standard) consiste à faire glisser le neutron, puis à faire glisser l'un de vos pions. Toutes les pièces glissent en ligne droite aussi loin que possible sans sauter. **CoNeutron** déplace la rangée victorieuse vers la rangée de fond de votre adversaire et supprime l'ouverture uniquement pion du premier joueur.\n\nLes restrictions de **mobilité** s'appliquent uniquement aux déplacements des pions. Avec une mobilité **restreinte**, les pions ne peuvent pas s'arrêter sur la rangée de départ de l'adversaire. Avec une mobilité **doublement restreinte**, les pions ne peuvent pas non plus revenir sur leur propre rangée de départ après l'avoir quittée ; les pions se trouvant toujours sur leur rangée de départ peuvent glisser le long de celle-ci.\n\nLes coups sont notés `neutronDest,pawnFrom-pawnTo`, ou `pawnFrom-pawnTo` lors de l'ouverture du premier joueur dans le Neutron standard. Un déplacement victorieux du neutron seul est noté uniquement par sa case de destination.",
     "oonpia": "Utilisez la légende pour sélectionner une pièce, ou cliquez plusieurs fois sur le même emplacement pour faire défiler toutes les pièces possibles. Les cases bloquées sont mises en surbrillance : un point translucide signifie que seule une pierre à point peut y être placée (c.-à-d. bloquée pour les pièces simples), une pièce translucide signifie que seule une pièce simple peut y être placée (c.-à-d. bloquée pour les pièces à point). Si les deux surbrillances sont présentes, la case est bloquée pour toutes les pièces.",
+    "ordo": "Dans Ordo Standard (anciennement Ordo X), les règles ne sont pas explicites, mais le bot officiel indique clairement que les ordos (aussi bien verticaux qu'horizontaux) sont autorisés à se déplacer latéralement.",
     "outbound": "Le Défenseur commence avec une pierre au centre, portant la couronne. Le roi est le groupe du Défenseur contenant la couronne. Le Chasseur commence avec des pierres placées le long du périmètre : les joueurs ajoutent tour à tour des pierres de Chasseur jusqu'à ce que l'un d'eux, au lieu de placer une pierre, déclare qu'il peut arrêter le Défenseur et effectue le premier coup du Chasseur.\n\nAu tour du Chasseur, une pierre de Chasseur glisse en ligne droite, orthogonalement ou diagonalement, par-dessus des cases vides ou occupées par le Chasseur, jusqu'à une case vide. Si la pierre déplacée et une autre pierre de Chasseur encadrent une pierre isolée du Défenseur, orthogonalement ou diagonalement, cette pierre change de camp. Un coup peut retourner plusieurs pierres, mais la pierre portant la couronne n'est jamais retournée. Le Chasseur doit passer s'il n'a aucun coup légal.\n\nAu tour du Défenseur, chaque groupe du Défenseur ayant des libertés doit s'agrandir une fois d'une pierre placée orthogonalement à côté de lui. Un placement consomme la croissance de chaque groupe qu'il touche, ainsi l'agrandissement d'un autre groupe peut fusionner des groupes ayant déjà grandi. À la fin du tour, la couronne se déplace sur la pierre la plus récemment placée dans le roi.\n\nLe Défenseur gagne si le roi atteint le bord. Le Chasseur gagne si le roi n'a plus aucune liberté.",
     "oware": "Cette implémentation suit la règle de tournoi courante selon laquelle les coups « grand chelem » sont autorisés, mais aucune pièce n'est capturée. Représenter les changements d'état dans les jeux d'égrenage est un défi. Le trou initialement choisi est marqué, de même que toute capture. De petits chiffres apparaissent pour indiquer l'évolution du nombre de graines dans chaque trou. Si vous pensez avoir rencontré un bug, veuillez nous en informer sur Discord.",
     "pacru": "Cette implémentation respecte la modification de règle de 2011 qui exige qu'au moins un adversaire possède au moins neuf tuiles sur le plateau avant que les rencontres (« meetings ») ne se déclenchent.",
+    "petrary": "Les Rouges jouent en premier. « Vers l'avant » désigne les deux directions vers le bord opposé ; « latéralement » désigne le déplacement le long de la rangée. Notation : `c3-d3` déplace une pièce (ou s'empile sur un soldat allié), `c3xf6` lance le soldat du bas de la pile en c3 sur la pièce ennemie en f6. Si vous n'avez aucun coup légal, vous devez passer ; si les deux joueurs passent d'affilée, la partie est nulle.",
     "pigs": "Contrairement à l'ancienne implémentation sur Super Duper Games, celle-ci applique les règles de base. Chaque joueur saisit ses cinq coups, et ils sont résolus simultanément.\n\nLes déplacements sont résolus avant l'application des dégâts.",
     "pigs2": "C'est la même chose que sur l'ancien Super Duper Games. La partie commence par la programmation de trois coups, mais un seul coup est résolu et ajouté à chaque tour.\n\nLes déplacements sont résolus avant l'application des dégâts. Contrairement à la plupart des autres jeux AP, si des joueurs abandonnent ou subissent un dépassement de temps, la partie ne se termine pas immédiatement. À la place, ils sont éliminés et leur robot devient inactif, mais les autres joueurs peuvent continuer à jouer.",
     "pinch": "Pinch est une redynamisation de 2026 d'un concept original de 2019, proposant une nouvelle perspective au genre des connexions orthogonales. Au cœur du jeu se trouve la **capture par pincement** (pinch capture) : lorsque deux pierres alliées encadrent une pièce ennemie en formant un angle droit, la pierre capturée est déplacée plutôt que retirée. Cette mécanique peut déclencher une cascade de déplacements supplémentaires, créant une réaction en chaîne qui transforme une capture locale en modifications sur plusieurs sections du plateau.",
     "pippinzip": "Initialement, chaque joueur place 1 à 3 pierres blanches (J1) pendant la phase d'enchères, jusqu'à ce qu'un joueur « prenne » et devienne « Zip ». Zip jouera une SEULE pierre blanche par tour. L'adversaire devient « Pip » et jouera DEUX pierres noires (J2) par tour, qui ne peuvent pas être orthogonalement adjacentes. Immédiatement après l'annonce de la prise, c'est à Pip de jouer.\n\nZip gagne en reliant les QUATRE côtés du plateau avec une chaîne de pierres blanches adjacentes de manière orthogonale ou diagonale ; Pip gagne en reliant DEUX côtés opposés au choix avec une chaîne de pierres noires adjacentes de manière orthogonale.",
     "pletore": "Une intersection est contrôlée par un joueur s'il la « pince » sans que l'adversaire ne le fasse. Vous « pincez » une intersection si vous avez des pièces qui voient cette intersection depuis deux axes différents. Votre score est la somme du nombre de pierres de votre couleur sur le plateau et du nombre de points vides que vous contrôlez, plus un bonus de komi et un bonus de bouton. Le bouton est utilisé lorsque la valeur du komi plus le nombre d'intersections sur le plateau est pair, et n'importe quel joueur peut passer son tour pour réclamer le bouton s'il n'a pas encore été réclamé. La partie se termine lorsque les deux joueurs passent consécutivement leur tour, mais réclamer le bouton ne compte pas pour cela. Les joueurs ne peuvent pas passer tant que l'ensemble du plateau n'est pas occupé ou contrôlé.",
     "plurality": "Plurality est un jeu territorial fini. Le concept de territoire existe indépendamment de concepts tels que les groupes ou les libertés. La possession des territoires dépend de la couleur la plus représentée sur leur périmètre. À son tour, le joueur pose deux pierres alliées et une pierre adverse sous la forme d'un seul groupe orthogonalement connecté (un tromino). Il est interdit de former un pavé de 2x2 pierres, quelle que soit la configuration de couleur.",
+    "polypods": "Les polypodes sont des créatures de la grille carrée adoucie. Ils sont composés de pièces connectées de 2 types : cœur et pied. Les pieds sont les extrémités, c'est-à-dire les pièces avec une seule pièce adjacente de même couleur, ou avec exactement 2 qui remplissent les autres points d'un petit triangle de la grille. Les cœurs sont les autres pièces qui relient tous les pieds ensemble. Les cœurs sont toxiques pour les pieds des polypodes adverses adjacents. Les polypodes doivent avoir au moins autant de pieds que de cœurs pour rester en vie. Le jeu de Polypodes consiste à faire grandir et protéger les polypodes de votre couleur afin d'avoir le plus de cœurs de polypode lorsque la partie se termine. Certaines pièces retirées laissent des restes. Les variantes diffèrent selon le moment exact où les restes sont générés et la manière dont ils affectent la suite du jeu.",
     "posit": "Posit a été conçu par Shinichi Tobita en 1991. Le jeu a été publié par Yonezawa corp. sous forme de jeu vidéo intitulé **Posit: 3-D board**.\n\nPosit se joue sur un plateau carré de 6x6. Chaque joueur possède un pion. Au départ, les pions sont placés sur les cases c6 et d1. À chaque tour, les joueurs déplacent leur pion vers une case adjacente (orthogonale ou diagonale), puis placent une pièce neutre sur n'importe quelle case ne contenant pas de pion. Les pièces neutres peuvent être empilées jusqu'à trois niveaux. Les pions peuvent monter d'un niveau, mais ne peuvent pas descendre, monter de deux niveaux à la fois, ni monter au sommet de trois niveaux. Un joueur gagne en réduisant l'adversaire au pat.",
     "qbf": "QBF, qui signifie Quantified Boolean Formula, a été conçu par Mark Steere en novembre 2026, en collaboration avec Claude, un modèle d'IA développé par Anthropic.\n\nLe Rouge commence en plaçant la racine, une pile de deux pions rouges, sur n'importe quelle case. QBF utilise la règle du gâteau : Bleu, lors de son premier tour, peut choisir d'échanger les couleurs avec Rouge au lieu de placer un pion. S'il le fait, la racine reste rouge, mais le joueur qui a placé la racine devient Bleu et place un pion bleu. Par la suite, les joueurs jouent à tour de rôle en plaçant un pion par tour.\n\nAprès la racine, chaque pion doit être placé sur une case libre orthogonalement adjacente à exactement un pion, de n'importe quelle couleur. Les adjacences en diagonale ne sont pas prises en compte. Le pion à côté duquel il est placé est son parent, et le pion placé est l'enfant de ce parent. Les cases sur lesquelles un pion peut être placé sont indiquées en vert. La partie se termine lorsqu'il ne reste aucune case de ce type.\n\nÀ la fin de la partie, les joueurs revendiquent les pions sur le plateau. Un joueur peut revendiquer la propriété de pions de l'une ou l'autre couleur, ou des deux. On commence par les pions sans enfants pour remonter vers la racine : un pion appartient à sa propre couleur si tous ses enfants appartiennent à sa propre couleur. Sinon, il appartient à l'autre couleur. Les pions sans enfants appartiennent à leur propre couleur. Vous gagnez si vous revendiquez la racine.\n\nLe propriétaire de chaque pion est indiqué tout au long de la partie par la marque sur le pion : un anneau noir entourant un disque de la couleur du propriétaire (l'anneau est argenté sur un pion trop sombre pour que le noir soit visible). Les marques sur le plateau indiquent qui posséderait chaque pion si la partie s'arrêtait immédiatement. Le dernier pion placé porte un anneau blanc. La partie se termine dès qu'aucun placement ne peut plus modifier le propriétaire de la racine, ce qui peut arriver avant l'épuisement des cases libres.",
     "queensland": "Une fois la première partie terminée, le plateau est réinitialisé et vous jouez une seconde partie, mais les bleus jouant en premier. Le score cumulé le plus élevé l'emporte.",
@@ -5163,6 +5315,7 @@
     "shapechess": "Shape Chess, 形棋 (jeu de plateau de formes), a été conçu vers 2010 par 日出 (Richu) de Guangzhou, en Chine. Le jeu a évolué vers sa forme actuelle après des années de perfectionnement au sein de la communauté chinoise de création de jeux (citation de Kanare_Abstract). Il ne s'agit pas d'un jeu de type Échecs, mais d'un jeu utilisant un concept très original en obligeant les joueurs à construire des formes présentant une symétrie axiale. Cette implémentation comprend plusieurs tailles de plateau, ainsi que différents scores de victoire pour les joueurs qui préfèrent des parties plus courtes ou plus longues.",
     "siegeofj": "Plus d'informations sur le système Decktet sont disponibles sur le [site officiel de Decktet](https://www.decktet.com). Les cartes dans la main des joueurs sont cachées aux spectateurs, et elles sont cachées aux adversaires jusqu'à ce que la pioche soit vide, moment auquel les joueurs disposent d'une information parfaite et où les mains sont révélées.",
     "skisma": "Une pierre est encerclée lorsque, à cause d'un seul groupe adverse, elle peut atteindre moins de la moitié des cases du bord. Les chemins peuvent passer par n'importe quelle case sauf les pierres de ce groupe. Vous ne pouvez pas placer une pierre là où elle serait encerclée, sauf si ce coup vous fait gagner. Un joueur sans coup légal perd, y compris lorsque le plateau est plein : quiconque remplit la dernière case gagne, et il n'y a pas de partie nulle. Sur les plateaux carrés, les pierres se connectent en groupes aussi bien en diagonale qu'en orthogonale, mais les chemins ne vont qu'en orthogonale, une chaîne diagonale forme donc un mur.",
+    "sleepers": "Sleepers a été conçu par Stephen Tavener et publié par nestorgames.\n\nÀ chaque tour, recrutez un agent depuis votre main sur le plateau en tant que dormant, ou réveillez jusqu'à deux de vos propres agents dormants et résolvez leurs capacités. Gagnez par le moral, la libération, la réussite globale, l'attrition, la capture ou en étant le dernier joueur en lice.",
     "slimetrail": "Slimetrail a été conçu par Bill Taylor en 1992. Initialement, le jeu se jouait sur un plateau hexagonal (Hex) et un pat était une partie nulle. Le jeu a évolué pour se jouer sur un plateau 8x8, où un joueur bloqué (au pat) perd la partie. Cette version a été utilisée au Tournoi Portugais de Jeux de Société pendant plusieurs années. Il existe des précurseurs de ce thème datant des années 1970, comme Knight Chase, Blokeo, ZigZag et Tesoro (cf. la page WAG dans les liens).",
     "soccolot": "Soccolot est un jeu de 1972 créé par David Wilson. Le jeu original se jouait sur un plateau 8x8 avec six pièces par équipe. Les joueurs peuvent se déplacer ou interagir avec le ballon soit en le tirant (coup de pied), soit en le déplaçant en même temps qu'une pièce de l'équipe (dribble). Il y a une lutte constante pour prendre le contrôle du plateau et trouver une ouverture afin de déplacer ou tirer le ballon vers la rangée de départ de l'adversaire. La variante principale est plus rapide, jouée sur un plateau 7x7 pour une meilleure interaction entre les pièces. Robert A. Kraus a implémenté les deux variantes pour [Zillions](https://www.zillions-of-games.com/cgi-bin/zilligames/submissions.cgi?do=show;id=802).",
     "spire": "Dans cette implémentation, si vous sélectionnez un seul espace, le système suppose que vous avez placé la bille de votre couleur ; si vous sélectionnez deux espaces, le premier espace est pour la bille neutre et le second pour la bille de votre couleur. Si le premier clic se fait sur un espace où seule la bille neutre ou la bille de votre couleur est valide, le système validera automatiquement cette bille.",
@@ -5241,6 +5394,12 @@
       "hide-frozen": {
         "description": "Ne pas mettre en surbrillance les pièces gelées.",
         "name": "Masquer les pièces gelées"
+      }
+    },
+    "anda": {
+      "swap-prison": {
+        "description": "Échangez la couleur des pièces dans la prison.",
+        "name": "Échanger les couleurs de la prison"
       }
     },
     "archimedes": {
@@ -5415,6 +5574,12 @@
       "nums": {
         "description": "Piles affichées sous forme de nombres",
         "name": "Nombres"
+      }
+    },
+    "eneda": {
+      "swap-prison": {
+        "description": "Échangez la couleur des pièces dans la prison.",
+        "name": "Échanger les couleurs de la prison"
       }
     },
     "entropy": {
@@ -6072,6 +6237,32 @@
       "size-15": {
         "description": "Plateau 15x15 avec 5 rangées de 13 pièces par joueur.",
         "name": "Plateau de taille 15"
+      }
+    },
+    "anda": {
+      "hex-5": {
+        "name": "Hex taille 5"
+      },
+      "#board": {
+        "name": "Hex taille 7"
+      },
+      "hex-9": {
+        "name": "Hex taille 9"
+      },
+      "size-11": {
+        "name": "Plateau 11×11"
+      },
+      "size-13": {
+        "name": "Plateau 13×13"
+      },
+      "size-15": {
+        "name": "Plateau 15×15"
+      },
+      "size-17": {
+        "name": "Plateau 17×17"
+      },
+      "size-19": {
+        "name": "Plateau 19×19"
       }
     },
     "archimedes": {
@@ -7129,6 +7320,31 @@
         "description": "Pas de cartes du paquet étendu. Donne une partie beaucoup moins indulgente et avec un score plus bas."
       }
     },
+    "eneda": {
+      "#rules": {
+        "name": "Eneda",
+        "description": "Les libertés se connectent uniquement le long des lignes orthogonales."
+      },
+      "anadil": {
+        "name": "Anadil",
+        "description": "Les libertés peuvent également se connecter le long des lignes diagonales."
+      },
+      "size-11": {
+        "name": "Plateau 11×11"
+      },
+      "size-13": {
+        "name": "Plateau 13×13"
+      },
+      "#board": {
+        "name": "Plateau 15×15"
+      },
+      "size-17": {
+        "name": "Plateau 17×17"
+      },
+      "size-19": {
+        "name": "Plateau 19×19"
+      }
+    },
     "entrapment": {
       "#board": {
         "name": "Plateau par défaut (6x7)"
@@ -7616,6 +7832,24 @@
         "name": "Hexhex 9 (217 cases au total)"
       }
     },
+    "hinge": {
+      "#board": {
+        "name": "Hexagone taille 7",
+        "group": "plateau"
+      },
+      "hex-8": {
+        "name": "Hexagone taille 8",
+        "group": "plateau"
+      },
+      "hex-9": {
+        "name": "Hexagone taille 9",
+        "group": "plateau"
+      },
+      "hex-10": {
+        "name": "Hexagone taille 10",
+        "group": "plateau"
+      }
+    },
     "homeworlds": {
       "#rules": {
         "name": "Interdire de passer totalement son tour",
@@ -7896,6 +8130,12 @@
         "name": "Plateau de taille 15."
       }
     },
+    "lyngk": {
+      "stack6": {
+        "name": "Pile de 6",
+        "description": "Variante expert : les piles de cinq restent sur le plateau ; complétez une pile de six avec votre couleur au sommet pour gagner instantanément. Si aucun joueur ne peut jouer, le score de départage le plus élevé l'emporte."
+      }
+    },
     "magnate": {
       "courtpawns": {
         "description": "Pour varier, les rôles des pions et des cours peuvent être inversés.",
@@ -8089,6 +8329,23 @@
       "limping": {
         "name": "Limping 5-6 (75 cases)",
         "description": "Deux couleurs auront un cube supplémentaire."
+      }
+    },
+    "morelli": {
+      "#board": {
+        "name": "Plateau 13×13"
+      },
+      "size-11": {
+        "name": "Plateau 11×11",
+        "group": "plateau"
+      },
+      "size-9": {
+        "name": "Plateau 9×9",
+        "group": "plateau"
+      },
+      "size-7": {
+        "name": "Plateau 7×7",
+        "group": "plateau"
       }
     },
     "morphos": {
@@ -8580,10 +8837,6 @@
         "description": "Les pieds directement attaqués laissent des restes permanents.",
         "name": "Jeu de base Polypodes"
       },
-      "stoney-footed": {
-        "description": "Tous les pieds retirés laissent des restes permanents.",
-        "name": "Polypodes aux pieds de pierre"
-      },
       "energized": {
         "description": "Dévorer des restes permet d'effectuer un coup double.",
         "name": "Polypodes énergisés"
@@ -9005,6 +9258,12 @@
       },
       "square-15": {
         "name": "Carré 15x15"
+      }
+    },
+    "sleepers": {
+      "memory": {
+        "name": "Mémoire",
+        "description": "Vous ne voyez pas les types de vos propres agents dormants face cachée pendant la partie."
       }
     },
     "slimetrail": {

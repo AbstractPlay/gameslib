@@ -22,13 +22,26 @@ export function stacksByHeightForPlayer(
     return counts;
 }
 
+const TIEBREAK_WEIGHT = [1, 10, 100, 1000, 10000] as const;
+
+/** Owned stacks heights 1–5 only (height 6 never credited). */
+export function tiebreakScore(board: Board, claims: ClaimState, player: playerid): number {
+    const counts = stacksByHeightForPlayer(board, claims, player);
+    let total = 0;
+    for (let h = 1; h <= 5; h++) {
+        total += (counts.get(h) ?? 0) * TIEBREAK_WEIGHT[h - 1]!;
+    }
+    return total;
+}
+
 export function tiebreakCompare(
     board: Board,
     claims: ClaimState,
     p1: playerid,
     p2: playerid,
+    heights: readonly number[] = [4, 3, 2, 1],
 ): playerid[] {
-    for (const h of [4, 3, 2, 1]) {
+    for (const h of heights) {
         const c1 = stacksByHeightForPlayer(board, claims, p1).get(h) ?? 0;
         const c2 = stacksByHeightForPlayer(board, claims, p2).get(h) ?? 0;
         if (c1 > c2) {
@@ -39,6 +52,14 @@ export function tiebreakCompare(
         }
     }
     return [1, 2];
+}
+
+export function tiebreakCompareStack6(board: Board, claims: ClaimState, p1: playerid, p2: playerid): playerid[] {
+    return tiebreakCompare(board, claims, p1, p2, [5, 4, 3, 2, 1]);
+}
+
+export function resolveWinnerStack6(board: Board, claims: ClaimState): playerid[] {
+    return tiebreakCompareStack6(board, claims, 1, 2);
 }
 
 export function resolveWinner(

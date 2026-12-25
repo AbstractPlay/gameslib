@@ -86,6 +86,7 @@ export function legalCellPaths(
     claims: ClaimState,
     player: playerid,
     pendingClaim?: ActiveColour,
+    stack6 = false,
 ): string[][] {
     const eff = effectiveClaims(claims, player, pendingClaim);
     const out: string[][] = [];
@@ -119,7 +120,7 @@ export function legalCellPaths(
                     continue;
                 }
 
-                if (canLandStacks(eff, mover, target, player)) {
+                if (canLandStacks(eff, mover, target, player, stack6)) {
                     const full = [...path, land];
                     const key = full.join("-");
                     if (!seen.has(key)) {
@@ -141,8 +142,9 @@ export function anyBoardPath(
     board: Board,
     claims: ClaimState,
     player: playerid,
+    stack6 = false,
 ): boolean {
-    return legalCellPaths(graph, board, claims, player).length > 0;
+    return legalCellPaths(graph, board, claims, player, undefined, stack6).length > 0;
 }
 
 export function legalClaimColours(
@@ -166,6 +168,7 @@ export function pathIsLegal(
     player: playerid,
     cells: string[],
     pendingClaim?: ActiveColour,
+    stack6 = false,
 ): boolean {
     if (cells.length < 2) {
         return false;
@@ -187,7 +190,7 @@ export function pathIsLegal(
         }
         const terminal = i === cells.length - 2;
         if (terminal) {
-            return canLandStacks(eff, mover, board.get(to)!, player);
+            return canLandStacks(eff, mover, board.get(to)!, player, stack6);
         }
         if (lyngk === undefined || !isLyngkPoint(eff, board, to, lyngk, player)) {
             return false;
@@ -206,12 +209,13 @@ export function anyLegalMove(
     claims: ClaimState,
     claimed: [ActiveColour[], ActiveColour[]],
     player: playerid,
+    stack6 = false,
 ): boolean {
-    if (legalCellPaths(graph, board, claims, player).length > 0) {
+    if (legalCellPaths(graph, board, claims, player, undefined, stack6).length > 0) {
         return true;
     }
     for (const c of legalClaimColours(claims, claimed, player)) {
-        if (legalCellPaths(graph, board, claims, player, c).length > 0) {
+        if (legalCellPaths(graph, board, claims, player, c, stack6).length > 0) {
             return true;
         }
     }
@@ -224,16 +228,17 @@ export function allLegalMoveStrings(
     claims: ClaimState,
     claimed: [ActiveColour[], ActiveColour[]],
     player: playerid,
+    stack6 = false,
 ): string[] {
-    if (!anyLegalMove(graph, board, claims, claimed, player)) {
+    if (!anyLegalMove(graph, board, claims, claimed, player, stack6)) {
         return ["pass"];
     }
     const moves: string[] = [];
-    for (const path of legalCellPaths(graph, board, claims, player)) {
+    for (const path of legalCellPaths(graph, board, claims, player, undefined, stack6)) {
         moves.push(formatMove(undefined, path));
     }
     for (const claim of legalClaimColours(claims, claimed, player)) {
-        for (const path of legalCellPaths(graph, board, claims, player, claim)) {
+        for (const path of legalCellPaths(graph, board, claims, player, claim, stack6)) {
             moves.push(formatMove(claim, path));
         }
     }
@@ -245,8 +250,12 @@ export function bothImmobilized(
     board: Board,
     claims: ClaimState,
     claimed: [ActiveColour[], ActiveColour[]],
+    stack6 = false,
 ): boolean {
-    return !anyLegalMove(graph, board, claims, claimed, 1) && !anyLegalMove(graph, board, claims, claimed, 2);
+    return (
+        !anyLegalMove(graph, board, claims, claimed, 1, stack6)
+        && !anyLegalMove(graph, board, claims, claimed, 2, stack6)
+    );
 }
 
 /** Next cells that legally extend a partial path prefix (for click / enter highlights). */
@@ -257,6 +266,7 @@ export function legalNextCellsForPath(
     player: playerid,
     prefix: string[],
     pendingClaim?: ActiveColour,
+    stack6 = false,
 ): string[] {
     if (prefix.length === 0) {
         return [];
@@ -267,7 +277,7 @@ export function legalNextCellsForPath(
     if (mover === undefined || !canPlayerUseStack(eff, mover, player)) {
         return [];
     }
-    const paths = legalCellPaths(graph, board, claims, player, pendingClaim);
+    const paths = legalCellPaths(graph, board, claims, player, pendingClaim, stack6);
     const next = new Set<string>();
     for (const path of paths) {
         if (path.length <= prefix.length) {

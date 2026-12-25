@@ -43,9 +43,11 @@ import {
     applyLanding,
     removeCaptured,
     shouldCaptureStack,
+    shouldWinStack6,
 } from "./lyngk/stack.js";
 import type { ActiveColour, Board, ClaimState, ILyngkState, IMoveState, PieceColour, playerid } from "./lyngk/types.js";
-import { resolveWinner } from "./lyngk/win.js";
+import { assertValidVariants, stack6FromVariants } from "./lyngk/variants.js";
+import { resolveWinner, resolveWinnerStack6, tiebreakScore } from "./lyngk/win.js";
 
 const COLOUR_GLYPHS = ["A", "B", "C", "D", "E", "F"] as const;
 const GLYPH_TO_COLOUR: Record<string, ActiveColour> = { A: 1, B: 2, C: 3, D: 4, E: 5 };
@@ -100,6 +102,14 @@ export const gameApgamesEn = {
     status: {
         CLAIMED: "Claimed colours",
         CAPTURED: "Captured stacks",
+        TIEBREAK_SCORE: "Tiebreak score",
+    },
+    variants: {
+        stack6: {
+            name: "Stack of 6",
+            description:
+                "Expert variant: stacks of five stay on the board; complete a stack of six with your colour on top to win instantly. If neither player can move, the higher tiebreak score wins.",
+        },
     },
     displays: {
         "hide-stack-owner": {
@@ -130,6 +140,8 @@ export const gameApresultsEn = {
         score: "{{player}} wins with the most captured stacks.",
         score_log: "{{player}} wins with {{count}} captured stacks.",
         tiebreak: "{{player}} wins on tiebreak.",
+        stack6: "{{player}} wins by completing a stack of six.",
+        stack6_tiebreak: "{{player}} wins with tiebreak score {{count}}.",
         draw: "The game is a draw.",
     },
 };
@@ -142,15 +154,17 @@ export class LyngkGame extends GameBase {
         uid: "lyngk",
         playercounts: [2],
         version: "20261123",
-        dateAdded: "2026-11-23",
+        dateAdded: "2026-12-25",
         description:
-            "Claim two of five colours, stack and slide pieces on a hex board, chain through your colour with the LYNGK rule, and score by capturing completed stacks of five.",
+            "Claim two of five colours, stack and slide pieces on a hex board, and score by capturing completed stacks of five.",
         notes:
             "Claiming uses palette numbers 1–5 in the move log and chat (optional claim prefix, then a comma, then the cell chain, e.g. `4,e7-d8`). By default, 1 is red, 2 is blue, 3 is green, 4 is yellow, and 5 is purple. Jokers are palette 6 (dots pattern by default) and are not claimed. One active colour remains neutral for the whole game.",
         urls: [
             "https://www.gipf.com/",
             "https://boardgamegeek.com/boardgame/217083/lyngk",
+            "https://www.ultraboardgames.com/lyngk/variant-stack-of-6.php",
         ],
+        variants: [{ uid: "stack6" }],
         bggid: "217083",
         people: [
             {
@@ -175,6 +189,7 @@ export class LyngkGame extends GameBase {
         ],
         categories: [
             "family>gipf",
+            "goal>set",
             "goal>score>eog",
             "mechanic>stack",
             "mechanic>move",
@@ -183,7 +198,7 @@ export class LyngkGame extends GameBase {
             "board>connect>hex",
             "components>simple>1per",
         ],
-        flags: ["shared-pieces", "automove", "scores", "random-start", "experimental"],
+        flags: ["shared-pieces", "automove", "scores", "random-start"],
         displays: [{ uid: "hide-stack-owner" }],
     };
 
@@ -204,10 +219,12 @@ export class LyngkGame extends GameBase {
     private moveHighlights: string[] = [];
     private partialMoveCells: string[] = [];
 
-    constructor(state?: ILyngkState | string) {
+    constructor(state?: ILyngkState | string, variants?: string[]) {
         super();
         this._graph = new LyngkGraph();
         if (state === undefined) {
+            this.variants = variants === undefined ? [] : [...variants];
+            assertValidVariants(this.variants);
             const board = buildRandomBoard(this.graph, this.rng);
             const fresh: IMoveState = {
                 _version: LyngkGame.gameinfo.version,
@@ -232,8 +249,13 @@ export class LyngkGame extends GameBase {
             this.winner = [...state.winner];
             this.variants = state.variants;
             this.stack = [...state.stack];
+            assertValidVariants(this.variants);
         }
         this.load();
+    }
+
+    private get stack6(): boolean {
+        return stack6FromVariants(this.variants);
     }
 
     public get graph(): LyngkGraph {
@@ -301,6 +323,7 @@ export class LyngkGame extends GameBase {
             this.currplayer,
             cells,
             claim,
+            this.stack6,
         );
     }
 
@@ -309,7 +332,7 @@ export class LyngkGame extends GameBase {
             return [];
         }
         const p = player ?? this.currplayer;
-        return allLegalMoveStrings(this.graph, this.board, this.claims, this.claimed, p);
+        return allLegalMoveStrings(this.graph, this.board, this.claims, this.claimed, p, this.stack6);
     }
 
     public validateMove(m: string): IValidationResult {
@@ -332,7 +355,7 @@ export class LyngkGame extends GameBase {
         }
 
         if (m === "pass") {
-            if (anyLegalMove(this.graph, this.board, this.claims, this.claimed, this.currplayer)) {
+            if (anyLegalMove(this.graph, this.board, this.claims, this.claimed, this.currplayer, this.stack6)) {
                 result.message = i18next.t("apgames:validation.lyngk.NO_PASS");
                 return result;
             }
@@ -374,7 +397,10 @@ export class LyngkGame extends GameBase {
             return result;
         }
 
-        if (claim !== undefined && !anyLegalMove(this.graph, this.board, this.claims, this.claimed, this.currplayer)) {
+        if (
+            claim !== undefined
+            && !anyLegalMove(this.graph, this.board, this.claims, this.claimed, this.currplayer, this.stack6)
+        ) {
             result.message = i18next.t("apgames:validation.lyngk.CLAIM_WITHOUT_MOVE");
             return result;
         }
@@ -387,7 +413,10 @@ export class LyngkGame extends GameBase {
             return result;
         }
 
-        if (cells.length >= 2 && pathIsLegal(this.graph, this.board, this.claims, this.currplayer, cells, claim)) {
+        if (
+            cells.length >= 2
+            && pathIsLegal(this.graph, this.board, this.claims, this.currplayer, cells, claim, this.stack6)
+        ) {
             const formatted = formatMove(claim, cells);
             if (!this.moves().includes(formatted)) {
                 this.clearMoveHighlights();
@@ -401,7 +430,15 @@ export class LyngkGame extends GameBase {
             return result;
         }
 
-        const nextCells = legalNextCellsForPath(this.graph, this.board, this.claims, this.currplayer, cells, claim);
+        const nextCells = legalNextCellsForPath(
+            this.graph,
+            this.board,
+            this.claims,
+            this.currplayer,
+            cells,
+            claim,
+            this.stack6,
+        );
         if (nextCells.length > 0) {
             result.valid = true;
             result.complete = 0;
@@ -464,7 +501,17 @@ export class LyngkGame extends GameBase {
         const merged = applyLanding(this.board, origin, terminal);
         this.results.push({ type: "move", who: player, from: origin, to: terminal, what: cells.join("-") });
 
-        if (shouldCaptureStack(this.claims, merged, player)) {
+        if (this.stack6 && shouldWinStack6(this.claims, merged, player)) {
+            this.lastmove = m;
+            this.gameover = true;
+            this.winner = [player];
+            this.results.push({ type: "eog", reason: "stack6" });
+            this.results.push({ type: "winners", players: [player] });
+            this.saveState();
+            return this;
+        }
+
+        if (shouldCaptureStack(this.claims, merged, player, this.stack6)) {
             removeCaptured(this.board, terminal);
             this.captured[player - 1]++;
             this.results.push({ type: "capture", whose: player, where: terminal });
@@ -481,17 +528,26 @@ export class LyngkGame extends GameBase {
         if (this.gameover) {
             return this;
         }
-        if (!bothImmobilized(this.graph, this.board, this.claims, this.claimed)) {
+        if (!bothImmobilized(this.graph, this.board, this.claims, this.claimed, this.stack6)) {
             return this;
         }
         this.gameover = true;
-        this.winner = resolveWinner(this.board, this.claims, this.captured);
-        if (this.winner.length === 2) {
-            this.results.push({ type: "eog", reason: "draw" });
-        } else if (this.captured[0] === this.captured[1]) {
-            this.results.push({ type: "eog", reason: "tiebreak" });
+        if (this.stack6) {
+            this.winner = resolveWinnerStack6(this.board, this.claims);
+            if (this.winner.length === 2) {
+                this.results.push({ type: "eog", reason: "draw" });
+            } else {
+                this.results.push({ type: "eog", reason: "stack6_tiebreak" });
+            }
         } else {
-            this.results.push({ type: "eog", reason: "score" });
+            this.winner = resolveWinner(this.board, this.claims, this.captured);
+            if (this.winner.length === 2) {
+                this.results.push({ type: "eog", reason: "draw" });
+            } else if (this.captured[0] === this.captured[1]) {
+                this.results.push({ type: "eog", reason: "tiebreak" });
+            } else {
+                this.results.push({ type: "eog", reason: "score" });
+            }
         }
         this.results.push({ type: "winners", players: [...this.winner] });
         return this;
@@ -544,6 +600,7 @@ export class LyngkGame extends GameBase {
                         this.currplayer,
                         chain,
                         claim,
+                        this.stack6,
                     );
                     if (cell === last && chain.length === 1) {
                         newmove = formatMove(claim, [cell]);
@@ -686,13 +743,24 @@ export class LyngkGame extends GameBase {
     public sidebarScores(): IScores[] {
         const claimRow = (p: playerid) =>
             this.claimed[p - 1].map((c) => this.statusSheetGlyph("piece", c));
-        return [
+        const rows: IScores[] = [
             { name: this.neutralAreaLabel("apgames:status.lyngk.CLAIMED"), scores: [claimRow(1), claimRow(2)] },
-            {
+        ];
+        if (this.stack6) {
+            rows.push({
+                name: this.neutralAreaLabel("apgames:status.lyngk.TIEBREAK_SCORE"),
+                scores: [
+                    String(tiebreakScore(this.board, this.claims, 1)),
+                    String(tiebreakScore(this.board, this.claims, 2)),
+                ],
+            });
+        } else {
+            rows.push({
                 name: this.neutralAreaLabel("apgames:status.lyngk.CAPTURED"),
                 scores: [String(this.captured[0]), String(this.captured[1])],
-            },
-        ];
+            });
+        }
+        return rows;
     }
 
     public getStartingPosition(): string {
@@ -782,6 +850,23 @@ export class LyngkGame extends GameBase {
             winResult?.type === "winners" && winResult.players.length === 1
                 ? (winResult.players[0]! as playerid)
                 : ((this.winner[0] ?? ctx.defaultSeat) as playerid);
+        if (r.reason === "stack6") {
+            return {
+                actor: this.getChatActorRef(winnerSeat),
+                textKey: "apresults:lyngk.EOG.stack6",
+                textParams: { player: chatPlayerToken(winnerSeat) },
+            };
+        }
+        if (r.reason === "stack6_tiebreak") {
+            return {
+                actor: this.getChatActorRef(winnerSeat),
+                textKey: "apresults:lyngk.EOG.stack6_tiebreak",
+                textParams: {
+                    player: chatPlayerToken(winnerSeat),
+                    count: tiebreakScore(this.board, this.claims, winnerSeat),
+                },
+            };
+        }
         if (r.reason === "tiebreak") {
             return {
                 actor: this.getChatActorRef(winnerSeat),

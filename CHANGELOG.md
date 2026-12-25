@@ -13,14 +13,29 @@ Since the `1.0.0-beta` release, the version in `package.json` has stayed at `1.0
 
 ### Added
 
-- **New games (dev / experimental only):** Agents of MARS, Bagh Chal, Colorfield, DVONN, GIPF, Golomb's Game, Ice Palace, LYNGK, Polypods, PÜNCT, Residuel, Skisma, Squares, TZAAR, YINSH, ZERTZ.
+- **New games (dev / experimental only):** Bagh Chal, Colorfield, Golomb's Game, Ice Palace, Sleepers, Squares.
 
-## [1.0.0-ci] - 2026-12-18
+## [1.0.0-ci] - 2026-12-24
+
+### Added
+
+- **New games:** Agents of M.A.R.S., Anda, Dodo, DVONN, Eneda, GIPF, Hinge, LYNGK, Morelli, Petrary, Polypods, PÜNCT, Residuel, Skisma, TZAAR, YINSH, ZERTZ — production catalogue (`dateAdded` 2026-12-25).
+
+### Changed
+
+- **Docs:** document that `validateMove` is authoritative and `handleClick` should return validation for the emitted move string ([game object](/gameslib/game-object/), [creating games](/gameslib/creating-games/)).
+
+### Fixed
+
+- **PÜNCT:** legal board slides use `validateMove` `complete: 0` (confirm or rotate before commit); `handleClick` no longer overrides `complete` after validation.
+
+## [1.0.0-ci] - 2026-12-20
 
 ### Changed
 
 - **Pinch:** multi-step turns (pinch captures and relocations) render as animation frames derived on demand; single-step turns still use one board; **`custom-randomization`** with `randomMove()` that picks a random empty cell and completes relocations via validation.
 - **Playground (local dev):** Vite resolves a sibling `../renderer/build` checkout for all `@abstractplay/renderer` imports when present, so multicell boundary-walk fixes are visible before the published renderer dep is bumped.
+- **Clear Path:** the dots now mark the vital points of both players at all times, whoever is to move: red for a point vital to Red, blue for one vital to Blue, and a larger purple dot for a point vital to both. Before, only the placements illegal for the player to move were dotted (`version` `20261128`).
 
 ### Added
 
@@ -29,6 +44,7 @@ Since the `1.0.0-beta` release, the version in `package.json` has stayed at `1.0
 - **Bluestone:** **Medium board** variant (30 blue perimeter stones; pentagonal size 7).
 - **Spora:** **Stack height** alternative display — flat disks with stack height as a numeral (black or white via `bestContrast`).
 - **Intermedium:** **Stack height** alternative display and sidebar **Discs on board** (total discs per player, not stack count).
+- **LYNGK:** optional **Stack of 6** variant (`stack6`) — height-six stacks with joker-as-white, instant win on owned six-stack, no five-stack capture; immobilization uses on-board tiebreak score sidebar (`goal>set` catalogue tag).
 
 ### Fixed
 

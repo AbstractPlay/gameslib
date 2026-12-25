@@ -279,6 +279,19 @@ function isSeatModeSubmitBlocked(gamename) {
 
 function randomMoveForActiveSeat(game, gamename) {
     const seat = getActiveSeat(game);
+    if (
+        gameFlagsInclude(game, gamename, "custom-randomization") &&
+        typeof game.randomMove === "function"
+    ) {
+        const full = game.randomMove();
+        if (typeof full === "string" && full.length > 0) {
+            if (full.includes(",")) {
+                const parts = splitPartialRow(full, game.numplayers);
+                return parts[seat - 1] || full;
+            }
+            return full;
+        }
+    }
     if (typeof game.moves === "function") {
         let legal;
         try {
@@ -1535,10 +1548,14 @@ function getPlayerNamesForStatus(game, gamename) {
     if (typeof game.getPlayerNames === "function") {
         playerNames = game.getPlayerNames();
     } else if (gameFlagsInclude(game, gamename, "shared-pieces")) {
-        if (typeof game.player2seat === 'function') {
-            for (let i = 1; i <= game.numplayers; i++) playerNames.push(game.player2seat(i));
+        if (typeof game.player2seat === "function") {
+            for (let i = 1; i <= game.numplayers; i++) {
+                playerNames.push(game.player2seat(i));
+            }
         } else {
-            for (let i = 1; i <= game.numplayers; i++) playerNames.push(`Seat ${i}`);
+            for (let i = 1; i <= game.numplayers; i++) {
+                playerNames.push(`P${i}`);
+            }
         }
     } else {
         for (let i = 1; i <= game.numplayers; i++) {
@@ -2082,32 +2099,46 @@ function _renderScoresSection(game, gamename, playerNames, gameFlags, glyphRende
                         swatch.style.textAlign = 'center';
                         swatch.style.fontSize = '10px';
 
-                        let gc = null;
-                        if (gameFlags.includes("custom-colours") && typeof game.getPlayerColour === 'function') {
-                            gc = game.getPlayerColour(playerNum);
-                        }
+                        const sharedPiecesNoCustom =
+                            gameFlags.includes("shared-pieces") && !gameFlags.includes("custom-colours");
 
-                        const localGlyphOpts = {
-                            ...glyphRenderOptions,
-                            svgid: `scoreSwatchGlyph_${metricId}_${playerNum}`,
-                            prefix: generateUniqueSvgId(),
-                        };
-
-                        try {
-                            let glyphSVG = renderPlaygroundSheetGlyph("piece", gc === null ? playerNum : gc, localGlyphOpts);
-                            swatch.innerHTML = glyphSVG;
-                            const svgElement = swatch.querySelector('svg');
-                            if (svgElement) {
-                                svgElement.style.width = '100%';
-                                svgElement.style.height = '100%';
-                                svgElement.style.display = 'block';
-                            }
-                            swatch.title = `${playerName}: P${playerNum}`;
-                        } catch (e) {
-                            console.error(`Error rendering glyph for player ${playerNum} in scores:`, e);
+                        if (sharedPiecesNoCustom) {
                             swatch.textContent = `P${playerNum}`;
-                            swatch.style.lineHeight = '20px';
-                            swatch.title = `${playerName}: P${playerNum} (render error)`;
+                            swatch.title = `${playerName}: P${playerNum} (shared pieces)`;
+                            swatch.style.backgroundColor = "transparent";
+                            swatch.style.lineHeight = "20px";
+                        } else {
+                            let gc = null;
+                            if (gameFlags.includes("custom-colours") && typeof game.getPlayerColour === "function") {
+                                gc = game.getPlayerColour(playerNum);
+                            }
+
+                            const localGlyphOpts = {
+                                ...glyphRenderOptions,
+                                svgid: `scoreSwatchGlyph_${metricId}_${playerNum}`,
+                                prefix: generateUniqueSvgId(),
+                            };
+
+                            try {
+                                const glyphSVG = renderPlaygroundSheetGlyph(
+                                    "piece",
+                                    gc === null ? playerNum : gc,
+                                    localGlyphOpts,
+                                );
+                                swatch.innerHTML = glyphSVG;
+                                const svgElement = swatch.querySelector("svg");
+                                if (svgElement) {
+                                    svgElement.style.width = "100%";
+                                    svgElement.style.height = "100%";
+                                    svgElement.style.display = "block";
+                                }
+                                swatch.title = `${playerName}: P${playerNum}`;
+                            } catch (e) {
+                                console.error(`Error rendering glyph for player ${playerNum} in scores:`, e);
+                                swatch.textContent = `P${playerNum}`;
+                                swatch.style.lineHeight = "20px";
+                                swatch.title = `${playerName}: P${playerNum} (render error)`;
+                            }
                         }
                         playerDiv.appendChild(swatch);
 
@@ -2713,7 +2744,8 @@ function refreshVariantAvailability() {
     if (!currentAllVariants || currentAllVariants.length === 0) {
         return;
     }
-    const availability = APGames.evaluateAvailability(currentAllVariants, collectActiveVariantUids());
+    const active = collectActiveVariantUids();
+    const availability = APGames.evaluateAvailability(currentAllVariants, active);
     for (const v of currentAllVariants) {
         if (v.uid.startsWith("#")) {
             continue;
@@ -2723,7 +2755,8 @@ function refreshVariantAvailability() {
             continue;
         }
         const entry = availability.get(v.uid);
-        input.disabled = entry !== undefined && !entry.selectable;
+        const selectable = entry === undefined || entry.selectable;
+        input.disabled = !selectable;
     }
 }
 
@@ -3246,6 +3279,17 @@ function partitionInputModes(modes) {
     return { groups, ungrouped };
 }
 
+/** Challenge variant groups: #${group} first when declared in gameinfo; keep engine order for the rest. */
+function orderGroupedVariantsForUi(groupVariants, groupName) {
+    const sentinelUid = `#${groupName}`;
+    const idx = groupVariants.findIndex((v) => v.uid === sentinelUid);
+    if (idx > 0) {
+        const [sentinel] = groupVariants.splice(idx, 1);
+        groupVariants.unshift(sentinel);
+    }
+    return groupVariants;
+}
+
 /** @returns {string[]} */
 function readPlaygroundInputModeSelection() {
     const active = [];
@@ -3613,6 +3657,7 @@ document.addEventListener("DOMContentLoaded", function(event) {
                     description: ""
                 });
             }
+            orderGroupedVariantsForUi(groupVariants, groupName);
 
             let defaultCheckedUid = `#${groupName}`;
             const explicitDefault = groupVariants.find(v => v.default === true);
@@ -4699,6 +4744,7 @@ document.addEventListener("DOMContentLoaded", function(event) {
                 });
 
                 updateDisplayOptions(game);
+                syncVariantConstraints();
 
             } catch (error) {
                 console.error("Error restoring game state or variants/display:", error);

@@ -177,6 +177,35 @@ export function stepOrient(code: PieceCode, orient: number, delta: 1 | -1): numb
     return next;
 }
 
+/** Next distinct orient in `delta` direction that appears in `legal` (skips illegal holds). */
+export function stepOrientAmongLegal(
+    code: PieceCode,
+    orient: number,
+    delta: 1 | -1,
+    legal: readonly number[],
+): number {
+    if (legal.length === 0) {
+        return normalizeOrient(code, orient);
+    }
+    if (legal.length === 1) {
+        return legal[0]!;
+    }
+    const list = distinctOrients(code);
+    const legalSet = new Set(legal.map((o) => normalizeOrient(code, o)));
+    let idx = list.indexOf(normalizeOrient(code, orient));
+    if (idx < 0) {
+        idx = 0;
+    }
+    for (let i = 0; i < list.length; i++) {
+        idx = (idx + delta + list.length) % list.length;
+        const candidate = list[idx]!;
+        if (legalSet.has(candidate)) {
+            return candidate;
+        }
+    }
+    return legal[0]!;
+}
+
 export interface PieceDot {
     cell: string;
     role: DotRole;
@@ -211,9 +240,15 @@ export function pieceDots(
     return axialTemplateToBoardDots(graph, cells, punctCell);
 }
 
-export function pieceCellsSorted(dots: PieceDot[]): [string, string, string] {
-    const punct = dots.find((d) => d.role === "punct")!.cell;
+export function pieceCellsSorted(dots: PieceDot[]): [string, string, string] | undefined {
+    if (dots.length !== 3) {
+        return undefined;
+    }
+    const punct = dots.find((d) => d.role === "punct")?.cell;
     const minors = dots.filter((d) => d.role === "minor").map((d) => d.cell).sort();
+    if (punct === undefined || minors.length !== 2) {
+        return undefined;
+    }
     return [punct, minors[0]!, minors[1]!];
 }
 

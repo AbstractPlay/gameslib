@@ -250,6 +250,19 @@
       "man": "{{player}} hat eine Gruppe der Größe {{count}} von {{from}} in Richtung {{dir}} gezogen."
     }
   },
+  "anda": {
+    "CAPTURE": {
+      "default": "{{player}} hat Steine bei {{where}} erstickt."
+    },
+    "PASS": {
+      "default": "{{player}} hat einen gegnerischen Stein aus dem Gefängnis genommen und gepasst.",
+      "pie": "{{player}} hat das Komi-Angebot angenommen und spielt als Zweiter."
+    },
+    "EOG": {
+      "annihilate": "Alle gegnerischen Gruppen wurden entfernt.",
+      "no_moves": "Der Spieler am Zug hat keine legale Platzierung."
+    }
+  },
   "arimaa": {
     "ANNOUNCE": {
       "default": "Diese Stellung kam bereits vor. Weitere Wiederholungen dieser Stellung sind verboten."
@@ -686,6 +699,11 @@
       "default": "{{player}} hat {{what}} vom Markt gegen {{with}} bei {{where}} getauscht."
     }
   },
+  "dodo": {
+    "EOG": {
+      "immobilize": "{{player}} hat keinen legalen Zug mehr und gewinnt das Spiel."
+    }
+  },
   "druid": {
     "HEX_EDGE": {
       "N": "Nördlichen (N)",
@@ -759,6 +777,18 @@
       "discard": "{{player}} hat die Karte {{what}} abgelegt.",
       "existing": "{{player}} nutzte {{what}}, um Vogel #{{where}} wachsen zu lassen.",
       "new": "{{player}} hat mit dem {{what}} einen neuen Vogel ausgebrütet."
+    }
+  },
+  "eneda": {
+    "CAPTURE": {
+      "default": "{{player}} hat Steine bei {{where}} erstickt."
+    },
+    "PASS": {
+      "default": "{{player}} hat einen gegnerischen Stein aus dem Gefängnis genommen und gepasst.",
+      "pie": "{{player}} hat das Komi-Angebot angenommen und spielt als Zweiter."
+    },
+    "EOG": {
+      "immobilize": "Der Gegner hat keinen legalen Zug."
     }
   },
   "entrapment": {
@@ -988,6 +1018,19 @@
       "repetition": "Das Spiel ist beendet, da dieselbe Stellung dreimal durch denselben Spieler entstanden ist."
     }
   },
+  "hinge": {
+    "MOVE": {
+      "default": "{{player}} hat {{from}} nach {{to}} geschoben."
+    },
+    "CONVERT": {
+      "default_one": "{{player}} hat den Stein auf {{where}} umgedreht.",
+      "default_other": "{{player}} hat die Steine auf {{where}} umgedreht."
+    },
+    "EOG": {
+      "annihilate": "Alle gegnerischen Steine wurden geschlagen.",
+      "immobilize": "Der Gegner hat keinen legalen Zug mehr."
+    }
+  },
   "homeworlds": {
     "BUILD": {
       "build": "{{player}} baut ein {{what}} im System {{where}}."
@@ -1141,6 +1184,8 @@
       "score": "{{player}} gewinnt mit den meisten geschlagenen Stapeln.",
       "score_log": "{{player}} gewinnt mit {{count}} eroberten Stapeln.",
       "tiebreak": "{{player}} gewinnt durch Feinwertung.",
+      "stack6": "{{player}} gewinnt durch das Vollenden eines Sechserstapels.",
+      "stack6_tiebreak": "{{player}} gewinnt mit einer Tiebreak-Wertung von {{count}}.",
       "draw": "Das Spiel endet unentschieden."
     }
   },
@@ -1248,6 +1293,23 @@
     },
     "TAKE": {
       "default": "{{player}} hat ein Erz ({{ore}}) genommen."
+    }
+  },
+  "morelli": {
+    "CONVERT": {
+      "default_one": "{{player}} hat den Stein auf {{where}} umgewandelt.",
+      "default_other": "{{player}} hat Steine auf {{where}} umgewandelt."
+    },
+    "SET": {
+      "default_one": "{{player}} hat den Rahmen {{frames}} vervollständigt.",
+      "default_other": "{{player}} hat die Rahmen {{frames}} vervollständigt."
+    },
+    "CLAIM": {
+      "default": "{{player}} hat den Thron beansprucht."
+    },
+    "EOG": {
+      "no_moves": "Das Spiel ist beendet, da der am Zug befindliche Spieler keinen legalen Zug mehr hat.",
+      "draw": "Das Spiel endet unentschieden; der Thron wurde nie beansprucht."
     }
   },
   "murus": {
@@ -1363,6 +1425,22 @@
     "CAPTURE": {
       "default": "{{player}} hat {{count}} Steine geschlagen.",
       "self": "{{player}} hat {{count}} der eigenen Steine geschlagen."
+    }
+  },
+  "petrary": {
+    "STEP": {
+      "stack": "{{player}} bewegte einen Stapel von {{from}} nach {{to}}."
+    },
+    "STACK": {
+      "default": "{{player}} stapelte {{what}} von {{from}} auf den Soldaten auf {{to}}."
+    },
+    "LAUNCH": {
+      "default": "{{player}} katapultierte einen Soldaten von {{from}} und traf den gegnerischen {{what}} auf {{to}}."
+    },
+    "EOG": {
+      "sovereign": "Das Spiel ist beendet, da ein Herrscher getroffen wurde.",
+      "farrow": "Das Spiel ist beendet, da ein Herrscher seinen Zug auf der hintersten Reihe begonnen hat.",
+      "consecutive_passes": "Das Spiel endet unentschieden, da beide Spieler nacheinander gepasst haben."
     }
   },
   "phutball": {
@@ -1578,6 +1656,52 @@
   "skisma": {
     "EOG": {
       "surround": "Das Spiel ist beendet, da ein gegnerischer Stein umzingelt wurde."
+    }
+  },
+  "sleepers": {
+    "EOG": {
+      "morale": "{{player}} hat gewonnen, da ein Gegner durch Moralverlust eliminiert wurde.",
+      "capture": "{{player}} hat gewonnen, da ein Gegner durch Gefangennahme eliminiert wurde.",
+      "attrition": "{{player}} hat gewonnen, da ein Gegner durch Zermürbung eliminiert wurde.",
+      "liberation": "{{player}} hat durch Befreiung gewonnen.",
+      "success": "{{player}} hat durch Erfolg gewonnen.",
+      "last_opponent": "{{player}} hat als letzter verbleibender Spieler im Spiel gewonnen."
+    },
+    "RECRUIT": {
+      "default": "{{player}} hat {{agent}} auf {{where}} rekrutiert."
+    },
+    "RECRUIT_HIDDEN": {
+      "default": "{{player}} hat einen Schläfer auf {{where}} rekrutiert."
+    },
+    "FLIP_WAKE": {
+      "default": "{{player}} dreht {{where}} um und deckt {{agent}} auf."
+    },
+    "FLIP_DOWN": {
+      "default": "{{player}} dreht {{where}} verdeckt."
+    },
+    "MOVE_AGENT": {
+      "default": "{{player}} hat {{agent}} von {{from}} nach {{to}} bewegt."
+    },
+    "CAPTURE_AGENT": {
+      "default": "{{agent}} wurde auf {{where}} gefangen genommen."
+    },
+    "CAPTURE_HIDDEN": {
+      "default": "Ein Schläfer wurde auf {{where}} gefangen genommen."
+    },
+    "IMMIGRATION_RETURN": {
+      "default": "{{agent}} wurde von {{where}} zurückgeschickt."
+    },
+    "IMMIGRATION_RETURN_HIDDEN": {
+      "default": "Ein Schläfer wurde von {{where}} zurückgeschickt."
+    },
+    "DESTROY_AGENTS": {
+      "default": "Agenten wurden auf {{where}} zerstört."
+    },
+    "USE": {
+      "default": "{{player}} hat {{agent}} eingesetzt."
+    },
+    "SWAP": {
+      "default": "{{player}} hat {{where}} mit {{with}} getauscht."
     }
   },
   "slyde": {

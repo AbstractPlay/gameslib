@@ -250,6 +250,19 @@
       "man": "{{player}} a déplacé un groupe de taille {{count}} depuis {{from}} dans la direction {{dir}}."
     }
   },
+  "anda": {
+    "CAPTURE": {
+      "default": "{{player}} a étouffé des pierres en {{where}}."
+    },
+    "PASS": {
+      "default": "{{player}} a pris une pièce adverse de la prison et a passé.",
+      "pie": "{{player}} a accepté l'offre de komi et joue en second."
+    },
+    "EOG": {
+      "annihilate": "Tous les groupes adverses ont été retirés.",
+      "no_moves": "Le joueur dont c'est le tour n'a aucun placement légal."
+    }
+  },
   "arimaa": {
     "ANNOUNCE": {
       "default": "Cette position s'est déjà produite. Les répétitions ultérieures de cette position sont interdites."
@@ -686,6 +699,11 @@
       "default": "{{player}} a échangé {{what}} du marché avec {{with}} en {{where}}."
     }
   },
+  "dodo": {
+    "EOG": {
+      "immobilize": "{{player}} n'a aucun coup légal et gagne la partie."
+    }
+  },
   "druid": {
     "HEX_EDGE": {
       "N": "nord (N)",
@@ -759,6 +777,18 @@
       "discard": "{{player}} a défaussé la carte {{what}}.",
       "existing": "{{player}} a utilisé {{what}} pour agrandir l'oiseau nº{{where}}.",
       "new": "{{player}} a fait éclore un nouvel oiseau avec {{what}}."
+    }
+  },
+  "eneda": {
+    "CAPTURE": {
+      "default": "{{player}} a étouffé des pierres en {{where}}."
+    },
+    "PASS": {
+      "default": "{{player}} a pris une pièce adverse de la prison et a passé.",
+      "pie": "{{player}} a accepté l'offre de komi et joue en second."
+    },
+    "EOG": {
+      "immobilize": "L'adversaire n'a aucun coup légal."
     }
   },
   "entrapment": {
@@ -988,6 +1018,19 @@
       "repetition": "La partie est terminée car la même position s'est produite trois fois par le même joueur."
     }
   },
+  "hinge": {
+    "MOVE": {
+      "default": "{{player}} a fait glisser {{from}} vers {{to}}."
+    },
+    "CONVERT": {
+      "default_one": "{{player}} a retourné la pièce en {{where}}.",
+      "default_other": "{{player}} a retourné les pièces en {{where}}."
+    },
+    "EOG": {
+      "annihilate": "Tous les jetons adverses ont été capturés.",
+      "immobilize": "L'adversaire n'a aucun coup légal."
+    }
+  },
   "homeworlds": {
     "BUILD": {
       "build": "{{player}} a construit un {{what}} dans le système {{where}}."
@@ -1141,6 +1184,8 @@
       "score": "{{player}} gagne avec le plus grand nombre de piles capturées.",
       "score_log": "{{player}} gagne avec {{count}} piles capturées.",
       "tiebreak": "{{player}} gagne au départage.",
+      "stack6": "{{player}} gagne en complétant une pile de six.",
+      "stack6_tiebreak": "{{player}} gagne au départage avec un score de {{count}}.",
       "draw": "La partie est nulle."
     }
   },
@@ -1248,6 +1293,23 @@
     },
     "TAKE": {
       "default": "{{player}} a pris un minerai ({{ore}})."
+    }
+  },
+  "morelli": {
+    "CONVERT": {
+      "default_one": "{{player}} a converti la pièce en {{where}}.",
+      "default_other": "{{player}} a converti les pièces en {{where}}."
+    },
+    "SET": {
+      "default_one": "{{player}} a terminé le cadre {{frames}}.",
+      "default_other": "{{player}} a terminé les cadres {{frames}}."
+    },
+    "CLAIM": {
+      "default": "{{player}} a revendiqué le trône."
+    },
+    "EOG": {
+      "no_moves": "La partie est terminée car le joueur dont c'est le tour n'a aucun coup légal.",
+      "draw": "Partie nulle ; le trône n'a jamais été revendiqué."
     }
   },
   "murus": {
@@ -1363,6 +1425,22 @@
     "CAPTURE": {
       "default": "{{player}} a capturé {{count}} pièces.",
       "self": "{{player}} a capturé {{count}} de ses propres pièces."
+    }
+  },
+  "petrary": {
+    "STEP": {
+      "stack": "{{player}} a déplacé une pile de {{from}} vers {{to}}."
+    },
+    "STACK": {
+      "default": "{{player}} a empilé un {{what}} depuis {{from}} sur le soldat en {{to}}."
+    },
+    "LAUNCH": {
+      "default": "{{player}} a lancé un soldat depuis {{from}} et a touché le {{what}} ennemi en {{to}}."
+    },
+    "EOG": {
+      "sovereign": "La partie s'est terminée car un souverain a été touché.",
+      "farrow": "La partie s'est terminée car un souverain a commencé son tour sur la rangée opposée.",
+      "consecutive_passes": "La partie s'est terminée par un match nul car les deux joueurs ont passé leur tour consécutivement."
     }
   },
   "phutball": {
@@ -1578,6 +1656,52 @@
   "skisma": {
     "EOG": {
       "surround": "La partie est terminée car une pierre adverse a été encerclée."
+    }
+  },
+  "sleepers": {
+    "EOG": {
+      "morale": "{{player}} a gagné car un adversaire a été éliminé par le moral.",
+      "capture": "{{player}} a gagné car un adversaire a été éliminé par capture.",
+      "attrition": "{{player}} a gagné car un adversaire a été éliminé par attrition.",
+      "liberation": "{{player}} a gagné par libération.",
+      "success": "{{player}} a gagné par succès.",
+      "last_opponent": "{{player}} a gagné en tant que dernier joueur en jeu."
+    },
+    "RECRUIT": {
+      "default": "{{player}} a recruté {{agent}} à {{where}}."
+    },
+    "RECRUIT_HIDDEN": {
+      "default": "{{player}} a recruté un agent dormeur à {{where}}."
+    },
+    "FLIP_WAKE": {
+      "default": "{{player}} retourne {{where}}, révélant {{agent}}."
+    },
+    "FLIP_DOWN": {
+      "default": "{{player}} retourne {{where}} face cachée."
+    },
+    "MOVE_AGENT": {
+      "default": "{{player}} a déplacé {{agent}} de {{from}} vers {{to}}."
+    },
+    "CAPTURE_AGENT": {
+      "default": "{{agent}} a été capturé à {{where}}."
+    },
+    "CAPTURE_HIDDEN": {
+      "default": "Un agent dormeur a été capturé à {{where}}."
+    },
+    "IMMIGRATION_RETURN": {
+      "default": "{{agent}} a été renvoyé de {{where}}."
+    },
+    "IMMIGRATION_RETURN_HIDDEN": {
+      "default": "Un agent dormeur a été renvoyé de {{where}}."
+    },
+    "DESTROY_AGENTS": {
+      "default": "Des agents ont été détruits à {{where}}."
+    },
+    "USE": {
+      "default": "{{player}} a utilisé {{agent}}."
+    },
+    "SWAP": {
+      "default": "{{player}} a échangé {{where}} avec {{with}}."
     }
   },
   "slyde": {

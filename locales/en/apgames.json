@@ -713,7 +713,8 @@
     },
     "lyngk": {
       "CLAIMED": "Claimed colours",
-      "CAPTURED": "Captured stacks"
+      "CAPTURED": "Captured stacks",
+      "TIEBREAK_SCORE": "Tiebreak score"
     },
     "meg": {
       "OFFENSE": "Offensive player",
@@ -743,6 +744,9 @@
     },
     "scribe": {
       "MINI_GRIDS": "Mini grids won"
+    },
+    "sleepers": {
+      "SUPPLY": "Supply (hand + reserve)"
     },
     "squares": {
       "COMBAT": "Combat",
@@ -1032,6 +1036,21 @@
       "SUPERKO": "Superko: you may not repeat a previous board state.",
       "TOO_MANY": "You may only select up to {{count}} pieces to move as a group.",
       "TOO_MANY_MOVES": "You may only move two groups in a normal turn."
+    },
+    "anda": {
+      "BAD_KOMI": "The first move of the game must be an integer for prison komi (player 1 pieces). You may not offer more than the number of cells on the board plus one.",
+      "BAD_PASS": "You must remove an enemy piece from the prison to pass.",
+      "BAD_PIE": "You may not accept pie at this point in the game.",
+      "INITIAL_INSTRUCTIONS_komi": "Enter the number of player 1 pieces to place in the starting prison. Player 2 will then choose a seat.",
+      "INITIAL_INSTRUCTIONS_pie": "Pass to accept komi and play second, or place two opening stones on the board to take player 1.",
+      "INITIAL_INSTRUCTIONS_play": "Place on an empty point, or pass to take an enemy piece from the prison (when available).",
+      "INITIAL_INSTRUCTIONS_play2": "Place two stones separated by at least two empty cells.",
+      "INITIAL_INSTRUCTIONS_play3": "Place two stones separated by at least three empty points.",
+      "SUICIDE": "You may not place so that the stone you placed is the only one of your colour smothered at the end of your turn.",
+      "TOO_CLOSE": "Opening stones must be at least two empty cells apart.",
+      "TOO_CLOSE_SQUARE": "Opening stones must be at least three empty points apart.",
+      "SUPERKO": "That placement would repeat an earlier position (board, prison, and turn).",
+      "NEGATIVE_KOMI": "Are you sure? Negative komi is only for handicaps."
     },
     "archimedes": {
       "FLEET_FULL": "You may not have more than 12 pieces.",
@@ -1813,6 +1832,14 @@
       "TOOFAR": "You can only move as far as your stack is high.",
       "TOOFAR_edge": "The stack at {{from}} can't reach the edge from there."
     },
+    "dodo": {
+      "INITIAL_INSTRUCTIONS": "Select one of your checkers, then click an empty cell to move it forward.",
+      "PARTIAL": "Select the empty cell to move to, or select a different checker.",
+      "NOT_YOURS": "You can only move your own checkers.",
+      "OCCUPIED": "Moves are only to empty cells.",
+      "FORWARD": "Checkers may only move one cell directly forward or diagonally forward.",
+      "GAMEOVER": "The game is already over."
+    },
     "domineering": {
       "INITIAL_INSTRUCTIONS": "The first player must place two vertically adjacent pieces on empty squares, the second player must place two horizontally pieces on empty squares. The player without legal moves loses the game.",
       "INITIAL_INSTRUCTIONS_QUELHAS": "The first player must place two pieces on empty squares in the same column (without other pieces in between); then all in-between squares will also be occupied with friendly stones. The second player does the same, but for the rows. The player without legal moves wins the game.",
@@ -1875,6 +1902,21 @@
       "LABEL_DISCARD": "Discard pile",
       "SELECT_DEST": "Select the plus sign to add the card to an existing bird or to hatch a new one, or click the discard pile to discard the card.",
       "SELECT_SRC": "Click the draw deck to draw a face-down card, or click the face-up card in the discard pile to draw it instead."
+    },
+    "eneda": {
+      "BAD_KOMI": "The first move of the game must be an integer for prison komi (player 1 pieces). You may not offer more than the number of cells on the board plus one.",
+      "BAD_PASS": "You must remove an enemy piece from the prison to pass.",
+      "BAD_PIE": "You may not accept pie at this point in the game.",
+      "INITIAL_INSTRUCTIONS_komi": "Enter the number of player 1 pieces to place in the starting prison. Player 2 will then choose a seat.",
+      "INITIAL_INSTRUCTIONS_pie": "Pass to accept komi and play second, or place two opening stones on the board to take player 1.",
+      "INITIAL_INSTRUCTIONS_play": "Place on an empty point, or pass to take an enemy piece from the prison (when available).",
+      "INITIAL_INSTRUCTIONS_square2": "Place two stones on opposite edges of the board.",
+      "SUICIDE": "You may not place so that the stone you placed is the only one of your colour smothered at the end of your turn.",
+      "NEW_GROUP": "You may not create a new group unless the board changes.",
+      "BLOCKED_SMOTHER": "You may not smother a group that eliminated all of your groups on the previous turn.",
+      "NOT_OPPOSITE": "Opening stones must be on opposite board edges.",
+      "NOT_EDGE": "Opening stones must be placed on a board edge.",
+      "NEGATIVE_KOMI": "Are you sure? Negative komi is only for handicaps."
     },
     "enso": {
       "INITIAL_INSTRUCTIONS": "Select a piece to move.",
@@ -2153,8 +2195,8 @@
       "INITIAL_INSTRUCTIONS": "Click an empty dot to place a piece from your reserve, then click the first spot along a line to push it into play.",
       "INITIAL_INSTRUCTIONS_TOURNAMENT": "On a dot: a GIPF-piece is placed first; click the dot again to switch to a single or clear it. Then push along a line. GIPF entries end with G (e.g. e1-e2G).",
       "INITIAL_INSTRUCTIONS_PUSH": "Click the first spot along a line to complete your move.",
-      "INITIAL_INSTRUCTIONS_CAPTURE": "Marked pieces must be removed. Click any highlighted mandatory piece to fill the capture line in the move box, then submit it.",
-      "INITIAL_INSTRUCTIONS_CAPTURE_OPTIONAL": "Click a highlighted mandatory piece for the full capture line, or click an optional GIPF-piece to leave it on the board. Submit the capture notation when finished.",
+      "INITIAL_INSTRUCTIONS_CAPTURE": "The highlighted pieces will be captured by default. Click on a mandatory piece to start the default capture (or to reset to the default capture), then click on any optional pieces to toggle them. Complete your move to capture all highlighted pieces.",
+      "INITIAL_INSTRUCTIONS_CAPTURE_OPTIONAL": "The highlighted pieces will be captured by default. Click on a mandatory piece to start the default capture (or to reset to the default capture), then click on any optional pieces to toggle them. Complete your move to capture all highlighted pieces.",
       "INITIAL_INSTRUCTIONS_CHOOSE_ROW": "Click a highlighted row to remove it first.",
       "BLOCKED_LINE": "That line is blocked; you cannot push a piece off the board.",
       "DOT_OCCUPIED": "That dot already has a piece.",
@@ -2289,6 +2331,17 @@
     },
     "hexy": {
       "INITIAL_INSTRUCTIONS": "Select an empty cell. If you select a perimeter cell, the mirror piece will be placed automatically."
+    },
+    "hinge": {
+      "INITIAL_INSTRUCTIONS": "Place on an empty interior cell, or click your piece and swipe to a highlighted cell.",
+      "NOT_YOUR_PIECE": "{{where}} is not one of your pieces.",
+      "NO_DESTINATIONS": "That piece has no legal swipe.",
+      "ILLEGAL_PLACEMENT": "You may not place at {{where}}.",
+      "EDGE_PLACEMENT": "{{where}} is on the border. Place on an interior cell.",
+      "SINGLETON_TOUCHES_ENEMY": "A lone stone at {{where}} cannot be placed next to an enemy. Join a friendly group or place away from enemies.",
+      "ILLEGAL_SWIPE": "That swipe is not legal.",
+      "PICK_FLIP": "Choose which enemy group to flip.",
+      "INVALID_FLIP": "That is not a legal group to flip."
     },
     "homeworlds": {
       "attack": {
@@ -2753,6 +2806,12 @@
       "PARTIAL_PLACE2": "On the first move of the game, place two red pieces and one blue piece. Click an empty space to place the blue piece.",
       "LABEL_ORE": "{{player}}'s ore"
     },
+    "morelli": {
+      "INITIAL_INSTRUCTIONS": "Click one of your pieces, then click a highlighted square to move it.",
+      "NOT_YOUR_PIECE": "{{where}} is not one of your pieces.",
+      "NO_DESTINATIONS": "That piece has no legal move.",
+      "INVALID_DESTINATION": "You cannot move there."
+    },
     "morphos": {
       "BAD_PASS": "You may not pass if legal moves are available.",
       "CAP_OR_PLACE": "In double placement, you may either place two stones or capture a single stone. You can't do both.",
@@ -3001,6 +3060,20 @@
     "pente": {
       "OVERLINE_FORBIDDEN": "In this variant, you may not make a placement that creates an overline."
     },
+    "petrary": {
+      "INITIAL_INSTRUCTIONS": "Select one of your pieces or stacks to move it, or a stack to launch its bottom soldier.",
+      "MUST_PASS": "You have no legal moves and must pass.",
+      "PARTIAL": "Select an empty space or a friendly lone soldier to step to, or an enemy piece in a straight line to launch at (stacks only).",
+      "NOT_YOURS": "You can only move your own pieces.",
+      "BACKWARD": "Pieces and stacks can only step forward or sideways, never backward.",
+      "NOT_ADJACENT": "Steps are to an adjacent space only.",
+      "BAD_STACK": "You can only stack a lone piece onto an adjacent lone friendly soldier.",
+      "LAUNCH_LONE": "Only the bottom soldier of a stack can be launched.",
+      "LAUNCH_LINE": "A launch must travel in a straight line over empty spaces.",
+      "LAUNCH_TARGET": "A launch must land on an enemy piece.",
+      "LAUNCH_GENERAL": "A general, and any stack topped by a general, cannot be hit.",
+      "CANNOT_PASS": "You may only pass when you have no other legal move."
+    },
     "phutball": {
       "BAD_DIRECTION": "You can only jump orthogonally or diagonally. The jump from {{from}} to {{to}} is invalid.",
       "CAN_JUMP": "Select the destination of your jump.",
@@ -3118,17 +3191,17 @@
     },
     "polypods": {
       "INITIAL_INSTRUCTIONS": "Place a piece on an empty space.",
-      "DEADPOLYPOD": "Invalid placement: the resulting polypod would have more cores than feet.",
+      "DEADPOLYPOD": "The resulting polypod would be dead: {{cores}} cores, {{feet}} feet.",
       "ENEMYCORE": "You may not place next to an opponent core.",
-      "NOFOLLOWUP": "Energized Polypods: when eating a remains marker, a valid bonus move must be available next to the same polypod.",
-      "BONUS": "Energized: you must make an additional placement on an empty cell adjacent to the active polypod.",
+      "NOFOLLOWUP": "Energized: no second move available after eating a marker.",
+      "BONUS": "Energized: make an additional placement on an empty cell adjacent to the active polypod.",
       "BONUS_INVALID": "Not a valid second action: ",
-      "BONUSNOREMAINS": "The second placement of a multi-action turn may not be on a remains marker.",
+      "BONUSNOREMAINS": "The second placement may not be on a remains marker.",
       "BONUS_NOT_ADJACENT": "The second placement must be adjacent to the active polypod.",
       "MUSTEAT": "The first placement of a multi-action turn must be on a remains marker.",
-      "SCAVENGING_MARKER": "Scavenging: you may only place on a remains marker if no attack would occur.",
+      "SCAVENGING_MARKER": "Scavenging: attacking is not allowed when placing on a marker.",
       "SELECTREMAINS": "Scavenging: after a non-attacking move, select an adjacent remains marker to remove (if available).",
-      "SELECTREMAINSINVALID": "Scavenging: you must select one of the remains markers adjacent to the placed piece.",
+      "SELECTREMAINSINVALID": "Scavenging: select one of the remains markers adjacent to the placed piece.",
       "SCAVENGEDOUBLE": "Scavenging: a double move can only happen when not attacking, and then eating an adjacent remains marker."
     },
     "pontedd": {
@@ -3506,6 +3579,67 @@
     "skisma": {
       "INSTRUCTIONS": "Select an empty cell to place a stone.",
       "SUICIDE": "You may not place a stone at {{where}}: it would be surrounded."
+    },
+    "sleepers": {
+      "INITIAL_INSTRUCTIONS": "Recruit a sleeper from your hand to an empty cell, or wake up to two of your own sleepers and resolve their abilities.",
+      "GAMEOVER": "The game is already over.",
+      "NOT_IMPLEMENTED": "This move is not valid yet.",
+      "INACTIVE_SEAT": "That player is eliminated and cannot act.",
+      "RECRUIT_ONLY_PLY": "Complete recruit as a single action (wake and other steps come later).",
+      "INVALID_RECRUIT": "Use recruit@cell,handIndex (for example recruit@a3,0).",
+      "PARTIAL_RECRUIT": "Choose an empty cell to recruit your sleeper.",
+      "NOT_IN_HAND": "That tile is not in your hand.",
+      "BAD_HAND_INDEX": "Hand slot {{index}} is empty.",
+      "INVALID_WAKE": "Use wake@cell to activate one of your sleeper agents.",
+      "NOT_SLEEPER": "There is no friendly sleeper at {{where}}.",
+      "NOT_YOUR_SLEEPER": "{{where}} is not one of your sleepers.",
+      "ELIMINATED_OWNER": "That sleeper cannot be activated.",
+      "MIXED_RECRUIT_WAKE": "Recruit and wake cannot be combined in the same turn.",
+      "TOO_MANY_ACTIVATIONS": "You may activate at most two sleepers per turn.",
+      "DUPLICATE_WAKE": "You already activated {{where}} this turn.",
+      "FINISH_SECOND_WAKE": "Finish or correct the second activation before submitting.",
+      "OPTIONAL_SECOND_WAKE": "You may submit now or activate one more sleeper.",
+      "FINISH_DIVERSION": "An adjacent agent can be relocated: use diversion@from,to to move any agent to an empty cell.",
+      "INVALID_DIVERSION": "Use diversion@from,to (for example diversion@b2,e4).",
+      "INVALID_ACTION": "That action is not valid in this activation.",
+      "DIVERSION_NO_AGENT": "There is no agent at {{where}} to move.",
+      "DIVERSION_SAME_CELL": "Choose a different empty destination cell.",
+      "FINISH_INFORMANT": "Choose an agent to flip: use informant@cell to toggle face-up or face-down.",
+      "INVALID_INFORMANT": "Use informant@cell (for example informant@b2).",
+      "INFORMANT_NO_AGENT": "There is no agent at {{where}} to flip.",
+      "FINISH_POLICE": "Capture jumps are available: use police@start,land1,... along a full jump path until no more captures remain.",
+      "INVALID_POLICE": "Use police@start,land1,... (for example police@b2,d4).",
+      "POLICE_WRONG_START": "The police jump path must start at the activated cell ({{start}}).",
+      "POLICE_NO_PIECE": "There is no friendly police agent at {{where}} to jump.",
+      "FINISH_RECRUITER": "Recruit one sleeper from your hand to an empty cell: use recruiter@cell,handIndex.",
+      "INVALID_RECRUITER": "Use recruiter@cell,handIndex (for example recruiter@a3,0).",
+      "PARTIAL_RECRUITER": "Choose an empty cell to place the sleeper from your hand.",
+      "FINISH_IMMIGRATION": "Click up to two agents on the board to return them to their owners' hands. If you only want one return, click that agent, then click an empty cell.",
+      "INVALID_IMMIGRATION": "Click one or two agents to return, or click an agent and then an empty cell to finish with a single return.",
+      "IMMIGRATION_NO_AGENT": "There is no agent at {{where}} to return.",
+      "IMMIGRATION_DUPLICATE": "Each agent can only be returned once per immigration.",
+      "OPTIONAL_SECOND_IMMIGRATION": "Click another agent to return it, or click an empty cell to finish without a second return.",
+      "FINISH_DOUBLE": "Choose an agent to swap with: use double@cell to exchange position and identity.",
+      "INVALID_DOUBLE": "Use double@cell (for example double@b2).",
+      "DOUBLE_NO_AGENT": "There is no agent at {{where}} to swap with.",
+      "DOUBLE_SAME_CELL": "Choose a different agent to swap with.",
+      "FINISH_RINGLEADER": "Wake up to two friendly sleepers: use ringleader@cell for each sleeper you activate.",
+      "INVALID_RINGLEADER": "Use ringleader@cell (for example ringleader@b2).",
+      "OPTIONAL_SECOND_RINGLEADER": "You may wake one more friendly sleeper with ringleader@cell or submit now.",
+      "RINGLEADER_NO_SLEEPER": "There is no friendly sleeper at {{where}}.",
+      "RINGLEADER_DUPLICATE": "You already activated {{where}} via the ringleader.",
+      "RINGLEADER_SELF": "The ringleader cannot target itself.",
+      "RINGLEADER_TOO_MANY": "The ringleader may activate at most two friendly sleepers per turn.",
+      "FINISH_DISGUISE": "Choose an adjacent active agent with an activation ability: use disguise@cell (scientist and militia cannot be copied).",
+      "INVALID_DISGUISE": "Use disguise@cell (for example disguise@b2).",
+      "DISGUISE_NO_AGENT": "There is no agent at {{where}} to copy.",
+      "DISGUISE_NOT_ADJACENT": "The copied agent must be adjacent to the Master of Disguise.",
+      "DISGUISE_NOT_ACTIVE": "You may only copy an active agent's ability.",
+      "DISGUISE_PASSIVE": "Scientist and militia have no activation ability — choose an adjacent agent with an activatable power.",
+      "DISGUISE_SELF": "The Master of Disguise cannot copy itself.",
+      "LABEL_HAND": "{{player}} hand",
+      "LABEL_RESERVE": "{{player}} reserve",
+      "LABEL_GRAVEYARD": "Graveyard"
     },
     "slimetrail": {
       "INITIAL_INSTRUCTIONS": "Move the ball to an adjacent empty cell.",
@@ -4463,6 +4597,7 @@
     "amazons": "A two-player game played on a 10x10 board. Each player has four queens (the eponymous amazons). Each turn, you move one of the queens and then shoot an arrow from your final square. The arrow causes that square to become blocked for the rest of the game. Queens and arrows cannot cross blocked squares or squares occupied by other queens. The winner is the last person who is able to move.",
     "amoeba": "Manipulate stacks of pieces to entrap your opponent's kernel or leave them with no legal moves.",
     "anache": "In Anache, the goal is to occupy the opponent's corner squares by coordinating your pieces.",
+    "anda": "Smother captures, komi pie, and prison stones on a hex or square board. Pass to spend opponent stones from the prison when available.",
     "archimedes": "A game based on the legend of Archimedes teaching the Syracuse soldiers how to focus the sun's rays with their shields to set ships on fire. The goal is to begin your turn with a piece in your enemy's port. At the end of each turn, any enemy ships in sight of three of your pieces are destroyed by fire. Destroyed ships can eventually be rebuilt.",
     "arimaa": "The pieces are animals of various strengths jockeying for position, trying to get one of their rabbits to the far row. But watch out for traps!",
     "armadas": "A miniatures-style game played with Looney pyramids where you captain a fleet of ships on the open seas, trying to sink all who stand against you.",
@@ -4541,13 +4676,15 @@
     "deckfish": "A two-player game of map reduction and suit collection where the player with the most of their least collected Decktet suit wins.",
     "diffusion": "Diffusion is a modern mancala-style game where the goal is to empty out your own pits.",
     "dipole": "An anti-race game where you inexorably lose pieces, but you try to be the last one to run out.",
+    "dodo": "Advance your checkers one step at a time on a hexagonal board. If you begin your turn with no legal move, you win.",
     "domineering": "Players place dominoes, one vertically, another horizontally, until one cannot play, thus losing the game.",
     "dragoneyes": "A variant of checkers with incomplete information, enchanted dragon eye spaces, and played on a hexagonal board.",
     "druid": "Place sarsens and lintels to connect your edges of the board. On the standard rectangular board, player 1 connects north and south; player 2 connects east and west. On Druid's Y, connect all three sides (corners count for both adjacent edges). On Druid's Hex, connect any three alternating (non-adjacent) sides. Only the topmost stone on each cell counts toward a connection.",
-    "dvonn": "Stack pieces on a hex grid and stay linked to the red DVONN pieces. Isolate enemy stacks, control the most discs when neither player can move, and win.",
+    "dvonn": "Stack pieces on a hex grid and stay linked to the red DVONN pieces. Control the most discs when neither player can move to win.",
     "elOso": "A solitaire game from the world of Carrisor. Move your stacks off the top of the board into the Sky while the Bear rolls dice and advances from above. Score ten or more pieces in the Sky to win.",
     "emergo": "A Draughts variant where captured pieces remain on the board and can be freed later. Capture all opposing pieces to win. Derived from Lasca but with two game phases and compulsory maximal captures.",
     "emu": "Each bird on your ranch is represented by a stack of cards. At the end of the hand, the value of a bird is determined by the sum of the number cards in the stack. The object, naturally enough, is to raise profitable birds. Highest score after a number of \"years\" wins.",
+    "eneda": "Territorial smother game on a square board with komi pie and prison stones. Pass to take an enemy stone from the prison when available.",
     "enso": "A Zen-inspired game of movement and capture in which you attempt to fully surround one of your pieces with emptiness.",
     "entrapment": "The object of Entrapment is to eliminate your opponent's roamers by surrounding them with impenetrable obstacles and thus rendering them incapable of movement. A roamer that cannot move is considered captured, and is eliminated from the board. When all a player's roamers have been 'entrapped' in this way, the game is over and his or her opponent declared the winner.",
     "entropy": "Entropy is a 2-player game representing the struggle between Order and Chaos. The Order player tries to organize their board in such a way to score the highest amount. But the Chaos player gets to *place* the pieces and attempts to thwart Order whenever possible.",
@@ -4588,6 +4725,7 @@
     "hex": "In Hex, two players attempt to connect opposite sides of a rhombus-shaped board made of hexagonal cells",
     "hexentafl": "heXentafl is a hexagonal variant of Hnefatafl where the attackers try to capture the king and the defenders try to guide the king to one of the six corners.",
     "hexy": "An adaptation of Y on a regular hexagon where players vye to control most of the perimeter of the board.",
+    "hinge": "Exnihilation on a hexhex board: place interior stones or swipe around a friendly pivot to land next to and flip enemy groups.",
     "homeworlds": "An Icehouse game for 2 to 4 players. Players are interstellar civilizations vying for dominance. Each of the four colours of pyramid gives access to different actions. Amass a fleet, explore the galaxy, and ultimately destroy your opponent.",
     "hula": "Two players aim to form a loop around the center of a regular hexagonal board, using their own stones and, possibly, some number of neutral stones.",
     "icepalace": "Three to six players compete to win hands by playing pyramids into a shared Yard, building nests. The winner of each hand builds everything they won into the Ice Palace, where pyramids form trees instead. Each Palace tree scores its height for whoever owns the pyramid on top, so small pyramids are the key to scoring. Almost everything is open to negotiation.",
@@ -4608,7 +4746,7 @@
     "loa": "A classic game where you try to gather all your pieces into a single connected group. Pieces can only move the exact number of spaces as the number of pieces that lie along the line of movement. The \"Scrambled Eggs\" initial layout variant is supported.",
     "logger": "A Looney pyramids game where the players vie to grow and harvest more trees than their opponents.",
     "lox": "Hex connection game with captures inspired by Tumbleweed. A cell is controlled by a player if it has more lines of sight to the player's pieces than half of the number neighbours that it has. If an opponent's piece is on your controlled cell, you may capture it by replacing it with your own piece on your turn. The player with a solid connection between their two sides at the start of their turn wins.",
-    "lyngk": "Claim two of five colours, stack and slide pieces on a hex board, chain through your colour with the LYNGK rule, and score by capturing completed stacks of five.",
+    "lyngk": "Claim two of five colours, stack and slide pieces on a hex board, and score by capturing completed stacks of five.",
     "magnate": "An economic game for the Decktet in which players vie for control of five districts by developing sequences of cards.  Higher ranked cards cost more, but contribute more towards your income (even while only partly developed) and your score. The (taxable) currency of the land is suit tokens, collected by selling unwanted cards, or earned from partly or fully developed cards on a roll of the dice, as in Catan.",
     "majorities": "A game of majorities. A majority of pieces in a line wins that line. A majority of parallel lines in a direction wins that direction. A majority of directions wins the game. The first player places one piece, and thereafter, each player places two pieces per turn.",
     "manalath": "Manalath is a game on a hexagonal grid where you can place pieces of either colour. You win if at the end of your turn there's a group of five pieces of your colour, but you *lose* if there's a group of four stones of your colour. How are you going to do that?!",
@@ -4624,6 +4762,7 @@
     "mixtour": "Two players create towers with the goal of creating a tower at least five high with your colour at the top. The twist here is two-fold: (1) you can move opponent's pieces and (2) movement range is determined by the *target* stack height and not the moving stack height.",
     "monkey": "You start with a single queen, composed of a stack of checkers. When you make noncapturing moves, the queen leaves a singleton behind. Queens and singletons move and capture like chess queens. To win, capture the opposing queen or leave them with no legal moves.",
     "moonsquad": "Your mining company has found rich ore on this small moon, but you need buyers. Connect your mine to all 3 surface settlements, and hire squads to defend your mine and attack your rival.",
+    "morelli": "Morelli is a game of custodial conversion on a rainbow square board. Slide pieces inward toward the throne, flip sandwiched enemies, complete a frame to enthrone your king, and win if your king occupies the throne when the opponent has no legal move.",
     "morphos": "Orthogonal-only square connection game. On your turn, place a friendly stone or flip an enemy stone in one of three predetermined patterns. Win by connecting your two opposite sides of the board with a chain of stones of your color.",
     "murus": "Murus Gallicus is a two-player breakthrough game in which players try to create impenetrable walls of stone as menacing formations approach, reminiscent of Julius Caesar's Gallic Wars.",
     "mutternland": "A shifting board of nuts and stacks searching for towers.",
@@ -4638,7 +4777,7 @@
     "onyx": "A connection game on a modified snub-square board with a capture rule.",
     "oonpia": "A hexagonal go-like where pieces come in two types. Only pieces of opposite type are connected, and a 4-arc of pieces of the same type (regardless of colour) is forbidden.",
     "orb": "Generatorb is 2-player game played on a standard chess board. Players start in opposite corners and attempt to reach their opponent's generator core or occupy the majority of cells on the front line. During play, you can stack up to three checkers in a space. Stacks of different heights behave differently, leading to engaging strategic options.",
-    "ordo": "Ordo is a breakthrough connection game on a 10×8 board: reach the opponent's home row while keeping your own pieces connected. The default rules are Ordo Classic (2009). Select the experimental Ordo X variant for Dieter Stein's current standard rules on spielstein.com.",
+    "ordo": "Ordo is a breakthrough connection game on a 10×8 board: reach the opponent's home row while keeping your own pieces connected.",
     "oust": "Oust is the classic \"exnihilation\" game where the game starts with an empty board and the goal is to eliminate all of your opponent's pieces. On your turn, you may make multiple capturing placements if available, but you must end it with a non-capturing placement. You must pass if you are not able to make any placements.",
     "outbound": "An asymmetric game on a Go board. The Defender grows groups of stones, one stone per group per turn, and wins by bringing the crowned group to the edge; the Hunter slides stones around the board and flips lone Defender stones to trap it.",
     "oware": "A traditional West African sowing game where you try to capture the most pieces.",
@@ -4648,6 +4787,7 @@
     "paintbucket": "An elimination game where you flip groups of opposing pieces until only yours remain.",
     "penguin": "It is a truth universally acknowledged that everybody loves seeing penguins sliding around on the ice. And soccer is the world's game, right? So take some cute families of penguins, give them an icy soccer field and a ball, and watch the slippery goodness that ensues.",
     "pente": "In Pente, players take turns placing stones on the intersections of the board. The first player to get five in a row or capture ten stones wins.",
+    "petrary": "Each side's soldiers, general, and sovereign advance across a hexagonal board. Pair soldiers into stacks and launch the bottom soldier of a stack at an enemy piece in a straight line, removing both. Hit the enemy sovereign, or begin your turn with your own sovereign on the far row, to win.",
     "phutball": "Phutball (short for philosopher's football) is a classic two-player soccer-esque board game of shared pieces where you attempt to get the ball across your opponent's goal line.",
     "pigs": "This is the base-rules version of Robo Battle Pigs, a game of robot combat where you program a series of moves in an attempt to destroy all opposing pigs. This implementation supports 2–4 players, and each player programs five moves each turn.",
     "pigs2": "This is the continuous feedback version of Robo Battle Pigs, a game of robot combat where you program a series of moves in an attempt to destroy all opposing pigs. This implementation supports 2–8 players, and each player only programs one move per turn.",
@@ -4659,7 +4799,7 @@
     "plurality": "Territorial game where players place trominos to enclosure areas. The player with more stones on a given area's perimeter owns that area.",
     "pods": "Natal Seas - Pods is a territorial game where the players take on the metaphorical role of competing whales vying for space to protect their young. Played on a hexagonal board, it uses an innovative mechanism of placements and movements.",
     "pollux": "A mix of Hex and Amazons: shoot to connect your edges or block the adversary.",
-    "polypods": "Polypods are creatures of the snub-square grid. They are composed of connected pieces of 2 types: core and feet. Feet are the extremities, i.e. the pieces with only one similarly-colored adjacent piece, or with exactly 2 that fill the other points of a small triangle of the grid. Core are the other pieces that connect all the feet together. Cores are toxic to the feet of adjacent opponent polypods. Polypods need to have at least as many feet as cores to stay alive. The game of Polypods is about growing and protecting polypods of your colour so that you have the most polypod cores when the game ends. Some removed pieces leave remains. Variants differ in when exactly remains are generated, and how they affect further play.",
+    "polypods": "Polypods are creatures of the snub-square grid. Grow and protect polypods of your colour so that you have the most polypod cores when the game ends",
     "pontedd": "Players build islands and attempt to connect as many of them as possible by bridge. Most points wins.",
     "posit": "Try to stalemate the adversary by building unscalable stacks.",
     "product": "Players score by multiplying their two largest groups. Largest score wins. If tied, the second player wins.",
@@ -4690,6 +4830,7 @@
     "shifty": "A connection game where you either place a piece orthogonally adjacent to a friendly piece, or move one of your pieces orthogonally adjacent to a friendly piece, by a chess queen's move, to a location not orthogonally adjacent to any other friendly pieces. Crosscuts are illegal. The player that forms an orthogonal or diagonal path connecting their two sides wins.",
     "siegeofj": "Place cards, representing armies, to exert pressure on segments of the wall around the city of Jacynth. Exert the most pressure on the most segments to win.",
     "skisma": "Surround one enemy stone with a single group to win: cut it off from half of the board's edge.",
+    "sleepers": "Hidden-role hex game of recruitment, sleeper activation, and elimination — place agents face-down or wake them to unleash unique abilities.",
     "slimetrail": "Push the ball piece to an adjacent empty cell and bring it to your goal, or stalemate the adversary.",
     "slither": "Square-board connection game with updated rules from 2018. Optionally move a piece and then place a piece, such that no two pieces of a colour are diagonally adjacent to each other unless they are orthogonally connected by a like-coloured stone. In Advanced Slither, a piece may only move if it is part of a contiguous orthogonal group consisting of pieces of both colours.",
     "slyde": "In Slyde, the goal is to form the largest orthogonal group of your colour. Pieces can be fixed or mobile. The game starts in a checkerboard position and all pieces start mobile. On your turn, you may swap a mobile piece with an adjacent mobile piece of your opponent, and your piece becomes fixed. The game ends when one player runs out of moves. If the board is in a mirror-symmetric position after the first turn, you may change the state of a piece instead of performing the standard swap.",
@@ -4759,7 +4900,7 @@
     "xana": "A stacking game where players have a limited number of pieces, and an unlimited number of walls, to conquer territory.",
     "y": "The classic connnection game. Connect all three sides to win.",
     "yavalath": "Form a line of four or more pieces of your colour *without* forming a line of three pieces first.",
-    "yinsh": "Place rings, then each turn drop a marker into a ring and slide the ring along a line, flipping jumped markers. Form rows of five of your colour to remove markers and score a ring.",
+    "yinsh": "Place rings, then each turn drop a marker into a ring and jump the ring along a line, flipping jumped markers. Form rows of five of your colour to remove markers and score a ring.",
     "yodd": "Pass or place one or two stones of either colour. After your turn there must be an odd number of groups on the board. When both players pass in succession, the player with fewer groups of their colour wins.",
     "yonkoma": "Two red and two blue checkers on a checkerboard. A checker moves along a diagonal like a bishop, and every move must bring the moved checker closer to the two enemy checkers, or else keep that distance and take it farther from its partner. Whoever completes a crosscut, a 2x2 block holding all four checkers, loses.",
     "yonmoque": "Try to form four in a row in a game where not all spaces are equal and opposing pieces can be converted.",
@@ -4779,6 +4920,7 @@
     "amazons": "Amazons",
     "amoeba": "Amoeba",
     "anache": "Anache",
+    "anda": "Anda",
     "archimedes": "Archimedes",
     "arimaa": "Arimaa",
     "armadas": "Armadas",
@@ -4857,6 +4999,7 @@
     "deckfish": "Deckfish",
     "diffusion": "Diffusion",
     "dipole": "Dipole",
+    "dodo": "Dodo",
     "domineering": "Domineering",
     "dragoneyes": "Dragon Eyes",
     "druid": "Druid",
@@ -4864,6 +5007,7 @@
     "elOso": "El Oso",
     "emergo": "Emergo",
     "emu": "Emu Ranchers",
+    "eneda": "Eneda",
     "enso": "Enso",
     "entrapment": "Entrapment",
     "entropy": "Entropy",
@@ -4904,6 +5048,7 @@
     "hex": "Hex",
     "hexentafl": "heXentafl",
     "hexy": "Hexagonal Y",
+    "hinge": "Hinge",
     "homeworlds": "Homeworlds",
     "hula": "Hula",
     "icepalace": "Ice Palace",
@@ -4940,6 +5085,7 @@
     "mixtour": "Mixtour",
     "monkey": "Monkey Queen",
     "moonsquad": "Moon Squad",
+    "morelli": "Morelli",
     "morphos": "Morphos",
     "murus": "Murus Gallicus",
     "mutternland": "Mutternland",
@@ -4964,6 +5110,7 @@
     "paintbucket": "Paintbucket",
     "penguin": "Penguin Soccer",
     "pente": "Pente",
+    "petrary": "Petrary",
     "phutball": "Phutball",
     "pigs": "Robo Battle Pigs",
     "pigs2": "Robo Battle Pigs (Continuous)",
@@ -5006,6 +5153,7 @@
     "shifty": "Shifty",
     "siegeofj": "Siege of Jacynth",
     "skisma": "Skisma",
+    "sleepers": "Sleepers",
     "slimetrail": "Slimetrail",
     "slither": "Advanced Slither",
     "slyde": "Slyde",
@@ -5101,7 +5249,7 @@
     "catsdogs": "The original game, *SNORT*, was designed by Simon Norton in 1970. The only rule was to prevent stones of different colors to be orthogonally adjacent. A stalemated player loses the game. Norton also proposed the misère version (stalemate is a win). The original game is, however, broken via a mirror strategy. Chris Huntoon proposed a bigger 11x11 board where the player cannot start at the center (in order to prevent mirroring) which he called *Cats and Dogs*, and is the main game here. Also available is the Portuguese tournament ruleset, played on the smaller 8x8 board, but where the first player must start at the central 2x2 area, and the second player must answer outside that area. This allows the game to break the mirror strategy, and still be played on the original smaller board. Check also Snort's article at [AGM#15](https://www.abstractgames.org/uploads/1/1/6/4/116462923/abstract_games_issue_15.pdf).",
     "chase": "Currently, most exchange moves will need to be hand edited. We're working on fixing this.",
     "circleOfLife": "Species are numbered 0–11 counterclockwise on the ring, starting with the single-hex species at the top. Species 0 eats 11; each other species eats the one numbered directly below it. Predation only occurs when you place a stone that forms a species adjacent to prey. Groups may not exceed four stones. The first player to capture 20 opponent stones wins, or the player who cannot place on their turn wins (having filled the ecosystem).",
-    "clearpath": "Clear Path was designed by Mark Steere in September 2026, in collaboration with Claude Fable 5.1, an AI model made by Anthropic.\n\nThe dots mark the points where the player to move may not place. Each dotted point is vital to the opponent (every possible connection of the opponent passes through it), not vital to the player to move, and not a winning placement. A point vital to both players is not dotted, since either player may take it, and neither is a point where the player to move completes a winning path. The dots are drawn in the opponent's colour. A player who no longer has any possible connection has no vital points.\n\nA placement that leaves the opponent without any possible connecting path ends the game at once, and the player who placed wins: the opponent can never connect and can never take the winner's vital points, so the winner's connection can no longer be stopped. A completed winning path is drawn as a solid line through its stones. After a cut-off there is no winning path yet. A dashed line then shows one of the winner's remaining possible connections, the one needing the fewest further stones, with those stones drawn faintly.\n\nPassing is not allowed, but a player with no legal placement has their turn skipped. The pass is submitted automatically.",
+    "clearpath": "Clear Path was designed by Mark Steere in September 2026, in collaboration with Claude Fable 5.1, an AI model made by Anthropic.\n\nThe dots mark the vital points of both players at all times, whoever is to move. A red dot marks a point vital to Red (every possible connection of Red passes through it), a blue dot a point vital to Blue, and a larger purple dot a point vital to both players, which either player may take. A player may not place on a point marked only in the opponent's colour, except to complete a winning path. A player who no longer has any possible connection has no vital points.\n\nA placement that leaves the opponent without any possible connecting path ends the game at once, and the player who placed wins: the opponent can never connect and can never take the winner's vital points, so the winner's connection can no longer be stopped. A completed winning path is drawn as a solid line through its stones. After a cut-off there is no winning path yet. A dashed line then shows one of the winner's remaining possible connections, the one needing the fewest further stones, with those stones drawn faintly.\n\nPassing is not allowed, but a player with no legal placement has their turn skipped. The pass is submitted automatically.",
     "conspirateurs": "In the base game, pieces may move through sanctuaries as part of a multistep jump. They're not frozen until they end their move in a sanctuary. In the strict variant, pieces are frozen as soon as they enter a sanctuary.\n\nIn four-player games, players 1 and 2 are partnered, as are players 3 and 4.",
     "counterflow": "Counterflow was designed by Mark Steere in November 2026, in collaboration with Claude, an AI model made by Anthropic.\n\nCounterflow is played on an odd-sided, square board. At the start the middle row is empty. Blue checkers fill the area above the middle row, and red checkers fill the area below it. Red and Blue take turns moving checkers of their own colour, one checker per turn, starting with Red. If you have an available move, you must make one. If not, your turn is skipped. At least one player will always have an available move. A skipped turn is entered automatically and is recorded as a pass.\n\nA group is an orthogonally interconnected group of one or more same-coloured checkers. You win if all of your groups have at least one checker in your far row.\n\nCheckers move like non-capturing Chess queens, directly forward, diagonally forward, or sideways, over any number of consecutive unoccupied squares. Sideways moves are subject to a restriction described below.\n\nA wall is a row filled with same-coloured checkers. You must not complete a wall except when: 1) your move wins the game, 2) the wall is in your far row, or 3) there is another wall of your colour in the next row ahead of the wall.\n\nAn opening of a checker is an unoccupied square in the next row ahead of it, with one exception. A square is not an opening of a checker if all three of the following are true: 1) a checker of that colour on the square would complete a wall, 2) the wall would not be in that colour's far row, and 3) there would not be a wall of the wall's colour in the next row ahead of the wall. An opening doesn't have to be in front of a square that the checker can move to.\n\nThe distance of a checker is the number of columns from the checker's column to the column of its nearest opening. An opening straight ahead of the checker is at a distance of 0. A checker with no opening has no distance.\n\nThe shortest distance is the shortest distance of all checkers of both colours on the board. A sideways move is legal only if 1) the shortest distance after the move is shorter than the shortest distance before the move, or 2) the move wins the game. If the shortest distance is 0, no sideways move is legal, except for a winning sideways move.\n\nA green dot marks every checker that has a legal move. Select a checker and the squares it may move to are marked in green. The checker moved last carries a white ring, and a white dot marks the square it came from. When the game is over, a gold outline surrounds every group of the winner's checkers.",
     "deckfish": "More information on the Decktet system can be found on the [official Decktet website](https://www.decktet.com).\n\nThe suit powers (token movement abilities) are:\n* Moons: Jump orthogonally over gaps. \n* Suns: Move one or two cards diagonally. \n* Waves: Move orthogonally until the last unobstructed card. \n* Leaves: Move orthogonally onto any card with no neighboring obstacles.\n* Wyrms: Move orthogonally onto the first occupied card, bumping that piece to the next card.\n* Knots: Make three orthogonal one-card moves, without backtracking.\n\nIn the rules, the \"first\" player is the player who places second in the placement phase but moves first in the movement phase, but here the first player is the one who places first but moves second. This is implemented using an automatic pass for the appropriate player.\n\nThe rule is enforced that, even when the last player is already winning, he must continue playing until he is out of moves.",
@@ -5137,20 +5285,24 @@
     "magnate": "The terminology of some Magnate actions has been altered for clarity and brevity. Completely developing a new property is called the \"Buy\" action; purchasing a deed for a new property is called \"Deed\", developing deeds (that is, adding tokens to a deeded property, whether it results in the deed becoming fully developed or not) is called \"Add\". (Selling a card and trading suit tokens 3 for 1 are unchanged.)\n\nIn order to speed up the process of rolling for resources, there are two additional actions:\n* \"Prefer\" is for setting your preference of which suit token to take when a deed pays out on your opponent's roll. If you do not set an explicit preference, the code will choose the rarer token for you based on your non-crown suits and current supply of tokens. The currently preferred token is circled in the UI, but your personal preference is never visible to the other player.\n* \"Choose\" is a mandatory first action for collecting suit tokens when a deed pays out on your own roll. (In all cases where you need to choose a suit token that is not already among your tokens, you still click on the appropriate token pile.)\n\nBecause you can perform several actions during a ply in any order, there is also an \"Undo\" action to back out your most recent action, whether or not it was complete.\n\nNote that only the final resource die result is displayed, but the distribution of expected outcomes is still that of rolling 2d10 and taking the higher value. Taxation happens when the lower of 2d10 comes up 1; a suit die is rolled (or two, in the double taxation variant), and the suits will be displayed underneath the resource result. The roll is logged at the end of a player's turn, and is attributed to the next player (who would have rolled in the physical game). Except for a \"Choose\", no user action is required; resources are added or removed automatically by the server in between turns.\n\nWhen a player is ahead in a district, the Pawn or Excuse for that district is outlined in that player's color. The first tiebreaker score (total property value) is displayed in parentheses after the district score. The second tiebreaker is total number of tokens remaining.",
     "mchess": "If there have been seven consecutive turns without a capture, someone can \"call the clock\" by adding an asterisk (*) to the end of their move. This can only be done by selecting the move from the drop-down list. After another seven turns with no capture, the game will end and be scored.",
     "mirador": "Declaring takes your entire turn. Complete your unassailable connection first, then declare on your next turn; you cannot place a mirador and declare on the same turn.",
+    "morelli": "Richard Moxham's Morelli (named for a character in Cortázar's _Hopscotch_) is played on concentric colour bands. Setup places equal armies randomly on the outer band with diametric colour pairing.\n\nRules source: Richard Moxham, revised rules (2015).",
     "murus": "The default ruleset is \"Advanced Murus Gallicus\" (with catapults). By default, your first move is to redistribute one of your starting towers as walls on your second row. Additionally, the standard pie rule is also available. There are three variants you can mix and match:\n\n* \"Basic\" reverts the game to the \"no catapult\" state.\n* \"Static\" disables the initial tower redistribution.\n* \"Escape\" eliminates the breakthrough win condition.",
     "mutternland": "Mutternland was designed by Hartmut Witt in 1997. This implementation deals differently with the initial piece placements. While the original game had players, in the setup, place one _enemy_ piece per turn, here players place one friendly piece and then one opponent piece (including some restrictions to prevent unbalanced starts due to the random generation of the playing field). This makes the setup faster and provides some control of the player's own pieces. Also, pushed-off pieces, which go back to the player's reserve, are placed again by the owner.",
     "narrows": "Narrows, designed by Mark Steere in 2026, is an unification game inspired by the ancient Hawiian game of Kōnane. True to the spirit of Kōnane, Ūnane begins with a checkerboard pattern of stones and is extremely simple. In this case, the unification goal includes the use of orthogonal paths of empty cells to connect different groups of friendly pieces.",
     "neutron": "Each turn (except the first player's opening in standard Neutron) consists of sliding the neutron, then sliding one of your pawns. All pieces slide in straight lines as far as possible without jumping. **CoNeutron** swaps the winning row to your opponent's back rank and removes the first player's pawn-only opening.\n\n**Mobility** restrictions apply to pawn moves only. With **restricted** mobility, pawns may not land on the opponent's home row. With **double restricted** mobility, pawns also may not re-enter their own home row after leaving it; pawns still on the home row may slide along that row.\n\nMoves are notated `neutronDest,pawnFrom-pawnTo`, or `pawnFrom-pawnTo` on the first player's opening in standard Neutron. A winning neutron slide alone is notated as just the destination cell.",
     "oonpia": "Either use the legend to select a piece, or click the same location multiple times to cycle through all possible pieces. Blocked cells are highlighted: a translucent dot means only a dotted stone can be placed there (i.e. blocked for plain pieces), a translucent piece means only a plain piece can be placed there (i.e. blocked for dotted pieces). If both highlights are present, then the cell is blocked for all pieces.",
+    "ordo": "In Ordo Standard (previously Ordo X), the rules are not explicit, but the official bot makes it clear that ordos (both vertical and horizontal) are allowed to move sideways.",
     "outbound": "The Defender starts with one stone in the centre, holding the crown. The king is the Defender group containing the crown. The Hunter starts with stones placed along the perimeter: players take turns adding Hunter stones until one of them, instead of placing, declares that they can stop the Defender and makes the first Hunter move.\n\nOn the Hunter's turn, one Hunter stone slides in a straight line, orthogonally or diagonally, over empty or Hunter spaces onto an empty space. If the moved stone and another Hunter stone flank a single Defender stone, orthogonally or diagonally, that stone changes sides. One move can flip several stones, but the stone carrying the crown is never flipped. The Hunter must pass if there is no legal move.\n\nOn the Defender's turn, each Defender group with liberties must grow once by a stone placed orthogonally next to it. A placement uses up the growth of every group it touches, so growing another group may merge groups that have already grown. At the end of the turn the crown moves to the most recently placed stone in the king.\n\nThe Defender wins if the king reaches the edge. The Hunter wins if the king has no liberties.",
     "oware": "This implementation follows the common tournament rule that grand slam moves are allowed, but no pieces are captured. Depicting state changes in sowing games is challenging. The initial chosen pit is marked, as is any capture. Small numbers appear to show the change in the number of stones in each pit. If you believe you have encountered a bug, please let us know in Discord.",
     "pacru": "This implementation adheres to the 2011 rule change that requires at least one opponent to have at least nine tiles on the board before meetings will trigger.",
+    "petrary": "Red moves first. Forward means the two directions toward the far edge; sideways means along the row. Notation: `c3-d3` steps (or stacks onto a friendly soldier), `c3xf6` launches the bottom soldier of the stack on c3 at the enemy piece on f6. If you have no legal action you must pass; if both players pass in a row, the game is a draw.",
     "pigs": "Unlike the old Super Duper Games implementation, this one implements the core rule set. Each player enters all five moves, and they are resolved at once.\n\nMovement is resolved before damage is applied.",
     "pigs2": "This is the same as the old Super Duper Games. The game starts by you programming three moves, but only one move is resolved and added each turn.\n\nMovement is resolved before damage is applied. Unlike most other AP games, if players resign or timeout, the game does not immediately end. Instead, they're eliminated and their robot becomes inactive, but the other players can play on.",
     "pinch": "Pinch is a 2026 redesign of an original 2019 concept, proposing a new perspective to the orthogonal connection genre. At its core is the **pinch capture**: when two friendly stones flank an enemy piece at a right angle, the captured stone is relocated rather than removed.  This mechanic can trigger a cascade of further relocations, creating a chain-reaction that expands one local capture into changes over multiple sections of the board.",
     "pippinzip": "Initially, each player places 1-3 white (P1) stones in the auction phase, until one player 'takes' and becomes 'Zip'. Zip will play a SINGLE white stone per turn. The opponent becomes 'Pip' and will play TWO black (P2) stones per turn, which cannot be orthogonally adjacent. Immediately after 'take' is announced, Pip is the next to move.\n\nZip wins by connecting all FOUR sides of the board with a chain of white stones that are orthogonally or diagonally adjacent; Pip wins by connecting any TWO opposite sides with a chain of black stones that are orthogonally adjacent.",
     "pletore": "An intersection is controlled by a player if they 'pinch' it while the opponent does not. You 'pinch' an intersection if you have pieces that can see that intersection from two different axes. Your score is the sum of the number of stones of your color on the board and the number of empty points you control, plus a komi bonus and a button bonus. The button is used when the komi value plus the number of intersections on the board is even, and any player may take a turn off and claim the button if it has yet to be claimed. The game ends when both players pass in succession, but claiming the button does not count toward this. Players cannot pass until the entire board is occupied or controlled.",
     "plurality": "Plurality is a finite territorial game. The concept of territory exist disconnected from concepts like groups or liberty. Territories' ownership depend on the most represented color in their perimeters. On their turn, players drop two friendly stones and one adversary stone as a single orthogonally connected group (a tromino). It is forbidden to make a 2x2 shape of stones of any color configuration.",
+    "polypods": "Polypods are creatures of the snub-square grid. They are composed of connected pieces of 2 types: core and feet. Feet are the extremities, i.e. the pieces with only one similarly-colored adjacent piece, or with exactly 2 that fill the other points of a small triangle of the grid. Core are the other pieces that connect all the feet together. Cores are toxic to the feet of adjacent opponent polypods. Polypods need to have at least as many feet as cores to stay alive. The game of Polypods is about growing and protecting polypods of your colour so that you have the most polypod cores when the game ends. Some removed pieces leave remains. Variants differ in when exactly remains are generated, and how they affect further play.",
     "posit": "Posit was designed by Shinichi Tobita in 1991. The game was published by Yonezawa corp. as a videogame called **Posit: 3-D board**.\n\nPosit is played on a 6x6 square board. Each player has a pawn. Initially, the pawns are placed on the c6 and d1 squares. In each turn, players move their pawn to an adjacent square (orthogonally or diagonally), and then place a neutral piece in any square that does not have a pawn. Neutral pieces can be stacked up to three levels. Pawns can climb one level up, but cannot go down, climb two levels at once, or climb on top of three levels. A player wins by stalemating the adversary.",
     "qbf": "QBF, which stands for Quantified Boolean Formula, was designed by Mark Steere in November 2026, in collaboration with Claude, an AI model made by Anthropic.\n\nRed begins by placing the root, a stack of two red checkers, on any square. QBF uses the pie rule: Blue, for his first turn, can choose to switch colours with Red instead of placing a checker. If he does, the root remains red, but the player who placed the root is now Blue, and places a blue checker. Thereafter, players take turns placing one checker per turn.\n\nAfter the root, every checker must be placed on an unoccupied square orthogonally adjacent to exactly one checker, of either colour. Diagonal adjacencies are irrelevant. The checker it is placed next to is its parent, and the placed checker is a child of that parent. The squares a checker may be placed on are marked in green. The game ends when no such square is left.\n\nWhen the game ends, the players claim the checkers on the board. A player can claim ownership of checkers of either or both colours. Start with the checkers that have no children and work inward toward the root: a checker belongs to its own colour if all of its children belong to its own colour. Otherwise it belongs to the other colour. Childless checkers belong to their own colour. You win if you claim the root.\n\nThe owner of every checker is shown throughout the game by the mark on the checker: a black ring holding a disc of the owner's colour (the ring is silver on a checker too dark for black to show). The marks on the board show who would own each checker if the game ended at once. The checker placed last carries a white ring. The game ends as soon as no placement could change the owner of the root any more, which can be before the open squares run out.",
     "queensland": "After the first game completes, the board resets and you play a second game but with blue playing first. Highest combined score wins.",
@@ -5163,6 +5315,7 @@
     "shapechess": "Shape Chess, 形棋 (shape - board game), was designed c.2010 by 日出 (Richu) from Guangzhou, China. The game has evolved into its current form through years of refinement within the Chinese game design community (quoted from Kanare_Abstract). This is not a Chess-like game, but one that uses a very original concept by making players build reflectional symmetric shapes. This implementation includes several board sizes, and also different winning scores, for players who prefer shorter or longer matches.",
     "siegeofj": "More information on the Decktet system can be found on the [official Decktet website](https://www.decktet.com). Cards in players' hands are hidden from observers, and they are hidden from opponents until the deck is empty, at which point the players have perfect information, so the hands are revealed.",
     "skisma": "A stone is surrounded when, because of a single enemy group, it can reach fewer than half of the edge cells. Paths may go through any cell except that group's stones. You may not place a stone where it would be surrounded, unless that placement wins. A player with no legal move loses, also when the board is full: whoever fills the last cell wins, and there are no draws. On square boards, stones connect into groups diagonally as well as orthogonally, but paths only go orthogonally, so a diagonal chain is a wall.",
+    "sleepers": "Sleepers was designed by Stephen Tavener and published by nestorgames.\n\nEach turn, recruit one agent from your hand to the board as a sleeper, or wake up to two of your own sleepers and resolve their abilities. Win by morale, liberation, success across the board, attrition, capture, or being the last player in the game.",
     "slimetrail": "Slimetrail was designed by Bill Taylor in 1992. Initially the game was played on the Hex board and a stalemate was a draw. The game evolved to be played on a 8x8 board, where a stalemated player loses the match. This version was used in the Portuguese Tournament of Board Games for several years. There are some 1970s precursors of this theme, like Knight Chase, Blokeo, ZigZag, and Tesoro (cf. WAG's page in the links).",
     "soccolot": "Soccolot is a 1972 game by David Wilson. The original game was played on a 8x8 board with six men per team. Players can move or can interact with the ball either by shooting it (kick) or by moving it together with one team men (dribble). There is a constant struggle to gain control of the board and to find an opening to move or shoot the ball to the opponent's home row. The main variant is faster, played on a 7x7 board for better piece interaction. Robert A. Kraus implemented both variants for [Zillions](https://www.zillions-of-games.com/cgi-bin/zilligames/submissions.cgi?do=show;id=802).",
     "spire": "In this implementation, if you select only one space, it assumes that you placed the ball of your colour, and if you select two spaces, the first space is for the neutral ball and the second space is for the ball of your colour. If the first click is on a space where only one of the neutral ball or the ball of your colour is valid, it will automatically commit that ball.",
@@ -5241,6 +5394,12 @@
       "hide-frozen": {
         "description": "Don't highlight frozen pieces.",
         "name": "Hide frozen"
+      }
+    },
+    "anda": {
+      "swap-prison": {
+        "description": "Swap the colour of the pieces in the prison.",
+        "name": "Swap prison colours"
       }
     },
     "archimedes": {
@@ -5415,6 +5574,12 @@
       "nums": {
         "description": "Stacks shown as numbers",
         "name": "Numbers"
+      }
+    },
+    "eneda": {
+      "swap-prison": {
+        "description": "Swap the colour of the pieces in the prison.",
+        "name": "Swap prison colours"
       }
     },
     "entropy": {
@@ -6072,6 +6237,32 @@
       "size-15": {
         "description": "15x15 board with 5 rows of 13 pieces per player.",
         "name": "Size-15 board"
+      }
+    },
+    "anda": {
+      "hex-5": {
+        "name": "Hex size 5"
+      },
+      "#board": {
+        "name": "Hex size 7"
+      },
+      "hex-9": {
+        "name": "Hex size 9"
+      },
+      "size-11": {
+        "name": "11×11 board"
+      },
+      "size-13": {
+        "name": "13×13 board"
+      },
+      "size-15": {
+        "name": "15×15 board"
+      },
+      "size-17": {
+        "name": "17×17 board"
+      },
+      "size-19": {
+        "name": "19×19 board"
       }
     },
     "archimedes": {
@@ -7129,6 +7320,31 @@
         "description": "No extended deck cards. Results in a much less forgiving, lower-scoring game."
       }
     },
+    "eneda": {
+      "#rules": {
+        "name": "Eneda",
+        "description": "Breaths connect along orthogonal lines only."
+      },
+      "anadil": {
+        "name": "Anadil",
+        "description": "Breaths may also connect along diagonal lines."
+      },
+      "size-11": {
+        "name": "11×11 board"
+      },
+      "size-13": {
+        "name": "13×13 board"
+      },
+      "#board": {
+        "name": "15×15 board"
+      },
+      "size-17": {
+        "name": "17×17 board"
+      },
+      "size-19": {
+        "name": "19×19 board"
+      }
+    },
     "entrapment": {
       "#board": {
         "name": "Default board (6x7)"
@@ -7616,6 +7832,24 @@
         "name": "Hexhex 9 (217 total cells)"
       }
     },
+    "hinge": {
+      "#board": {
+        "name": "Size-7 hex",
+        "group": "board"
+      },
+      "hex-8": {
+        "name": "Size-8 hex",
+        "group": "board"
+      },
+      "hex-9": {
+        "name": "Size-9 hex",
+        "group": "board"
+      },
+      "hex-10": {
+        "name": "Size-10 hex",
+        "group": "board"
+      }
+    },
     "homeworlds": {
       "#rules": {
         "name": "Disallow full passes",
@@ -7896,6 +8130,12 @@
         "name": "Size-15 board."
       }
     },
+    "lyngk": {
+      "stack6": {
+        "name": "Stack of 6",
+        "description": "Expert variant: stacks of five stay on the board; complete a stack of six with your colour on top to win instantly. If neither player can move, the higher tiebreak score wins."
+      }
+    },
     "magnate": {
       "courtpawns": {
         "description": "For variety, the roles of pawns and courts may be reversed.",
@@ -8089,6 +8329,23 @@
       "limping": {
         "name": "Limping 5-6 (75 spaces)",
         "description": "Two colours will have an extra cube."
+      }
+    },
+    "morelli": {
+      "#board": {
+        "name": "13×13 board"
+      },
+      "size-11": {
+        "name": "11×11 board",
+        "group": "board"
+      },
+      "size-9": {
+        "name": "9×9 board",
+        "group": "board"
+      },
+      "size-7": {
+        "name": "7×7 board",
+        "group": "board"
       }
     },
     "morphos": {
@@ -8580,10 +8837,6 @@
         "description": "Directly attacked feet leave permanent remains.",
         "name": "Polypods Base Game"
       },
-      "stoney-footed": {
-        "description": "All removed feet leave permanent remains.",
-        "name": "Stoney-footed Polypods"
-      },
       "energized": {
         "description": "Eating remains gives a double move.",
         "name": "Energized Polypods"
@@ -9005,6 +9258,12 @@
       },
       "square-15": {
         "name": "Square 15x15"
+      }
+    },
+    "sleepers": {
+      "memory": {
+        "name": "Memory",
+        "description": "You do not see the types on your own face-down sleepers during play."
       }
     },
     "slimetrail": {

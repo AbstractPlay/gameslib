@@ -6,7 +6,7 @@ import { GipfGame } from "../../src/games/gipf.js";
 import type { CellPiece } from "../../src/games/gipf/types.js";
 import { GipfGraph } from "../../src/games/gipf/graph.js";
 import { formatCaptureMove, listCaptureConfirmMoves } from "../../src/games/gipf/capture-notation.js";
-import { findAllCapturableRows } from "../../src/games/gipf/rows.js";
+import { captureMaskFromTake, defaultGipfTake, findAllCapturableRows } from "../../src/games/gipf/rows.js";
 import { legalPushDestinations, pushEntrySpot, simulatePush } from "../../src/games/gipf/push.js";
 import type { CapturePending, CapturableRow } from "../../src/games/gipf/types.js";
 import type { ChatLogLine } from "../../src/common/chat-log.js";
@@ -507,22 +507,18 @@ describe("GipfGame", () => {
         expect(g.capturePending).to.not.equal(undefined);
         expect(g.board.has("e4")).to.equal(true);
         const [colE4, rowE4] = g.graph.algebraic2coords("e4");
-        const back = g.handleClick("xe8-e5", rowE4, colE4);
-        expect(back.move).to.equal("xe8-e4");
-        expect(back.complete).to.equal(0);
+        const addGipf = g.handleClick("xe8-e5", rowE4, colE4);
+        expect(addGipf.move).to.equal("xe8-e4");
+        expect(addGipf.complete).to.equal(0);
         g.move("xe8-e4", { partial: true });
         const phaseAfterFull = g.capturePending!.phase;
         expect(phaseAfterFull?.type).to.equal("confirm");
         if (phaseAfterFull?.type === "confirm") {
             expect(formatCaptureMove(row, phaseAfterFull.take)).to.equal("xe8-e4");
         }
-        const again = g.handleClick("xe8-e4", rowE4, colE4);
-        expect(again.move).to.equal("xe8-e5");
-        expect(again.complete).to.equal(0);
-        // Playground may update the move box before partial `move()` syncs `phase.take`.
-        const withoutPartial = g.handleClick("xe8-e5", rowE4, colE4);
-        expect(withoutPartial.move).to.equal("xe8-e4");
-        expect(withoutPartial.complete).to.equal(0);
+        const removeGipf = g.handleClick("xe8-e4", rowE4, colE4);
+        expect(removeGipf.move).to.equal("xe8-e5");
+        expect(removeGipf.complete).to.equal(0);
         g.move("xe8-e5");
         expect(g.capturePending).to.equal(undefined);
         expect(g.board.has("e4")).to.equal(true);
@@ -631,6 +627,56 @@ describe("GipfGame", () => {
         expect(click.move).to.equal("xe8-e4");
         expect(click.complete).to.equal(0);
         expect(click.canrender).to.equal(true);
+    });
+
+    it("optional GIPF click toggles only that piece on the capture row", () => {
+        const row: CapturableRow = {
+            id: "2:h2,g3,f4,e5",
+            lineKey: "a5|b5|c5|d5|e5|f4|g3|h2|i1",
+            owner: 2,
+            cells: ["h2", "g3", "f4", "e5", "d5"],
+            core: ["h2", "g3", "f4", "e5"],
+        };
+        const g = new GipfGame(undefined, ["tournament"]);
+        g.board.clear();
+        for (const c of ["h2", "g3"] as const) {
+            g.board.set(c, { owner: 2, kind: "basic" });
+        }
+        g.board.set("f4", { owner: 2, kind: "gipf" });
+        g.board.set("e5", { owner: 2, kind: "gipf" });
+        g.board.set("d5", { owner: 1, kind: "gipf" });
+        g.currplayer = 2;
+        const defaultTake = defaultGipfTake(row, g.board, 2, "tournament");
+        g.capturePending = {
+            causedBy: 2,
+            pending: [{ actor: 2, rows: [row] }],
+            phase: {
+                type: "confirm",
+                actor: 2,
+                row,
+                optionalGipf: ["d5", "e5", "f4"],
+                take: defaultTake,
+                selectionMask: captureMaskFromTake(["d5", "e5", "f4"], defaultTake),
+            },
+        } satisfies CapturePending;
+        const start = formatCaptureMove(row, defaultTake);
+        const [colD5, rowD5] = g.graph.algebraic2coords("d5");
+        const offD5 = g.handleClick(start, rowD5, colD5);
+        expect(offD5.move).to.equal("xh2-g3");
+        const [colE5, rowE5] = g.graph.algebraic2coords("e5");
+        const onE5 = g.handleClick(offD5.move, rowE5, colE5);
+        expect(onE5.valid).to.equal(true);
+        g.move(onE5.move, { partial: true });
+        const afterE5 = g.capturePending!.phase;
+        expect(afterE5?.type).to.equal("confirm");
+        if (afterE5?.type === "confirm") {
+            expect(afterE5.take.has("e5")).to.equal(true);
+            expect(afterE5.take.has("d5")).to.equal(false);
+            expect(afterE5.take.has("h2")).to.equal(true);
+        }
+        const [colH2, rowH2] = g.graph.algebraic2coords("h2");
+        const reset = g.handleClick(onE5.move, rowH2, colH2);
+        expect(reset.move).to.equal(start);
     });
 
     it("mandatory capture click keeps own optional GIPF off the removal line", () => {

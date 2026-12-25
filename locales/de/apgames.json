@@ -713,7 +713,8 @@
     },
     "lyngk": {
       "CLAIMED": "Beanspruchte Farben",
-      "CAPTURED": "Geschlagene Stapel"
+      "CAPTURED": "Geschlagene Stapel",
+      "TIEBREAK_SCORE": "Tiebreak-Wertung"
     },
     "meg": {
       "OFFENSE": "Angreifender Spieler",
@@ -743,6 +744,9 @@
     },
     "scribe": {
       "MINI_GRIDS": "Gewonnene Minigitter"
+    },
+    "sleepers": {
+      "SUPPLY": "Vorrat (Hand + Reserve)"
     },
     "squares": {
       "COMBAT": "Kampf",
@@ -1032,6 +1036,21 @@
       "SUPERKO": "Superko: Du darfst einen früheren Brettzustand nicht wiederholen.",
       "TOO_MANY": "Du darfst nur bis zu {{count}} Steine auswählen, um sie als Gruppe zu bewegen.",
       "TOO_MANY_MOVES": "In einem normalen Zug darfst du nur zwei Gruppen bewegen."
+    },
+    "anda": {
+      "BAD_KOMI": "Der erste Zug des Spiels muss eine ganze Zahl für das Gefängnis-Komi (Steine von Spieler 1) sein. Du darfst nicht mehr als die Anzahl der Felder auf dem Brett plus eins anbieten.",
+      "BAD_PASS": "Du musst einen gegnerischen Stein aus dem Gefängnis entfernen, um zu passen.",
+      "BAD_PIE": "Du darfst die Pie-Regel an diesem Punkt des Spiels nicht anwenden.",
+      "INITIAL_INSTRUCTIONS_komi": "Gib die Anzahl der Steine für Spieler 1 ein, die im Startgefängnis platziert werden sollen. Spieler 2 wählt dann seine Seite.",
+      "INITIAL_INSTRUCTIONS_pie": "Passe, um Komi zu akzeptieren und als Zweiter zu spielen, oder platziere zwei Eröffnungssteine auf dem Brett, um Spieler 1 zu übernehmen.",
+      "INITIAL_INSTRUCTIONS_play": "Setze auf einen leeren Punkt oder passe, um einen feindlichen Stein aus dem Gefängnis zu nehmen (wenn verfügbar).",
+      "INITIAL_INSTRUCTIONS_play2": "Setze zwei Steine, die durch mindestens zwei leere Felder voneinander getrennt sind.",
+      "INITIAL_INSTRUCTIONS_play3": "Platziere zwei Steine, die durch mindestens drei leere Punkte getrennt sind.",
+      "SUICIDE": "Du darfst nicht so setzen, dass der gesetzte Stein am Ende deines Zuges der einzige Stein deiner Farbe ist, der erstickt wird.",
+      "TOO_CLOSE": "Eröffnungssteine müssen mindestens zwei leere Felder voneinander entfernt sein.",
+      "TOO_CLOSE_SQUARE": "Eröffnungssteine müssen mindestens drei leere Punkte voneinander entfernt sein.",
+      "SUPERKO": "Diese Platzierung würde eine frühere Stellung wiederholen (Brett, Gefängnis und Zug).",
+      "NEGATIVE_KOMI": "Bist du sicher? Negatives Komi ist nur für Vorgaben gedacht."
     },
     "archimedes": {
       "FLEET_FULL": "Du darfst nicht mehr als 12 Steine haben.",
@@ -1813,6 +1832,14 @@
       "TOOFAR": "Du kannst nur so weit ziehen, wie dein Stapel hoch ist.",
       "TOOFAR_edge": "Der Stapel bei {{from}} kann von dort aus den Rand nicht erreichen."
     },
+    "dodo": {
+      "INITIAL_INSTRUCTIONS": "Wähle einen deiner Spielsteine aus und klicke dann auf ein leeres Feld, um ihn nach vorne zu ziehen.",
+      "PARTIAL": "Wähle das leere Feld aus, auf das du ziehen möchtest, oder wähle einen anderen Spielstein.",
+      "NOT_YOURS": "Du kannst nur deine eigenen Spielsteine bewegen.",
+      "OCCUPIED": "Züge sind nur auf leere Felder möglich.",
+      "FORWARD": "Spielsteine dürfen sich nur ein Feld direkt nach vorne oder diagonal nach vorne bewegen.",
+      "GAMEOVER": "Das Spiel ist bereits beendet."
+    },
     "domineering": {
       "INITIAL_INSTRUCTIONS": "Der erste Spieler muss zwei vertikal angrenzende Steine auf leere Felder setzen, der zweite Spieler muss zwei horizontal angrenzende Steine auf leere Felder setzen. Der Spieler ohne legale Züge verliert das Spiel.",
       "INITIAL_INSTRUCTIONS_QUELHAS": "Der erste Spieler muss zwei Steine auf freie Felder in derselben Spalte setzen (ohne andere Steine dazwischen); alle dazwischenliegenden Felder werden dann ebenfalls mit eigenen Steinen besetzt. Der zweite Spieler tut dasselbe für die Reihen. Der Spieler ohne regelkonforme Züge gewinnt das Spiel.",
@@ -1875,6 +1902,21 @@
       "LABEL_DISCARD": "Ablagestapel",
       "SELECT_DEST": "Wähle das Pluszeichen, um die Karte einem bestehenden Vogel hinzuzufügen oder einen neuen auszubrüten, oder klicke auf den Ablagestapel, um die Karte abzulegen.",
       "SELECT_SRC": "Klicke auf den Nachziehstapel, um eine verdeckte Karte zu ziehen, oder klicke auf die offen liegende Karte im Ablagestapel, um diese zu ziehen."
+    },
+    "eneda": {
+      "BAD_KOMI": "Der erste Zug des Spiels muss eine ganze Zahl für das Gefängnis-Komi (Steine von Spieler 1) sein. Du darfst nicht mehr als die Anzahl der Felder auf dem Brett plus eins anbieten.",
+      "BAD_PASS": "Du musst einen gegnerischen Stein aus dem Gefängnis entfernen, um zu passen.",
+      "BAD_PIE": "Du darfst die Pie-Regel an diesem Punkt des Spiels nicht anwenden.",
+      "INITIAL_INSTRUCTIONS_komi": "Gib die Anzahl der Steine für Spieler 1 ein, die im Startgefängnis platziert werden sollen. Spieler 2 wählt dann seine Seite.",
+      "INITIAL_INSTRUCTIONS_pie": "Passe, um Komi zu akzeptieren und als Zweiter zu spielen, oder platziere zwei Eröffnungssteine auf dem Brett, um Spieler 1 zu übernehmen.",
+      "INITIAL_INSTRUCTIONS_play": "Setze auf einen leeren Punkt oder passe, um einen feindlichen Stein aus dem Gefängnis zu nehmen (wenn verfügbar).",
+      "INITIAL_INSTRUCTIONS_square2": "Platziere zwei Steine an gegenüberliegenden Rändern des Spielbretts.",
+      "SUICIDE": "Du darfst nicht so setzen, dass der gesetzte Stein am Ende deines Zuges der einzige Stein deiner Farbe ist, der erstickt wird.",
+      "NEW_GROUP": "Du darfst keine neue Gruppe erstellen, es sei denn, das Spielbrett verändert sich.",
+      "BLOCKED_SMOTHER": "Du darfst keine Gruppe ersticken, die im vorherigen Zug alle deine Gruppen eliminiert hat.",
+      "NOT_OPPOSITE": "Eröffnungssteine müssen sich an gegenüberliegenden Bretträndern befinden.",
+      "NOT_EDGE": "Eröffnungssteine müssen an einem Brettrand platziert werden.",
+      "NEGATIVE_KOMI": "Bist du sicher? Negatives Komi ist nur für Vorgaben gedacht."
     },
     "enso": {
       "INITIAL_INSTRUCTIONS": "Wähle einen Stein zum Ziehen aus.",
@@ -2153,8 +2195,8 @@
       "INITIAL_INSTRUCTIONS": "Klicken Sie auf einen leeren Punkt, um einen Stein aus Ihrem Vorrat zu platzieren, und klicken Sie dann auf das erste Feld entlang einer Linie, um ihn ins Spiel zu schieben.",
       "INITIAL_INSTRUCTIONS_TOURNAMENT": "Auf einem Punkt: Zuerst wird ein GIPF-Stein platziert; klicken Sie erneut auf den Punkt, um zu einem einfachen Stein zu wechseln oder ihn zu leeren. Schieben Sie ihn dann entlang einer Linie. GIPF-Eingaben enden mit G (z. B. e1-e2G).",
       "INITIAL_INSTRUCTIONS_PUSH": "Klicken Sie auf das erste Feld entlang einer Linie, um Ihren Zug zu beenden.",
-      "INITIAL_INSTRUCTIONS_CAPTURE": "Markierte Steine müssen entfernt werden. Klicken Sie auf einen hervorgehobenen Pflichtstein, um die Schlagreihe im Zugfeld auszufüllen, und senden Sie den Zug ab.",
-      "INITIAL_INSTRUCTIONS_CAPTURE_OPTIONAL": "Klicken Sie auf einen hervorgehobenen Pflichtstein für die vollständige Schlagreihe oder klicken Sie auf einen optionalen GIPF-Stein, um ihn auf dem Spielfeld zu lassen. Senden Sie die Schlagnotation ab, wenn Sie fertig sind.",
+      "INITIAL_INSTRUCTIONS_CAPTURE": "Die hervorgehobenen Steine werden standardmäßig geschlagen. Klicke auf einen Pflichtstein, um das standardmäßige Schlagen zu starten (oder auf die Standardauswahl zurückzusetzen), und klicke dann auf optionale Steine, um sie an- oder abzuwählen. Beende deinen Zug, um alle hervorgehobenen Steine zu schlagen.",
+      "INITIAL_INSTRUCTIONS_CAPTURE_OPTIONAL": "Die hervorgehobenen Steine werden standardmäßig geschlagen. Klicke auf einen Pflichtstein, um das standardmäßige Schlagen zu starten (oder auf die Standardauswahl zurückzusetzen), und klicke dann auf optionale Steine, um sie an- oder abzuwählen. Beende deinen Zug, um alle hervorgehobenen Steine zu schlagen.",
       "INITIAL_INSTRUCTIONS_CHOOSE_ROW": "Klicken Sie auf eine hervorgehobene Reihe, um sie zuerst zu entfernen.",
       "BLOCKED_LINE": "Diese Linie ist blockiert; Sie können keinen Stein vom Spielfeld schieben.",
       "DOT_OCCUPIED": "Auf diesem Punkt liegt bereits ein Stein.",
@@ -2289,6 +2331,17 @@
     },
     "hexy": {
       "INITIAL_INSTRUCTIONS": "Wähle ein leeres Feld. Wenn du ein Randfeld auswählst, wird die Spiegel-Figur automatisch platziert."
+    },
+    "hinge": {
+      "INITIAL_INSTRUCTIONS": "Platziere auf einem leeren inneren Feld oder klicke auf deinen Stein und wische zu einem hervorgehobenen Feld.",
+      "NOT_YOUR_PIECE": "{{where}} ist keiner deiner Steine.",
+      "NO_DESTINATIONS": "Dieser Stein hat keinen gültigen Wischzug.",
+      "ILLEGAL_PLACEMENT": "Du darfst nicht bei {{where}} platzieren.",
+      "EDGE_PLACEMENT": "{{where}} befindet sich am Rand. Platziere auf einem inneren Feld.",
+      "SINGLETON_TOUCHES_ENEMY": "Ein einzelner Stein bei {{where}} darf nicht an einen Gegner angrenzen. Verbinde ihn mit einer eigenen Gruppe oder platziere ihn abseits von Gegnern.",
+      "ILLEGAL_SWIPE": "Dieser Wischzug ist nicht erlaubt.",
+      "PICK_FLIP": "Wähle eine gegnerische Gruppe zum Umdrehen aus.",
+      "INVALID_FLIP": "Dies ist keine gültige Gruppe zum Umdrehen."
     },
     "homeworlds": {
       "attack": {
@@ -2753,6 +2806,12 @@
       "PARTIAL_PLACE2": "Platziere beim ersten Zug des Spiels zwei rote Steine und einen blauen Stein. Klicke auf ein leeres Feld, um den blauen Stein zu platzieren.",
       "LABEL_ORE": "{{player}}s Erz"
     },
+    "morelli": {
+      "INITIAL_INSTRUCTIONS": "Klicke auf einen deiner Steine und dann auf ein hervorgehobenes Feld, um ihn zu bewegen.",
+      "NOT_YOUR_PIECE": "{{where}} ist keiner deiner Steine.",
+      "NO_DESTINATIONS": "Dieser Stein hat keinen legalen Zug.",
+      "INVALID_DESTINATION": "Dorthin kannst du nicht ziehen."
+    },
     "morphos": {
       "BAD_PASS": "Du darfst nicht passen, wenn legale Züge verfügbar sind.",
       "CAP_OR_PLACE": "Bei einer Doppelplatzierung darfst du entweder zwei Steine platzieren oder einen einzelnen Stein schlagen. Du kannst nicht beides tun.",
@@ -3001,6 +3060,20 @@
     "pente": {
       "OVERLINE_FORBIDDEN": "In dieser Variante darfst du keine Steine so platzieren, dass eine Überlänge entsteht."
     },
+    "petrary": {
+      "INITIAL_INSTRUCTIONS": "Wähle eine deiner Figuren oder einen deiner Stapel zum Ziehen aus, oder einen Stapel, um dessen untersten Soldaten zu katapultieren.",
+      "MUST_PASS": "Du hast keine legalen Züge und musst passen.",
+      "PARTIAL": "Wähle ein leeres Feld oder einen eigenen einzelnen Soldaten, um dorthin zu ziehen, oder eine feindliche Figur in gerader Linie, um darauf zu katapultieren (nur Stapel).",
+      "NOT_YOURS": "Du kannst nur deine eigenen Figuren ziehen.",
+      "BACKWARD": "Figuren und Stapel können nur vorwärts oder seitwärts ziehen, niemals rückwärts.",
+      "NOT_ADJACENT": "Schritte sind nur auf ein angrenzendes Feld möglich.",
+      "BAD_STACK": "Du kannst nur eine einzelne Figur auf einen angrenzenden einzelnen eigenen Soldaten stapeln.",
+      "LAUNCH_LONE": "Nur der unterste Soldat eines Stapels kann katapultiert werden.",
+      "LAUNCH_LINE": "Ein Katapultschuss muss in gerader Linie über freie Felder erfolgen.",
+      "LAUNCH_TARGET": "Ein Katapultschuss muss auf einer feindlichen Figur landen.",
+      "LAUNCH_GENERAL": "Ein General sowie jeder Stapel, der von einem General angeführt wird, kann nicht getroffen werden.",
+      "CANNOT_PASS": "Du darfst nur passen, wenn du keinen anderen legalen Zug hast."
+    },
     "phutball": {
       "BAD_DIRECTION": "Du kannst nur orthogonal oder diagonal springen. Der Sprung von {{from}} nach {{to}} ist ungültig.",
       "CAN_JUMP": "Wähle das Ziel deines Sprungs.",
@@ -3118,17 +3191,17 @@
     },
     "polypods": {
       "INITIAL_INSTRUCTIONS": "Platziere einen Stein auf ein leeres Feld.",
-      "DEADPOLYPOD": "Ungültige Platzierung: Der resultierende Polypod hätte mehr Kerne als Füße.",
+      "DEADPOLYPOD": "Der resultierende Polypod wäre tot: {{cores}} Kerne, {{feet}} Füße.",
       "ENEMYCORE": "Du darfst nicht neben einem gegnerischen Kern platzieren.",
-      "NOFOLLOWUP": "Energetisierte Polypoden: Wenn ein Überreste-Marker gefressen wird, muss ein gültiger Bonuszug neben demselben Polypoden verfügbar sein.",
-      "BONUS": "Energetisiert: Du musst eine zusätzliche Platzierung auf einem leeren Feld vornehmen, das an den aktiven Polypoden angrenzt.",
+      "NOFOLLOWUP": "Energisiert: Nach dem Fressen eines Markers ist kein zweiter Zug möglich.",
+      "BONUS": "Aufgeladen: Führe eine zusätzliche Platzierung auf einem leeren Feld angrenzend an den aktiven Polypod aus.",
       "BONUS_INVALID": "Keine gültige zweite Aktion: ",
-      "BONUSNOREMAINS": "Die zweite Platzierung eines Zuges mit mehreren Aktionen darf nicht auf einem Überreste-Marker erfolgen.",
+      "BONUSNOREMAINS": "Die zweite Platzierung darf nicht auf einem Überreste-Marker erfolgen.",
       "BONUS_NOT_ADJACENT": "Die zweite Platzierung muss an den aktiven Polypoden angrenzen.",
       "MUSTEAT": "Die erste Platzierung eines Zuges mit mehreren Aktionen muss auf einem Überreste-Marker erfolgen.",
-      "SCAVENGING_MARKER": "Aasfressen: Du darfst nur dann auf einen Überreste-Marker platzieren, wenn kein Angriff erfolgen würde.",
+      "SCAVENGING_MARKER": "Aasfressen: Angreifen ist beim Platzieren auf einem Marker nicht erlaubt.",
       "SELECTREMAINS": "Aasfressen: Wähle nach einem Nicht-Angriffs-Zug einen angrenzenden Überreste-Marker zum Entfernen aus (falls vorhanden).",
-      "SELECTREMAINSINVALID": "Aasfressen: Du musst einen der Überreste-Marker auswählen, der an den platzierten Stein angrenzt.",
+      "SELECTREMAINSINVALID": "Aasfressen: Wähle einen der Überreste-Marker aus, der an den platzierten Spielstein angrenzt.",
       "SCAVENGEDOUBLE": "Aasfressen: Ein Doppelzug kann nur stattfinden, wenn nicht angegriffen wird und anschließend ein angrenzender Überreste-Marker gefressen wird."
     },
     "pontedd": {
@@ -3506,6 +3579,67 @@
     "skisma": {
       "INSTRUCTIONS": "Wähle ein leeres Feld, um einen Stein zu platzieren.",
       "SUICIDE": "Du darfst keinen Stein auf {{where}} platzieren: Er wäre umringt."
+    },
+    "sleepers": {
+      "INITIAL_INSTRUCTIONS": "Rekrutiere einen Schläfer aus deiner Hand auf ein leeres Feld oder wecke bis zu zwei deiner eigenen Schläfer auf und führe ihre Fähigkeiten aus.",
+      "GAMEOVER": "Das Spiel ist bereits beendet.",
+      "NOT_IMPLEMENTED": "Dieser Zug ist noch nicht gültig.",
+      "INACTIVE_SEAT": "Dieser Spieler ist ausgeschieden und kann nicht handeln.",
+      "RECRUIT_ONLY_PLY": "Schließe das Rekrutieren als einzelne Aktion ab (Aufwecken und andere Schritte folgen später).",
+      "INVALID_RECRUIT": "Nutze recruit@cell,handIndex (zum Beispiel recruit@a3,0).",
+      "PARTIAL_RECRUIT": "Wähle ein leeres Feld, um deinen Schläfer zu rekrutieren.",
+      "NOT_IN_HAND": "Dieses Plättchen befindet sich nicht auf deiner Hand.",
+      "BAD_HAND_INDEX": "Hand-Slot {{index}} ist leer.",
+      "INVALID_WAKE": "Nutze wake@cell, um einen deiner Schläfer-Agenten zu aktivieren.",
+      "NOT_SLEEPER": "An {{where}} befindet sich kein eigener Schläfer.",
+      "NOT_YOUR_SLEEPER": "{{where}} ist keiner deiner Schläfer.",
+      "ELIMINATED_OWNER": "Dieser Schläfer kann nicht aktiviert werden.",
+      "MIXED_RECRUIT_WAKE": "Rekrutieren und Aufwecken können nicht im selben Zug kombiniert werden.",
+      "TOO_MANY_ACTIVATIONS": "Du darfst höchstens zwei Schläfer pro Zug aktivieren.",
+      "DUPLICATE_WAKE": "Du hast {{where}} in diesem Zug bereits aktiviert.",
+      "FINISH_SECOND_WAKE": "Schließe die zweite Aktivierung ab oder korrigiere sie vor dem Absenden.",
+      "OPTIONAL_SECOND_WAKE": "Du kannst jetzt bestätigen oder einen weiteren Schläfer aktivieren.",
+      "FINISH_DIVERSION": "Ein angrenzender Agent kann versetzt werden: Nutze diversion@from,to, um einen beliebigen Agenten auf ein leeres Feld zu bewegen.",
+      "INVALID_DIVERSION": "Nutze diversion@from,to (zum Beispiel diversion@b2,e4).",
+      "INVALID_ACTION": "Diese Aktion ist in dieser Aktivierung nicht gültig.",
+      "DIVERSION_NO_AGENT": "An {{where}} befindet sich kein Agent zum Bewegen.",
+      "DIVERSION_SAME_CELL": "Wähle ein anderes leeres Zielfeld.",
+      "FINISH_INFORMANT": "Wähle einen Agenten zum Umdrehen: Nutze informant@cell, um ihn offen oder verdeckt zu legen.",
+      "INVALID_INFORMANT": "Nutze informant@cell (zum Beispiel informant@b2).",
+      "INFORMANT_NO_AGENT": "An {{where}} befindet sich kein Agent zum Umdrehen.",
+      "FINISH_POLICE": "Schlagsprünge sind verfügbar: Nutze police@start,land1,... entlang eines vollständigen Sprungpfads, bis keine weiteren Sprünge mehr möglich sind.",
+      "INVALID_POLICE": "Nutze police@start,land1,... (zum Beispiel police@b2,d4).",
+      "POLICE_WRONG_START": "Der Sprungpfad der Polizei muss auf dem aktivierten Feld ({{start}}) beginnen.",
+      "POLICE_NO_PIECE": "An {{where}} befindet sich kein eigener Polizist-Agent für den Sprung.",
+      "FINISH_RECRUITER": "Rekrutiere einen Schläfer aus deiner Hand auf ein leeres Feld: Nutze recruiter@cell,handIndex.",
+      "INVALID_RECRUITER": "Nutze recruiter@cell,handIndex (zum Beispiel recruiter@a3,0).",
+      "PARTIAL_RECRUITER": "Wähle ein leeres Feld, um den Schläfer aus deiner Hand zu platzieren.",
+      "FINISH_IMMIGRATION": "Klicke auf bis zu zwei Agenten auf dem Spielbrett, um sie auf die Hand ihrer Besitzer zurückzuschicken. Wenn du nur einen zurückschicken möchtest, klicke auf diesen Agenten und danach auf ein leeres Feld.",
+      "INVALID_IMMIGRATION": "Klicke auf einen oder zwei Agenten zum Zurückschicken oder klicke auf einen Agenten und dann auf ein leeres Feld, um mit einem einzelnen Zurückschicken zu beenden.",
+      "IMMIGRATION_NO_AGENT": "An {{where}} befindet sich kein Agent zum Zurückschicken.",
+      "IMMIGRATION_DUPLICATE": "Jeder Agent kann pro Einwanderung nur einmal zurückgeschickt werden.",
+      "OPTIONAL_SECOND_IMMIGRATION": "Klicke auf einen weiteren Agenten, um ihn zurückzuschicken, oder klicke auf ein leeres Feld, um ohne ein zweites Zurückschicken zu beenden.",
+      "FINISH_DOUBLE": "Wähle einen Agenten zum Tauschen: Nutze double@cell, um Position und Identität zu tauschen.",
+      "INVALID_DOUBLE": "Nutze double@cell (zum Beispiel double@b2).",
+      "DOUBLE_NO_AGENT": "An {{where}} befindet sich kein Agent zum Tauschen.",
+      "DOUBLE_SAME_CELL": "Wähle einen anderen Agenten zum Tauschen.",
+      "FINISH_RINGLEADER": "Wecke bis zu zwei eigene Schläfer auf: Nutze ringleader@cell für jeden Schläfer, den du aktivierst.",
+      "INVALID_RINGLEADER": "Nutze ringleader@cell (zum Beispiel ringleader@b2).",
+      "OPTIONAL_SECOND_RINGLEADER": "Du kannst einen weiteren eigenen Schläfer mit ringleader@cell aufwecken oder jetzt bestätigen.",
+      "RINGLEADER_NO_SLEEPER": "An {{where}} befindet sich kein eigener Schläfer.",
+      "RINGLEADER_DUPLICATE": "Du hast {{where}} bereits über den Anführer aktiviert.",
+      "RINGLEADER_SELF": "Der Anführer kann sich nicht selbst zum Ziel haben.",
+      "RINGLEADER_TOO_MANY": "Der Anführer darf höchstens zwei eigene Schläfer pro Zug aktivieren.",
+      "FINISH_DISGUISE": "Wähle einen angrenzenden aktiven Agenten mit einer Aktivierungsfähigkeit: Nutze disguise@cell (Wissenschaftler und Miliz können nicht kopiert werden).",
+      "INVALID_DISGUISE": "Nutze disguise@cell (zum Beispiel disguise@b2).",
+      "DISGUISE_NO_AGENT": "An {{where}} befindet sich kein Agent zum Kopieren.",
+      "DISGUISE_NOT_ADJACENT": "Der kopierte Agent muss an den Meister der Tarnung angrenzen.",
+      "DISGUISE_NOT_ACTIVE": "Du kannst nur die Fähigkeit eines aktiven Agenten kopieren.",
+      "DISGUISE_PASSIVE": "Wissenschaftler und Miliz haben keine Aktivierungsfähigkeit – wähle einen angrenzenden Agenten mit einer aktivierbaren Fähigkeit.",
+      "DISGUISE_SELF": "Der Meister der Tarnung kann sich nicht selbst kopieren.",
+      "LABEL_HAND": "{{player}}s Hand",
+      "LABEL_RESERVE": "{{player}}-Reserve",
+      "LABEL_GRAVEYARD": "Friedhof"
     },
     "slimetrail": {
       "INITIAL_INSTRUCTIONS": "Bewege den Ball auf ein angrenzendes leeres Feld.",
@@ -4463,6 +4597,7 @@
     "amazons": "Ein Zwei-Spieler-Spiel, das auf einem 10x10-Brett gespielt wird. Jeder Spieler hat vier Damen (die namensgebenden Amazonen). In jedem Zug bewegst du eine der Damen und schießt dann einen Pfeil von deinem Zielfeld aus. Der Pfeil blockiert dieses Feld für den Rest des Spiels. Damen und Pfeile können blockierte Felder oder von anderen Damen besetzte Felder nicht überqueren. Gewinner ist die letzte Person, die noch ziehen kann.",
     "amoeba": "Manipuliere Stapel von Steinen, um den Kern deines Gegners einzuschließen oder ihm keine legalen Züge mehr zu lassen.",
     "anache": "In Anache ist das Ziel, die Eckfelder des Gegners durch die Koordinierung deiner Steine zu besetzen.",
+    "anda": "Schlagen durch Ersticken, Komi-Pie und Gefängnissteine auf einem Hex- oder Quadratbrett. Passe, um gegnerische Steine aus dem Gefängnis auszugeben, sofern verfügbar.",
     "archimedes": "Ein Spiel, das auf der Legende basiert, dass Archimedes den Soldaten von Syrakus beibrachte, die Sonnenstrahlen mit ihren Schilden zu bündeln, um Schiffe in Brand zu setzen. Das Ziel ist es, deinen Zug mit einem Stein im Hafen deines Gegners zu beginnen. Am Ende jedes Zugs werden alle gegnerischen Schiffe, die sich in Sichtweite von drei deiner Steine befinden, durch Feuer zerstört. Zerstörte Schiffe können schließlich wieder aufgebaut werden.",
     "arimaa": "Die Steine sind Tiere verschiedener Stärken, die um Positionen kämpfen und versuchen, eines ihrer Kaninchen in die letzte Reihe zu bringen. Aber passe auf die Fallen auf!",
     "armadas": "Ein Spiel im Miniaturstil mit Looney-Pyramiden, bei dem du eine Flotte von Schiffen auf offener See kommandierst und versuchst, alle zu versenken, die sich dir entgegenstellen.",
@@ -4541,13 +4676,15 @@
     "deckfish": "Ein Zwei-Spieler-Spiel der Kartenreduzierung und Farbsammlung, bei dem der Spieler mit den meisten Karten seiner am wenigsten gesammelten Decktet-Farbe gewinnt.",
     "diffusion": "Diffusion ist ein modernes Spiel im Mancala-Stil, bei dem das Ziel darin besteht, die eigenen Mulden zu leeren.",
     "dipole": "Ein Anti-Rennen-Spiel, bei dem du unaufhaltsam Steine verlierst, aber versuchst, als Letzter übrig zu bleiben.",
+    "dodo": "Rücke deine Spielsteine Schritt für Schritt auf einem sechseckigen Spielbrett vor. Wenn du deinen Zug ohne legalen Zug beginnst, gewinnst du.",
     "domineering": "Die Spieler platzieren Dominosteine, einer vertikal, der andere horizontal, bis einer nicht mehr spielen kann und somit das Spiel verliert.",
     "dragoneyes": "Eine Variante von Dame mit unvollständiger Information, verzauberten Drachenaugen-Feldern und gespielt auf einem Sechseck-Brett.",
     "druid": "Platziere Sarsen-Steine und Decksteine (Lintels), um deine Ränder des Bretts zu verbinden. Auf dem rechteckigen Standardbrett verbindet Spieler 1 Ost und West; Spieler 2 verbindet Nord und Süd. Auf Druid's Y verbindest du alle drei Seiten (Ecken zählen für beide angrenzenden Ränder). Auf Druid's Hex verbindest du drei beliebige abwechselnde (nicht angrenzende) Seiten. Nur der oberste Stein auf jedem Feld zählt für eine Verbindung.",
-    "dvonn": "Staple Spielsteine auf einem Sechseckraster und halte die Verbindung zu den roten DVONN-Steinen. Isoliere gegnerische Stapel, kontrolliere die meisten Steine, wenn niemand mehr ziehen kann, und gewinne.",
+    "dvonn": "Staple Steine auf einem Hex-Raster und bleibe mit den roten DVONN-Steinen verbunden. Kontrolliere die meisten Scheiben, wenn kein Spieler mehr ziehen kann, um zu gewinnen.",
     "elOso": "Ein Solitärspiel aus der Welt von Carrisor. Bewege deine Stapel vom oberen Rand des Spielbretts in den Himmel, während der Bär würfelt und von oben vorrückt. Bringe zehn oder mehr Steine in den Himmel, um zu gewinnen.",
     "emergo": "Eine Dame-Variante, bei der geschlagene Steine auf dem Brett verbleiben und später befreit werden können. Schlage alle gegnerischen Steine, um zu gewinnen. Abgeleitet von Lasca, aber mit zwei Spielphasen und verflichtenden maximalen Schlagzügen.",
     "emu": "Jeder Vogel auf deiner Ranch wird durch einen Kartenstapel dargestellt. Am Ende der Hand wird der Wert eines Vogels durch die Summe der Zahlenkarten im Stapel bestimmt. Das Ziel ist natürlich, gewinnbringende Vögel zu züchten. Die höchste Punktzahl nach einer Reihe von \"Jahren\" gewinnt.",
+    "eneda": "Territoriales Erstickungsspiel auf einem Quadratbrett mit Komi-Pie und Gefängnissteinen. Passe, um einen gegnerischen Stein aus dem Gefängnis zu nehmen, sofern verfügbar.",
     "enso": "Ein Zen-inspiriertes Bewegungs- und Schlagspiel, bei dem du versuchst, einen deiner Steine vollständig mit Leere zu umgeben.",
     "entrapment": "Das Ziel von Entrapment ist es, die Streuner (Roamer) deines Gegners zu eliminieren, indem du sie mit undurchdringlichen Hindernissen umgibst und sie so bewegungsunfähig machst. Ein Streuner, der sich nicht bewegen kann, gilt als geschlagen und wird vom Brett entfernt. Wenn alle Streuner eines Spielers auf diese Weise 'eingeschlossen' wurden, ist das Spiel vorbei und der Gegner wird zum Sieger erklärt.",
     "entropy": "Entropy ist ein 2-Spieler-Spiel, das den Kampf zwischen Ordnung und Chaos darstellt. Der Ordnung-Spieler versucht, sein Brett so zu organisieren, dass er die höchste Punktzahl erzielt. Aber der Chaos-Spieler darf die Steine *platzieren* und versucht, die Ordnung wann immer möglich zu vereiteln.",
@@ -4588,6 +4725,7 @@
     "hex": "In Hex versuchen zwei Spieler, gegenüberliegende Seiten eines rautenförmigen Spielbretts aus sechseckigen Feldern zu verbinden.",
     "hexentafl": "heXentafl ist eine hexagonale Variante von Hnefatafl, bei der die Angreifer versuchen, den König zu schlagen, und die Verteidiger versuchen, den König zu einer der sechs Ecken zu führen.",
     "hexy": "Eine Anpassung von Y auf einem regelmäßigen Sechseck, bei der die Spieler darum wetteifern, den größten Teil des Spielfeldrands zu kontrollieren.",
+    "hinge": "Exnihilation auf einem Hexhex-Spielbrett: Platziere innere Steine oder schwenke um einen eigenen Drehpunkt, um neben feindlichen Gruppen zu landen und diese umzudrehen.",
     "homeworlds": "Ein Icehouse-Spiel für 2 bis 4 Spieler. Die Spieler sind interstellare Zivilisationen, die um die Vorherrschaft kämpfen. Jede der vier Pyramidenfarben gewährt Zugang zu unterschiedlichen Aktionen. Bauen Sie eine Flotte auf, erkunden Sie die Galaxie und vernichten Sie letztendlich Ihren Gegner.",
     "hula": "Zwei Spieler versuchen, eine Schleife um die Mitte eines regelmäßigen sechseckigen Spielbretts zu bilden, unter Verwendung eigener und möglicherweise einiger neutraler Steine.",
     "icepalace": "Drei bis sechs Spieler treten gegeneinander an, um Hände zu gewinnen, indem sie Pyramiden in einen gemeinsamen Yard ausspielen und Nester bauen. Der Gewinner jeder Hand baut alles Gewonnene in den Eispalast ein, wo Pyramiden stattdessen Bäume bilden. Jeder Palastbaum bringt so viele Punkte wie seine Höhe demjenigen, dem die oberste Pyramide gehört – kleine Pyramiden sind also der Schlüssel zum Punkten. Fast alles ist Verhandlungssache.",
@@ -4608,7 +4746,7 @@
     "loa": "Ein Klassiker, bei dem Sie versuchen, all Ihre Steine in einer einzigen zusammenhängenden Gruppe zu vereinen. Steine können sich nur genau so viele Felder weit bewegen, wie Steine entlang der Bewegungslinie liegen. Die Startaufstellungsvariante \"Scrambled Eggs\" wird unterstützt.",
     "logger": "Ein Looney-Pyramids-Spiel, bei dem die Spieler versuchen, mehr Bäume als ihre Gegner zu züchten und zu ernten.",
     "lox": "Hex-Verbindungsspiel mit Schlagmechanik, inspiriert von Tumbleweed. Ein Feld wird von einem Spieler kontrolliert, wenn es mehr Sichtlinien zu den Steinen des Spielers hat als die Hälfte seiner Nachbarfelder. Wenn sich ein gegnerischer Stein auf einem von Ihnen kontrollierten Feld befindet, können Sie ihn in Ihrem Zug schlagen, indem Sie ihn durch Ihren eigenen Stein ersetzen. Der Spieler, der zu Beginn seines Zugs eine feste Verbindung zwischen seinen zwei Seiten hat, gewinnt.",
-    "lyngk": "Beanspruche zwei von fünf Farben, stapel und verschiebe Spielsteine auf einem Sechseck-Spielbrett, verbinde Züge über deine Farbe mit der LYNGK-Regel und erziele Punkte durch das Schlagen vollständiger Fünferstapel.",
+    "lyngk": "Sichere dir zwei von fünf Farben, staple und schiebe Steine auf einem Hex-Brett und erziele Punkte, indem du vollständige Fünferstapel schlägst.",
     "magnate": "Ein Wirtschaftsspiel für das Decktet, bei dem die Spieler durch das Entwickeln von Kartenreihen um die Kontrolle von fünf Bezirken wetteifern. Höherwertige Karten kosten mehr, tragen aber mehr zu Ihrem Einkommen (selbst wenn sie nur teilweise entwickelt sind) und Ihrer Punktzahl bei. Die (steuerbare) Währung des Landes sind Farbmarker, die durch den Verkauf unerwünschter Karten gesammelt oder durch Würfeln bei teilweise oder vollständig entwickelten Karten verdient werden, ähnlich wie in Catan.",
     "majorities": "Ein Spiel der Mehrheiten. Eine Mehrheit an Steinen in einer Linie gewinnt diese Linie. Eine Mehrheit paralleler Linien in einer Richtung gewinnt diese Richtung. Eine Mehrheit der Richtungen gewinnt das Spiel. Der erste Spieler platziert einen Stein, danach platziert jeder Spieler zwei Steine pro Zug.",
     "manalath": "Manalath ist ein Spiel auf einem Sechseckgitter, bei dem Sie Steine beider Farben platzieren können. Sie gewinnen, wenn am Ende Ihres Zugs eine Gruppe von fünf Steinen Ihrer Farbe existiert, aber Sie *verlieren*, wenn eine Gruppe von vier Steinen Ihrer Farbe entsteht. Wie werden Sie das anstellen?!",
@@ -4624,6 +4762,7 @@
     "mixtour": "Zwei Spieler errichten Türme mit dem Ziel, einen Turm von mindestens fünf Höhe mit der eigenen Farbe an der Spitze zu schaffen. Der Clou ist zweifach: (1) Sie können gegnerische Steine bewegen und (2) die Reicheweite der Bewegung wird durch die Höhe des *Zielstapels* und nicht des gezogenen Stapels bestimmt.",
     "monkey": "Sie beginnen mit einer einzelnen Dame, die aus einem Stapel von Spielsteinen besteht. Bei Zügen ohne Schlagen lässt die Dame einen Einzelstein zurück. Damen und Einzelsteine ziehen und schlagen wie Schachdamen. Um zu gewinnen, schlagen Sie die gegnerische Dame oder lassen Sie dem Gegner keine legalen Züge.",
     "moonsquad": "Ihr Bergbauunternehmen hat auf diesem kleinen Mond reiches Erz entdeckt, aber Sie brauchen Käufer. Verbinden Sie Ihre Mine mit allen 3 Oberflächensiedlungen und heuern Sie Trupps an, um Ihre Mine zu verteidigen und Ihren Rivalen anzugreifen.",
+    "morelli": "Morelli ist ein Spiel der Umwandlung durch Einschließen auf einem regenbogenfarbenen quadratischen Spielbrett. Schiebe Steine nach innen in Richtung des Throns, drehe eingeklemmte gegnerische Steine um, vervollständige einen Rahmen, um deinen König auf den Thron zu setzen, und gewinne, wenn dein König den Thron besetzt und der Gegner keinen legalen Zug mehr hat.",
     "morphos": "Rein orthogonales Quadrat-Verbindungsspiel. In Ihrem Zug platzieren Sie einen eigenen Stein oder drehen einen gegnerischen Stein in einem von drei vorgegebenen Mustern um. Gewinnen Sie, indem Sie Ihre zwei gegenüberliegenden Seiten des Bretts mit einer Kette aus Steinen Ihrer Farbe verbinden.",
     "murus": "Murus Gallicus ist ein Durchbruchsspiel für zwei Spieler, bei dem die Spieler versuchen, undurchdringliche Steinmauern zu errichten, während sich bedrohliche Formationen nähern, ganz im Stile von Julius Cäsars Gallischem Krieg.",
     "mutternland": "Ein sich veränderndes Spielbrett aus Muttern und Stapeln auf der Suche nach Türmen.",
@@ -4638,7 +4777,7 @@
     "onyx": "Ein Verbindungsspiel auf einem modifizierten Snub-Square-Brett mit Schlagregel.",
     "oonpia": "Ein hexagonales Go-ähnliches Spiel, bei dem Steine in zwei Arten vorkommen. Nur Steine entgegengesetzter Art sind verbunden, und ein 4er-Bogen aus Steinen derselben Art (unabhängig von der Farbe) ist verboten.",
     "orb": "Generatorb ist ein Spiel für 2 Spieler auf einem Standard-Schachbrett. Die Spieler beginnen in gegenüberliegenden Ecken und versuchen, den Generatorkern ihres Gegners zu erreichen oder die Mehrheit der Felder in der Frontlinie zu besetzen. Während des Spiels können Sie bis zu drei Spielsteine auf einem Feld stapeln. Stapel unterschiedlicher Höhe verhalten sich anders, was zu fesselnden strategischen Optionen führt.",
-    "ordo": "Ordo ist ein Durchbruch- und Verbindungsspiel auf einem 10×8-Spielbrett: Erreiche die gegnerische Grundlinie, während deine eigenen Steine miteinander verbunden bleiben. Die Standardregeln entsprechen Ordo Classic (2009). Wähle die experimentelle Variante Ordo X für Dieter Steins aktuelle Standardregeln auf spielstein.com.",
+    "ordo": "Ordo ist ein Durchbruch-Verbindungsspiel auf einem 10×8-Brett: Erreiche die gegnerische Grundreihe, während deine eigenen Steine miteinander verbunden bleiben.",
     "oust": "Oust ist das klassische \"Exnihilation\"-Spiel, bei dem das Spiel mit einem leeren Brett beginnt und das Ziel darin besteht, alle gegnerischen Steine zu eliminieren. In Ihrem Zug können Sie mehrere Schlag-Platzierungen vornehmen, falls verfügbar, müssen diesen jedoch mit einer Nicht-Schlag-Platzierung beenden. Sie müssen passen, wenn Sie keine Platzierungen vornehmen können.",
     "outbound": "Ein asymmetrisches Spiel auf einem Go-Brett. Der Verteidiger lässt Steingruppen wachsen – ein Stein pro Gruppe pro Zug – und gewinnt, indem er die gekrönte Gruppe an den Rand bringt; der Jäger schiebt Steine über das Brett und dreht einzelne Verteidigersteine um, um ihn einzuschließen.",
     "oware": "Ein traditionelles westafrikanisches Mancala-Spiel (Säspiel), bei dem Sie versuchen, die meisten Steine zu schlagen.",
@@ -4648,6 +4787,7 @@
     "paintbucket": "Ein Eliminationsspiel, bei dem Sie Gruppen gegnerischer Steine umdrehen, bis nur noch Ihre eigenen übrig bleiben.",
     "penguin": "Es ist eine allgemein anerkannte Wahrheit, dass jeder gerne Pinguine über das Eis rutschen sieht. Und Fußball ist der Weltsport, oder? Nehmen Sie also ein paar niedliche Pinguinfamilien, geben Sie ihnen ein eisiges Fußballfeld und einen Ball, und schauen Sie zu, was für ein rutschiger Spaß entsteht.",
     "pente": "In Pente platzieren die Spieler abwechselnd Steine auf den Schnittpunkten des Bretts. Der erste Spieler, der fünf in eine Reihe bringt oder zehn Steine schlägt, gewinnt.",
+    "petrary": "Die Soldaten, der General und der Herrscher jeder Seite rücken auf einem sechseckigen Spielbrett vor. Verbinde Soldaten zu Stapeln und feuere den untersten Soldaten eines Stapels in gerader Linie auf einen feindlichen Stein ab, wodurch beide entfernt werden. Triff den feindlichen Herrscher oder beginne deinen Zug mit deinem eigenen Herrscher auf der gegenüberliegenden Grundreihe, um zu gewinnen.",
     "phutball": "Phutball (kurz für Philosopher's Football) ist ein klassisches fußballähnliches Brettspiel für zwei Spieler mit gemeinsamen Steinen, bei dem Sie versuchen, den Ball über die gegnerische Torlinie zu bringen.",
     "pigs": "Dies ist die Grundregeln-Version von Robo Battle Pigs, einem Roboter-Kampfspiel, bei dem Sie eine Reihe von Zügen programmieren, um alle gegnerischen Schweine zu zerstören. Diese Umsetzung unterstützt 2–4 Spieler, und jeder Spieler programmiert pro Zug fünf Aktionen.",
     "pigs2": "Dies ist die Continuous-Feedback-Version von Robo Battle Pigs, einem Roboter-Kampfspiel, bei dem Sie eine Reihe von Zügen programmieren, um alle gegnerischen Schweine zu zerstören. Diese Umsetzung unterstützt 2–8 Spieler, und jeder Spieler programmiert nur eine Aktion pro Zug.",
@@ -4659,7 +4799,7 @@
     "plurality": "Territorialspiel, bei dem Spieler Trominos platzieren, um Gebiete einzuschließen. Der Spieler mit mehr Steinen auf dem Umfang eines bestimmten Gebiets besitzt dieses Gebiet.",
     "pods": "Natal Seas - Pods ist ein Territorialspiel, bei dem die Spieler metaphorisch in die Rolle konkurrierender Wale schlüpfen, die um Platz zum Schutz ihres Nachwuchses wetteifern. Auf einem sechseckigen Brett gespielt, nutzt es einen innovativen Mechanismus von Platzierungen und Bewegungen.",
     "pollux": "Eine Mischung aus Hex und Amazonen: Schießen Sie, um Ihre Ränder zu verbinden oder den Gegner zu blockieren.",
-    "polypods": "Polypoden sind Geschöpfe des Snub-Square-Gitters. Sie bestehen aus verbundenen Steinen von 2 Typen: Kern und Füße. Füße sind die Extremitäten, d. h. die Steine mit nur einem gleichfarbigen angrenzenden Stein oder mit genau 2, die die anderen Punkte eines kleinen Dreiecks des Gitters belegen. Kerne sind die übrigen Steine, die alle Füße miteinander verbinden. Kerne sind giftig für die Füße angrenzender gegnerischer Polypoden. Polypoden müssen mindestens so viele Füße wie Kerne haben, um zu überleben. Bei Polypods geht es darum, Polypoden der eigenen Farbe wachsen zu lassen und zu schützen, um bei Spielende die meisten Polypodenkerne zu besitzen. Einige entfernte Steine hinterlassen Überreste. Die Varianten unterscheiden sich darin, wann genau Überreste entstehen und wie sie das weitere Spiel beeinflussen.",
+    "polypods": "Polypoden sind Kreaturen des Snub-Square-Gitters. Züchte und beschütze Polypoden deiner Farbe, sodass du bei Spielende die meisten Polypoden-Kerne besitzt.",
     "pontedd": "Spieler bauen Inseln und versuchen, so viele wie möglich durch Brücken zu verbinden. Die meisten Punkte gewinnen.",
     "posit": "Versuchen Sie, den Gegner zugunfähig zu machen, indem Sie unersteigbare Stapel bauen.",
     "product": "Spieler erzielen Punkte, indem sie ihre zwei größten Gruppen multiplizieren. Die höchste Punktzahl gewinnt. Bei Gleichstand gewinnt der zweite Spieler.",
@@ -4690,6 +4830,7 @@
     "shifty": "Ein Verbindungsspiel, bei dem Sie entweder einen Stein orthogonal angrenzend an einen eigenen Stein platzieren oder einen Ihrer Steine mit einem Schachdamenzug orthogonal angrenzend an einen eigenen Stein bewegen, und zwar an einen Ort, der an keinen anderen eigenen Stein orthogonal angrenzt. Kreuzschnitte sind unzulässig. Der Spieler, der einen orthogonalen oder diagonalen Pfad bildet, der seine zwei Seiten verbindet, gewinnt.",
     "siegeofj": "Platzieren Sie Karten, die Armeen darstellen, um Druck auf Abschnitte der Mauer um die Stadt Jacynth auszuüben. Üben Sie den größten Druck auf die meisten Abschnitte aus, um zu gewinnen.",
     "skisma": "Umringe einen gegnerischen Stein mit einer einzigen Gruppe, um zu gewinnen: Schneide ihn von der Hälfte des Brettrands ab.",
+    "sleepers": "Hexagonales Spiel mit verdeckten Rollen um Rekrutierung, Schläferaktivierung und Eliminierung – platziere Agenten verdeckt oder wecke sie auf, um einzigartige Fähigkeiten freizusetzen.",
     "slimetrail": "Schieben Sie den Ballstein auf ein benachbartes freies Feld und bringen Sie ihn in Ihr Ziel, oder machen Sie den Gegner zugunfähig.",
     "slither": "Quadratbrett-Verbindungsspiel mit aktualisierten Regeln aus dem Jahr 2018. Sie können optional einen Stein bewegen und dann einen Stein platzieren, so dass keine zwei Steine einer Farbe diagonal zueinander benachbart sind, es sei denn, sie sind durch einen gleichfarbigen Stein orthogonal verbunden. In Advanced Slither darf sich ein Stein nur bewegen, wenn er Teil einer zusammenhängenden orthogonalen Gruppe ist, die aus Steinen beider Farben besteht.",
     "slyde": "In Slyde ist es das Ziel, die größte orthogonale Gruppe Ihrer Farbe zu bilden. Steine können fixiert oder beweglich sein. Das Spiel beginnt in einer Schachbrett-Aufstellung und alle Steine sind zu Beginn beweglich. In Ihrem Zug können Sie einen beweglichen Stein mit einem benachbarten beweglichen Stein Ihres Gegners tauschen, woraufhin Ihr Stein fixiert wird. Das Spiel endet, wenn einem Spieler die Züge ausgehen. Wenn sich das Brett nach dem ersten Zug in einer spiegelsymmetrischen Position befindet, können Sie den Zustand eines Steins ändern, anstatt den Standardtausch durchzuführen.",
@@ -4759,7 +4900,7 @@
     "xana": "Ein Stapelspiel, bei dem die Spieler eine begrenzte Anzahl von Steinen und eine unbegrenzte Anzahl von Wänden haben, um Gebiet zu erobern.",
     "y": "Das klassische Verbindungsspiel. Verbinden Sie alle drei Seiten, um zu gewinnen.",
     "yavalath": "Bilden Sie eine Reihe von vier oder mehr Steinen Ihrer Farbe, *ohne* zuerst eine Reihe von drei Steinen zu bilden.",
-    "yinsh": "Setze Ringe, platziere dann in jedem Zug einen Marker in einen Ring und schiebe den Ring entlang einer Linie, wobei übersprungene Marker umgedreht werden. Bilde Fünferreihen deiner Farbe, um Marker zu entfernen und einen Ring zu werten.",
+    "yinsh": "Setze Ringe ein, platziere dann in jedem Zug einen Marker in einen Ring und ziehe den Ring entlang einer Linie, wobei übersprungene Marker umgedreht werden. Bilde Fünferreihen deiner Farbe, um Marker zu entfernen und einen Ring zu werten.",
     "yodd": "Passe oder platziere einen oder zwei Steine einer beliebigen Farbe. Nach deinem Zug muss sich eine ungerade Anzahl von Gruppen auf dem Brett befinden. Wenn beide Spieler nacheinander passen, gewinnt der Spieler mit weniger Gruppen seiner Farbe.",
     "yonkoma": "Zwei rote und zwei blaue Spielsteine auf einem Schachbrett. Ein Spielstein bewegt sich wie ein Läufer entlang einer Diagonalen, und jeder Zug muss den bewegten Spielstein den beiden gegnerischen Spielsteinen näher bringen oder bei gleicher Distanz ihn weiter von seinem Partner entfernen. Wer einen Crosscut vervollständigt – einen 2x2-Block, der alle vier Spielsteine enthält –, verliert.",
     "yonmoque": "Versuchen Sie, eine Viererreihe zu bilden, in einem Spiel, in dem nicht alle Felder gleich sind und gegnerische Steine umgewandelt werden können.",
@@ -4779,6 +4920,7 @@
     "amazons": "Amazons",
     "amoeba": "Amoeba",
     "anache": "Anache",
+    "anda": "Anda",
     "archimedes": "Archimedes",
     "arimaa": "Arimaa",
     "armadas": "Armadas",
@@ -4857,6 +4999,7 @@
     "deckfish": "Deckfish",
     "diffusion": "Diffusion",
     "dipole": "Dipole",
+    "dodo": "Dodo",
     "domineering": "Domineering",
     "dragoneyes": "Dragon Eyes",
     "druid": "Druid",
@@ -4864,6 +5007,7 @@
     "elOso": "El Oso",
     "emergo": "Emergo",
     "emu": "Emu Ranchers",
+    "eneda": "Eneda",
     "enso": "Enso",
     "entrapment": "Entrapment",
     "entropy": "Entropy",
@@ -4904,6 +5048,7 @@
     "hex": "Hex",
     "hexentafl": "heXentafl",
     "hexy": "Hexagonal Y",
+    "hinge": "Hinge",
     "homeworlds": "Homeworlds",
     "hula": "Hula",
     "icepalace": "Ice Palace",
@@ -4940,6 +5085,7 @@
     "mixtour": "Mixtour",
     "monkey": "Monkey Queen",
     "moonsquad": "Moon Squad",
+    "morelli": "Morelli",
     "morphos": "Morphos",
     "murus": "Murus Gallicus",
     "mutternland": "Mutternland",
@@ -4964,6 +5110,7 @@
     "paintbucket": "Paintbucket",
     "penguin": "Penguin Soccer",
     "pente": "Pente",
+    "petrary": "Petrary",
     "phutball": "Phutball",
     "pigs": "Robo Battle Pigs",
     "pigs2": "Robo Battle Pigs (Continuous)",
@@ -5006,6 +5153,7 @@
     "shifty": "Shifty",
     "siegeofj": "Siege of Jacynth",
     "skisma": "Skisma",
+    "sleepers": "Sleepers",
     "slimetrail": "Slimetrail",
     "slither": "Advanced Slither",
     "slyde": "Slyde",
@@ -5101,7 +5249,7 @@
     "catsdogs": "Das ursprüngliche Spiel, *SNORT*, wurde 1970 von Simon Norton entworfen. Die einzige Regel bestand darin, zu verhindern, dass Steine unterschiedlicher Farben orthogonal benachbart sind. Ein patt gesetzter Spieler verliert das Spiel. Norton schlug auch die Misère-Version vor (Patt ist ein Sieg). Das ursprüngliche Spiel ist jedoch durch eine Spiegelstrategie widerlegt. Chris Huntoon schlug ein größeres 11x11-Brett vor, bei dem der Spieler nicht in der Mitte beginnen kann (um das Spiegeln zu verhindern), was er *Cats and Dogs* nannte und das hier das Hauptspiel ist. Ebenfalls verfügbar ist das portugiesische Turnierregelwerk, das auf dem kleineren 8x8-Brett gespielt wird, bei dem der erste Spieler jedoch im zentralen 2x2-Bereich beginnen muss und der zweite Spieler außerhalb dieses Bereichs antworten muss. Dies ermöglicht es, die Spiegelstrategie zu durchbrechen und dennoch auf dem ursprünglichen kleineren Brett zu spielen. Siehe auch Snorts Artikel in [AGM#15](https://www.abstractgames.org/uploads/1/1/6/4/116462923/abstract_games_issue_15.pdf).",
     "chase": "Derzeit müssen die meisten Tauschzüge manuell bearbeitet werden. Wir arbeiten daran, dies zu beheben.",
     "circleOfLife": "Die Arten sind auf dem Ring gegen den Uhrzeigersinn von 0–11 nummeriert, beginnend mit der Einzel-Hex-Art ganz oben. Art 0 frisst 11; jede andere Art frisst die direkt darunter nummerierte Art. Räuberisches Fressen findet nur statt, wenn du einen Stein platzierst, der eine Art angrenzend an Beute bildet. Gruppen dürfen nicht mehr als vier Steine umfassen. Wer zuerst 20 gegnerische Steine schlägt, gewinnt, oder der Spieler gewinnt, der in seinem Zug nicht mehr platzieren kann (nachdem das Ökosystem gefüllt wurde).",
-    "clearpath": "Clear Path wurde im September 2026 von Mark Steere in Zusammenarbeit mit Claude Fable 5.1 entwickelt, einem KI-Modell von Anthropic.\n\nDie Punkte markieren die Stellen, auf die der am Zug befindliche Spieler nicht setzen darf. Jeder punktierte Punkt ist für den Gegner vital (jede mögliche Verbindung des Gegners verläuft durch ihn), für den am Zug befindlichen Spieler nicht vital und stellt keinen Gewinnzug dar. Ein für beide Spieler vitaler Punkt wird nicht punktiert, da jeder Spieler ihn besetzen darf; ebenso wenig ein Punkt, mit dem der am Zug befindliche Spieler einen Gewinnpfad vollendet. Die Punkte werden in der Farbe des Gegners dargestellt. Ein Spieler, der keine mögliche Verbindung mehr hat, hat keine vitalen Punkte.\n\nEin Zug, der den Gegner ohne jeglichen möglichen Verbindungspfad zurücklässt, beendet das Spiel sofort und der Spieler, der gesetzt hat, gewinnt: Der Gegner kann sich nie mehr verbinden und die vitalen Punkte des Gewinners nicht mehr besetzen, sodass die Verbindung des Gewinners nicht mehr verhindert werden kann. Ein vollendeter Gewinnpfad wird als durchgehende Linie durch seine Steine gezeichnet. Nach einer Abtrennung gibt es noch keinen Gewinnpfad. Eine gestrichelte Linie zeigt dann eine der verbleibenden möglichen Verbindungen des Gewinners an – und zwar diejenige, die am wenigsten weitere Steine benötigt, wobei diese Steine blass dargestellt werden.\n\nPassen ist nicht erlaubt, aber wenn ein Spieler keinen legalen Zug hat, wird sein Zug übersprungen. Das Passen erfolgt automatisch.",
+    "clearpath": "Clear Path wurde im September 2026 von Mark Steere in Zusammenarbeit mit Claude Fable 5.1 entwickelt, einem KI-Modell von Anthropic.\n\nDie Punkte markieren zu jedem Zeitpunkt die vitalen Punkte beider Spieler, wer auch immer am Zug ist. Ein roter Punkt markiert einen für Rot vitalen Punkt (jede mögliche Verbindung von Rot verläuft durch ihn), ein blauer Punkt einen für Blau vitalen Punkt und ein größerer violetter Punkt einen für beide Spieler vitalen Punkt, den jeder Spieler besetzen kann. Ein Spieler darf keinen Stein auf einen Punkt setzen, der nur in der Farbe des Gegners markiert ist, außer um eine gewinnbringende Verbindung zu vervollständigen. Ein Spieler, der keine mögliche Verbindung mehr hat, besitzt keine vitalen Punkte.\n\nEin Spielzug, der den Gegner ohne jegliche mögliche Verbindungslinie zurücklässt, beendet das Spiel sofort, und der ziehende Spieler gewinnt: Der Gegner kann nie mehr eine Verbindung herstellen und die vitalen Punkte des Gewinners nicht mehr besetzen, sodass die Verbindung des Gewinners nicht mehr aufzuhalten ist. Eine vervollständigte Gewinnverbindung wird als durchgezogene Linie durch ihre Steine dargestellt. Nach einem Abschneiden gibt es noch keine Gewinnverbindung. Eine gestrichelte Linie zeigt dann eine der verbleibenden möglichen Verbindungen des Gewinners – diejenige, die die wenigsten weiteren Steine benötigt, wobei diese Steine blass dargestellt werden.\n\nPassen ist nicht erlaubt, aber wenn ein Spieler keinen legalen Zug hat, wird sein Zug übersprungen. Das Passen erfolgt automatisch.",
     "conspirateurs": "Im Grundspiel dürfen sich Steine als Teil eines Mehrfachsprungs durch Zufluchtsorte bewegen. Sie sind erst eingefroren, wenn sie ihren Zug in einem Zufluchtsort beenden. In der strikten Variante werden Steine eingefroren, sobald sie einen Zufluchtsort betreten.\n\nIn Spielen mit vier Spielern bilden Spieler 1 und 2 ein Team, ebenso wie Spieler 3 und 4.",
     "counterflow": "Counterflow wurde von Mark Steere im November 2026 in Zusammenarbeit mit Claude, einem KI-Modell von Anthropic, entwickelt.\n\nCounterflow wird auf einem quadratischen Spielbrett mit ungerader Seitenlänge gespielt. Zu Beginn ist die mittlere Reihe leer. Blaue Steine füllen den Bereich oberhalb der mittleren Reihe, und rote Steine füllen den Bereich darunter. Rot und Blau ziehen abwechselnd Steine ihrer eigenen Farbe, einen Stein pro Zug, beginnend mit Rot. Wenn du einen möglichen Zug hast, musst du einen ausführen. Wenn nicht, wird dein Zug übersprungen. Mindestens ein Spieler hat immer einen möglichen Zug. Ein übersprungener Zug wird automatisch ausgeführt und als Passen gewertet.\n\nEine Gruppe ist eine orthogonal zusammenhängende Gruppe aus einem oder mehreren gleichfarbigen Steinen. Du gewinnst, wenn alle deine Gruppen mindestens einen Stein in deiner hintersten Reihe haben.\n\nSteine ziehen wie nicht-schlagende Schachdamen direkt vorwärts, diagonal vorwärts oder seitwärts über eine beliebige Anzahl zusammenhängender freier Felder. Seitwärtszüge unterliegen einer unten beschriebenen Einschränkung.\n\nEine Wand ist eine Reihe, die komplett mit gleichfarbigen Steinen gefüllt ist. Du darfst eine Wand nicht vervollständigen, außer wenn: 1) dein Zug das Spiel gewinnt, 2) sich die Wand in deiner hintersten Reihe befindet oder 3) sich in der nächsten Reihe vor der Wand eine weitere Wand deiner Farbe befindet.\n\nEine Öffnung eines Steins ist ein unbesetztes Feld in der nächsten Reihe vor ihm, mit einer Ausnahme. Ein Feld ist keine Öffnung eines Steins, wenn alle drei der folgenden Bedingungen zutreffen: 1) Ein Stein dieser Farbe auf dem Feld würde eine Wand vervollständigen, 2) die Wand würde sich nicht in der hintersten Reihe dieser Farbe befinden und 3) es gäbe keine Wand der Farbe dieser Wand in der nächsten Reihe vor der Wand. Eine Öffnung muss sich nicht vor einem Feld befinden, auf das der Stein ziehen kann.\n\nDie Distanz eines Steins ist die Anzahl der Spalten von der Spalte des Steins bis zur Spalte seiner nächstgelegenen Öffnung. Eine Öffnung direkt vor dem Stein hat die Distanz 0. Ein Stein ohne Öffnung hat keine Distanz.\n\nDie kürzeste Distanz ist die kürzeste Distanz aller Steine beider Farben auf dem Brett. Ein Seitwärtszug ist nur legal, wenn 1) die kürzeste Distanz nach dem Zug kürzer ist als die kürzeste Distanz vor dem Zug, oder 2) der Zug das Spiel gewinnt. Wenn die kürzeste Distanz 0 ist, ist kein Seitwärtszug legal, außer einem gewinnenden Seitwärtszug.\n\nEin grüner Punkt markiert jeden Stein, der einen legalen Zug hat. Wähle einen Stein aus, und die Felder, auf die er ziehen kann, werden grün markiert. Der zuletzt gezogene Stein trägt einen weißen Ring, und ein weißer Punkt markiert das Feld, von dem er kam. Wenn das Spiel vorbei ist, umgibt eine goldene Kontur jede Gruppe der Steine des Gewinners.",
     "deckfish": "Weitere Informationen zum Decktet-System finden Sie auf der [offiziellen Decktet-Website](https://www.decktet.com).\n\nDie Farben-Kräfte (Bewegungsfähigkeiten der Marker) sind:\n* Mond (Moons): Springe orthogonal über Lücken.\n* Sonne (Suns): Bewege ein oder zwei Karten diagonal.\n* Welle (Waves): Bewege dich orthogonal bis zur letzten unversperrten Karte.\n* Blatt (Leaves): Bewege dich orthogonal auf eine beliebige Karte ohne benachbarte Hindernisse.\n* Wurm (Wyrms): Bewege dich orthogonal auf die erste besetzte Karte und schiebe diesen Stein auf die nächste Karte.\n* Knoten (Knots): Mache drei orthogonale Ein-Karten-Züge ohne Zurückgehen.\n\nIn den Regeln ist der \"erste\" Spieler derjenige, der in der Platzierungsphase als Zweiter platziert, sich aber in der Bewegungsphase als Erster bewegt. Hier ist der erste Spieler jedoch derjenige, der als Erster platziert, sich aber als Zweiter bewegt. Dies wird durch ein automatisches Passen für den entsprechenden Spieler umgesetzt.\n\nEs gilt die Regel, dass der letzte Spieler, selbst wenn er bereits gewinnt, weiterspielen muss, bis ihm die Züge ausgehen.",
@@ -5137,20 +5285,24 @@
     "magnate": "Die Terminologie einiger Magnate-Aktionen wurde zur Klarheit und Kürze geändert. Das vollständige Bebauen eines neuen Grundstücks wird als Aktion \"Kaufen\" bezeichnet; der Kauf einer Urkunde für ein neues Grundstück wird als \"Urkunde\" bezeichnet, das Bebauen von Urkunden (also das Hinzufügen von Spielsteinen zu einem Grundstück mit Urkunde, unabhängig davon, ob die Urkunde dadurch vollständig bebaut ist oder nicht) wird als \"Hinzufügen\" bezeichnet. (Das Verkaufen einer Karte und das Tauschen von Farbsymbolen 3 gegen 1 sind unverändert.)\n\nUm den Prozess des Würfelns nach Ressourcen zu beschleunigen, gibt es zwei zusätzliche Aktionen:\n* \"Bevorzugen\" dient zum Festlegen deiner Prämisse, welches Farbsymbol du nehmen möchtest, wenn eine Urkunde beim Wurf deines Gegners auszahlt. Wenn du keine explizite Präferenz festlegst, wählt der Code das seltenere Symbol für dich aus, basierend auf deinen Nicht-Kronen-Farben und deinem aktuellen Symbolvorrat. Das derzeit bevorzugte Symbol ist in der Benutzeroberfläche eingekreist, aber deine persönliche Präferenz ist für den anderen Spieler nie sichtbar.\n* \"Wählen\" ist eine obligatorische erste Aktion zum Sammeln von Farbsymbolen, wenn eine Urkunde bei deinem eigenen Wurf auszahlt. (In allen Fällen, in denen du ein Farbsymbol wählen musst, das sich noch nicht unter deinen Symbolen befindet, klickst du weiterhin auf den entsprechenden Symbolstapel.)\n\nDa du während eines Halbzugs mehrere Aktionen in beliebiger Reihenfolge ausführen kannst, gibt es auch eine Aktion \"Rückgängig\", um deine letzte Aktion zurückzunehmen, unabhängig davon, ob sie abgeschlossen war oder nicht.\n\nBeachte, dass nur das Endergebnis des Ressourcenwürfels angezeigt wird, die Verteilung der erwarteten Ergebnisse jedoch weiterhin der des Würfelns von 2d10 und dem Nehmen des höheren Werts entspricht. Besteuern findet statt, wenn der niedrigere von 2d10 eine 1 ist; ein Farbwürfel wird gewürfelt (oder zwei in der Doppelbesteuerungs-Variante), und die Farben werden unter dem Ressourcenergebnis angezeigt. Der Wurf wird am Ende des Zugs eines Spielers protokolliert und dem nächsten Spieler zugeschrieben (der im physischen Spiel gewürfelt hätte). Außer einem \"Wählen\" ist keine Benutzeraktion erforderlich; Ressourcen werden vom Server zwischen den Zügen automatisch hinzugefügt oder entfernt.\n\nWenn ein Spieler in einem Distrikt führt, ist die Figur oder die Ausrede (Excuse) für diesen Distrikt in der Farbe dieses Spielers umrandet. Die erste Gleichstandspunktzahl (Gesamtwert der Grundstücke) wird in Klammern nach der Distriktpunktzahl angezeigt. Der zweite Gleichstandsentscheid ist die Gesamtzahl der verbleibenden Spielsteine.",
     "mchess": "Wenn sieben aufeinanderfolgende Züge lang kein Stein geschlagen wurde, kann jemand \"die Uhr aufrufen\", indem er am Ende seines Zugs ein Sternchen (*) hinzufügt. Dies kann nur durch Auswahl des Zugs aus der Dropdown-Liste erfolgen. Nach weiteren sieben Zügen ohne Schlagzug endet das Spiel und wird gewertet.",
     "mirador": "Das Deklarieren verbraucht deinen gesamten Zug. Stelle zuerst deine unangreifbare Verbindung fertig und deklariere erst in deinem nächsten Zug; du kannst nicht im selben Zug einen Mirador setzen und deklarieren.",
+    "morelli": "Richard Moxhams Morelli (benannt nach einer Figur in Cortázars _Hopscotch_) wird auf konzentrischen Farbbändern gespielt. Bei der Aufstellung werden gleich große Armeen zufällig auf dem äußeren Band mit diametraler Farbpaarung platziert.\n\nRegelquelle: Richard Moxham, überarbeitete Regeln (2015).",
     "murus": "Das Standard-Regelwerk ist \"Advanced Murus Gallicus\" (mit Katapulten). Standardmäßig besteht dein erster Zug darin, einen deiner Starttürme als Mauern in deiner zweiten Reihe neu zu verteilen. Zusätzlich ist auch die Standard-Tortenregel (Pie-Rule) verfügbar. Es gibt drei Varianten, die du kombinieren kannst:\n\n* \"Basic\" setzt das Spiel in den Zustand \"ohne Katapult\" zurück.\n* \"Static\" deaktiviert die anfängliche Turmverteilung.\n* \"Escape\" eliminiert die Durchbruchs-Siegbedingung.",
     "mutternland": "Mutternland wurde 1997 von Hartmut Witt entworfen. Diese Implementierung handhabt die anfängliche Steinplatzierung anders. Während im Originalspiel die Spieler beim Aufbau einen _gegnerischen_ Stein pro Zug platzierten, platzieren die Spieler hier einen eigenen Stein und dann einen gegnerischen Stein (einschließlich einiger Einschränkungen, um unbewältigte Starts durch die zufällige Generierung des Spielfelds zu verhindern). Dies macht den Aufbau schneller und bietet etwas Kontrolle über die eigenen Steine. Auch heruntergeschubste Steine, die in die Reserve des Spielers zurückkehren, werden vom Besitzer erneut platziert.",
     "narrows": "Narrows, entworfen von Mark Steere im Jahr 2026, ist ein Vereinigungsspiel, das vom alten hawaiianischen Spiel Kōnane inspiriert wurde. Ganz im Geiste von Kōnane beginnt Ūnane mit einem Schachbrettmuster aus Steinen und ist extrem einfach. In diesem Fall beinhaltet das Vereinigungsziel die Nutzung orthogonaler Pfade aus leeren Feldern, um verschiedene Gruppen eigener Steine zu verbinden.",
     "neutron": "Jeder Zug (außer der Eröffnung des ersten Spielers im Standard-Neutron) besteht darin, den Neutron und anschließend einen der eigenen Bauern zu ziehen. Alle Steine gleiten in gerader Linie so weit wie möglich, ohne zu überspringen. **CoNeutron** wechselt die Siegreihe zur gegnerischen Grundreihe und entfernt die reine Bauern-Eröffnung des ersten Spielers.\n\nEinschränkungen der **Beweglichkeit** gelten nur für Bauernzüge. Bei **eingeschränkter** Beweglichkeit dürfen Bauern nicht auf der gegnerischen Grundreihe landen. Bei **doppelt eingeschränkter** Beweglichkeit dürfen Bauern nach dem Verlassen ihrer eigenen Grundreihe diese auch nicht mehr betreten; Bauern, die sich noch auf ihrer Grundreihe befinden, dürfen entlang dieser Reihe ziehen.\n\nZüge werden als `neutronDest,pawnFrom-pawnTo` notiert, oder als `pawnFrom-pawnTo` bei der Eröffnung des ersten Spielers im Standard-Neutron. Ein gewinnender Neutron-Zug allein wird nur als Zielfeld notiert.",
     "oonpia": "Verwende entweder die Legende, um einen Stein auszuwählen, oder klicke mehrmals auf dieselbe Stelle, um alle möglichen Steine durchzugehen. Blockierte Felder sind hervorgehoben: Ein halbtransparenter Punkt bedeutet, dass dort nur ein punktierter Stein platziert werden kann (d. h. für einfache Steine blockiert), ein halbtransparenter Stein bedeutet, dass dort nur ein einfacher Stein platziert werden kann (d. h. für punktierte Steine blockiert). Wenn beide Hervorhebungen vorhanden sind, ist das Feld für alle Steine blockiert.",
+    "ordo": "In Ordo Standard (früher Ordo X) sind die Regeln nicht eindeutig, aber der offizielle Bot stellt klar, dass sich Ordos (sowohl vertikal als auch horizontal) seitwärts bewegen dürfen.",
     "outbound": "Der Verteidiger beginnt mit einem Stein in der Mitte, der die Krone trägt. Der König ist die Verteidigergruppe, welche die Krone enthält. Der Jäger beginnt mit Steinen, die entlang des Randes platziert werden: Die Spieler setzen abwechselnd Jägersteine, bis einer von ihnen, anstatt zu setzen, erklärt, dass er den Verteidiger aufhalten kann, und den ersten Jägerzug macht.\n\nIn der Runde des Jägers gleitet ein Jägerstein in einer geraden Linie, orthogonal oder diagonal, über leere Felder oder Felder mit Jägersteinen auf ein leeres Feld. Wenn der bewegte Stein und ein anderer Jägerstein einen einzelnen Verteidigerstein orthogonal oder diagonal flankieren, wechselt dieser Stein die Seite. Ein Zug kann mehrere Steine umdrehen, aber der Stein, der die Krone trägt, wird niemals umgedreht. Der Jäger muss passen, wenn kein legaler Zug möglich ist.\n\nIn der Runde des Verteidigers muss jede Verteidigergruppe mit Freiheiten einmal wachsen, indem ein Stein orthogonal neben ihr platziert wird. Ein Platzieren verbraucht das Wachstum jeder Gruppe, die es berührt, sodass das Wachsenlassen einer weiteren Gruppe Gruppen zusammenführen kann, die bereits gewachsen sind. Am Ende des Zugs wandert die Krone auf den zuletzt platzierten Stein im König.\n\nDer Verteidiger gewinnt, wenn der König den Rand erreicht. Der Jäger gewinnt, wenn der König keine Freiheiten mehr hat.",
     "oware": "Diese Implementierung folgt der üblichen Turnierregel, dass Grand-Slam-Züge erlaubt sind, aber keine Steine geschlagen werden. Die Darstellung von Zustandsänderungen in Sähspielen ist eine Herausforderung. Die ursprünglich gewählte Mulde wird ebenso markiert wie jeder Schlagzug. Kleine Zahlen zeigen die Änderung der Anzahl der Steine in jeder Mulde an. Wenn du glaubst, auf einen Fehler gestoßen zu sein, teile uns dies bitte auf Discord mit.",
     "pacru": "Diese Implementierung hält sich an die Regeländerung von 2011, die erfordert, dass mindestens ein Gegner mindestens neun Plättchen auf dem Brett hat, bevor Begegnungen (Meetings) ausgelöst werden.",
+    "petrary": "Rot beginnt. Vorwärts bedeutet die zwei Richtungen zur gegenüberliegenden Kante; seitwärts bedeutet entlang der Reihe. Notation: `c3-d3` zieht (oder stapelt sich auf einen eigenen Soldaten), `c3xf6` katapultiert den untersten Soldaten des Stapels auf c3 auf die feindliche Figur auf f6. Wenn du keinen legalen Zug hast, musst du passen; wenn beide Spieler nacheinander passen, endet das Spiel unentschieden.",
     "pigs": "Im Gegensatz zur alten Super Duper Games-Implementierung setzt diese das Kernregelwerk um. Jeder Spieler gibt alle fünf Züge ein, und diese werden gleichzeitig aufgelöst.\n\nBewegung wird aufgelöst, bevor Schaden angewendet wird.",
     "pigs2": "Dies ist dasselbe wie das alte Super Duper Games. Das Spiel beginnt damit, dass du drei Züge programmierst, aber in jedem Zug wird nur ein Zug aufgelöst und hinzugefügt.\n\nBewegung wird aufgelöst, bevor Schaden angewendet wird. Im Gegensatz zu den meisten anderen AP-Spielen endet das Spiel nicht sofort, wenn Spieler aufgeben oder die Zeit überschreiten. Stattdessen werden sie eliminiert und ihr Roboter wird inaktiv, aber die anderen Spieler können weiterspielen.",
     "pinch": "Pinch ist eine Neugestaltung eines ursprünglichen Konzepts von 2019 aus dem Jahr 2026, die eine neue Perspektive auf das Genre der orthogonalen Verbindungen bietet. Im Mittelpunkt steht das **Pinch-Schlagen**: Wenn zwei eigene Steine einen gegnerischen Stein im rechten Winkel flankieren, wird der geschlagene Stein versetzt statt entfernt. Diese Mechanik kann eine Kaskade weiterer Versetzungen auslösen und eine Kettenreaktion erzeugen, die einen lokalen Schlagzug auf mehrere Abschnitte des Spielbretts ausweitet.",
     "pippinzip": "Zu Beginn platziert jeder Spieler in der Auktionsphase 1-3 weiße (P1) Steine, bis ein Spieler 'nimmt' und zu 'Zip' wird. Zip spielt pro Zug einen EINZELNEN weißen Stein. Der Gegner wird zu 'Pip' und spielt zwei schwarze (P2) Steine pro Zug, die nicht orthogonal angrenzen dürfen. Unmittelbar nachdem 'nehmen' angekündigt wurde, ist Pip als Nächstes am Zug.\n\nZip gewinnt, indem er alle VIER Seiten des Bretts mit einer Kette aus weißen Steinen verbindet, die orthogonal oder diagonal angrenzen; Pip gewinnt, indem er beliebige ZWEI gegenüberliegende Seiten mit einer Kette aus schwarzen Steinen verbindet, die orthogonal angrenzen.",
     "pletore": "Ein Schnittpunkt wird von einem Spieler kontrolliert, wenn er ihn 'einklemmt' (pinch), der Gegner jedoch nicht. Du 'klemmst' einen Schnittpunkt ein, wenn du Steine hast, die diesen Schnittpunkt aus zwei verschiedenen Achsen sehen können. Deine Punktzahl ist die Summe der Anzahl der Steine deiner Farbe auf dem Brett und der Anzahl der leeren Punkte, die du kontrollierst, plus ein Komi-Bonus und ein Button-Bonus. Der Button wird verwendet, wenn der Komi-Wert plus die Anzahl der Schnittpunkte auf dem Brett gerade ist, und jeder Spieler kann einen Zug aussetzen und den Button beanspruchen, wenn er noch nicht beansprucht wurde. Das Spiel endet, wenn beide Spieler nacheinander passen, aber das Beanspruchen des Buttons zählt nicht dazu. Spieler können nicht passen, bis das gesamte Brett besetzt oder kontrolliert ist.",
     "plurality": "Plurality ist ein endliches Territorialspiel. Das Konzept von Territorium existiert losgelöst von Konzepten wie Gruppen oder Freiheiten. Der Besitz von Territorien hängt von der am stärksten vertretenen Farbe in ihren Perimetern ab. In ihrem Zug setzen die Spieler zwei eigene Steine und einen gegnerischen Stein als eine einzige orthogonal verbundene Gruppe (ein Tromino). Es ist verboten, eine 2x2-Form von Steinen jeglicher Farbkonfiguration zu bilden.",
+    "polypods": "Polypoden sind Kreaturen des Snub-Square-Gitters. Sie bestehen aus verbundenen Steinen zweier Typen: Kern und Füße. Füße sind die Extremitäten, d. h. die Steine mit nur einem angrenzenden Stein gleicher Farbe oder mit genau 2, die die anderen Punkte eines kleinen Dreiecks des Gitters ausfüllen. Kerne sind die übrigen Steine, die alle Füße miteinander verbinden. Kerne sind giftig für die Füße angrenzender gegnerischer Polypoden. Polypoden müssen mindestens so viele Füße wie Kerne haben, um zu überleben. Bei Polypods geht es darum, Polypoden deiner Farbe zu züchten und zu beschützen, sodass du bei Spielende die meisten Polypoden-Kerne hast. Einige entfernte Steine hinterlassen Überreste. Varianten unterscheiden sich darin, wann genau Überreste entstehen und wie sie den weiteren Spielverlauf beeinflussen.",
     "posit": "Posit wurde 1991 von Shinichi Tobita entworfen. Das Spiel wurde von Yonezawa Corp. als Videospiel unter dem Namen **Posit: 3-D board** veröffentlicht.\n\nPosit wird auf einem 6x6 quadratischen Brett gespielt. Jeder Spieler hat einen Bauer. Zu Beginn werden die Bauern auf den Feldern c6 und d1 platziert. In jedem Zug bewegen die Spieler ihren Bauern auf ein angrenzendes Feld (orthogonal oder diagonal) und platzieren dann einen neutralen Stein auf einem beliebigen Feld, das keinen Bauern enthält. Neutrale Steine können bis zu drei Ebenen hoch gestapelt werden. Bauern können eine Ebene nach oben klettern, können aber nicht nach unten gehen, zwei Ebenen auf einmal klettern oder auf drei Ebenen klettern. Ein Spieler gewinnt, indem er den Gegner pattsetzt.",
     "qbf": "QBF, was für „Quantified Boolean Formula“ steht, wurde im November 2026 von Mark Steere in Zusammenarbeit mit Claude, einem KI-Modell von Anthropic, entworfen.\n\nRot beginnt damit, die Wurzel – einen Stapel aus zwei roten Spielsteinen – auf ein beliebiges Feld zu setzen. QBF verwendet die Kuchenregel (Pie-Regel): Blau kann sich in seinem ersten Zug dafür entscheiden, die Farben mit Rot zu tauschen, anstatt einen Spielstein zu setzen. Tut er dies, bleibt die Wurzel rot, aber der Spieler, der die Wurzel platziert hat, ist nun Blau und setzt einen blauen Spielstein. Danach setzen die Spieler abwechselnd einen Spielstein pro Zug.\n\nNach der Wurzel muss jeder Spielstein auf ein unbesetztes Feld gesetzt werden, das orthogonal an genau einen Spielstein (egal welcher Farbe) angrenzt. Diagonale Nachbarschaften spielen keine Rolle. Der Spielstein, neben dem er platziert wird, ist sein Elternteil, und der platzierte Spielstein ist ein Kind dieses Elternteils. Die Felder, auf die ein Spielstein gesetzt werden darf, sind grün markiert. Das Spiel endet, wenn kein solches Feld mehr frei ist.\n\nEndet das Spiel, beanspruchen die Spieler die Spielsteine auf dem Brett. Ein Spieler kann die Eigentümerschaft von Spielsteinen einer oder beider Farben beanspruchen. Man beginnt bei den Spielsteinen, die keine Kinder haben, und arbeitet sich nach innen zur Wurzel vor: Ein Spielstein gehört seiner eigenen Farbe, wenn alle seine Kinder seiner eigenen Farbe gehören. Andernfalls gehört er der anderen Farbe. Kinderlose Spielsteine gehören ihrer eigenen Farbe. Sie gewinnen, wenn Sie die Wurzel beanspruchen.\n\nDer Eigentümer jedes Spielsteins wird während des gesamten Spiels durch die Markierung auf dem Spielstein angezeigt: ein schwarzer Ring, der eine Scheibe in der Farbe des Eigentümers umschließt (auf Spielsteinen, die zu dunkel sind, als dass Schwarz zu erkennen wäre, ist der Ring silber). Die Markierungen auf dem Brett zeigen, wer den jeweiligen Spielstein besitzen würde, wenn das Spiel sofort enden würde. Der zuletzt gesetzte Spielstein trägt einen weißen Ring. Das Spiel endet, sobald kein Zug den Eigentümer der Wurzel mehr verändern kann, was auch geschehen kann, bevor alle freien Felder aufgebraucht sind.",
     "queensland": "Nachdem das erste Spiel beendet ist, wird das Brett zurückgesetzt und ihr spielt ein zweites Spiel, aber Blau beginnt. Die höchste Gesamtpunktzahl gewinnt.",
@@ -5163,6 +5315,7 @@
     "shapechess": "Shape Chess, 形棋 (Form-Brettspiel), wurde um 2010 von 日出 (Richu) aus Guangzhou, China, entworfen. Das Spiel hat sich durch jahrelange Verfeinerung innerhalb der chinesischen Spieledesign-Community zu seiner heutigen Form entwickelt (zitiert nach Kanare_Abstract). Dies ist kein schachähnliches Spiel, sondern eines, das ein sehr originelles Konzept verwendet, indem es die Spieler achsensymmetrische Formen bauen lässt. Diese Implementierung enthält mehrere Brettgrößen und auch verschiedene Siegpunktzahlen für Spieler, die kürzere oder längere Partien bevorzugen.",
     "siegeofj": "Weitere Informationen zum Decktet-System finden Sie auf der [offiziellen Decktet-Website](https://www.decktet.com). Karten auf den Händen der Spieler sind vor Beobachtern verborgen, und sie sind vor Gegnern verborgen, bis das Deck leer ist. Ab diesem Zeitpunkt haben die Spieler perfekte Informationen, sodass die Hände aufgedeckt werden.",
     "skisma": "Ein Stein ist umringt, wenn er aufgrund einer einzelnen gegnerischen Gruppe weniger als die Hälfte der Randfelder erreichen kann. Pfade können über jedes Feld verlaufen, außer über die Steine dieser Gruppe. Du darfst keinen Stein dort platzieren, wo er umringt wäre, es sei denn, dieser Zug gewinnt das Spiel. Ein Spieler ohne legalen Zug verliert, auch wenn das Brett voll ist: Wer das letzte Feld besetzt, gewinnt, und es gibt keine Unentschieden. Auf quadratischen Brettern verbinden sich Steine sowohl diagonal als auch orthogonal zu Gruppen, aber Pfade verlaufen nur orthogonal, sodass eine diagonale Kette eine Wand darstellt.",
+    "sleepers": "Sleepers wurde von Stephen Tavener entworfen und von nestorgames veröffentlicht.\n\nIn jedem Zug rekrutierst du entweder einen Agenten aus deiner Hand als Schläfer auf das Spielbrett oder weckst bis zu zwei deiner eigenen Schläfer auf und führst ihre Fähigkeiten aus. Gewinne durch Moral, Befreiung, flächendeckenden Erfolg, Erschöpfung, Schlagen oder als letzter verbleibender Spieler im Spiel.",
     "slimetrail": "Slimetrail wurde 1992 von Bill Taylor entworfen. Ursprünglich wurde das Spiel auf dem Hex-Brett gespielt und ein Patt war ein Unentschieden. Das Spiel entwickelte sich weiter und wird nun auf einem 8x8-Brett gespielt, wo ein pattgesetzter Spieler die Partie verliert. Diese Version wurde mehrere Jahre lang im portugiesischen Brettspielturnier verwendet. Es gibt einige Vorläufer dieses Themas aus den 1970er Jahren wie Knight Chase, Blokeo, ZigZag und Tesoro (vgl. WAGs Seite in den Links).",
     "soccolot": "Soccolot ist ein Spiel aus dem Jahr 1972 von David Wilson. Das ursprüngliche Spiel wurde auf einem 8x8-Brett mit sechs Figuren pro Team gespielt. Die Spieler können sich bewegen oder mit dem Ball interagieren, indem sie ihn schießen (Kick) oder ihn zusammen mit einer Figur bewegen (Dribbeln). Es gibt einen ständigen Kampf um die Kontrolle des Bretts und um eine Lücke zu finden, um den Ball in die Grundlinie des Gegners zu bewegen oder zu schießen. Die Hauptvariante ist schneller und wird auf einem 7x7-Brett für eine bessere Interaktion der Figuren gespielt. Robert A. Kraus hat beide Varianten für [Zillions](https://www.zillions-of-games.com/cgi-bin/zilligames/submissions.cgi?do=show;id=802) implementiert.",
     "spire": "Wenn du in dieser Implementierung nur ein Feld auswählst, wird davon ausgegangen, dass du die Kugel deiner Farbe platziert hast. Wenn du zwei Felder auswählst, ist das erste Feld für die neutrale Kugel und das zweite Feld für die Kugel deiner Farbe. Wenn der erste Klick auf ein Feld erfolgt, auf dem nur die neutrale Kugel oder die Kugel deiner Farbe gültig ist, wird diese Kugel automatisch gesetzt.",
@@ -5241,6 +5394,12 @@
       "hide-frozen": {
         "description": "Eingefrorene Figuren nicht hervorheben.",
         "name": "Eingefrorene ausblenden"
+      }
+    },
+    "anda": {
+      "swap-prison": {
+        "description": "Tausche die Farbe der Steine im Gefängnis.",
+        "name": "Gefängnisfarben tauschen"
       }
     },
     "archimedes": {
@@ -5415,6 +5574,12 @@
       "nums": {
         "description": "Stapel als Zahlen dargestellt",
         "name": "Zahlen"
+      }
+    },
+    "eneda": {
+      "swap-prison": {
+        "description": "Tausche die Farbe der Steine im Gefängnis.",
+        "name": "Gefängnisfarben tauschen"
       }
     },
     "entropy": {
@@ -6072,6 +6237,32 @@
       "size-15": {
         "description": "15x15-Brett mit 5 Reihen von 13 Steinen pro Spieler.",
         "name": "Größe-15-Brett"
+      }
+    },
+    "anda": {
+      "hex-5": {
+        "name": "Hex-Größe 5"
+      },
+      "#board": {
+        "name": "Hex-Größe 7"
+      },
+      "hex-9": {
+        "name": "Hex-Größe 9"
+      },
+      "size-11": {
+        "name": "11×11-Brett"
+      },
+      "size-13": {
+        "name": "13×13-Brett"
+      },
+      "size-15": {
+        "name": "15×15-Brett"
+      },
+      "size-17": {
+        "name": "17×17-Brett"
+      },
+      "size-19": {
+        "name": "19×19-Brett"
       }
     },
     "archimedes": {
@@ -7129,6 +7320,31 @@
         "description": "Keine erweiterten Deckkarten. Führt zu einem viel unbarmherzigeren Spiel mit niedrigeren Punktzahlen."
       }
     },
+    "eneda": {
+      "#rules": {
+        "name": "Eneda",
+        "description": "Freiheiten verbinden sich nur entlang orthogonaler Linien."
+      },
+      "anadil": {
+        "name": "Anadil",
+        "description": "Freiheiten können sich auch entlang diagonaler Linien verbinden."
+      },
+      "size-11": {
+        "name": "11×11-Brett"
+      },
+      "size-13": {
+        "name": "13×13-Brett"
+      },
+      "#board": {
+        "name": "15×15-Brett"
+      },
+      "size-17": {
+        "name": "17×17-Brett"
+      },
+      "size-19": {
+        "name": "19×19-Brett"
+      }
+    },
     "entrapment": {
       "#board": {
         "name": "Standardbrett (6x7)"
@@ -7616,6 +7832,24 @@
         "name": "Hexhex 9 (insgesamt 217 Felder)"
       }
     },
+    "hinge": {
+      "#board": {
+        "name": "Hex-Größe 7",
+        "group": "Brett"
+      },
+      "hex-8": {
+        "name": "Hex-Größe 8",
+        "group": "Brett"
+      },
+      "hex-9": {
+        "name": "Hex-Größe 9",
+        "group": "Brett"
+      },
+      "hex-10": {
+        "name": "Hex-Größe 10",
+        "group": "Brett"
+      }
+    },
     "homeworlds": {
       "#rules": {
         "name": "Vollständiges Passen verbieten",
@@ -7896,6 +8130,12 @@
         "name": "Brett der Größe 15."
       }
     },
+    "lyngk": {
+      "stack6": {
+        "name": "6er-Stapel",
+        "description": "Expertenvariante: 5er-Stapel bleiben auf dem Brett; vollende einen 6er-Stapel mit deiner Farbe ganz oben, um sofort zu gewinnen. Wenn kein Spieler mehr ziehen kann, gewinnt die höhere Tiebreak-Wertung."
+      }
+    },
     "magnate": {
       "courtpawns": {
         "description": "Zur Abwechslung können die Rollen von Bauern und Höfen vertauscht werden.",
@@ -8089,6 +8329,23 @@
       "limping": {
         "name": "Humpelndes 5-6 (75 Felder)",
         "description": "Zwei Farben haben einen zusätzlichen Würfel."
+      }
+    },
+    "morelli": {
+      "#board": {
+        "name": "13×13-Brett"
+      },
+      "size-11": {
+        "name": "11×11-Brett",
+        "group": "Brett"
+      },
+      "size-9": {
+        "name": "9×9-Brett",
+        "group": "Brett"
+      },
+      "size-7": {
+        "name": "7×7-Brett",
+        "group": "Brett"
       }
     },
     "morphos": {
@@ -8580,10 +8837,6 @@
         "description": "Direkt angegriffene Füße hinterlassen dauerhafte Überreste.",
         "name": "Polypods-Basisspiel"
       },
-      "stoney-footed": {
-        "description": "Alle entfernten Füße hinterlassen dauerhafte Überreste.",
-        "name": "Steinfüßige Polypoden"
-      },
       "energized": {
         "description": "Das Fressen von Überresten gewährt einen Doppelzug.",
         "name": "Energetisierte Polypoden"
@@ -9005,6 +9258,12 @@
       },
       "square-15": {
         "name": "Quadrat 15x15"
+      }
+    },
+    "sleepers": {
+      "memory": {
+        "name": "Memory",
+        "description": "Du siehst die Typen deiner eigenen verdeckten Schläfer während des Spiels nicht."
       }
     },
     "slimetrail": {

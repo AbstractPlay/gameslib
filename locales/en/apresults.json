@@ -250,6 +250,19 @@
       "man": "{{player}} moved a group of size {{count}} from {{from}} in the direction {{dir}}."
     }
   },
+  "anda": {
+    "CAPTURE": {
+      "default": "{{player}} smothered stones at {{where}}."
+    },
+    "PASS": {
+      "default": "{{player}} took an opposing piece from the prison and passed.",
+      "pie": "{{player}} accepted the komi offer and plays second."
+    },
+    "EOG": {
+      "annihilate": "All opposing groups have been removed.",
+      "no_moves": "The player to move has no legal placement."
+    }
+  },
   "arimaa": {
     "ANNOUNCE": {
       "default": "This position has occurred before. Further repeats of this position are forbidden."
@@ -686,6 +699,11 @@
       "default": "{{player}} swapped {{what}} from the market with {{with}} at {{where}}."
     }
   },
+  "dodo": {
+    "EOG": {
+      "immobilize": "{{player}} has no legal move and wins the game."
+    }
+  },
   "druid": {
     "HEX_EDGE": {
       "N": "north (N)",
@@ -759,6 +777,18 @@
       "discard": "{{player}} discarded the card {{what}}.",
       "existing": "{{player}} used the {{what}} to grow bird #{{where}}.",
       "new": "{{player}} hatched a new bird with the {{what}}."
+    }
+  },
+  "eneda": {
+    "CAPTURE": {
+      "default": "{{player}} smothered stones at {{where}}."
+    },
+    "PASS": {
+      "default": "{{player}} took an opposing piece from the prison and passed.",
+      "pie": "{{player}} accepted the komi offer and plays second."
+    },
+    "EOG": {
+      "immobilize": "The opponent has no legal turn."
     }
   },
   "entrapment": {
@@ -988,6 +1018,19 @@
       "repetition": "The game has ended because the same position has occurred three times by the same player."
     }
   },
+  "hinge": {
+    "MOVE": {
+      "default": "{{player}} swiped {{from}} to {{to}}."
+    },
+    "CONVERT": {
+      "default_one": "{{player}} flipped the piece at {{where}}.",
+      "default_other": "{{player}} flipped pieces at {{where}}."
+    },
+    "EOG": {
+      "annihilate": "All opposing tokens were captured.",
+      "immobilize": "The opponent has no legal move."
+    }
+  },
   "homeworlds": {
     "BUILD": {
       "build": "{{player}} build a {{what}} in the {{where}} system."
@@ -1141,6 +1184,8 @@
       "score": "{{player}} wins with the most captured stacks.",
       "score_log": "{{player}} wins with {{count}} captured stacks.",
       "tiebreak": "{{player}} wins on tiebreak.",
+      "stack6": "{{player}} wins by completing a stack of six.",
+      "stack6_tiebreak": "{{player}} wins with tiebreak score {{count}}.",
       "draw": "The game is a draw."
     }
   },
@@ -1248,6 +1293,23 @@
     },
     "TAKE": {
       "default": "{{player}} took an ore ({{ore}})."
+    }
+  },
+  "morelli": {
+    "CONVERT": {
+      "default_one": "{{player}} converted the piece at {{where}}.",
+      "default_other": "{{player}} converted pieces at {{where}}."
+    },
+    "SET": {
+      "default_one": "{{player}} completed frame {{frames}}.",
+      "default_other": "{{player}} completed frames {{frames}}."
+    },
+    "CLAIM": {
+      "default": "{{player}} claimed the throne."
+    },
+    "EOG": {
+      "no_moves": "The game has ended because the player to move has no legal move.",
+      "draw": "The game is a draw; the throne was never claimed."
     }
   },
   "murus": {
@@ -1363,6 +1425,22 @@
     "CAPTURE": {
       "default": "{{player}} captured {{count}} pieces.",
       "self": "{{player}} captured {{count}} of their own pieces."
+    }
+  },
+  "petrary": {
+    "STEP": {
+      "stack": "{{player}} moved a stack from {{from}} to {{to}}."
+    },
+    "STACK": {
+      "default": "{{player}} stacked a {{what}} from {{from}} onto the soldier at {{to}}."
+    },
+    "LAUNCH": {
+      "default": "{{player}} launched a soldier from {{from}} and hit the enemy {{what}} at {{to}}."
+    },
+    "EOG": {
+      "sovereign": "The game has ended because a sovereign was hit.",
+      "farrow": "The game has ended because a sovereign began its turn on the far row.",
+      "consecutive_passes": "The game has ended in a draw because both players passed in a row."
     }
   },
   "phutball": {
@@ -1578,6 +1656,52 @@
   "skisma": {
     "EOG": {
       "surround": "The game has ended because an enemy stone was surrounded."
+    }
+  },
+  "sleepers": {
+    "EOG": {
+      "morale": "{{player}} won because an opponent was eliminated by morale.",
+      "capture": "{{player}} won because an opponent was eliminated by capture.",
+      "attrition": "{{player}} won because an opponent was eliminated by attrition.",
+      "liberation": "{{player}} won by liberation.",
+      "success": "{{player}} won by success.",
+      "last_opponent": "{{player}} won as the last player in the game."
+    },
+    "RECRUIT": {
+      "default": "{{player}} recruited {{agent}} at {{where}}."
+    },
+    "RECRUIT_HIDDEN": {
+      "default": "{{player}} recruited a sleeper at {{where}}."
+    },
+    "FLIP_WAKE": {
+      "default": "{{player}} flips {{where}}, revealing {{agent}}."
+    },
+    "FLIP_DOWN": {
+      "default": "{{player}} flips {{where}} face down."
+    },
+    "MOVE_AGENT": {
+      "default": "{{player}} moved {{agent}} from {{from}} to {{to}}."
+    },
+    "CAPTURE_AGENT": {
+      "default": "{{agent}} was captured at {{where}}."
+    },
+    "CAPTURE_HIDDEN": {
+      "default": "A sleeper was captured at {{where}}."
+    },
+    "IMMIGRATION_RETURN": {
+      "default": "{{agent}} was returned from {{where}}."
+    },
+    "IMMIGRATION_RETURN_HIDDEN": {
+      "default": "A sleeper was returned from {{where}}."
+    },
+    "DESTROY_AGENTS": {
+      "default": "Agents were destroyed at {{where}}."
+    },
+    "USE": {
+      "default": "{{player}} used {{agent}}."
+    },
+    "SWAP": {
+      "default": "{{player}} swapped {{where}} with {{with}}."
     }
   },
   "slyde": {

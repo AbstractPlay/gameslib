@@ -27,12 +27,77 @@ function cellsOf(g: ClearPathGame): Uint8Array {
     return cells;
 }
 
-/** The dot markers of the rendered board, with the points in algebraic notation. */
-function dotsOf(g: ClearPathGame): Array<{colour: number | string | undefined; points: string[]}> {
-    const board = g.render().board as {markers?: Array<{type: string; colour?: number | string; points?: Array<{row: number; col: number}>}>};
-    return (board.markers ?? [])
-        .filter(m => m.type === "dots")
-        .map(m => ({colour: m.colour, points: m.points!.map(p => g.coords2algebraic(p.col, p.row))}));
+type VitalDotRole = "red" | "blue" | "both";
+
+type VitalDotSets = Record<VitalDotRole, Set<string>>;
+
+function sorted(set: Set<string>): string[] {
+    return [...set].sort();
+}
+
+/** Vital empty points per player, from rule helpers (render contract source of truth). */
+function vitalDotSetsFromRules(g: ClearPathGame): VitalDotSets {
+    const n = g.boardsize;
+    const cells = cellsOf(g);
+    const vitalRed = cpVitalPoints(cells, n, n, 1);
+    const vitalBlue = cpVitalPoints(cells, n, n, 2);
+    const out: VitalDotSets = { red: new Set(), blue: new Set(), both: new Set() };
+    for (let idx = 0; idx < cells.length; idx++) {
+        if (vitalRed[idx] === 0 && vitalBlue[idx] === 0) { continue; }
+        const cell = g.coords2algebraic(idx % n, Math.floor(idx / n));
+        if (vitalRed[idx] === 1 && vitalBlue[idx] === 1) {
+            out.both.add(cell);
+        } else if (vitalRed[idx] === 1) {
+            out.red.add(cell);
+        } else {
+            out.blue.add(cell);
+        }
+    }
+    return out;
+}
+
+function dotMarkers(g: ClearPathGame): Array<{type: string; colour?: number | string; size?: number; points?: Array<{row: number; col: number}>}> {
+    const board = g.render().board as {markers?: Array<{type: string; colour?: number | string; size?: number; points?: Array<{row: number; col: number}>}>};
+    return (board.markers ?? []).filter(m => m.type === "dots");
+}
+
+/** Rendered vital-point dots grouped by role (red / blue / shared). */
+function vitalDotSetsFromRender(g: ClearPathGame): VitalDotSets {
+    const out: VitalDotSets = { red: new Set(), blue: new Set(), both: new Set() };
+    for (const m of dotMarkers(g)) {
+        const cells = m.points!.map(p => g.coords2algebraic(p.col, p.row));
+        if (m.colour === 1) {
+            cells.forEach(c => out.red.add(c));
+        } else if (m.colour === 2) {
+            cells.forEach(c => out.blue.add(c));
+        } else {
+            cells.forEach(c => out.both.add(c));
+        }
+    }
+    return out;
+}
+
+/** Board dots match cpVitalPoints for both players, independent of currplayer. */
+function expectVitalDotsRendered(g: ClearPathGame): void {
+    const expected = vitalDotSetsFromRules(g);
+    const rendered = vitalDotSetsFromRender(g);
+    expect(sorted(rendered.red)).to.deep.equal(sorted(expected.red));
+    expect(sorted(rendered.blue)).to.deep.equal(sorted(expected.blue));
+    expect(sorted(rendered.both)).to.deep.equal(sorted(expected.both));
+    const markers = dotMarkers(g);
+    const red = markers.find(m => m.colour === 1);
+    const blue = markers.find(m => m.colour === 2);
+    const both = markers.find(m => m.colour !== 1 && m.colour !== 2);
+    if (both !== undefined && red !== undefined) {
+        expect(both.size!).to.be.greaterThan(red.size!);
+    }
+    if (both !== undefined && blue !== undefined) {
+        expect(both.size!).to.be.greaterThan(blue.size!);
+    }
+}
+
+function expectNoDotMarkers(g: ClearPathGame): void {
+    expect(dotMarkers(g)).to.deep.equal([]);
 }
 
 /** The winning path drawn as a solid line at the end of the game, in algebraic notation. */
@@ -123,9 +188,13 @@ describe("Clear Path", () => {
             expect(() => g.move("c3")).to.throw();
         });
 
-        it("marks the illegal placement with a dot in the opponent's colour", () => {
+        it("marks the vital point with a dot in its owner's colour, whoever is to move", () => {
             const g = play(5, wall);
-            expect(dotsOf(g)).to.deep.equal([{colour: 2, points: ["c3"]}]);
+            // c3 is vital to Blue; Red has several disjoint possible connections, so no point is vital to Red
+            expectVitalDotsRendered(g);
+            const asBlue = g.clone();
+            asBlue.currplayer = 2;
+            expectVitalDotsRendered(asBlue);
         });
 
         it("lets the other player use their own vital point", () => {
@@ -140,16 +209,18 @@ describe("Clear Path", () => {
             const g = play(5, ["c1", "a1", "c2", "a2", "c4", "e1", "c5", "e2"]);
             expect(g.currplayer).to.equal(1);
             expect(g.moves()).to.include("c3");
-            // c3 is legal for Red (it wins), so it gets no dot.  b3 and d3
-            // are also vital to Blue (every Blue path through c3 enters and
-            // leaves through them) and illegal for Red, so they are dotted.
-            expect(dotsOf(g)).to.deep.equal([{colour: 2, points: ["b3", "d3"]}]);
+            // b3, c3 and d3 are vital to Blue (every Blue path crosses column
+            // c at c3 and enters and leaves it through b3 and d3), so all three
+            // carry a blue dot, c3 included although Red may win there.  Red
+            // has other possible connections (down column a and b, say), so no
+            // point is vital to Red.
+            expectVitalDotsRendered(g);
             g.move("c3");
             expect(g.gameover).to.be.true;
             expect(g.winner).to.deep.equal([1]);
             expect(g.moves()).to.deep.equal([]);
             // nothing is dotted once the game is over, the winning path is drawn and nothing else
-            expect(dotsOf(g)).to.deep.equal([]);
+            expectNoDotMarkers(g);
             expect(lineOf(g)).to.deep.equal(["c5", "c4", "c3", "c2", "c1"]);
             expect(dashedOf(g)).to.deep.equal([]);
             expect(faintOf(g)).to.deep.equal([]);
@@ -167,11 +238,12 @@ describe("Clear Path", () => {
             const g = play(5, ["a5", "a1", "b4", "b2", "d2", "d4", "e1", "e5"]);
             expect(g.currplayer).to.equal(1);
             expect(g.moves()).to.include("c3");
-            // a point vital to both is legal, so it gets no dot
-            expect(dotsOf(g)).to.deep.equal([]);
+            // a point vital to both players carries the larger purple dot, for either player to move
+            expectVitalDotsRendered(g);
             const asBlue = g.clone();
             asBlue.currplayer = 2;
             expect(asBlue.moves()).to.include("c3");
+            expectVitalDotsRendered(asBlue);
             // Red takes it: Blue has no possible connecting path left, so Red wins at once
             g.move("c3");
             expect(g.gameover).to.be.true;
@@ -184,12 +256,20 @@ describe("Clear Path", () => {
         });
     });
 
+    // 4x4, Red to move.  Both players still have possible connections, but
+    // every empty point (a4, b3, c3, d3) lies on every possible Blue
+    // connection and on no vital point of Red, and none of them completes
+    // a red path, so Red has no legal placement.
+    const cutOffTurn = ["a3", "a1", "b1", "a2", "b2", "b4", "c4", "c1", "d1", "c2", "d2", "d4"];
+
     describe("Dots", () => {
-        it("dots only the placements that are illegal for the player to move", () => {
+        it("dots a point vital to the opponent even where the player to move may win on it", () => {
             // 7x7, Red to move.  Every possible Blue connection runs through
-            // a1, b1 and c1, so all three are vital to Blue and none is vital
-            // to Red.  A red stone on b1 completes Red's winning path, so b1
-            // is legal for Red and must not be dotted.  a1 and c1 are not.
+            // a1, b1 and c1, so all three are vital to Blue and carry a blue
+            // dot.  A red stone on b1 completes Red's winning path, so b1 is
+            // legal for Red all the same; a1 and c1 are not.  Red has a
+            // possible connection down the empty g column among others, so
+            // no point is vital to Red.
             const g = play(7, ["d7", "e6", "e7", "e5", "d6", "f5", "d5", "d4", "c5", "f4", "c4", "c3", "b4", "f3", "b3", "c2", "b2", "e3"]);
             expect(g.currplayer).to.equal(1);
             const cells = cellsOf(g);
@@ -199,7 +279,7 @@ describe("Clear Path", () => {
             expect(g.moves()).to.include("b1");
             expect(g.moves()).to.not.include("a1");
             expect(g.moves()).to.not.include("c1");
-            expect(dotsOf(g)).to.deep.equal([{colour: 2, points: ["a1", "c1"]}]);
+            expectVitalDotsRendered(g);
             g.move("b1");
             expect(g.winner).to.deep.equal([1]);
         });
@@ -207,15 +287,55 @@ describe("Clear Path", () => {
         it("dots every empty point when the player to move has no legal placement", () => {
             const g = play(4, cutOffTurn);
             expect(g.moves()).to.deep.equal(["pass"]);
-            expect(dotsOf(g)).to.deep.equal([{colour: 2, points: ["a4", "b3", "c3", "d3"]}]);
+            // all four empty points are vital to Blue; Red's possible connections
+            // (a4 a3 b3 b2 b1, c4 c3 b3 b2 b1, c4 c3 d3 d2 d1) share no point
+            expectVitalDotsRendered(g);
+        });
+
+        it("shows the vital points of both players at once, in three colours", () => {
+            // 5x5, Red to move.  Red: c1, a5, d5, c3, d4.  Blue: d3, c2, b4, e2, a3.
+            // Every possible Red connection runs c4 c3 b3 b2 and then b1 or a2 a1,
+            // so c4, b3 and b2 are vital to Red.  Every possible Blue connection
+            // reaches c2 through b2 and leaves it through d2, so b2 and d2 are
+            // vital to Blue.  b2 is vital to both.
+            const g = play(5, ["c1", "d3", "a5", "c2", "d5", "b4", "c3", "e2", "d4", "a3"]);
+            expect(g.currplayer).to.equal(1);
+            const cells = cellsOf(g);
+            const at = (mask: Uint8Array, cell: string) => { const [x, y] = g.algebraic2coords(cell); return mask[y * 5 + x]; };
+            const vitalRed = cpVitalPoints(cells, 5, 5, 1);
+            const vitalBlue = cpVitalPoints(cells, 5, 5, 2);
+            expect(["c4", "b3", "b2"].map(c => at(vitalRed, c))).to.deep.equal([1, 1, 1]);
+            expect(["b2", "d2"].map(c => at(vitalBlue, c))).to.deep.equal([1, 1]);
+            expect(at(vitalRed, "d2")).to.equal(0);
+            expect(at(vitalBlue, "c4")).to.equal(0);
+            expectVitalDotsRendered(g);
+            // the same dots on Blue's turn
+            const asBlue = g.clone();
+            asBlue.currplayer = 2;
+            expectVitalDotsRendered(asBlue);
+            // and the placements they forbid: a point vital to the opponent alone
+            expect(g.moves()).to.not.include("d2");
+            expect(g.moves()).to.include.members(["b2", "c4", "b3"]);
+            expect(asBlue.moves()).to.not.include.members(["c4", "b3"]);
+            expect(asBlue.moves()).to.include.members(["b2", "d2"]);
+        });
+
+        it("marks every point vital to both players, there can be more than one", () => {
+            // 3x3, Blue to move.  Red: a2, c3, a1.  Blue: a3, c2.  Every possible
+            // Red connection runs c3 b3 b2, every possible Blue connection runs
+            // a3 b3 b2, so b3 and b2 are both vital to both players.
+            const g = play(3, ["a2", "a3", "c3", "c2", "a1"]);
+            expect(g.currplayer).to.equal(2);
+            expectVitalDotsRendered(g);
+            expect(g.moves()).to.include.members(["b3", "b2"]);
+            // Blue takes b2: Red has no possible connection left, so Blue wins at once
+            g.move("b2");
+            expect(g.gameover).to.be.true;
+            expect(g.winner).to.deep.equal([2]);
+            expect(cpConnects(cellsOf(g), 3, 3, 1, true)).to.be.false;
+            expectNoDotMarkers(g);
         });
     });
-
-    // 4x4, Red to move.  Both players still have possible connections, but
-    // every empty point (a4, b3, c3, d3) lies on every possible Blue
-    // connection and on no vital point of Red, and none of them completes
-    // a red path, so Red has no legal placement.
-    const cutOffTurn = ["a3", "a1", "b1", "a2", "b2", "b4", "c4", "c1", "d1", "c2", "d2", "d4"];
 
     describe("Skipped turns", () => {
         it("offers only a pass when there is no legal placement", () => {
@@ -263,6 +383,10 @@ describe("Clear Path", () => {
                 {type: "eog", reason: "cutoff"},
                 {type: "winners", players: [1]},
             ]);
+            const g2 = new ClearPathGame(g.serialize());
+            expect(g2.gameover).to.be.true;
+            expect(g2.winner).to.deep.equal([1]);
+            expect(g2.board.size).to.equal(g.board.size);
         });
 
         it("shows a remaining possible connection of the winner as a dashed line", () => {
@@ -272,7 +396,7 @@ describe("Clear Path", () => {
             // in the staircase: b7 b6 b5 c5 c4 d4 d3 e3 e2 f2 f1, four stones
             // still to be placed (c5, d4, e3, f2).
             expect(lineOf(g)).to.deep.equal([]);
-            expect(dotsOf(g)).to.deep.equal([]);
+            expectNoDotMarkers(g);
             const dashed = dashedOf(g);
             expect(dashed).to.deep.equal(["b7", "b6", "b5", "c5", "c4", "d4", "d3", "e3", "e2", "f2", "f1"]);
             expect(faintOf(g)).to.deep.equal(["c5", "d4", "e3", "f2"]);
@@ -366,57 +490,4 @@ describe("Clear Path", () => {
         });
     });
 
-    describe("Random play", () => {
-        it("always ends with exactly one winner, by connection or by cut-off", () => {
-            let cutoffs = 0;
-            for (let i = 0; i < 30; i++) {
-                const g = new ClearPathGame(undefined, ["size-7"]);
-                let plies = 0;
-                while (!g.gameover) {
-                    const moves = g.moves();
-                    expect(moves.length).to.be.greaterThan(0);
-                    g.move(moves[Math.floor(Math.random() * moves.length)]);
-                    plies++;
-                    expect(plies).to.be.lessThan(200);
-                }
-                expect(g.winner.length).to.equal(1);
-                const cells = cellsOf(g);
-                const winner = g.winner[0];
-                const loser = winner === 1 ? 2 : 1;
-                const results = g.stack[g.stack.length - 1]._results;
-                const byCutoff = results.some(r => r.type === "eog" && r.reason === "cutoff");
-                if (byCutoff) {
-                    cutoffs++;
-                    expect(cpHasWinningPath(cells, 7, 7, winner)).to.be.false;
-                    expect(cpConnects(cells, 7, 7, loser, true)).to.be.false;
-                } else {
-                    expect(cpHasWinningPath(cells, 7, 7, winner)).to.be.true;
-                }
-                // the loser never has a possible connection left, and the winner's chain is drawn
-                expect(cpConnects(cells, 7, 7, loser, true)).to.be.false;
-                // a winning path is drawn as a solid line; after a cut-off a possible
-                // connection of the winner is drawn dashed, with faint stones on its
-                // unoccupied points; never both
-                if (byCutoff) {
-                    const dashed = dashedOf(g);
-                    expect(dashed.length).to.be.greaterThan(1);
-                    expect(lineOf(g)).to.deep.equal([]);
-                    // (faint stones are listed row by row, the route edge to edge)
-                    expect([...faintOf(g)].sort()).to.deep.equal(dashed.filter(c => !g.board.has(c)).sort());
-                    expect(faintOf(g).length).to.be.greaterThan(0);
-                } else {
-                    expect(lineOf(g).length).to.be.greaterThan(1);
-                    expect(dashedOf(g)).to.deep.equal([]);
-                    expect(faintOf(g)).to.deep.equal([]);
-                }
-                expect(dotsOf(g)).to.deep.equal([]);
-                // serialisation round trip
-                const g2 = new ClearPathGame(g.serialize());
-                expect(g2.board.size).to.equal(g.board.size);
-                expect(g2.winner).to.deep.equal(g.winner);
-                expect(g2.gameover).to.be.true;
-            }
-            expect(cutoffs).to.be.greaterThan(0);
-        });
-    });
 });

@@ -95,7 +95,7 @@ export class ResiduelGame extends GameBase {
         uid: "residuel",
         playercounts: [2],
         version: "20261213",
-        dateAdded: "2026-12-13",
+        dateAdded: "2026-12-25",
         description:
             "A territory game on a rhombille board: place hexagonal tiles over three diamonds, claim enclosed regions, and score by area size.",
         urls: [
@@ -130,7 +130,7 @@ export class ResiduelGame extends GameBase {
             "mechanic>enclose",
             "components>simple>1per",
         ],
-        flags: ["automove", "custom-colours", "custom-buttons", "scores", "experimental"],
+        flags: ["automove", "custom-colours", "custom-buttons", "scores"],
         customizations: [
             { num: 1, default: 1, explanation: "Colour of player 1 pieces", player: 1 },
             { num: 2, default: 2, explanation: "Colour of player 2 pieces", player: 2 },

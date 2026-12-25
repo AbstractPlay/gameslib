@@ -1407,6 +1407,10 @@
     "src": "In Anache, the goal is to occupy the opponent's corner squares by coordinating your pieces.",
     "out": "In Anache ist das Ziel, die Eckfelder des Gegners durch die Koordinierung deiner Steine zu besetzen."
   },
+  "descriptions.anda": {
+    "src": "Smother captures, komi pie, and prison stones on a hex or square board. Pass to spend opponent stones from the prison when available.",
+    "out": "Schlagen durch Ersticken, Komi-Pie und Gefängnissteine auf einem Hex- oder Quadratbrett. Passe, um gegnerische Steine aus dem Gefängnis auszugeben, sofern verfügbar."
+  },
   "descriptions.archimedes": {
     "src": "A game based on the legend of Archimedes teaching the Syracuse soldiers how to focus the sun's rays with their shields to set ships on fire. The goal is to begin your turn with a piece in your enemy's port. At the end of each turn, any enemy ships in sight of three of your pieces are destroyed by fire. Destroyed ships can eventually be rebuilt.",
     "out": "Ein Spiel, das auf der Legende basiert, dass Archimedes den Soldaten von Syrakus beibrachte, die Sonnenstrahlen mit ihren Schilden zu bündeln, um Schiffe in Brand zu setzen. Das Ziel ist es, deinen Zug mit einem Stein im Hafen deines Gegners zu beginnen. Am Ende jedes Zugs werden alle gegnerischen Schiffe, die sich in Sichtweite von drei deiner Steine befinden, durch Feuer zerstört. Zerstörte Schiffe können schließlich wieder aufgebaut werden."
@@ -1719,6 +1723,10 @@
     "src": "An anti-race game where you inexorably lose pieces, but you try to be the last one to run out.",
     "out": "Ein Anti-Rennen-Spiel, bei dem du unaufhaltsam Steine verlierst, aber versuchst, als Letzter übrig zu bleiben."
   },
+  "descriptions.dodo": {
+    "src": "Advance your checkers one step at a time on a hexagonal board. If you begin your turn with no legal move, you win.",
+    "out": "Rücke deine Spielsteine Schritt für Schritt auf einem sechseckigen Spielbrett vor. Wenn du deinen Zug ohne legalen Zug beginnst, gewinnst du."
+  },
   "descriptions.domineering": {
     "src": "Players place dominoes, one vertically, another horizontally, until one cannot play, thus losing the game.",
     "out": "Die Spieler platzieren Dominosteine, einer vertikal, der andere horizontal, bis einer nicht mehr spielen kann und somit das Spiel verliert."
@@ -1732,8 +1740,8 @@
     "out": "Platziere Sarsen-Steine und Decksteine (Lintels), um deine Ränder des Bretts zu verbinden. Auf dem rechteckigen Standardbrett verbindet Spieler 1 Ost und West; Spieler 2 verbindet Nord und Süd. Auf Druid's Y verbindest du alle drei Seiten (Ecken zählen für beide angrenzenden Ränder). Auf Druid's Hex verbindest du drei beliebige abwechselnde (nicht angrenzende) Seiten. Nur der oberste Stein auf jedem Feld zählt für eine Verbindung."
   },
   "descriptions.dvonn": {
-    "src": "Stack pieces on a hex grid and stay linked to the red DVONN pieces. Isolate enemy stacks, control the most discs when neither player can move, and win.",
-    "out": "Staple Spielsteine auf einem Sechseckraster und halte die Verbindung zu den roten DVONN-Steinen. Isoliere gegnerische Stapel, kontrolliere die meisten Steine, wenn niemand mehr ziehen kann, und gewinne."
+    "src": "Stack pieces on a hex grid and stay linked to the red DVONN pieces. Control the most discs when neither player can move to win.",
+    "out": "Staple Steine auf einem Hex-Raster und bleibe mit den roten DVONN-Steinen verbunden. Kontrolliere die meisten Scheiben, wenn kein Spieler mehr ziehen kann, um zu gewinnen."
   },
   "descriptions.elOso": {
     "src": "A solitaire game from the world of Carrisor. Move your stacks off the top of the board into the Sky while the Bear rolls dice and advances from above. Score ten or more pieces in the Sky to win.",
@@ -1746,6 +1754,10 @@
   "descriptions.emu": {
     "src": "Each bird on your ranch is represented by a stack of cards. At the end of the hand, the value of a bird is determined by the sum of the number cards in the stack. The object, naturally enough, is to raise profitable birds. Highest score after a number of \"years\" wins.",
     "out": "Jeder Vogel auf deiner Ranch wird durch einen Kartenstapel dargestellt. Am Ende der Hand wird der Wert eines Vogels durch die Summe der Zahlenkarten im Stapel bestimmt. Das Ziel ist natürlich, gewinnbringende Vögel zu züchten. Die höchste Punktzahl nach einer Reihe von \"Jahren\" gewinnt."
+  },
+  "descriptions.eneda": {
+    "src": "Territorial smother game on a square board with komi pie and prison stones. Pass to take an enemy stone from the prison when available.",
+    "out": "Territoriales Erstickungsspiel auf einem Quadratbrett mit Komi-Pie und Gefängnissteinen. Passe, um einen gegnerischen Stein aus dem Gefängnis zu nehmen, sofern verfügbar."
   },
   "descriptions.enso": {
     "src": "A Zen-inspired game of movement and capture in which you attempt to fully surround one of your pieces with emptiness.",
@@ -1907,6 +1919,10 @@
     "src": "An adaptation of Y on a regular hexagon where players vye to control most of the perimeter of the board.",
     "out": "Eine Anpassung von Y auf einem regelmäßigen Sechseck, bei der die Spieler darum wetteifern, den größten Teil des Spielfeldrands zu kontrollieren."
   },
+  "descriptions.hinge": {
+    "src": "Exnihilation on a hexhex board: place interior stones or swipe around a friendly pivot to land next to and flip enemy groups.",
+    "out": "Exnihilation auf einem Hexhex-Spielbrett: Platziere innere Steine oder schwenke um einen eigenen Drehpunkt, um neben feindlichen Gruppen zu landen und diese umzudrehen."
+  },
   "descriptions.homeworlds": {
     "src": "An Icehouse game for 2 to 4 players. Players are interstellar civilizations vying for dominance. Each of the four colours of pyramid gives access to different actions. Amass a fleet, explore the galaxy, and ultimately destroy your opponent.",
     "out": "Ein Icehouse-Spiel für 2 bis 4 Spieler. Die Spieler sind interstellare Zivilisationen, die um die Vorherrschaft kämpfen. Jede der vier Pyramidenfarben gewährt Zugang zu unterschiedlichen Aktionen. Bauen Sie eine Flotte auf, erkunden Sie die Galaxie und vernichten Sie letztendlich Ihren Gegner."
@@ -1988,8 +2004,8 @@
     "out": "Hex-Verbindungsspiel mit Schlagmechanik, inspiriert von Tumbleweed. Ein Feld wird von einem Spieler kontrolliert, wenn es mehr Sichtlinien zu den Steinen des Spielers hat als die Hälfte seiner Nachbarfelder. Wenn sich ein gegnerischer Stein auf einem von Ihnen kontrollierten Feld befindet, können Sie ihn in Ihrem Zug schlagen, indem Sie ihn durch Ihren eigenen Stein ersetzen. Der Spieler, der zu Beginn seines Zugs eine feste Verbindung zwischen seinen zwei Seiten hat, gewinnt."
   },
   "descriptions.lyngk": {
-    "src": "Claim two of five colours, stack and slide pieces on a hex board, chain through your colour with the LYNGK rule, and score by capturing completed stacks of five.",
-    "out": "Beanspruche zwei von fünf Farben, stapel und verschiebe Spielsteine auf einem Sechseck-Spielbrett, verbinde Züge über deine Farbe mit der LYNGK-Regel und erziele Punkte durch das Schlagen vollständiger Fünferstapel."
+    "src": "Claim two of five colours, stack and slide pieces on a hex board, and score by capturing completed stacks of five.",
+    "out": "Sichere dir zwei von fünf Farben, staple und schiebe Steine auf einem Hex-Brett und erziele Punkte, indem du vollständige Fünferstapel schlägst."
   },
   "descriptions.magnate": {
     "src": "An economic game for the Decktet in which players vie for control of five districts by developing sequences of cards.  Higher ranked cards cost more, but contribute more towards your income (even while only partly developed) and your score. The (taxable) currency of the land is suit tokens, collected by selling unwanted cards, or earned from partly or fully developed cards on a roll of the dice, as in Catan.",
@@ -2051,6 +2067,10 @@
     "src": "Your mining company has found rich ore on this small moon, but you need buyers. Connect your mine to all 3 surface settlements, and hire squads to defend your mine and attack your rival.",
     "out": "Ihr Bergbauunternehmen hat auf diesem kleinen Mond reiches Erz entdeckt, aber Sie brauchen Käufer. Verbinden Sie Ihre Mine mit allen 3 Oberflächensiedlungen und heuern Sie Trupps an, um Ihre Mine zu verteidigen und Ihren Rivalen anzugreifen."
   },
+  "descriptions.morelli": {
+    "src": "Morelli is a game of custodial conversion on a rainbow square board. Slide pieces inward toward the throne, flip sandwiched enemies, complete a frame to enthrone your king, and win if your king occupies the throne when the opponent has no legal move.",
+    "out": "Morelli ist ein Spiel der Umwandlung durch Einschließen auf einem regenbogenfarbenen quadratischen Spielbrett. Schiebe Steine nach innen in Richtung des Throns, drehe eingeklemmte gegnerische Steine um, vervollständige einen Rahmen, um deinen König auf den Thron zu setzen, und gewinne, wenn dein König den Thron besetzt und der Gegner keinen legalen Zug mehr hat."
+  },
   "descriptions.morphos": {
     "src": "Orthogonal-only square connection game. On your turn, place a friendly stone or flip an enemy stone in one of three predetermined patterns. Win by connecting your two opposite sides of the board with a chain of stones of your color.",
     "out": "Rein orthogonales Quadrat-Verbindungsspiel. In Ihrem Zug platzieren Sie einen eigenen Stein oder drehen einen gegnerischen Stein in einem von drei vorgegebenen Mustern um. Gewinnen Sie, indem Sie Ihre zwei gegenüberliegenden Seiten des Bretts mit einer Kette aus Steinen Ihrer Farbe verbinden."
@@ -2108,8 +2128,8 @@
     "out": "Generatorb ist ein Spiel für 2 Spieler auf einem Standard-Schachbrett. Die Spieler beginnen in gegenüberliegenden Ecken und versuchen, den Generatorkern ihres Gegners zu erreichen oder die Mehrheit der Felder in der Frontlinie zu besetzen. Während des Spiels können Sie bis zu drei Spielsteine auf einem Feld stapeln. Stapel unterschiedlicher Höhe verhalten sich anders, was zu fesselnden strategischen Optionen führt."
   },
   "descriptions.ordo": {
-    "src": "Ordo is a breakthrough connection game on a 10×8 board: reach the opponent's home row while keeping your own pieces connected. The default rules are Ordo Classic (2009). Select the experimental Ordo X variant for Dieter Stein's current standard rules on spielstein.com.",
-    "out": "Ordo ist ein Durchbruch- und Verbindungsspiel auf einem 10×8-Spielbrett: Erreiche die gegnerische Grundlinie, während deine eigenen Steine miteinander verbunden bleiben. Die Standardregeln entsprechen Ordo Classic (2009). Wähle die experimentelle Variante Ordo X für Dieter Steins aktuelle Standardregeln auf spielstein.com."
+    "src": "Ordo is a breakthrough connection game on a 10×8 board: reach the opponent's home row while keeping your own pieces connected.",
+    "out": "Ordo ist ein Durchbruch-Verbindungsspiel auf einem 10×8-Brett: Erreiche die gegnerische Grundreihe, während deine eigenen Steine miteinander verbunden bleiben."
   },
   "descriptions.oust": {
     "src": "Oust is the classic \"exnihilation\" game where the game starts with an empty board and the goal is to eliminate all of your opponent's pieces. On your turn, you may make multiple capturing placements if available, but you must end it with a non-capturing placement. You must pass if you are not able to make any placements.",
@@ -2146,6 +2166,10 @@
   "descriptions.pente": {
     "src": "In Pente, players take turns placing stones on the intersections of the board. The first player to get five in a row or capture ten stones wins.",
     "out": "In Pente platzieren die Spieler abwechselnd Steine auf den Schnittpunkten des Bretts. Der erste Spieler, der fünf in eine Reihe bringt oder zehn Steine schlägt, gewinnt."
+  },
+  "descriptions.petrary": {
+    "src": "Each side's soldiers, general, and sovereign advance across a hexagonal board. Pair soldiers into stacks and launch the bottom soldier of a stack at an enemy piece in a straight line, removing both. Hit the enemy sovereign, or begin your turn with your own sovereign on the far row, to win.",
+    "out": "Die Soldaten, der General und der Herrscher jeder Seite rücken auf einem sechseckigen Spielbrett vor. Verbinde Soldaten zu Stapeln und feuere den untersten Soldaten eines Stapels in gerader Linie auf einen feindlichen Stein ab, wodurch beide entfernt werden. Triff den feindlichen Herrscher oder beginne deinen Zug mit deinem eigenen Herrscher auf der gegenüberliegenden Grundreihe, um zu gewinnen."
   },
   "descriptions.phutball": {
     "src": "Phutball (short for philosopher's football) is a classic two-player soccer-esque board game of shared pieces where you attempt to get the ball across your opponent's goal line.",
@@ -2192,8 +2216,8 @@
     "out": "Eine Mischung aus Hex und Amazonen: Schießen Sie, um Ihre Ränder zu verbinden oder den Gegner zu blockieren."
   },
   "descriptions.polypods": {
-    "src": "Polypods are creatures of the snub-square grid. They are composed of connected pieces of 2 types: core and feet. Feet are the extremities, i.e. the pieces with only one similarly-colored adjacent piece, or with exactly 2 that fill the other points of a small triangle of the grid. Core are the other pieces that connect all the feet together. Cores are toxic to the feet of adjacent opponent polypods. Polypods need to have at least as many feet as cores to stay alive. The game of Polypods is about growing and protecting polypods of your colour so that you have the most polypod cores when the game ends. Some removed pieces leave remains. Variants differ in when exactly remains are generated, and how they affect further play.",
-    "out": "Polypoden sind Geschöpfe des Snub-Square-Gitters. Sie bestehen aus verbundenen Steinen von 2 Typen: Kern und Füße. Füße sind die Extremitäten, d. h. die Steine mit nur einem gleichfarbigen angrenzenden Stein oder mit genau 2, die die anderen Punkte eines kleinen Dreiecks des Gitters belegen. Kerne sind die übrigen Steine, die alle Füße miteinander verbinden. Kerne sind giftig für die Füße angrenzender gegnerischer Polypoden. Polypoden müssen mindestens so viele Füße wie Kerne haben, um zu überleben. Bei Polypods geht es darum, Polypoden der eigenen Farbe wachsen zu lassen und zu schützen, um bei Spielende die meisten Polypodenkerne zu besitzen. Einige entfernte Steine hinterlassen Überreste. Die Varianten unterscheiden sich darin, wann genau Überreste entstehen und wie sie das weitere Spiel beeinflussen."
+    "src": "Polypods are creatures of the snub-square grid. Grow and protect polypods of your colour so that you have the most polypod cores when the game ends",
+    "out": "Polypoden sind Kreaturen des Snub-Square-Gitters. Züchte und beschütze Polypoden deiner Farbe, sodass du bei Spielende die meisten Polypoden-Kerne besitzt."
   },
   "descriptions.pontedd": {
     "src": "Players build islands and attempt to connect as many of them as possible by bridge. Most points wins.",
@@ -2314,6 +2338,10 @@
   "descriptions.skisma": {
     "src": "Surround one enemy stone with a single group to win: cut it off from half of the board's edge.",
     "out": "Umringe einen gegnerischen Stein mit einer einzigen Gruppe, um zu gewinnen: Schneide ihn von der Hälfte des Brettrands ab."
+  },
+  "descriptions.sleepers": {
+    "src": "Hidden-role hex game of recruitment, sleeper activation, and elimination — place agents face-down or wake them to unleash unique abilities.",
+    "out": "Hexagonales Spiel mit verdeckten Rollen um Rekrutierung, Schläferaktivierung und Eliminierung – platziere Agenten verdeckt oder wecke sie auf, um einzigartige Fähigkeiten freizusetzen."
   },
   "descriptions.slimetrail": {
     "src": "Push the ball piece to an adjacent empty cell and bring it to your goal, or stalemate the adversary.",
@@ -2592,8 +2620,8 @@
     "out": "Bilden Sie eine Reihe von vier oder mehr Steinen Ihrer Farbe, *ohne* zuerst eine Reihe von drei Steinen zu bilden."
   },
   "descriptions.yinsh": {
-    "src": "Place rings, then each turn drop a marker into a ring and slide the ring along a line, flipping jumped markers. Form rows of five of your colour to remove markers and score a ring.",
-    "out": "Setze Ringe, platziere dann in jedem Zug einen Marker in einen Ring und schiebe den Ring entlang einer Linie, wobei übersprungene Marker umgedreht werden. Bilde Fünferreihen deiner Farbe, um Marker zu entfernen und einen Ring zu werten."
+    "src": "Place rings, then each turn drop a marker into a ring and jump the ring along a line, flipping jumped markers. Form rows of five of your colour to remove markers and score a ring.",
+    "out": "Setze Ringe ein, platziere dann in jedem Zug einen Marker in einen Ring und ziehe den Ring entlang einer Linie, wobei übersprungene Marker umgedreht werden. Bilde Fünferreihen deiner Farbe, um Marker zu entfernen und einen Ring zu werten."
   },
   "descriptions.yodd": {
     "src": "Pass or place one or two stones of either colour. After your turn there must be an odd number of groups on the board. When both players pass in succession, the player with fewer groups of their colour wins.",
@@ -2678,6 +2706,14 @@
   "displays.anache.hide-frozen.name": {
     "src": "Hide frozen",
     "out": "Eingefrorene ausblenden"
+  },
+  "displays.anda.swap-prison.description": {
+    "src": "Swap the colour of the pieces in the prison.",
+    "out": "Tausche die Farbe der Steine im Gefängnis."
+  },
+  "displays.anda.swap-prison.name": {
+    "src": "Swap prison colours",
+    "out": "Gefängnisfarben tauschen"
   },
   "displays.archimedes.hide-threatened.description": {
     "src": "Don't highlight pieces that are threatened to be removed next turn.",
@@ -2926,6 +2962,14 @@
   "displays.elOso.nums.name": {
     "src": "Numbers",
     "out": "Zahlen"
+  },
+  "displays.eneda.swap-prison.description": {
+    "src": "Swap the colour of the pieces in the prison.",
+    "out": "Tausche die Farbe der Steine im Gefängnis."
+  },
+  "displays.eneda.swap-prison.name": {
+    "src": "Swap prison colours",
+    "out": "Gefängnisfarben tauschen"
   },
   "displays.entropy.piece-numbers.description": {
     "src": "Add numbers to the pieces to further distinguish them.",
@@ -3671,6 +3715,10 @@
     "src": "Anache",
     "out": "Anache"
   },
+  "names.anda": {
+    "src": "Anda",
+    "out": "Anda"
+  },
   "names.archimedes": {
     "src": "Archimedes",
     "out": "Archimedes"
@@ -3983,6 +4031,10 @@
     "src": "Dipole",
     "out": "Dipole"
   },
+  "names.dodo": {
+    "src": "Dodo",
+    "out": "Dodo"
+  },
   "names.domineering": {
     "src": "Domineering",
     "out": "Domineering"
@@ -4010,6 +4062,10 @@
   "names.emu": {
     "src": "Emu Ranchers",
     "out": "Emu Ranchers"
+  },
+  "names.eneda": {
+    "src": "Eneda",
+    "out": "Eneda"
   },
   "names.enso": {
     "src": "Enso",
@@ -4171,6 +4227,10 @@
     "src": "Hexagonal Y",
     "out": "Hexagonal Y"
   },
+  "names.hinge": {
+    "src": "Hinge",
+    "out": "Hinge"
+  },
   "names.homeworlds": {
     "src": "Homeworlds",
     "out": "Homeworlds"
@@ -4315,6 +4375,10 @@
     "src": "Moon Squad",
     "out": "Moon Squad"
   },
+  "names.morelli": {
+    "src": "Morelli",
+    "out": "Morelli"
+  },
   "names.morphos": {
     "src": "Morphos",
     "out": "Morphos"
@@ -4410,6 +4474,10 @@
   "names.pente": {
     "src": "Pente",
     "out": "Pente"
+  },
+  "names.petrary": {
+    "src": "Petrary",
+    "out": "Petrary"
   },
   "names.phutball": {
     "src": "Phutball",
@@ -4578,6 +4646,10 @@
   "names.skisma": {
     "src": "Skisma",
     "out": "Skisma"
+  },
+  "names.sleepers": {
+    "src": "Sleepers",
+    "out": "Sleepers"
   },
   "names.slimetrail": {
     "src": "Slimetrail",
@@ -4952,8 +5024,8 @@
     "out": "Die Arten sind auf dem Ring gegen den Uhrzeigersinn von 0–11 nummeriert, beginnend mit der Einzel-Hex-Art ganz oben. Art 0 frisst 11; jede andere Art frisst die direkt darunter nummerierte Art. Räuberisches Fressen findet nur statt, wenn du einen Stein platzierst, der eine Art angrenzend an Beute bildet. Gruppen dürfen nicht mehr als vier Steine umfassen. Wer zuerst 20 gegnerische Steine schlägt, gewinnt, oder der Spieler gewinnt, der in seinem Zug nicht mehr platzieren kann (nachdem das Ökosystem gefüllt wurde)."
   },
   "notes.clearpath": {
-    "src": "Clear Path was designed by Mark Steere in September 2026, in collaboration with Claude Fable 5.1, an AI model made by Anthropic.\n\nThe dots mark the points where the player to move may not place. Each dotted point is vital to the opponent (every possible connection of the opponent passes through it), not vital to the player to move, and not a winning placement. A point vital to both players is not dotted, since either player may take it, and neither is a point where the player to move completes a winning path. The dots are drawn in the opponent's colour. A player who no longer has any possible connection has no vital points.\n\nA placement that leaves the opponent without any possible connecting path ends the game at once, and the player who placed wins: the opponent can never connect and can never take the winner's vital points, so the winner's connection can no longer be stopped. A completed winning path is drawn as a solid line through its stones. After a cut-off there is no winning path yet. A dashed line then shows one of the winner's remaining possible connections, the one needing the fewest further stones, with those stones drawn faintly.\n\nPassing is not allowed, but a player with no legal placement has their turn skipped. The pass is submitted automatically.",
-    "out": "Clear Path wurde im September 2026 von Mark Steere in Zusammenarbeit mit Claude Fable 5.1 entwickelt, einem KI-Modell von Anthropic.\n\nDie Punkte markieren die Stellen, auf die der am Zug befindliche Spieler nicht setzen darf. Jeder punktierte Punkt ist für den Gegner vital (jede mögliche Verbindung des Gegners verläuft durch ihn), für den am Zug befindlichen Spieler nicht vital und stellt keinen Gewinnzug dar. Ein für beide Spieler vitaler Punkt wird nicht punktiert, da jeder Spieler ihn besetzen darf; ebenso wenig ein Punkt, mit dem der am Zug befindliche Spieler einen Gewinnpfad vollendet. Die Punkte werden in der Farbe des Gegners dargestellt. Ein Spieler, der keine mögliche Verbindung mehr hat, hat keine vitalen Punkte.\n\nEin Zug, der den Gegner ohne jeglichen möglichen Verbindungspfad zurücklässt, beendet das Spiel sofort und der Spieler, der gesetzt hat, gewinnt: Der Gegner kann sich nie mehr verbinden und die vitalen Punkte des Gewinners nicht mehr besetzen, sodass die Verbindung des Gewinners nicht mehr verhindert werden kann. Ein vollendeter Gewinnpfad wird als durchgehende Linie durch seine Steine gezeichnet. Nach einer Abtrennung gibt es noch keinen Gewinnpfad. Eine gestrichelte Linie zeigt dann eine der verbleibenden möglichen Verbindungen des Gewinners an – und zwar diejenige, die am wenigsten weitere Steine benötigt, wobei diese Steine blass dargestellt werden.\n\nPassen ist nicht erlaubt, aber wenn ein Spieler keinen legalen Zug hat, wird sein Zug übersprungen. Das Passen erfolgt automatisch."
+    "src": "Clear Path was designed by Mark Steere in September 2026, in collaboration with Claude Fable 5.1, an AI model made by Anthropic.\n\nThe dots mark the vital points of both players at all times, whoever is to move. A red dot marks a point vital to Red (every possible connection of Red passes through it), a blue dot a point vital to Blue, and a larger purple dot a point vital to both players, which either player may take. A player may not place on a point marked only in the opponent's colour, except to complete a winning path. A player who no longer has any possible connection has no vital points.\n\nA placement that leaves the opponent without any possible connecting path ends the game at once, and the player who placed wins: the opponent can never connect and can never take the winner's vital points, so the winner's connection can no longer be stopped. A completed winning path is drawn as a solid line through its stones. After a cut-off there is no winning path yet. A dashed line then shows one of the winner's remaining possible connections, the one needing the fewest further stones, with those stones drawn faintly.\n\nPassing is not allowed, but a player with no legal placement has their turn skipped. The pass is submitted automatically.",
+    "out": "Clear Path wurde im September 2026 von Mark Steere in Zusammenarbeit mit Claude Fable 5.1 entwickelt, einem KI-Modell von Anthropic.\n\nDie Punkte markieren zu jedem Zeitpunkt die vitalen Punkte beider Spieler, wer auch immer am Zug ist. Ein roter Punkt markiert einen für Rot vitalen Punkt (jede mögliche Verbindung von Rot verläuft durch ihn), ein blauer Punkt einen für Blau vitalen Punkt und ein größerer violetter Punkt einen für beide Spieler vitalen Punkt, den jeder Spieler besetzen kann. Ein Spieler darf keinen Stein auf einen Punkt setzen, der nur in der Farbe des Gegners markiert ist, außer um eine gewinnbringende Verbindung zu vervollständigen. Ein Spieler, der keine mögliche Verbindung mehr hat, besitzt keine vitalen Punkte.\n\nEin Spielzug, der den Gegner ohne jegliche mögliche Verbindungslinie zurücklässt, beendet das Spiel sofort, und der ziehende Spieler gewinnt: Der Gegner kann nie mehr eine Verbindung herstellen und die vitalen Punkte des Gewinners nicht mehr besetzen, sodass die Verbindung des Gewinners nicht mehr aufzuhalten ist. Eine vervollständigte Gewinnverbindung wird als durchgezogene Linie durch ihre Steine dargestellt. Nach einem Abschneiden gibt es noch keine Gewinnverbindung. Eine gestrichelte Linie zeigt dann eine der verbleibenden möglichen Verbindungen des Gewinners – diejenige, die die wenigsten weiteren Steine benötigt, wobei diese Steine blass dargestellt werden.\n\nPassen ist nicht erlaubt, aber wenn ein Spieler keinen legalen Zug hat, wird sein Zug übersprungen. Das Passen erfolgt automatisch."
   },
   "notes.conspirateurs": {
     "src": "In the base game, pieces may move through sanctuaries as part of a multistep jump. They're not frozen until they end their move in a sanctuary. In the strict variant, pieces are frozen as soon as they enter a sanctuary.\n\nIn four-player games, players 1 and 2 are partnered, as are players 3 and 4.",
@@ -5095,6 +5167,10 @@
     "src": "Declaring takes your entire turn. Complete your unassailable connection first, then declare on your next turn; you cannot place a mirador and declare on the same turn.",
     "out": "Das Deklarieren verbraucht deinen gesamten Zug. Stelle zuerst deine unangreifbare Verbindung fertig und deklariere erst in deinem nächsten Zug; du kannst nicht im selben Zug einen Mirador setzen und deklarieren."
   },
+  "notes.morelli": {
+    "src": "Richard Moxham's Morelli (named for a character in Cortázar's _Hopscotch_) is played on concentric colour bands. Setup places equal armies randomly on the outer band with diametric colour pairing.\n\nRules source: Richard Moxham, revised rules (2015).",
+    "out": "Richard Moxhams Morelli (benannt nach einer Figur in Cortázars _Hopscotch_) wird auf konzentrischen Farbbändern gespielt. Bei der Aufstellung werden gleich große Armeen zufällig auf dem äußeren Band mit diametraler Farbpaarung platziert.\n\nRegelquelle: Richard Moxham, überarbeitete Regeln (2015)."
+  },
   "notes.murus": {
     "src": "The default ruleset is \"Advanced Murus Gallicus\" (with catapults). By default, your first move is to redistribute one of your starting towers as walls on your second row. Additionally, the standard pie rule is also available. There are three variants you can mix and match:\n\n* \"Basic\" reverts the game to the \"no catapult\" state.\n* \"Static\" disables the initial tower redistribution.\n* \"Escape\" eliminates the breakthrough win condition.",
     "out": "Das Standard-Regelwerk ist \"Advanced Murus Gallicus\" (mit Katapulten). Standardmäßig besteht dein erster Zug darin, einen deiner Starttürme als Mauern in deiner zweiten Reihe neu zu verteilen. Zusätzlich ist auch die Standard-Tortenregel (Pie-Rule) verfügbar. Es gibt drei Varianten, die du kombinieren kannst:\n\n* \"Basic\" setzt das Spiel in den Zustand \"ohne Katapult\" zurück.\n* \"Static\" deaktiviert die anfängliche Turmverteilung.\n* \"Escape\" eliminiert die Durchbruchs-Siegbedingung."
@@ -5115,6 +5191,10 @@
     "src": "Either use the legend to select a piece, or click the same location multiple times to cycle through all possible pieces. Blocked cells are highlighted: a translucent dot means only a dotted stone can be placed there (i.e. blocked for plain pieces), a translucent piece means only a plain piece can be placed there (i.e. blocked for dotted pieces). If both highlights are present, then the cell is blocked for all pieces.",
     "out": "Verwende entweder die Legende, um einen Stein auszuwählen, oder klicke mehrmals auf dieselbe Stelle, um alle möglichen Steine durchzugehen. Blockierte Felder sind hervorgehoben: Ein halbtransparenter Punkt bedeutet, dass dort nur ein punktierter Stein platziert werden kann (d. h. für einfache Steine blockiert), ein halbtransparenter Stein bedeutet, dass dort nur ein einfacher Stein platziert werden kann (d. h. für punktierte Steine blockiert). Wenn beide Hervorhebungen vorhanden sind, ist das Feld für alle Steine blockiert."
   },
+  "notes.ordo": {
+    "src": "In Ordo Standard (previously Ordo X), the rules are not explicit, but the official bot makes it clear that ordos (both vertical and horizontal) are allowed to move sideways.",
+    "out": "In Ordo Standard (früher Ordo X) sind die Regeln nicht eindeutig, aber der offizielle Bot stellt klar, dass sich Ordos (sowohl vertikal als auch horizontal) seitwärts bewegen dürfen."
+  },
   "notes.outbound": {
     "src": "The Defender starts with one stone in the centre, holding the crown. The king is the Defender group containing the crown. The Hunter starts with stones placed along the perimeter: players take turns adding Hunter stones until one of them, instead of placing, declares that they can stop the Defender and makes the first Hunter move.\n\nOn the Hunter's turn, one Hunter stone slides in a straight line, orthogonally or diagonally, over empty or Hunter spaces onto an empty space. If the moved stone and another Hunter stone flank a single Defender stone, orthogonally or diagonally, that stone changes sides. One move can flip several stones, but the stone carrying the crown is never flipped. The Hunter must pass if there is no legal move.\n\nOn the Defender's turn, each Defender group with liberties must grow once by a stone placed orthogonally next to it. A placement uses up the growth of every group it touches, so growing another group may merge groups that have already grown. At the end of the turn the crown moves to the most recently placed stone in the king.\n\nThe Defender wins if the king reaches the edge. The Hunter wins if the king has no liberties.",
     "out": "Der Verteidiger beginnt mit einem Stein in der Mitte, der die Krone trägt. Der König ist die Verteidigergruppe, welche die Krone enthält. Der Jäger beginnt mit Steinen, die entlang des Randes platziert werden: Die Spieler setzen abwechselnd Jägersteine, bis einer von ihnen, anstatt zu setzen, erklärt, dass er den Verteidiger aufhalten kann, und den ersten Jägerzug macht.\n\nIn der Runde des Jägers gleitet ein Jägerstein in einer geraden Linie, orthogonal oder diagonal, über leere Felder oder Felder mit Jägersteinen auf ein leeres Feld. Wenn der bewegte Stein und ein anderer Jägerstein einen einzelnen Verteidigerstein orthogonal oder diagonal flankieren, wechselt dieser Stein die Seite. Ein Zug kann mehrere Steine umdrehen, aber der Stein, der die Krone trägt, wird niemals umgedreht. Der Jäger muss passen, wenn kein legaler Zug möglich ist.\n\nIn der Runde des Verteidigers muss jede Verteidigergruppe mit Freiheiten einmal wachsen, indem ein Stein orthogonal neben ihr platziert wird. Ein Platzieren verbraucht das Wachstum jeder Gruppe, die es berührt, sodass das Wachsenlassen einer weiteren Gruppe Gruppen zusammenführen kann, die bereits gewachsen sind. Am Ende des Zugs wandert die Krone auf den zuletzt platzierten Stein im König.\n\nDer Verteidiger gewinnt, wenn der König den Rand erreicht. Der Jäger gewinnt, wenn der König keine Freiheiten mehr hat."
@@ -5126,6 +5206,10 @@
   "notes.pacru": {
     "src": "This implementation adheres to the 2011 rule change that requires at least one opponent to have at least nine tiles on the board before meetings will trigger.",
     "out": "Diese Implementierung hält sich an die Regeländerung von 2011, die erfordert, dass mindestens ein Gegner mindestens neun Plättchen auf dem Brett hat, bevor Begegnungen (Meetings) ausgelöst werden."
+  },
+  "notes.petrary": {
+    "src": "Red moves first. Forward means the two directions toward the far edge; sideways means along the row. Notation: `c3-d3` steps (or stacks onto a friendly soldier), `c3xf6` launches the bottom soldier of the stack on c3 at the enemy piece on f6. If you have no legal action you must pass; if both players pass in a row, the game is a draw.",
+    "out": "Rot beginnt. Vorwärts bedeutet die zwei Richtungen zur gegenüberliegenden Kante; seitwärts bedeutet entlang der Reihe. Notation: `c3-d3` zieht (oder stapelt sich auf einen eigenen Soldaten), `c3xf6` katapultiert den untersten Soldaten des Stapels auf c3 auf die feindliche Figur auf f6. Wenn du keinen legalen Zug hast, musst du passen; wenn beide Spieler nacheinander passen, endet das Spiel unentschieden."
   },
   "notes.pigs": {
     "src": "Unlike the old Super Duper Games implementation, this one implements the core rule set. Each player enters all five moves, and they are resolved at once.\n\nMovement is resolved before damage is applied.",
@@ -5150,6 +5234,10 @@
   "notes.plurality": {
     "src": "Plurality is a finite territorial game. The concept of territory exist disconnected from concepts like groups or liberty. Territories' ownership depend on the most represented color in their perimeters. On their turn, players drop two friendly stones and one adversary stone as a single orthogonally connected group (a tromino). It is forbidden to make a 2x2 shape of stones of any color configuration.",
     "out": "Plurality ist ein endliches Territorialspiel. Das Konzept von Territorium existiert losgelöst von Konzepten wie Gruppen oder Freiheiten. Der Besitz von Territorien hängt von der am stärksten vertretenen Farbe in ihren Perimetern ab. In ihrem Zug setzen die Spieler zwei eigene Steine und einen gegnerischen Stein als eine einzige orthogonal verbundene Gruppe (ein Tromino). Es ist verboten, eine 2x2-Form von Steinen jeglicher Farbkonfiguration zu bilden."
+  },
+  "notes.polypods": {
+    "src": "Polypods are creatures of the snub-square grid. They are composed of connected pieces of 2 types: core and feet. Feet are the extremities, i.e. the pieces with only one similarly-colored adjacent piece, or with exactly 2 that fill the other points of a small triangle of the grid. Core are the other pieces that connect all the feet together. Cores are toxic to the feet of adjacent opponent polypods. Polypods need to have at least as many feet as cores to stay alive. The game of Polypods is about growing and protecting polypods of your colour so that you have the most polypod cores when the game ends. Some removed pieces leave remains. Variants differ in when exactly remains are generated, and how they affect further play.",
+    "out": "Polypoden sind Kreaturen des Snub-Square-Gitters. Sie bestehen aus verbundenen Steinen zweier Typen: Kern und Füße. Füße sind die Extremitäten, d. h. die Steine mit nur einem angrenzenden Stein gleicher Farbe oder mit genau 2, die die anderen Punkte eines kleinen Dreiecks des Gitters ausfüllen. Kerne sind die übrigen Steine, die alle Füße miteinander verbinden. Kerne sind giftig für die Füße angrenzender gegnerischer Polypoden. Polypoden müssen mindestens so viele Füße wie Kerne haben, um zu überleben. Bei Polypods geht es darum, Polypoden deiner Farbe zu züchten und zu beschützen, sodass du bei Spielende die meisten Polypoden-Kerne hast. Einige entfernte Steine hinterlassen Überreste. Varianten unterscheiden sich darin, wann genau Überreste entstehen und wie sie den weiteren Spielverlauf beeinflussen."
   },
   "notes.posit": {
     "src": "Posit was designed by Shinichi Tobita in 1991. The game was published by Yonezawa corp. as a videogame called **Posit: 3-D board**.\n\nPosit is played on a 6x6 square board. Each player has a pawn. Initially, the pawns are placed on the c6 and d1 squares. In each turn, players move their pawn to an adjacent square (orthogonally or diagonally), and then place a neutral piece in any square that does not have a pawn. Neutral pieces can be stacked up to three levels. Pawns can climb one level up, but cannot go down, climb two levels at once, or climb on top of three levels. A player wins by stalemating the adversary.",
@@ -5198,6 +5286,10 @@
   "notes.skisma": {
     "src": "A stone is surrounded when, because of a single enemy group, it can reach fewer than half of the edge cells. Paths may go through any cell except that group's stones. You may not place a stone where it would be surrounded, unless that placement wins. A player with no legal move loses, also when the board is full: whoever fills the last cell wins, and there are no draws. On square boards, stones connect into groups diagonally as well as orthogonally, but paths only go orthogonally, so a diagonal chain is a wall.",
     "out": "Ein Stein ist umringt, wenn er aufgrund einer einzelnen gegnerischen Gruppe weniger als die Hälfte der Randfelder erreichen kann. Pfade können über jedes Feld verlaufen, außer über die Steine dieser Gruppe. Du darfst keinen Stein dort platzieren, wo er umringt wäre, es sei denn, dieser Zug gewinnt das Spiel. Ein Spieler ohne legalen Zug verliert, auch wenn das Brett voll ist: Wer das letzte Feld besetzt, gewinnt, und es gibt keine Unentschieden. Auf quadratischen Brettern verbinden sich Steine sowohl diagonal als auch orthogonal zu Gruppen, aber Pfade verlaufen nur orthogonal, sodass eine diagonale Kette eine Wand darstellt."
+  },
+  "notes.sleepers": {
+    "src": "Sleepers was designed by Stephen Tavener and published by nestorgames.\n\nEach turn, recruit one agent from your hand to the board as a sleeper, or wake up to two of your own sleepers and resolve their abilities. Win by morale, liberation, success across the board, attrition, capture, or being the last player in the game.",
+    "out": "Sleepers wurde von Stephen Tavener entworfen und von nestorgames veröffentlicht.\n\nIn jedem Zug rekrutierst du entweder einen Agenten aus deiner Hand als Schläfer auf das Spielbrett oder weckst bis zu zwei deiner eigenen Schläfer auf und führst ihre Fähigkeiten aus. Gewinne durch Moral, Befreiung, flächendeckenden Erfolg, Erschöpfung, Schlagen oder als letzter verbleibender Spieler im Spiel."
   },
   "notes.slimetrail": {
     "src": "Slimetrail was designed by Bill Taylor in 1992. Initially the game was played on the Hex board and a stalemate was a draw. The game evolved to be played on a 8x8 board, where a stalemated player loses the match. This version was used in the Portuguese Tournament of Board Games for several years. There are some 1970s precursors of this theme, like Knight Chase, Blokeo, ZigZag, and Tesoro (cf. WAG's page in the links).",
@@ -5703,6 +5795,10 @@
     "src": "Claimed colours",
     "out": "Beanspruchte Farben"
   },
+  "status.lyngk.TIEBREAK_SCORE": {
+    "src": "Tiebreak score",
+    "out": "Tiebreak-Wertung"
+  },
   "status.meg.COUNTDOWN": {
     "src": "Plies remaining",
     "out": "Verbleibende Halbzüge"
@@ -5758,6 +5854,10 @@
   "status.scribe.MINI_GRIDS": {
     "src": "Mini grids won",
     "out": "Gewonnene Minigitter"
+  },
+  "status.sleepers.SUPPLY": {
+    "src": "Supply (hand + reserve)",
+    "out": "Vorrat (Hand + Reserve)"
   },
   "status.squares.COMBAT": {
     "src": "Combat",
@@ -6738,6 +6838,58 @@
   "validation.anache.TOO_MANY_MOVES": {
     "src": "You may only move two groups in a normal turn.",
     "out": "In einem normalen Zug darfst du nur zwei Gruppen bewegen."
+  },
+  "validation.anda.BAD_KOMI": {
+    "src": "The first move of the game must be an integer for prison komi (player 1 pieces). You may not offer more than the number of cells on the board plus one.",
+    "out": "Der erste Zug des Spiels muss eine ganze Zahl für das Gefängnis-Komi (Steine von Spieler 1) sein. Du darfst nicht mehr als die Anzahl der Felder auf dem Brett plus eins anbieten."
+  },
+  "validation.anda.BAD_PASS": {
+    "src": "You must remove an enemy piece from the prison to pass.",
+    "out": "Du musst einen gegnerischen Stein aus dem Gefängnis entfernen, um zu passen."
+  },
+  "validation.anda.BAD_PIE": {
+    "src": "You may not accept pie at this point in the game.",
+    "out": "Du darfst die Pie-Regel an diesem Punkt des Spiels nicht anwenden."
+  },
+  "validation.anda.INITIAL_INSTRUCTIONS_komi": {
+    "src": "Enter the number of player 1 pieces to place in the starting prison. Player 2 will then choose a seat.",
+    "out": "Gib die Anzahl der Steine für Spieler 1 ein, die im Startgefängnis platziert werden sollen. Spieler 2 wählt dann seine Seite."
+  },
+  "validation.anda.INITIAL_INSTRUCTIONS_pie": {
+    "src": "Pass to accept komi and play second, or place two opening stones on the board to take player 1.",
+    "out": "Passe, um Komi zu akzeptieren und als Zweiter zu spielen, oder platziere zwei Eröffnungssteine auf dem Brett, um Spieler 1 zu übernehmen."
+  },
+  "validation.anda.INITIAL_INSTRUCTIONS_play": {
+    "src": "Place on an empty point, or pass to take an enemy piece from the prison (when available).",
+    "out": "Setze auf einen leeren Punkt oder passe, um einen feindlichen Stein aus dem Gefängnis zu nehmen (wenn verfügbar)."
+  },
+  "validation.anda.INITIAL_INSTRUCTIONS_play2": {
+    "src": "Place two stones separated by at least two empty cells.",
+    "out": "Setze zwei Steine, die durch mindestens zwei leere Felder voneinander getrennt sind."
+  },
+  "validation.anda.INITIAL_INSTRUCTIONS_play3": {
+    "src": "Place two stones separated by at least three empty points.",
+    "out": "Platziere zwei Steine, die durch mindestens drei leere Punkte getrennt sind."
+  },
+  "validation.anda.NEGATIVE_KOMI": {
+    "src": "Are you sure? Negative komi is only for handicaps.",
+    "out": "Bist du sicher? Negatives Komi ist nur für Vorgaben gedacht."
+  },
+  "validation.anda.SUICIDE": {
+    "src": "You may not place so that the stone you placed is the only one of your colour smothered at the end of your turn.",
+    "out": "Du darfst nicht so setzen, dass der gesetzte Stein am Ende deines Zuges der einzige Stein deiner Farbe ist, der erstickt wird."
+  },
+  "validation.anda.SUPERKO": {
+    "src": "That placement would repeat an earlier position (board, prison, and turn).",
+    "out": "Diese Platzierung würde eine frühere Stellung wiederholen (Brett, Gefängnis und Zug)."
+  },
+  "validation.anda.TOO_CLOSE": {
+    "src": "Opening stones must be at least two empty cells apart.",
+    "out": "Eröffnungssteine müssen mindestens zwei leere Felder voneinander entfernt sein."
+  },
+  "validation.anda.TOO_CLOSE_SQUARE": {
+    "src": "Opening stones must be at least three empty points apart.",
+    "out": "Eröffnungssteine müssen mindestens drei leere Punkte voneinander entfernt sein."
   },
   "validation.archimedes.FLEET_FULL": {
     "src": "You may not have more than 12 pieces.",
@@ -9227,6 +9379,30 @@
     "src": "The stack at {{from}} can't reach the edge from there.",
     "out": "Der Stapel bei {{from}} kann von dort aus den Rand nicht erreichen."
   },
+  "validation.dodo.FORWARD": {
+    "src": "Checkers may only move one cell directly forward or diagonally forward.",
+    "out": "Spielsteine dürfen sich nur ein Feld direkt nach vorne oder diagonal nach vorne bewegen."
+  },
+  "validation.dodo.GAMEOVER": {
+    "src": "The game is already over.",
+    "out": "Das Spiel ist bereits beendet."
+  },
+  "validation.dodo.INITIAL_INSTRUCTIONS": {
+    "src": "Select one of your checkers, then click an empty cell to move it forward.",
+    "out": "Wähle einen deiner Spielsteine aus und klicke dann auf ein leeres Feld, um ihn nach vorne zu ziehen."
+  },
+  "validation.dodo.NOT_YOURS": {
+    "src": "You can only move your own checkers.",
+    "out": "Du kannst nur deine eigenen Spielsteine bewegen."
+  },
+  "validation.dodo.OCCUPIED": {
+    "src": "Moves are only to empty cells.",
+    "out": "Züge sind nur auf leere Felder möglich."
+  },
+  "validation.dodo.PARTIAL": {
+    "src": "Select the empty cell to move to, or select a different checker.",
+    "out": "Wähle das leere Feld aus, auf das du ziehen möchtest, oder wähle einen anderen Spielstein."
+  },
   "validation.domineering.INITIAL_INSTRUCTIONS": {
     "src": "The first player must place two vertically adjacent pieces on empty squares, the second player must place two horizontally pieces on empty squares. The player without legal moves loses the game.",
     "out": "Der erste Spieler muss zwei vertikal angrenzende Steine auf leere Felder setzen, der zweite Spieler muss zwei horizontal angrenzende Steine auf leere Felder setzen. Der Spieler ohne legale Züge verliert das Spiel."
@@ -9422,6 +9598,58 @@
   "validation.emu.SELECT_SRC": {
     "src": "Click the draw deck to draw a face-down card, or click the face-up card in the discard pile to draw it instead.",
     "out": "Klicke auf den Nachziehstapel, um eine verdeckte Karte zu ziehen, oder klicke auf die offen liegende Karte im Ablagestapel, um diese zu ziehen."
+  },
+  "validation.eneda.BAD_KOMI": {
+    "src": "The first move of the game must be an integer for prison komi (player 1 pieces). You may not offer more than the number of cells on the board plus one.",
+    "out": "Der erste Zug des Spiels muss eine ganze Zahl für das Gefängnis-Komi (Steine von Spieler 1) sein. Du darfst nicht mehr als die Anzahl der Felder auf dem Brett plus eins anbieten."
+  },
+  "validation.eneda.BAD_PASS": {
+    "src": "You must remove an enemy piece from the prison to pass.",
+    "out": "Du musst einen gegnerischen Stein aus dem Gefängnis entfernen, um zu passen."
+  },
+  "validation.eneda.BAD_PIE": {
+    "src": "You may not accept pie at this point in the game.",
+    "out": "Du darfst die Pie-Regel an diesem Punkt des Spiels nicht anwenden."
+  },
+  "validation.eneda.BLOCKED_SMOTHER": {
+    "src": "You may not smother a group that eliminated all of your groups on the previous turn.",
+    "out": "Du darfst keine Gruppe ersticken, die im vorherigen Zug alle deine Gruppen eliminiert hat."
+  },
+  "validation.eneda.INITIAL_INSTRUCTIONS_komi": {
+    "src": "Enter the number of player 1 pieces to place in the starting prison. Player 2 will then choose a seat.",
+    "out": "Gib die Anzahl der Steine für Spieler 1 ein, die im Startgefängnis platziert werden sollen. Spieler 2 wählt dann seine Seite."
+  },
+  "validation.eneda.INITIAL_INSTRUCTIONS_pie": {
+    "src": "Pass to accept komi and play second, or place two opening stones on the board to take player 1.",
+    "out": "Passe, um Komi zu akzeptieren und als Zweiter zu spielen, oder platziere zwei Eröffnungssteine auf dem Brett, um Spieler 1 zu übernehmen."
+  },
+  "validation.eneda.INITIAL_INSTRUCTIONS_play": {
+    "src": "Place on an empty point, or pass to take an enemy piece from the prison (when available).",
+    "out": "Setze auf einen leeren Punkt oder passe, um einen feindlichen Stein aus dem Gefängnis zu nehmen (wenn verfügbar)."
+  },
+  "validation.eneda.INITIAL_INSTRUCTIONS_square2": {
+    "src": "Place two stones on opposite edges of the board.",
+    "out": "Platziere zwei Steine an gegenüberliegenden Rändern des Spielbretts."
+  },
+  "validation.eneda.NEGATIVE_KOMI": {
+    "src": "Are you sure? Negative komi is only for handicaps.",
+    "out": "Bist du sicher? Negatives Komi ist nur für Vorgaben gedacht."
+  },
+  "validation.eneda.NEW_GROUP": {
+    "src": "You may not create a new group unless the board changes.",
+    "out": "Du darfst keine neue Gruppe erstellen, es sei denn, das Spielbrett verändert sich."
+  },
+  "validation.eneda.NOT_EDGE": {
+    "src": "Opening stones must be placed on a board edge.",
+    "out": "Eröffnungssteine müssen an einem Brettrand platziert werden."
+  },
+  "validation.eneda.NOT_OPPOSITE": {
+    "src": "Opening stones must be on opposite board edges.",
+    "out": "Eröffnungssteine müssen sich an gegenüberliegenden Bretträndern befinden."
+  },
+  "validation.eneda.SUICIDE": {
+    "src": "You may not place so that the stone you placed is the only one of your colour smothered at the end of your turn.",
+    "out": "Du darfst nicht so setzen, dass der gesetzte Stein am Ende deines Zuges der einzige Stein deiner Farbe ist, der erstickt wird."
   },
   "validation.enso.INITIAL_INSTRUCTIONS": {
     "src": "Select a piece to move.",
@@ -10344,12 +10572,12 @@
     "out": "Klicken Sie auf einen leeren Punkt, um einen Stein aus Ihrem Vorrat zu platzieren, und klicken Sie dann auf das erste Feld entlang einer Linie, um ihn ins Spiel zu schieben."
   },
   "validation.gipf.INITIAL_INSTRUCTIONS_CAPTURE": {
-    "src": "Marked pieces must be removed. Click any highlighted mandatory piece to fill the capture line in the move box, then submit it.",
-    "out": "Markierte Steine müssen entfernt werden. Klicken Sie auf einen hervorgehobenen Pflichtstein, um die Schlagreihe im Zugfeld auszufüllen, und senden Sie den Zug ab."
+    "src": "The highlighted pieces will be captured by default. Click on a mandatory piece to start the default capture (or to reset to the default capture), then click on any optional pieces to toggle them. Complete your move to capture all highlighted pieces.",
+    "out": "Die hervorgehobenen Steine werden standardmäßig geschlagen. Klicke auf einen Pflichtstein, um das standardmäßige Schlagen zu starten (oder auf die Standardauswahl zurückzusetzen), und klicke dann auf optionale Steine, um sie an- oder abzuwählen. Beende deinen Zug, um alle hervorgehobenen Steine zu schlagen."
   },
   "validation.gipf.INITIAL_INSTRUCTIONS_CAPTURE_OPTIONAL": {
-    "src": "Click a highlighted mandatory piece for the full capture line, or click an optional GIPF-piece to leave it on the board. Submit the capture notation when finished.",
-    "out": "Klicken Sie auf einen hervorgehobenen Pflichtstein für die vollständige Schlagreihe oder klicken Sie auf einen optionalen GIPF-Stein, um ihn auf dem Spielfeld zu lassen. Senden Sie die Schlagnotation ab, wenn Sie fertig sind."
+    "src": "The highlighted pieces will be captured by default. Click on a mandatory piece to start the default capture (or to reset to the default capture), then click on any optional pieces to toggle them. Complete your move to capture all highlighted pieces.",
+    "out": "Die hervorgehobenen Steine werden standardmäßig geschlagen. Klicke auf einen Pflichtstein, um das standardmäßige Schlagen zu starten (oder auf die Standardauswahl zurückzusetzen), und klicke dann auf optionale Steine, um sie an- oder abzuwählen. Beende deinen Zug, um alle hervorgehobenen Steine zu schlagen."
   },
   "validation.gipf.INITIAL_INSTRUCTIONS_CHOOSE_ROW": {
     "src": "Click a highlighted row to remove it first.",
@@ -10766,6 +10994,42 @@
   "validation.hexy.INITIAL_INSTRUCTIONS": {
     "src": "Select an empty cell. If you select a perimeter cell, the mirror piece will be placed automatically.",
     "out": "Wähle ein leeres Feld. Wenn du ein Randfeld auswählst, wird die Spiegel-Figur automatisch platziert."
+  },
+  "validation.hinge.EDGE_PLACEMENT": {
+    "src": "{{where}} is on the border. Place on an interior cell.",
+    "out": "{{where}} befindet sich am Rand. Platziere auf einem inneren Feld."
+  },
+  "validation.hinge.ILLEGAL_PLACEMENT": {
+    "src": "You may not place at {{where}}.",
+    "out": "Du darfst nicht bei {{where}} platzieren."
+  },
+  "validation.hinge.ILLEGAL_SWIPE": {
+    "src": "That swipe is not legal.",
+    "out": "Dieser Wischzug ist nicht erlaubt."
+  },
+  "validation.hinge.INITIAL_INSTRUCTIONS": {
+    "src": "Place on an empty interior cell, or click your piece and swipe to a highlighted cell.",
+    "out": "Platziere auf einem leeren inneren Feld oder klicke auf deinen Stein und wische zu einem hervorgehobenen Feld."
+  },
+  "validation.hinge.INVALID_FLIP": {
+    "src": "That is not a legal group to flip.",
+    "out": "Dies ist keine gültige Gruppe zum Umdrehen."
+  },
+  "validation.hinge.NOT_YOUR_PIECE": {
+    "src": "{{where}} is not one of your pieces.",
+    "out": "{{where}} ist keiner deiner Steine."
+  },
+  "validation.hinge.NO_DESTINATIONS": {
+    "src": "That piece has no legal swipe.",
+    "out": "Dieser Stein hat keinen gültigen Wischzug."
+  },
+  "validation.hinge.PICK_FLIP": {
+    "src": "Choose which enemy group to flip.",
+    "out": "Wähle eine gegnerische Gruppe zum Umdrehen aus."
+  },
+  "validation.hinge.SINGLETON_TOUCHES_ENEMY": {
+    "src": "A lone stone at {{where}} cannot be placed next to an enemy. Join a friendly group or place away from enemies.",
+    "out": "Ein einzelner Stein bei {{where}} darf nicht an einen Gegner angrenzen. Verbinde ihn mit einer eigenen Gruppe oder platziere ihn abseits von Gegnern."
   },
   "validation.homeworlds.CMD_ATK_OWNER": {
     "src": "In games with more than two players, you have to always specify the owner of the ship you are attacking.",
@@ -12275,6 +12539,22 @@
     "src": "On the first move of the game, place two red pieces and one blue piece. Click an empty space to place the blue piece.",
     "out": "Platziere beim ersten Zug des Spiels zwei rote Steine und einen blauen Stein. Klicke auf ein leeres Feld, um den blauen Stein zu platzieren."
   },
+  "validation.morelli.INITIAL_INSTRUCTIONS": {
+    "src": "Click one of your pieces, then click a highlighted square to move it.",
+    "out": "Klicke auf einen deiner Steine und dann auf ein hervorgehobenes Feld, um ihn zu bewegen."
+  },
+  "validation.morelli.INVALID_DESTINATION": {
+    "src": "You cannot move there.",
+    "out": "Dorthin kannst du nicht ziehen."
+  },
+  "validation.morelli.NOT_YOUR_PIECE": {
+    "src": "{{where}} is not one of your pieces.",
+    "out": "{{where}} ist keiner deiner Steine."
+  },
+  "validation.morelli.NO_DESTINATIONS": {
+    "src": "That piece has no legal move.",
+    "out": "Dieser Stein hat keinen legalen Zug."
+  },
   "validation.morphos.BAD_PASS": {
     "src": "You may not pass if legal moves are available.",
     "out": "Du darfst nicht passen, wenn legale Züge verfügbar sind."
@@ -13075,6 +13355,54 @@
     "src": "In this variant, you may not make a placement that creates an overline.",
     "out": "In dieser Variante darfst du keine Steine so platzieren, dass eine Überlänge entsteht."
   },
+  "validation.petrary.BACKWARD": {
+    "src": "Pieces and stacks can only step forward or sideways, never backward.",
+    "out": "Figuren und Stapel können nur vorwärts oder seitwärts ziehen, niemals rückwärts."
+  },
+  "validation.petrary.BAD_STACK": {
+    "src": "You can only stack a lone piece onto an adjacent lone friendly soldier.",
+    "out": "Du kannst nur eine einzelne Figur auf einen angrenzenden einzelnen eigenen Soldaten stapeln."
+  },
+  "validation.petrary.CANNOT_PASS": {
+    "src": "You may only pass when you have no other legal move.",
+    "out": "Du darfst nur passen, wenn du keinen anderen legalen Zug hast."
+  },
+  "validation.petrary.INITIAL_INSTRUCTIONS": {
+    "src": "Select one of your pieces or stacks to move it, or a stack to launch its bottom soldier.",
+    "out": "Wähle eine deiner Figuren oder einen deiner Stapel zum Ziehen aus, oder einen Stapel, um dessen untersten Soldaten zu katapultieren."
+  },
+  "validation.petrary.LAUNCH_GENERAL": {
+    "src": "A general, and any stack topped by a general, cannot be hit.",
+    "out": "Ein General sowie jeder Stapel, der von einem General angeführt wird, kann nicht getroffen werden."
+  },
+  "validation.petrary.LAUNCH_LINE": {
+    "src": "A launch must travel in a straight line over empty spaces.",
+    "out": "Ein Katapultschuss muss in gerader Linie über freie Felder erfolgen."
+  },
+  "validation.petrary.LAUNCH_LONE": {
+    "src": "Only the bottom soldier of a stack can be launched.",
+    "out": "Nur der unterste Soldat eines Stapels kann katapultiert werden."
+  },
+  "validation.petrary.LAUNCH_TARGET": {
+    "src": "A launch must land on an enemy piece.",
+    "out": "Ein Katapultschuss muss auf einer feindlichen Figur landen."
+  },
+  "validation.petrary.MUST_PASS": {
+    "src": "You have no legal moves and must pass.",
+    "out": "Du hast keine legalen Züge und musst passen."
+  },
+  "validation.petrary.NOT_ADJACENT": {
+    "src": "Steps are to an adjacent space only.",
+    "out": "Schritte sind nur auf ein angrenzendes Feld möglich."
+  },
+  "validation.petrary.NOT_YOURS": {
+    "src": "You can only move your own pieces.",
+    "out": "Du kannst nur deine eigenen Figuren ziehen."
+  },
+  "validation.petrary.PARTIAL": {
+    "src": "Select an empty space or a friendly lone soldier to step to, or an enemy piece in a straight line to launch at (stacks only).",
+    "out": "Wähle ein leeres Feld oder einen eigenen einzelnen Soldaten, um dorthin zu ziehen, oder eine feindliche Figur in gerader Linie, um darauf zu katapultieren (nur Stapel)."
+  },
   "validation.phutball.BAD_DIRECTION": {
     "src": "You can only jump orthogonally or diagonally. The jump from {{from}} to {{to}} is invalid.",
     "out": "Du kannst nur orthogonal oder diagonal springen. Der Sprung von {{from}} nach {{to}} ist ungültig."
@@ -13448,12 +13776,12 @@
     "out": "Ein Turm bewegt sich über eine Linie leerer Hexfelder!"
   },
   "validation.polypods.BONUS": {
-    "src": "Energized: you must make an additional placement on an empty cell adjacent to the active polypod.",
-    "out": "Energetisiert: Du musst eine zusätzliche Platzierung auf einem leeren Feld vornehmen, das an den aktiven Polypoden angrenzt."
+    "src": "Energized: make an additional placement on an empty cell adjacent to the active polypod.",
+    "out": "Aufgeladen: Führe eine zusätzliche Platzierung auf einem leeren Feld angrenzend an den aktiven Polypod aus."
   },
   "validation.polypods.BONUSNOREMAINS": {
-    "src": "The second placement of a multi-action turn may not be on a remains marker.",
-    "out": "Die zweite Platzierung eines Zuges mit mehreren Aktionen darf nicht auf einem Überreste-Marker erfolgen."
+    "src": "The second placement may not be on a remains marker.",
+    "out": "Die zweite Platzierung darf nicht auf einem Überreste-Marker erfolgen."
   },
   "validation.polypods.BONUS_INVALID": {
     "src": "Not a valid second action: ",
@@ -13464,8 +13792,8 @@
     "out": "Die zweite Platzierung muss an den aktiven Polypoden angrenzen."
   },
   "validation.polypods.DEADPOLYPOD": {
-    "src": "Invalid placement: the resulting polypod would have more cores than feet.",
-    "out": "Ungültige Platzierung: Der resultierende Polypod hätte mehr Kerne als Füße."
+    "src": "The resulting polypod would be dead: {{cores}} cores, {{feet}} feet.",
+    "out": "Der resultierende Polypod wäre tot: {{cores}} Kerne, {{feet}} Füße."
   },
   "validation.polypods.ENEMYCORE": {
     "src": "You may not place next to an opponent core.",
@@ -13480,24 +13808,24 @@
     "out": "Die erste Platzierung eines Zuges mit mehreren Aktionen muss auf einem Überreste-Marker erfolgen."
   },
   "validation.polypods.NOFOLLOWUP": {
-    "src": "Energized Polypods: when eating a remains marker, a valid bonus move must be available next to the same polypod.",
-    "out": "Energetisierte Polypoden: Wenn ein Überreste-Marker gefressen wird, muss ein gültiger Bonuszug neben demselben Polypoden verfügbar sein."
+    "src": "Energized: no second move available after eating a marker.",
+    "out": "Energisiert: Nach dem Fressen eines Markers ist kein zweiter Zug möglich."
   },
   "validation.polypods.SCAVENGEDOUBLE": {
     "src": "Scavenging: a double move can only happen when not attacking, and then eating an adjacent remains marker.",
     "out": "Aasfressen: Ein Doppelzug kann nur stattfinden, wenn nicht angegriffen wird und anschließend ein angrenzender Überreste-Marker gefressen wird."
   },
   "validation.polypods.SCAVENGING_MARKER": {
-    "src": "Scavenging: you may only place on a remains marker if no attack would occur.",
-    "out": "Aasfressen: Du darfst nur dann auf einen Überreste-Marker platzieren, wenn kein Angriff erfolgen würde."
+    "src": "Scavenging: attacking is not allowed when placing on a marker.",
+    "out": "Aasfressen: Angreifen ist beim Platzieren auf einem Marker nicht erlaubt."
   },
   "validation.polypods.SELECTREMAINS": {
     "src": "Scavenging: after a non-attacking move, select an adjacent remains marker to remove (if available).",
     "out": "Aasfressen: Wähle nach einem Nicht-Angriffs-Zug einen angrenzenden Überreste-Marker zum Entfernen aus (falls vorhanden)."
   },
   "validation.polypods.SELECTREMAINSINVALID": {
-    "src": "Scavenging: you must select one of the remains markers adjacent to the placed piece.",
-    "out": "Aasfressen: Du musst einen der Überreste-Marker auswählen, der an den platzierten Stein angrenzt."
+    "src": "Scavenging: select one of the remains markers adjacent to the placed piece.",
+    "out": "Aasfressen: Wähle einen der Überreste-Marker aus, der an den platzierten Spielstein angrenzt."
   },
   "validation.pontedd.BAD_BRIDGE_BLOCKED": {
     "src": "There may be no tiles under the bridge.",
@@ -14762,6 +15090,242 @@
   "validation.skisma.SUICIDE": {
     "src": "You may not place a stone at {{where}}: it would be surrounded.",
     "out": "Du darfst keinen Stein auf {{where}} platzieren: Er wäre umringt."
+  },
+  "validation.sleepers.BAD_HAND_INDEX": {
+    "src": "Hand slot {{index}} is empty.",
+    "out": "Hand-Slot {{index}} ist leer."
+  },
+  "validation.sleepers.DISGUISE_NOT_ACTIVE": {
+    "src": "You may only copy an active agent's ability.",
+    "out": "Du kannst nur die Fähigkeit eines aktiven Agenten kopieren."
+  },
+  "validation.sleepers.DISGUISE_NOT_ADJACENT": {
+    "src": "The copied agent must be adjacent to the Master of Disguise.",
+    "out": "Der kopierte Agent muss an den Meister der Tarnung angrenzen."
+  },
+  "validation.sleepers.DISGUISE_NO_AGENT": {
+    "src": "There is no agent at {{where}} to copy.",
+    "out": "An {{where}} befindet sich kein Agent zum Kopieren."
+  },
+  "validation.sleepers.DISGUISE_PASSIVE": {
+    "src": "Scientist and militia have no activation ability — choose an adjacent agent with an activatable power.",
+    "out": "Wissenschaftler und Miliz haben keine Aktivierungsfähigkeit – wähle einen angrenzenden Agenten mit einer aktivierbaren Fähigkeit."
+  },
+  "validation.sleepers.DISGUISE_SELF": {
+    "src": "The Master of Disguise cannot copy itself.",
+    "out": "Der Meister der Tarnung kann sich nicht selbst kopieren."
+  },
+  "validation.sleepers.DIVERSION_NO_AGENT": {
+    "src": "There is no agent at {{where}} to move.",
+    "out": "An {{where}} befindet sich kein Agent zum Bewegen."
+  },
+  "validation.sleepers.DIVERSION_SAME_CELL": {
+    "src": "Choose a different empty destination cell.",
+    "out": "Wähle ein anderes leeres Zielfeld."
+  },
+  "validation.sleepers.DOUBLE_NO_AGENT": {
+    "src": "There is no agent at {{where}} to swap with.",
+    "out": "An {{where}} befindet sich kein Agent zum Tauschen."
+  },
+  "validation.sleepers.DOUBLE_SAME_CELL": {
+    "src": "Choose a different agent to swap with.",
+    "out": "Wähle einen anderen Agenten zum Tauschen."
+  },
+  "validation.sleepers.DUPLICATE_WAKE": {
+    "src": "You already activated {{where}} this turn.",
+    "out": "Du hast {{where}} in diesem Zug bereits aktiviert."
+  },
+  "validation.sleepers.ELIMINATED_OWNER": {
+    "src": "That sleeper cannot be activated.",
+    "out": "Dieser Schläfer kann nicht aktiviert werden."
+  },
+  "validation.sleepers.FINISH_DISGUISE": {
+    "src": "Choose an adjacent active agent with an activation ability: use disguise@cell (scientist and militia cannot be copied).",
+    "out": "Wähle einen angrenzenden aktiven Agenten mit einer Aktivierungsfähigkeit: Nutze disguise@cell (Wissenschaftler und Miliz können nicht kopiert werden)."
+  },
+  "validation.sleepers.FINISH_DIVERSION": {
+    "src": "An adjacent agent can be relocated: use diversion@from,to to move any agent to an empty cell.",
+    "out": "Ein angrenzender Agent kann versetzt werden: Nutze diversion@from,to, um einen beliebigen Agenten auf ein leeres Feld zu bewegen."
+  },
+  "validation.sleepers.FINISH_DOUBLE": {
+    "src": "Choose an agent to swap with: use double@cell to exchange position and identity.",
+    "out": "Wähle einen Agenten zum Tauschen: Nutze double@cell, um Position und Identität zu tauschen."
+  },
+  "validation.sleepers.FINISH_IMMIGRATION": {
+    "src": "Click up to two agents on the board to return them to their owners' hands. If you only want one return, click that agent, then click an empty cell.",
+    "out": "Klicke auf bis zu zwei Agenten auf dem Spielbrett, um sie auf die Hand ihrer Besitzer zurückzuschicken. Wenn du nur einen zurückschicken möchtest, klicke auf diesen Agenten und danach auf ein leeres Feld."
+  },
+  "validation.sleepers.FINISH_INFORMANT": {
+    "src": "Choose an agent to flip: use informant@cell to toggle face-up or face-down.",
+    "out": "Wähle einen Agenten zum Umdrehen: Nutze informant@cell, um ihn offen oder verdeckt zu legen."
+  },
+  "validation.sleepers.FINISH_POLICE": {
+    "src": "Capture jumps are available: use police@start,land1,... along a full jump path until no more captures remain.",
+    "out": "Schlagsprünge sind verfügbar: Nutze police@start,land1,... entlang eines vollständigen Sprungpfads, bis keine weiteren Sprünge mehr möglich sind."
+  },
+  "validation.sleepers.FINISH_RECRUITER": {
+    "src": "Recruit one sleeper from your hand to an empty cell: use recruiter@cell,handIndex.",
+    "out": "Rekrutiere einen Schläfer aus deiner Hand auf ein leeres Feld: Nutze recruiter@cell,handIndex."
+  },
+  "validation.sleepers.FINISH_RINGLEADER": {
+    "src": "Wake up to two friendly sleepers: use ringleader@cell for each sleeper you activate.",
+    "out": "Wecke bis zu zwei eigene Schläfer auf: Nutze ringleader@cell für jeden Schläfer, den du aktivierst."
+  },
+  "validation.sleepers.FINISH_SECOND_WAKE": {
+    "src": "Finish or correct the second activation before submitting.",
+    "out": "Schließe die zweite Aktivierung ab oder korrigiere sie vor dem Absenden."
+  },
+  "validation.sleepers.GAMEOVER": {
+    "src": "The game is already over.",
+    "out": "Das Spiel ist bereits beendet."
+  },
+  "validation.sleepers.IMMIGRATION_DUPLICATE": {
+    "src": "Each agent can only be returned once per immigration.",
+    "out": "Jeder Agent kann pro Einwanderung nur einmal zurückgeschickt werden."
+  },
+  "validation.sleepers.IMMIGRATION_NO_AGENT": {
+    "src": "There is no agent at {{where}} to return.",
+    "out": "An {{where}} befindet sich kein Agent zum Zurückschicken."
+  },
+  "validation.sleepers.INACTIVE_SEAT": {
+    "src": "That player is eliminated and cannot act.",
+    "out": "Dieser Spieler ist ausgeschieden und kann nicht handeln."
+  },
+  "validation.sleepers.INFORMANT_NO_AGENT": {
+    "src": "There is no agent at {{where}} to flip.",
+    "out": "An {{where}} befindet sich kein Agent zum Umdrehen."
+  },
+  "validation.sleepers.INITIAL_INSTRUCTIONS": {
+    "src": "Recruit a sleeper from your hand to an empty cell, or wake up to two of your own sleepers and resolve their abilities.",
+    "out": "Rekrutiere einen Schläfer aus deiner Hand auf ein leeres Feld oder wecke bis zu zwei deiner eigenen Schläfer auf und führe ihre Fähigkeiten aus."
+  },
+  "validation.sleepers.INVALID_ACTION": {
+    "src": "That action is not valid in this activation.",
+    "out": "Diese Aktion ist in dieser Aktivierung nicht gültig."
+  },
+  "validation.sleepers.INVALID_DISGUISE": {
+    "src": "Use disguise@cell (for example disguise@b2).",
+    "out": "Nutze disguise@cell (zum Beispiel disguise@b2)."
+  },
+  "validation.sleepers.INVALID_DIVERSION": {
+    "src": "Use diversion@from,to (for example diversion@b2,e4).",
+    "out": "Nutze diversion@from,to (zum Beispiel diversion@b2,e4)."
+  },
+  "validation.sleepers.INVALID_DOUBLE": {
+    "src": "Use double@cell (for example double@b2).",
+    "out": "Nutze double@cell (zum Beispiel double@b2)."
+  },
+  "validation.sleepers.INVALID_IMMIGRATION": {
+    "src": "Click one or two agents to return, or click an agent and then an empty cell to finish with a single return.",
+    "out": "Klicke auf einen oder zwei Agenten zum Zurückschicken oder klicke auf einen Agenten und dann auf ein leeres Feld, um mit einem einzelnen Zurückschicken zu beenden."
+  },
+  "validation.sleepers.INVALID_INFORMANT": {
+    "src": "Use informant@cell (for example informant@b2).",
+    "out": "Nutze informant@cell (zum Beispiel informant@b2)."
+  },
+  "validation.sleepers.INVALID_POLICE": {
+    "src": "Use police@start,land1,... (for example police@b2,d4).",
+    "out": "Nutze police@start,land1,... (zum Beispiel police@b2,d4)."
+  },
+  "validation.sleepers.INVALID_RECRUIT": {
+    "src": "Use recruit@cell,handIndex (for example recruit@a3,0).",
+    "out": "Nutze recruit@cell,handIndex (zum Beispiel recruit@a3,0)."
+  },
+  "validation.sleepers.INVALID_RECRUITER": {
+    "src": "Use recruiter@cell,handIndex (for example recruiter@a3,0).",
+    "out": "Nutze recruiter@cell,handIndex (zum Beispiel recruiter@a3,0)."
+  },
+  "validation.sleepers.INVALID_RINGLEADER": {
+    "src": "Use ringleader@cell (for example ringleader@b2).",
+    "out": "Nutze ringleader@cell (zum Beispiel ringleader@b2)."
+  },
+  "validation.sleepers.INVALID_WAKE": {
+    "src": "Use wake@cell to activate one of your sleeper agents.",
+    "out": "Nutze wake@cell, um einen deiner Schläfer-Agenten zu aktivieren."
+  },
+  "validation.sleepers.LABEL_GRAVEYARD": {
+    "src": "Graveyard",
+    "out": "Friedhof"
+  },
+  "validation.sleepers.LABEL_HAND": {
+    "src": "{{player}} hand",
+    "out": "{{player}}s Hand"
+  },
+  "validation.sleepers.LABEL_RESERVE": {
+    "src": "{{player}} reserve",
+    "out": "{{player}}-Reserve"
+  },
+  "validation.sleepers.MIXED_RECRUIT_WAKE": {
+    "src": "Recruit and wake cannot be combined in the same turn.",
+    "out": "Rekrutieren und Aufwecken können nicht im selben Zug kombiniert werden."
+  },
+  "validation.sleepers.NOT_IMPLEMENTED": {
+    "src": "This move is not valid yet.",
+    "out": "Dieser Zug ist noch nicht gültig."
+  },
+  "validation.sleepers.NOT_IN_HAND": {
+    "src": "That tile is not in your hand.",
+    "out": "Dieses Plättchen befindet sich nicht auf deiner Hand."
+  },
+  "validation.sleepers.NOT_SLEEPER": {
+    "src": "There is no friendly sleeper at {{where}}.",
+    "out": "An {{where}} befindet sich kein eigener Schläfer."
+  },
+  "validation.sleepers.NOT_YOUR_SLEEPER": {
+    "src": "{{where}} is not one of your sleepers.",
+    "out": "{{where}} ist keiner deiner Schläfer."
+  },
+  "validation.sleepers.OPTIONAL_SECOND_IMMIGRATION": {
+    "src": "Click another agent to return it, or click an empty cell to finish without a second return.",
+    "out": "Klicke auf einen weiteren Agenten, um ihn zurückzuschicken, oder klicke auf ein leeres Feld, um ohne ein zweites Zurückschicken zu beenden."
+  },
+  "validation.sleepers.OPTIONAL_SECOND_RINGLEADER": {
+    "src": "You may wake one more friendly sleeper with ringleader@cell or submit now.",
+    "out": "Du kannst einen weiteren eigenen Schläfer mit ringleader@cell aufwecken oder jetzt bestätigen."
+  },
+  "validation.sleepers.OPTIONAL_SECOND_WAKE": {
+    "src": "You may submit now or activate one more sleeper.",
+    "out": "Du kannst jetzt bestätigen oder einen weiteren Schläfer aktivieren."
+  },
+  "validation.sleepers.PARTIAL_RECRUIT": {
+    "src": "Choose an empty cell to recruit your sleeper.",
+    "out": "Wähle ein leeres Feld, um deinen Schläfer zu rekrutieren."
+  },
+  "validation.sleepers.PARTIAL_RECRUITER": {
+    "src": "Choose an empty cell to place the sleeper from your hand.",
+    "out": "Wähle ein leeres Feld, um den Schläfer aus deiner Hand zu platzieren."
+  },
+  "validation.sleepers.POLICE_NO_PIECE": {
+    "src": "There is no friendly police agent at {{where}} to jump.",
+    "out": "An {{where}} befindet sich kein eigener Polizist-Agent für den Sprung."
+  },
+  "validation.sleepers.POLICE_WRONG_START": {
+    "src": "The police jump path must start at the activated cell ({{start}}).",
+    "out": "Der Sprungpfad der Polizei muss auf dem aktivierten Feld ({{start}}) beginnen."
+  },
+  "validation.sleepers.RECRUIT_ONLY_PLY": {
+    "src": "Complete recruit as a single action (wake and other steps come later).",
+    "out": "Schließe das Rekrutieren als einzelne Aktion ab (Aufwecken und andere Schritte folgen später)."
+  },
+  "validation.sleepers.RINGLEADER_DUPLICATE": {
+    "src": "You already activated {{where}} via the ringleader.",
+    "out": "Du hast {{where}} bereits über den Anführer aktiviert."
+  },
+  "validation.sleepers.RINGLEADER_NO_SLEEPER": {
+    "src": "There is no friendly sleeper at {{where}}.",
+    "out": "An {{where}} befindet sich kein eigener Schläfer."
+  },
+  "validation.sleepers.RINGLEADER_SELF": {
+    "src": "The ringleader cannot target itself.",
+    "out": "Der Anführer kann sich nicht selbst zum Ziel haben."
+  },
+  "validation.sleepers.RINGLEADER_TOO_MANY": {
+    "src": "The ringleader may activate at most two friendly sleepers per turn.",
+    "out": "Der Anführer darf höchstens zwei eigene Schläfer pro Zug aktivieren."
+  },
+  "validation.sleepers.TOO_MANY_ACTIVATIONS": {
+    "src": "You may activate at most two sleepers per turn.",
+    "out": "Du darfst höchstens zwei Schläfer pro Zug aktivieren."
   },
   "validation.slimetrail.INITIAL_INSTRUCTIONS": {
     "src": "Move the ball to an adjacent empty cell.",
@@ -18231,6 +18795,38 @@
     "src": "Size-15 board",
     "out": "Größe-15-Brett"
   },
+  "variants.anda.#board.name": {
+    "src": "Hex size 7",
+    "out": "Hex-Größe 7"
+  },
+  "variants.anda.hex-5.name": {
+    "src": "Hex size 5",
+    "out": "Hex-Größe 5"
+  },
+  "variants.anda.hex-9.name": {
+    "src": "Hex size 9",
+    "out": "Hex-Größe 9"
+  },
+  "variants.anda.size-11.name": {
+    "src": "11×11 board",
+    "out": "11×11-Brett"
+  },
+  "variants.anda.size-13.name": {
+    "src": "13×13 board",
+    "out": "13×13-Brett"
+  },
+  "variants.anda.size-15.name": {
+    "src": "15×15 board",
+    "out": "15×15-Brett"
+  },
+  "variants.anda.size-17.name": {
+    "src": "17×17 board",
+    "out": "17×17-Brett"
+  },
+  "variants.anda.size-19.name": {
+    "src": "19×19 board",
+    "out": "19×19-Brett"
+  },
   "variants.archimedes.8x10.description": {
     "src": "An elongated board that breaks up the power of a central diagonal",
     "out": "Ein längliches Brett, das die Stärke einer zentralen Diagonale bricht"
@@ -19731,6 +20327,42 @@
     "src": "6 years",
     "out": "6 Jahre"
   },
+  "variants.eneda.#board.name": {
+    "src": "15×15 board",
+    "out": "15×15-Brett"
+  },
+  "variants.eneda.#rules.description": {
+    "src": "Breaths connect along orthogonal lines only.",
+    "out": "Freiheiten verbinden sich nur entlang orthogonaler Linien."
+  },
+  "variants.eneda.#rules.name": {
+    "src": "Eneda",
+    "out": "Eneda"
+  },
+  "variants.eneda.anadil.description": {
+    "src": "Breaths may also connect along diagonal lines.",
+    "out": "Freiheiten können sich auch entlang diagonaler Linien verbinden."
+  },
+  "variants.eneda.anadil.name": {
+    "src": "Anadil",
+    "out": "Anadil"
+  },
+  "variants.eneda.size-11.name": {
+    "src": "11×11 board",
+    "out": "11×11-Brett"
+  },
+  "variants.eneda.size-13.name": {
+    "src": "13×13 board",
+    "out": "13×13-Brett"
+  },
+  "variants.eneda.size-17.name": {
+    "src": "17×17 board",
+    "out": "17×17-Brett"
+  },
+  "variants.eneda.size-19.name": {
+    "src": "19×19 board",
+    "out": "19×19-Brett"
+  },
   "variants.entrapment.#board.name": {
     "src": "Default board (6x7)",
     "out": "Standardbrett (6x7)"
@@ -20455,6 +21087,38 @@
     "src": "Hexhex 11 (331 total cells)",
     "out": "Hexhex 11 (insgesamt 331 Felder)"
   },
+  "variants.hinge.#board.group": {
+    "src": "board",
+    "out": "Brett"
+  },
+  "variants.hinge.#board.name": {
+    "src": "Size-7 hex",
+    "out": "Hex-Größe 7"
+  },
+  "variants.hinge.hex-10.group": {
+    "src": "board",
+    "out": "Brett"
+  },
+  "variants.hinge.hex-10.name": {
+    "src": "Size-10 hex",
+    "out": "Hex-Größe 10"
+  },
+  "variants.hinge.hex-8.group": {
+    "src": "board",
+    "out": "Brett"
+  },
+  "variants.hinge.hex-8.name": {
+    "src": "Size-8 hex",
+    "out": "Hex-Größe 8"
+  },
+  "variants.hinge.hex-9.group": {
+    "src": "board",
+    "out": "Brett"
+  },
+  "variants.hinge.hex-9.name": {
+    "src": "Size-9 hex",
+    "out": "Hex-Größe 9"
+  },
   "variants.homeworlds.#rules.description": {
     "src": "You may not pass your free action, but you may pass undesired sacrifice actions",
     "out": "Du darfst deine freie Aktion nicht passen, aber du darfst unerwünschte Opferaktionen passen"
@@ -20879,6 +21543,14 @@
     "src": "Size-15 board.",
     "out": "Brett der Größe 15."
   },
+  "variants.lyngk.stack6.description": {
+    "src": "Expert variant: stacks of five stay on the board; complete a stack of six with your colour on top to win instantly. If neither player can move, the higher tiebreak score wins.",
+    "out": "Expertenvariante: 5er-Stapel bleiben auf dem Brett; vollende einen 6er-Stapel mit deiner Farbe ganz oben, um sofort zu gewinnen. Wenn kein Spieler mehr ziehen kann, gewinnt die höhere Tiebreak-Wertung."
+  },
+  "variants.lyngk.stack6.name": {
+    "src": "Stack of 6",
+    "out": "6er-Stapel"
+  },
   "variants.magnate.courtpawns.description": {
     "src": "For variety, the roles of pawns and courts may be reversed.",
     "out": "Zur Abwechslung können die Rollen von Bauern und Höfen vertauscht werden."
@@ -21170,6 +21842,34 @@
   "variants.moonsquad.limping.name": {
     "src": "Limping 5-6 (75 spaces)",
     "out": "Humpelndes 5-6 (75 Felder)"
+  },
+  "variants.morelli.#board.name": {
+    "src": "13×13 board",
+    "out": "13×13-Brett"
+  },
+  "variants.morelli.size-11.group": {
+    "src": "board",
+    "out": "Brett"
+  },
+  "variants.morelli.size-11.name": {
+    "src": "11×11 board",
+    "out": "11×11-Brett"
+  },
+  "variants.morelli.size-7.group": {
+    "src": "board",
+    "out": "Brett"
+  },
+  "variants.morelli.size-7.name": {
+    "src": "7×7 board",
+    "out": "7×7-Brett"
+  },
+  "variants.morelli.size-9.group": {
+    "src": "board",
+    "out": "Brett"
+  },
+  "variants.morelli.size-9.name": {
+    "src": "9×9 board",
+    "out": "9×9-Brett"
   },
   "variants.morphos.#board.name": {
     "src": "13x13 board",
@@ -21891,14 +22591,6 @@
     "src": "9x9 board",
     "out": "9x9-Brett"
   },
-  "variants.polypods.stoney-footed.description": {
-    "src": "All removed feet leave permanent remains.",
-    "out": "Alle entfernten Füße hinterlassen dauerhafte Überreste."
-  },
-  "variants.polypods.stoney-footed.name": {
-    "src": "Stoney-footed Polypods",
-    "out": "Steinfüßige Polypoden"
-  },
   "variants.pontedd.#board.name": {
     "src": "10x10 board",
     "out": "10x10-Brett"
@@ -22506,6 +23198,14 @@
   "variants.skisma.square-9.name": {
     "src": "Square 9x9",
     "out": "Quadrat 9x9"
+  },
+  "variants.sleepers.memory.description": {
+    "src": "You do not see the types on your own face-down sleepers during play.",
+    "out": "Du siehst die Typen deiner eigenen verdeckten Schläfer während des Spiels nicht."
+  },
+  "variants.sleepers.memory.name": {
+    "src": "Memory",
+    "out": "Memory"
   },
   "variants.slimetrail.#board.description": {
     "src": "8x8 board game",

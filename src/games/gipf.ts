@@ -79,9 +79,9 @@ export const gameApgamesEn = {
             "On a dot: a GIPF-piece is placed first; click the dot again to switch to a single or clear it. Then push along a line. GIPF entries end with G (e.g. e1-e2G).",
         INITIAL_INSTRUCTIONS_PUSH: "Click the first spot along a line to complete your move.",
         INITIAL_INSTRUCTIONS_CAPTURE:
-            "Marked pieces must be removed. Click any highlighted mandatory piece to fill the capture line in the move box, then submit it.",
+            "The highlighted pieces will be captured by default. Click on a mandatory piece to start the default capture (or to reset to the default capture), then click on any optional pieces to toggle them. Complete your move to capture all highlighted pieces.",
         INITIAL_INSTRUCTIONS_CAPTURE_OPTIONAL:
-            "Click a highlighted mandatory piece for the full capture line, or click an optional GIPF-piece to leave it on the board. Submit the capture notation when finished.",
+            "The highlighted pieces will be captured by default. Click on a mandatory piece to start the default capture (or to reset to the default capture), then click on any optional pieces to toggle them. Complete your move to capture all highlighted pieces.",
         INITIAL_INSTRUCTIONS_CHOOSE_ROW: "Click a highlighted row to remove it first.",
         BLOCKED_LINE: "That line is blocked; you cannot push a piece off the board.",
         DOT_OCCUPIED: "That dot already has a piece.",
@@ -142,7 +142,7 @@ export class GipfGame extends GameBaseSequenced {
         uid: "gipf",
         playercounts: [2],
         version: "20261120",
-        dateAdded: "2026-11-20",
+        dateAdded: "2026-12-25",
         description:
             "Players push pieces from dots onto a hex line board, forming rows of four to capture. Win by emptying the opponent's reserve or removing their last GIPF piece.",
         urls: [
@@ -207,7 +207,7 @@ export class GipfGame extends GameBaseSequenced {
             "components>simple>1per",
             "family>gipf",
         ],
-        flags: ["custom-colours", "automove", "experimental"],
+        flags: ["custom-colours", "automove"],
     };
 
     public readonly graph = new GipfGraph();
@@ -858,35 +858,54 @@ export class GipfGame extends GameBaseSequenced {
         return formatCaptureMove(phase.row, take);
     }
 
-    private captureConfirmSelectionKey(moveHint: string): string {
+    private takeSetForCaptureConfirmHint(moveHint: string): Set<string> | undefined {
         const phase = this.captureConfirmPhase();
         if (phase === undefined) {
-            return "";
-        }
-        const m = moveHint.toLowerCase().replace(/\s+/g, "");
-        if (m.length > 0 && takeSetForCaptureMove(m, phase.row, phase.optionalGipf) !== undefined) {
-            return m;
-        }
-        return this.currentCaptureConfirmMove();
-    }
-
-    private toggleCaptureConfirmMove(moveHint = ""): string | undefined {
-        const phase = this.captureConfirmPhase();
-        if (phase === undefined || phase.optionalGipf.length === 0) {
             return undefined;
         }
-        const options = listCaptureConfirmMoves(phase.row, phase.optionalGipf);
-        const current = this.captureConfirmSelectionKey(moveHint);
-        const idx = options.indexOf(current);
-        if (idx < 0) {
-            return options[0];
+        const m = moveHint.toLowerCase().replace(/\s+/g, "");
+        if (m.length > 0) {
+            const parsed = takeSetForCaptureMove(m, phase.row, phase.optionalGipf);
+            if (parsed !== undefined) {
+                return parsed;
+            }
         }
-        return options[(idx + 1) % options.length]!;
+        return new Set(phase.take);
+    }
+
+    /** Flip one optional GIPF on the row in or out of the removal set; mandatory cells stay taken. */
+    private toggleOptionalGipfInCapture(cell: string, moveHint = ""): string | undefined {
+        const phase = this.captureConfirmPhase();
+        if (phase === undefined || !phase.optionalGipf.includes(cell)) {
+            return undefined;
+        }
+        const take = this.takeSetForCaptureConfirmHint(moveHint);
+        if (take === undefined) {
+            return undefined;
+        }
+        for (const c of phase.row.cells) {
+            if (!phase.optionalGipf.includes(c)) {
+                take.add(c);
+            }
+        }
+        if (take.has(cell)) {
+            take.delete(cell);
+        } else {
+            take.add(cell);
+        }
+        return formatCaptureMove(phase.row, take);
     }
 
     private isMandatoryCaptureCell(cell: string): boolean {
         const phase = this.captureConfirmPhase();
-        return phase !== undefined && phase.take.has(cell) && !phase.optionalGipf.includes(cell);
+        return (
+            phase !== undefined && phase.row.cells.includes(cell) && !phase.optionalGipf.includes(cell)
+        );
+    }
+
+    private captureConfirmInvolvesCell(cell: string): boolean {
+        const phase = this.captureConfirmPhase();
+        return phase !== undefined && phase.row.cells.includes(cell);
     }
 
     private defaultCaptureNotationForRow(row: CapturableRow, actor: playerid): string {
@@ -1276,15 +1295,14 @@ export class GipfGame extends GameBaseSequenced {
                     newmove = ctx.defaultCaptureNotationForRow(pick, ctx.capturePending!.phase!.actor);
                 }
             } else if (ctx.captureConfirmPhase() !== undefined) {
-                const phase = ctx.captureConfirmPhase()!;
-                const moveHint = move.toLowerCase().replace(/\s+/g, "");
-                if (phase.optionalGipf.includes(cell)) {
-                    const toggled = ctx.toggleCaptureConfirmMove(moveHint);
+                if (ctx.isMandatoryCaptureCell(cell)) {
+                    newmove = ctx.fullCaptureConfirmMove();
+                } else if (ctx.captureConfirmInvolvesCell(cell)) {
+                    const moveHint = move.toLowerCase().replace(/\s+/g, "");
+                    const toggled = ctx.toggleOptionalGipfInCapture(cell, moveHint);
                     if (toggled !== undefined) {
                         newmove = toggled;
                     }
-                } else if (ctx.isMandatoryCaptureCell(cell)) {
-                    newmove = ctx.fullCaptureConfirmMove();
                 }
             } else if (ctx.pendingDot !== undefined) {
                 if (ctx.rulesVariant() === "tournament" && cell === ctx.pendingDot.cell) {

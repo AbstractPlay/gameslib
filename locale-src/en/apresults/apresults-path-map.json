@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-18",
+  "generatedAt": "2026-12-24",
   "schemaVersion": 1,
   "entries": [
     {
@@ -1291,6 +1291,56 @@
       "newPath": "anache.MOVE.man",
       "newFullKey": "apresults:anache.MOVE.man",
       "english": "{{player}} moved a group of size {{count}} from {{from}} in the direction {{dir}}."
+    },
+    {
+      "oldPath": "CAPTURE.anda",
+      "oldFullKey": "apresults:CAPTURE.anda",
+      "uid": "anda",
+      "resultType": "CAPTURE",
+      "newLeaf": "default",
+      "newPath": "anda.CAPTURE.default",
+      "newFullKey": "apresults:anda.CAPTURE.default",
+      "english": "{{player}} smothered stones at {{where}}."
+    },
+    {
+      "oldPath": "EOG.anda_annihilate",
+      "oldFullKey": "apresults:EOG.anda_annihilate",
+      "uid": "anda",
+      "resultType": "EOG",
+      "newLeaf": "annihilate",
+      "newPath": "anda.EOG.annihilate",
+      "newFullKey": "apresults:anda.EOG.annihilate",
+      "english": "All opposing groups have been removed."
+    },
+    {
+      "oldPath": "EOG.anda_no_moves",
+      "oldFullKey": "apresults:EOG.anda_no_moves",
+      "uid": "anda",
+      "resultType": "EOG",
+      "newLeaf": "no_moves",
+      "newPath": "anda.EOG.no_moves",
+      "newFullKey": "apresults:anda.EOG.no_moves",
+      "english": "The player to move has no legal placement."
+    },
+    {
+      "oldPath": "PASS.anda",
+      "oldFullKey": "apresults:PASS.anda",
+      "uid": "anda",
+      "resultType": "PASS",
+      "newLeaf": "default",
+      "newPath": "anda.PASS.default",
+      "newFullKey": "apresults:anda.PASS.default",
+      "english": "{{player}} took an opposing piece from the prison and passed."
+    },
+    {
+      "oldPath": "PASS.anda_pie",
+      "oldFullKey": "apresults:PASS.anda_pie",
+      "uid": "anda",
+      "resultType": "PASS",
+      "newLeaf": "pie",
+      "newPath": "anda.PASS.pie",
+      "newFullKey": "apresults:anda.PASS.pie",
+      "english": "{{player}} accepted the komi offer and plays second."
     },
     {
       "oldPath": "ANNOUNCE.arimaa",
@@ -2973,6 +3023,16 @@
       "english": "{{player}} swapped {{what}} from the market with {{with}} at {{where}}."
     },
     {
+      "oldPath": "EOG.dodo_immobilize",
+      "oldFullKey": "apresults:EOG.dodo_immobilize",
+      "uid": "dodo",
+      "resultType": "EOG",
+      "newLeaf": "immobilize",
+      "newPath": "dodo.EOG.immobilize",
+      "newFullKey": "apresults:dodo.EOG.immobilize",
+      "english": "{{player}} has no legal move and wins the game."
+    },
+    {
       "oldPath": "BEAROFF.druid",
       "oldFullKey": "apresults:BEAROFF.druid",
       "uid": "druid",
@@ -3341,6 +3401,46 @@
       "newPath": "emu.PLACE.new",
       "newFullKey": "apresults:emu.PLACE.new",
       "english": "{{player}} hatched a new bird with the {{what}}."
+    },
+    {
+      "oldPath": "CAPTURE.eneda",
+      "oldFullKey": "apresults:CAPTURE.eneda",
+      "uid": "eneda",
+      "resultType": "CAPTURE",
+      "newLeaf": "default",
+      "newPath": "eneda.CAPTURE.default",
+      "newFullKey": "apresults:eneda.CAPTURE.default",
+      "english": "{{player}} smothered stones at {{where}}."
+    },
+    {
+      "oldPath": "EOG.eneda_immobilize",
+      "oldFullKey": "apresults:EOG.eneda_immobilize",
+      "uid": "eneda",
+      "resultType": "EOG",
+      "newLeaf": "immobilize",
+      "newPath": "eneda.EOG.immobilize",
+      "newFullKey": "apresults:eneda.EOG.immobilize",
+      "english": "The opponent has no legal turn."
+    },
+    {
+      "oldPath": "PASS.eneda",
+      "oldFullKey": "apresults:PASS.eneda",
+      "uid": "eneda",
+      "resultType": "PASS",
+      "newLeaf": "default",
+      "newPath": "eneda.PASS.default",
+      "newFullKey": "apresults:eneda.PASS.default",
+      "english": "{{player}} took an opposing piece from the prison and passed."
+    },
+    {
+      "oldPath": "PASS.eneda_pie",
+      "oldFullKey": "apresults:PASS.eneda_pie",
+      "uid": "eneda",
+      "resultType": "PASS",
+      "newLeaf": "pie",
+      "newPath": "eneda.PASS.pie",
+      "newFullKey": "apresults:eneda.PASS.pie",
+      "english": "{{player}} accepted the komi offer and plays second."
     },
     {
       "oldPath": "CAPTURE.entrapment_opponent",
@@ -4213,6 +4313,56 @@
       "english": "{{player}} moved the king from {{from}} to {{to}}."
     },
     {
+      "oldPath": "CONVERT.hinge_default_one",
+      "oldFullKey": "apresults:CONVERT.hinge_default_one",
+      "uid": "hinge",
+      "resultType": "CONVERT",
+      "newLeaf": "default_one",
+      "newPath": "hinge.CONVERT.default_one",
+      "newFullKey": "apresults:hinge.CONVERT.default_one",
+      "english": "{{player}} flipped the piece at {{where}}."
+    },
+    {
+      "oldPath": "CONVERT.hinge_default_other",
+      "oldFullKey": "apresults:CONVERT.hinge_default_other",
+      "uid": "hinge",
+      "resultType": "CONVERT",
+      "newLeaf": "default_other",
+      "newPath": "hinge.CONVERT.default_other",
+      "newFullKey": "apresults:hinge.CONVERT.default_other",
+      "english": "{{player}} flipped pieces at {{where}}."
+    },
+    {
+      "oldPath": "EOG.hinge_annihilate",
+      "oldFullKey": "apresults:EOG.hinge_annihilate",
+      "uid": "hinge",
+      "resultType": "EOG",
+      "newLeaf": "annihilate",
+      "newPath": "hinge.EOG.annihilate",
+      "newFullKey": "apresults:hinge.EOG.annihilate",
+      "english": "All opposing tokens were captured."
+    },
+    {
+      "oldPath": "EOG.hinge_immobilize",
+      "oldFullKey": "apresults:EOG.hinge_immobilize",
+      "uid": "hinge",
+      "resultType": "EOG",
+      "newLeaf": "immobilize",
+      "newPath": "hinge.EOG.immobilize",
+      "newFullKey": "apresults:hinge.EOG.immobilize",
+      "english": "The opponent has no legal move."
+    },
+    {
+      "oldPath": "MOVE.hinge",
+      "oldFullKey": "apresults:MOVE.hinge",
+      "uid": "hinge",
+      "resultType": "MOVE",
+      "newLeaf": "default",
+      "newPath": "hinge.MOVE.default",
+      "newFullKey": "apresults:hinge.MOVE.default",
+      "english": "{{player}} swiped {{from}} to {{to}}."
+    },
+    {
       "oldPath": "homeworlds.BUILD",
       "oldFullKey": "apresults:homeworlds.BUILD",
       "uid": "homeworlds",
@@ -4753,6 +4903,26 @@
       "english": "{{player}} wins with {{count}} captured stacks."
     },
     {
+      "oldPath": "EOG.lyngk_stack6",
+      "oldFullKey": "apresults:EOG.lyngk_stack6",
+      "uid": "lyngk",
+      "resultType": "EOG",
+      "newLeaf": "stack6",
+      "newPath": "lyngk.EOG.stack6",
+      "newFullKey": "apresults:lyngk.EOG.stack6",
+      "english": "{{player}} wins by completing a stack of six."
+    },
+    {
+      "oldPath": "EOG.lyngk_stack6_tiebreak",
+      "oldFullKey": "apresults:EOG.lyngk_stack6_tiebreak",
+      "uid": "lyngk",
+      "resultType": "EOG",
+      "newLeaf": "stack6_tiebreak",
+      "newPath": "lyngk.EOG.stack6_tiebreak",
+      "newFullKey": "apresults:lyngk.EOG.stack6_tiebreak",
+      "english": "{{player}} wins with tiebreak score {{count}}."
+    },
+    {
       "oldPath": "EOG.lyngk_tiebreak",
       "oldFullKey": "apresults:EOG.lyngk_tiebreak",
       "uid": "lyngk",
@@ -5171,6 +5341,76 @@
       "newPath": "moonsquad.TAKE.default",
       "newFullKey": "apresults:moonsquad.TAKE.default",
       "english": "{{player}} took an ore ({{ore}})."
+    },
+    {
+      "oldPath": "CLAIM.morelli",
+      "oldFullKey": "apresults:CLAIM.morelli",
+      "uid": "morelli",
+      "resultType": "CLAIM",
+      "newLeaf": "default",
+      "newPath": "morelli.CLAIM.default",
+      "newFullKey": "apresults:morelli.CLAIM.default",
+      "english": "{{player}} claimed the throne."
+    },
+    {
+      "oldPath": "CONVERT.morelli_default_one",
+      "oldFullKey": "apresults:CONVERT.morelli_default_one",
+      "uid": "morelli",
+      "resultType": "CONVERT",
+      "newLeaf": "default_one",
+      "newPath": "morelli.CONVERT.default_one",
+      "newFullKey": "apresults:morelli.CONVERT.default_one",
+      "english": "{{player}} converted the piece at {{where}}."
+    },
+    {
+      "oldPath": "CONVERT.morelli_default_other",
+      "oldFullKey": "apresults:CONVERT.morelli_default_other",
+      "uid": "morelli",
+      "resultType": "CONVERT",
+      "newLeaf": "default_other",
+      "newPath": "morelli.CONVERT.default_other",
+      "newFullKey": "apresults:morelli.CONVERT.default_other",
+      "english": "{{player}} converted pieces at {{where}}."
+    },
+    {
+      "oldPath": "EOG.morelli_draw",
+      "oldFullKey": "apresults:EOG.morelli_draw",
+      "uid": "morelli",
+      "resultType": "EOG",
+      "newLeaf": "draw",
+      "newPath": "morelli.EOG.draw",
+      "newFullKey": "apresults:morelli.EOG.draw",
+      "english": "The game is a draw; the throne was never claimed."
+    },
+    {
+      "oldPath": "EOG.morelli_no_moves",
+      "oldFullKey": "apresults:EOG.morelli_no_moves",
+      "uid": "morelli",
+      "resultType": "EOG",
+      "newLeaf": "no_moves",
+      "newPath": "morelli.EOG.no_moves",
+      "newFullKey": "apresults:morelli.EOG.no_moves",
+      "english": "The game has ended because the player to move has no legal move."
+    },
+    {
+      "oldPath": "SET.morelli_default_one",
+      "oldFullKey": "apresults:SET.morelli_default_one",
+      "uid": "morelli",
+      "resultType": "SET",
+      "newLeaf": "default_one",
+      "newPath": "morelli.SET.default_one",
+      "newFullKey": "apresults:morelli.SET.default_one",
+      "english": "{{player}} completed frame {{frames}}."
+    },
+    {
+      "oldPath": "SET.morelli_default_other",
+      "oldFullKey": "apresults:SET.morelli_default_other",
+      "uid": "morelli",
+      "resultType": "SET",
+      "newLeaf": "default_other",
+      "newPath": "morelli.SET.default_other",
+      "newFullKey": "apresults:morelli.SET.default_other",
+      "english": "{{player}} completed frames {{frames}}."
     },
     {
       "oldPath": "CAPTURE.murus_double",
@@ -5621,6 +5861,66 @@
       "newPath": "pente.CAPTURE.self",
       "newFullKey": "apresults:pente.CAPTURE.self",
       "english": "{{player}} captured {{count}} of their own pieces."
+    },
+    {
+      "oldPath": "EOG.petrary_consecutive_passes",
+      "oldFullKey": "apresults:EOG.petrary_consecutive_passes",
+      "uid": "petrary",
+      "resultType": "EOG",
+      "newLeaf": "consecutive_passes",
+      "newPath": "petrary.EOG.consecutive_passes",
+      "newFullKey": "apresults:petrary.EOG.consecutive_passes",
+      "english": "The game has ended in a draw because both players passed in a row."
+    },
+    {
+      "oldPath": "EOG.petrary_farrow",
+      "oldFullKey": "apresults:EOG.petrary_farrow",
+      "uid": "petrary",
+      "resultType": "EOG",
+      "newLeaf": "farrow",
+      "newPath": "petrary.EOG.farrow",
+      "newFullKey": "apresults:petrary.EOG.farrow",
+      "english": "The game has ended because a sovereign began its turn on the far row."
+    },
+    {
+      "oldPath": "EOG.petrary_sovereign",
+      "oldFullKey": "apresults:EOG.petrary_sovereign",
+      "uid": "petrary",
+      "resultType": "EOG",
+      "newLeaf": "sovereign",
+      "newPath": "petrary.EOG.sovereign",
+      "newFullKey": "apresults:petrary.EOG.sovereign",
+      "english": "The game has ended because a sovereign was hit."
+    },
+    {
+      "oldPath": "LAUNCH.petrary",
+      "oldFullKey": "apresults:LAUNCH.petrary",
+      "uid": "petrary",
+      "resultType": "LAUNCH",
+      "newLeaf": "default",
+      "newPath": "petrary.LAUNCH.default",
+      "newFullKey": "apresults:petrary.LAUNCH.default",
+      "english": "{{player}} launched a soldier from {{from}} and hit the enemy {{what}} at {{to}}."
+    },
+    {
+      "oldPath": "STACK.petrary",
+      "oldFullKey": "apresults:STACK.petrary",
+      "uid": "petrary",
+      "resultType": "STACK",
+      "newLeaf": "default",
+      "newPath": "petrary.STACK.default",
+      "newFullKey": "apresults:petrary.STACK.default",
+      "english": "{{player}} stacked a {{what}} from {{from}} onto the soldier at {{to}}."
+    },
+    {
+      "oldPath": "STEP.petrary_stack",
+      "oldFullKey": "apresults:STEP.petrary_stack",
+      "uid": "petrary",
+      "resultType": "STEP",
+      "newLeaf": "stack",
+      "newPath": "petrary.STEP.stack",
+      "newFullKey": "apresults:petrary.STEP.stack",
+      "english": "{{player}} moved a stack from {{from}} to {{to}}."
     },
     {
       "oldPath": "MOVE.phutball",
@@ -6591,6 +6891,186 @@
       "newPath": "skisma.EOG.surround",
       "newFullKey": "apresults:skisma.EOG.surround",
       "english": "The game has ended because an enemy stone was surrounded."
+    },
+    {
+      "oldPath": "CAPTURE_AGENT.sleepers",
+      "oldFullKey": "apresults:CAPTURE_AGENT.sleepers",
+      "uid": "sleepers",
+      "resultType": "CAPTURE_AGENT",
+      "newLeaf": "default",
+      "newPath": "sleepers.CAPTURE_AGENT.default",
+      "newFullKey": "apresults:sleepers.CAPTURE_AGENT.default",
+      "english": "{{agent}} was captured at {{where}}."
+    },
+    {
+      "oldPath": "CAPTURE_HIDDEN.sleepers",
+      "oldFullKey": "apresults:CAPTURE_HIDDEN.sleepers",
+      "uid": "sleepers",
+      "resultType": "CAPTURE_HIDDEN",
+      "newLeaf": "default",
+      "newPath": "sleepers.CAPTURE_HIDDEN.default",
+      "newFullKey": "apresults:sleepers.CAPTURE_HIDDEN.default",
+      "english": "A sleeper was captured at {{where}}."
+    },
+    {
+      "oldPath": "DESTROY_AGENTS.sleepers",
+      "oldFullKey": "apresults:DESTROY_AGENTS.sleepers",
+      "uid": "sleepers",
+      "resultType": "DESTROY_AGENTS",
+      "newLeaf": "default",
+      "newPath": "sleepers.DESTROY_AGENTS.default",
+      "newFullKey": "apresults:sleepers.DESTROY_AGENTS.default",
+      "english": "Agents were destroyed at {{where}}."
+    },
+    {
+      "oldPath": "EOG.sleepers_attrition",
+      "oldFullKey": "apresults:EOG.sleepers_attrition",
+      "uid": "sleepers",
+      "resultType": "EOG",
+      "newLeaf": "attrition",
+      "newPath": "sleepers.EOG.attrition",
+      "newFullKey": "apresults:sleepers.EOG.attrition",
+      "english": "{{player}} won because an opponent was eliminated by attrition."
+    },
+    {
+      "oldPath": "EOG.sleepers_capture",
+      "oldFullKey": "apresults:EOG.sleepers_capture",
+      "uid": "sleepers",
+      "resultType": "EOG",
+      "newLeaf": "capture",
+      "newPath": "sleepers.EOG.capture",
+      "newFullKey": "apresults:sleepers.EOG.capture",
+      "english": "{{player}} won because an opponent was eliminated by capture."
+    },
+    {
+      "oldPath": "EOG.sleepers_last_opponent",
+      "oldFullKey": "apresults:EOG.sleepers_last_opponent",
+      "uid": "sleepers",
+      "resultType": "EOG",
+      "newLeaf": "last_opponent",
+      "newPath": "sleepers.EOG.last_opponent",
+      "newFullKey": "apresults:sleepers.EOG.last_opponent",
+      "english": "{{player}} won as the last player in the game."
+    },
+    {
+      "oldPath": "EOG.sleepers_liberation",
+      "oldFullKey": "apresults:EOG.sleepers_liberation",
+      "uid": "sleepers",
+      "resultType": "EOG",
+      "newLeaf": "liberation",
+      "newPath": "sleepers.EOG.liberation",
+      "newFullKey": "apresults:sleepers.EOG.liberation",
+      "english": "{{player}} won by liberation."
+    },
+    {
+      "oldPath": "EOG.sleepers_morale",
+      "oldFullKey": "apresults:EOG.sleepers_morale",
+      "uid": "sleepers",
+      "resultType": "EOG",
+      "newLeaf": "morale",
+      "newPath": "sleepers.EOG.morale",
+      "newFullKey": "apresults:sleepers.EOG.morale",
+      "english": "{{player}} won because an opponent was eliminated by morale."
+    },
+    {
+      "oldPath": "EOG.sleepers_success",
+      "oldFullKey": "apresults:EOG.sleepers_success",
+      "uid": "sleepers",
+      "resultType": "EOG",
+      "newLeaf": "success",
+      "newPath": "sleepers.EOG.success",
+      "newFullKey": "apresults:sleepers.EOG.success",
+      "english": "{{player}} won by success."
+    },
+    {
+      "oldPath": "FLIP_DOWN.sleepers",
+      "oldFullKey": "apresults:FLIP_DOWN.sleepers",
+      "uid": "sleepers",
+      "resultType": "FLIP_DOWN",
+      "newLeaf": "default",
+      "newPath": "sleepers.FLIP_DOWN.default",
+      "newFullKey": "apresults:sleepers.FLIP_DOWN.default",
+      "english": "{{player}} flips {{where}} face down."
+    },
+    {
+      "oldPath": "FLIP_WAKE.sleepers",
+      "oldFullKey": "apresults:FLIP_WAKE.sleepers",
+      "uid": "sleepers",
+      "resultType": "FLIP_WAKE",
+      "newLeaf": "default",
+      "newPath": "sleepers.FLIP_WAKE.default",
+      "newFullKey": "apresults:sleepers.FLIP_WAKE.default",
+      "english": "{{player}} flips {{where}}, revealing {{agent}}."
+    },
+    {
+      "oldPath": "IMMIGRATION_RETURN.sleepers",
+      "oldFullKey": "apresults:IMMIGRATION_RETURN.sleepers",
+      "uid": "sleepers",
+      "resultType": "IMMIGRATION_RETURN",
+      "newLeaf": "default",
+      "newPath": "sleepers.IMMIGRATION_RETURN.default",
+      "newFullKey": "apresults:sleepers.IMMIGRATION_RETURN.default",
+      "english": "{{agent}} was returned from {{where}}."
+    },
+    {
+      "oldPath": "IMMIGRATION_RETURN_HIDDEN.sleepers",
+      "oldFullKey": "apresults:IMMIGRATION_RETURN_HIDDEN.sleepers",
+      "uid": "sleepers",
+      "resultType": "IMMIGRATION_RETURN_HIDDEN",
+      "newLeaf": "default",
+      "newPath": "sleepers.IMMIGRATION_RETURN_HIDDEN.default",
+      "newFullKey": "apresults:sleepers.IMMIGRATION_RETURN_HIDDEN.default",
+      "english": "A sleeper was returned from {{where}}."
+    },
+    {
+      "oldPath": "MOVE_AGENT.sleepers",
+      "oldFullKey": "apresults:MOVE_AGENT.sleepers",
+      "uid": "sleepers",
+      "resultType": "MOVE_AGENT",
+      "newLeaf": "default",
+      "newPath": "sleepers.MOVE_AGENT.default",
+      "newFullKey": "apresults:sleepers.MOVE_AGENT.default",
+      "english": "{{player}} moved {{agent}} from {{from}} to {{to}}."
+    },
+    {
+      "oldPath": "RECRUIT.sleepers",
+      "oldFullKey": "apresults:RECRUIT.sleepers",
+      "uid": "sleepers",
+      "resultType": "RECRUIT",
+      "newLeaf": "default",
+      "newPath": "sleepers.RECRUIT.default",
+      "newFullKey": "apresults:sleepers.RECRUIT.default",
+      "english": "{{player}} recruited {{agent}} at {{where}}."
+    },
+    {
+      "oldPath": "RECRUIT_HIDDEN.sleepers",
+      "oldFullKey": "apresults:RECRUIT_HIDDEN.sleepers",
+      "uid": "sleepers",
+      "resultType": "RECRUIT_HIDDEN",
+      "newLeaf": "default",
+      "newPath": "sleepers.RECRUIT_HIDDEN.default",
+      "newFullKey": "apresults:sleepers.RECRUIT_HIDDEN.default",
+      "english": "{{player}} recruited a sleeper at {{where}}."
+    },
+    {
+      "oldPath": "SWAP.sleepers",
+      "oldFullKey": "apresults:SWAP.sleepers",
+      "uid": "sleepers",
+      "resultType": "SWAP",
+      "newLeaf": "default",
+      "newPath": "sleepers.SWAP.default",
+      "newFullKey": "apresults:sleepers.SWAP.default",
+      "english": "{{player}} swapped {{where}} with {{with}}."
+    },
+    {
+      "oldPath": "USE.sleepers",
+      "oldFullKey": "apresults:USE.sleepers",
+      "uid": "sleepers",
+      "resultType": "USE",
+      "newLeaf": "default",
+      "newPath": "sleepers.USE.default",
+      "newFullKey": "apresults:sleepers.USE.default",
+      "english": "{{player}} used {{agent}}."
     },
     {
       "oldPath": "MOVE.slyde",

@@ -10,7 +10,7 @@ Guide for adding a new game to gameslib. For API details see [Game object](/game
 4. **Run** `npm run generate-registry` (or any build/test) — the game registry is auto-generated from `static gameinfo`.
 5. **Add i18n** — export `gameApgamesEn` and (for move-log lines) `gameApresultsEn` from `src/games/<uid>.ts`, put plain English in `gameinfo.description` / `notes`, run **`npm run locale-en -- merge --write`** once, and commit the regenerated English locale files plus any `locale-src/en/apresults/apresults-path-map.json` and managed-locale `names` updates it produces (see [i18n](/gameslib/i18n/)). Do not type strings only into `locales/en/*.json`.
 6. **Move log** — plan chat output while implementing `move()`; see [Move log](#move-log) below and [Structured move log](/gameslib/structured-chat-log/).
-7. **Flag** new games with `experimental` in `gameinfo`.
+7. **Flag** new dev-catalogue games with **`flags: ["experimental"]`** on `gameinfo` (see [Flags](/gameslib/flags/)). There is no top-level `experimental` field on `gameinfo`; only **variants** and **displays** may set `experimental: true` on individual entries.
 8. **Test** locally — [Testing](/gameslib/testing/) (including `assertChatLogParity` when you customize the collector).
 9. **PR** against `develop`; test on [play.dev.abstractplay.com](https://play.dev.abstractplay.com) after merge.
 
@@ -161,7 +161,9 @@ Full field reference, examples ([LOA](https://play.abstractplay.com/games/loa), 
 
 ## `validateMove` and `complete`
 
-Implement `validateMove` when the UI needs live feedback beyond `handleClick`. Return `IValidationResult`; when `valid` is true, set `complete` so the front end knows whether to auto-commit.
+Implement `validateMove` for every move string the UI or `move()` can see. Return `IValidationResult`; when `valid` is true, set `complete` so the front end knows whether to auto-commit.
+
+**`handleClick` should almost always return `validateMove(finalMove)`** (with `move` set to the wire string). Do not maintain a separate `complete` policy in click handlers — integrators never treat click metadata as authoritative. See **[Game object — `handleClick` and `validateMove`](/gameslib/game-object/#handleclick-and-validatemove)**.
 
 | `complete` | Use when |
 |------------|----------|
@@ -175,7 +177,7 @@ Full detail and UI contract: **[Game object — `validateMove` and `complete`](/
 
 ## Implementation checklist
 
-- [ ] `static readonly gameinfo: APGamesInformation` (flag `experimental` must be set for all new games)
+- [ ] `static readonly gameinfo: APGamesInformation` (`flags` includes `"experimental"` for all new dev-catalogue games)
 - [ ] **`custom-colours` games:** tag player piece slots with `player: N` on palette `customizations` where slot ≠ seat (see [gameinfo metadata](/gameslib/gameinfo/))
 - [ ] **Base class** chosen (`GameBase`, `GameBaseSimultaneous`, `GameBaseSkipTurn`, or `GameBaseSequenced`) — see above
 - [ ] **`simultaneous` flag** in `gameinfo` iff using `GameBaseSimultaneous`

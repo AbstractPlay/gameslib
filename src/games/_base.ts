@@ -48,7 +48,7 @@ import { allowedChallengeVariantUids } from "./_gameinfo-filter.js";
 import { GameRng } from "../common/rng.js";
 import type { ChatActorRef, ChatLogCollectContext, ChatLogEntry, ChatLogLine, ChatLogTextParamsInput } from "../common/chat-log.js";
 export type { ChatActorRef, ChatLogLine, ChatLogEntry, ChatLogTranslate, ChatLogCollectContext, ChatLogTextParamsInput } from "../common/chat-log.js";
-export { formatChatLogEntries, formatChatLogEntryNodes, chatPlayerToken, applyChatPlayerNames, formatChatLogLine, normalizeEogReasonLeaf, resolveEogCatalogKey, findEogResult } from "../common/chat-log.js";
+export { formatChatLogEntries, formatChatLogEntryNodes, chatPlayerToken, applyChatPlayerNames, formatChatLogLine, formatCommaSeparatedCells, normalizeEogReasonLeaf, resolveEogCatalogKey, findEogResult } from "../common/chat-log.js";
 import { chatPlayerToken, formatChatLogEntryNodes, formatChatLogLine, resolveEogCatalogKey } from "../common/chat-log.js";
 import type { RenderLabel, StructuredRenderLabel } from "../common/render-label.js";
 export type { RenderLabel, StructuredRenderLabel } from "../common/render-label.js";

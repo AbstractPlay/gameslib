@@ -2845,6 +2845,19 @@
       "TOOFAR": "Le torri possono muoversi solo di due spazi.",
       "WALLS_IMMOBILE": "Le mura non possono muoversi o catturare."
     },
+    "muster": {
+      "INITIAL_INSTRUCTIONS_PLACE": "Devi piazzare un disco su una casella vuota che non sia adiacente a nessuno dei tuoi altri dischi.",
+      "INITIAL_INSTRUCTIONS_MOVE": "Seleziona uno dei tuoi dischi, poi clicca su una casella adiacente vuota per muoverlo.",
+      "INITIAL_INSTRUCTIONS_MUSTER_UP": "Seleziona uno dei tuoi dischi, poi clicca su una casella vuota per muoverti o saltare.",
+      "PARTIAL_MOVE": "Seleziona la destinazione per il tuo disco, oppure seleziona un disco diverso.",
+      "MUST_PLACE": "Devi piazzare un disco quando è disponibile un piazzamento legale.",
+      "PLACE_REQUIRED_NO_MOVE": "Non puoi muoverti quando è possibile un piazzamento valido.",
+      "PLACE_ADJACENT_TO_OWN": "Non puoi piazzare un pezzo adiacente a nessuno dei tuoi altri pezzi.",
+      "NOT_PLACEMENT": "{{where}} non è un piazzamento legale.",
+      "NOT_MOVE": "Questa non è una mossa legale per il disco selezionato.",
+      "NO_RESERVE": "Non hai più dischi in riserva.",
+      "GAMEOVER": "La partita è già terminata."
+    },
     "mutternland": {
       "INITIAL_PLACE": "Piazza un pezzo alleato, poi un pezzo avversario, entrambi sul bordo del campo di gioco. Le caselle con meno di tre vicini non possono essere usate per piazzare pezzi.",
       "INITIAL_PLACE_STEP2": "Piazza un pezzo avversario sul bordo del campo di gioco. Le caselle con meno di tre vicini non possono essere usate per piazzare pezzi.",
@@ -4773,6 +4786,7 @@
     "morelli": "Morelli è un gioco di conversione per custodia su un tavoliere quadrato arcobaleno. Fai scorrere i pezzi verso l'interno in direzione del trono, ribalta i nemici presi a tenaglia, completa una cornice per insediare il tuo re e vinci se il tuo re occupa il trono quando l'avversario non ha mosse legali.",
     "morphos": "Gioco di connessione su griglia quadrata solo ortogonale. Nel tuo turno, posiziona una pietra alleata o ribalta una pietra nemica in uno dei tre schemi predeterminati. Vinci collegando i due lati opposti del tabellone con una catena di pietre del tuo colore.",
     "murus": "Murus Gallicus è un gioco di sfondamento per due giocatori in cui i giocatori cercano di creare mura di pietra impenetrabili mentre si avvicinano formazioni minacciose, ricordando le guerre galliche di Giulio Cesare.",
+    "muster": "Schiera dischi senza toccare i tuoi, oppure muoviti quando non puoi piazzare. Unisci il tuo esercito sulla scacchiera e blocca ulteriori piazzamenti, oppure intrappola parte delle forze avversarie.",
     "mutternland": "Un tabellone dinamico di dadi e pile alla ricerca di torri.",
     "mvolcano": "Un puzzle game Icehouse per 2 giocatori. Le pile di piramidi sono vulcani, alcuni dei quali sono coperti da un cappuccio. Quando sposti i cappucci, provochi eruzioni che possono portarti a catturare pezzi. Questa è una versione precedente del gioco. Si gioca su un tabellone 6x6 e la partita termina non appena qualcuno cattura almeno un pezzo per ciascun colore o tutti e tre i pezzi bianchi. I punteggi vengono quindi calcolati. Il punteggio più alto vince.",
     "nakatta": "Un gioco di connessione su griglia quadrata in cui due specifiche configurazioni di pezzi sono proibite.",
@@ -5097,6 +5111,7 @@
     "morelli": "Morelli",
     "morphos": "Morphos",
     "murus": "Murus Gallicus",
+    "muster": "Make Muster",
     "mutternland": "Mutternland",
     "mvolcano": "Mega-Volcano",
     "nakatta": "Nakatta",
@@ -5297,6 +5312,7 @@
     "mirador": "Dichiarare occupa l'intero turno. Completa prima la tua connessione inattaccabile, poi dichiara nel tuo turno successivo; non puoi posizionare un mirador e dichiarare nello stesso turno.",
     "morelli": "Il Morelli di Richard Moxham (chiamato così da un personaggio di _Hopscotch_ di Cortázar) si gioca su bande cromatiche concentriche. La configurazione iniziale dispone eserciti uguali in modo casuale sulla banda esterna con abbinamenti cromatici diametrici.\n\nFonte delle regole: Richard Moxham, regole revisionate (2015).",
     "murus": "Il regolamento predefinito è \"Advanced Murus Gallicus\" (con catapulte). Per impostazione predefinita, la tua prima mossa consiste nel ridistribuire una delle tue torri iniziali come mura sulla tua seconda riga. Inoltre, è disponibile anche la regola della torta (pie rule) standard. Ci sono tre varianti che puoi combinare tra loro:\n\n* \"Base\" riporta il gioco allo stato \"senza catapulte\".\n* \"Estatico\" disabilita la ridistribuzione iniziale delle torri.\n* \"Fuga\" elimina la condizione di vittoria per sfondamento.",
+    "muster": "Il Giocatore 1 muove per primo. Passare il turno non è consentito. Se la stessa posizione sulla scacchiera si verifica due volte, la partita finisce in parità. **Muster Up** utilizza una scacchiera preimpostata e consente di saltare oltre linee di pezzi. Il gioco in scatola utilizza due colori di dischi; AP utilizza le palette predefinite delle posizioni.",
     "mutternland": "Mutternland è stato progettato da Hartmut Witt nel 1997. Questa implementazione gestisce il posizionamento iniziale dei pezzi in modo diverso. Mentre nel gioco originale i giocatori, durante la preparazione, piazzavano un pezzo _nemico_ per turno, qui i giocatori piazzano un pezzo amico e poi un pezzo avversario (con alcune restrizioni per evitare avvii sbilanciati dovuti alla generazione casuale del campo di gioco). Ciò rende la preparazione più veloce e offre un certo controllo sui propri pezzi. Inoltre, i pezzi spinti fuori dal tabellone, che tornano nella riserva del giocatore, vengono piazzati di nuovo dal proprietario.",
     "narrows": "Narrows, progettato da Mark Steere nel 2026, è un gioco di unificazione ispirato all'antico gioco hawaiiano Kōnane. Fedele allo spirito di Kōnane, Ūnane inizia con uno schema di pedine a scacchiera ed è estremamente semplice. In questo caso, l'obiettivo di unificazione include l'uso di percorsi ortogonali di caselle vuote per collegare diversi gruppi di pezzi amici.",
     "neutron": "Ogni turno (tranne l'apertura del primo giocatore nel Neutron standard) consiste nel far scivolare il neutrone, quindi far scivolare una delle proprie pedine. Tutti i pezzi scivolano in linea retta il più lontano possibile senza saltare. **CoNeutron** scambia la riga di vittoria con la prima traversa dell'avversario e rimuove l'apertura di sola pedina del primo giocatore.\n\nLe restrizioni di **mobilità** si applicano solo ai movimenti delle pedine. Con mobilità **ristretta**, le pedine non possono finire sulla riga di partenza dell'avversario. Con mobilità **doppiamente ristretta**, le pedine non possono nemmeno rientrare nella propria riga di partenza dopo averla lasciata; le pedine ancora sulla riga di partenza possono scivolare lungo di essa.\n\nLe mosse sono annotate come `neutronDest,pawnFrom-pawnTo`, o `pawnFrom-pawnTo` nell'apertura del primo giocatore nel Neutron standard. Una mossa vincente di solo neutrone viene annotata semplicemente con la casa di destinazione.",
@@ -8403,6 +8419,18 @@
       "static": {
         "description": "Nessuna ridistribuzione iniziale di una torre di partenza.",
         "name": "Inizio statico"
+      }
+    },
+    "muster": {
+      "size-7": {
+        "name": "Tavoliere 7×7"
+      },
+      "#board": {
+        "name": "Scacchiera 10×10"
+      },
+      "muster-up": {
+        "name": "Muster Up",
+        "description": "I pezzi iniziano su caselle predeterminate; le mosse possono saltare oltre linee di pezzi fino alla prima casella vuota successiva."
       }
     },
     "nakatta": {

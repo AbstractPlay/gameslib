@@ -1320,6 +1320,18 @@
       "default": "{{player}} hat ein Katapult von {{from}} nach {{to}} abgefeuert."
     }
   },
+  "muster": {
+    "PLACE": {
+      "default": "{{player}} hat einen Spielstein auf {{where}} platziert."
+    },
+    "MOVE": {
+      "jump": "{{player}} sprang von {{from}} nach {{to}}."
+    },
+    "EOG": {
+      "unify": "{{player}} hat alle Spielsteine auf dem Brett vereint und kann keinen weiteren platzieren.",
+      "trap": "{{player}} hat einen Teil der gegnerischen Armee eingeschlossen."
+    }
+  },
   "nex": {
     "PLACE": {
       "default": "{{player}} hat einen Stein in eigener Farbe bei {{where}} platziert.",

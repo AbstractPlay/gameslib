@@ -5433,6 +5433,46 @@
       "english": "{{player}} fired a catapult from {{from}} to {{to}}."
     },
     {
+      "oldPath": "EOG.muster_trap",
+      "oldFullKey": "apresults:EOG.muster_trap",
+      "uid": "muster",
+      "resultType": "EOG",
+      "newLeaf": "trap",
+      "newPath": "muster.EOG.trap",
+      "newFullKey": "apresults:muster.EOG.trap",
+      "english": "{{player}} trapped part of the opponent's army."
+    },
+    {
+      "oldPath": "EOG.muster_unify",
+      "oldFullKey": "apresults:EOG.muster_unify",
+      "uid": "muster",
+      "resultType": "EOG",
+      "newLeaf": "unify",
+      "newPath": "muster.EOG.unify",
+      "newFullKey": "apresults:muster.EOG.unify",
+      "english": "{{player}} united all discs on the board and cannot place another."
+    },
+    {
+      "oldPath": "MOVE.muster_jump",
+      "oldFullKey": "apresults:MOVE.muster_jump",
+      "uid": "muster",
+      "resultType": "MOVE",
+      "newLeaf": "jump",
+      "newPath": "muster.MOVE.jump",
+      "newFullKey": "apresults:muster.MOVE.jump",
+      "english": "{{player}} jumped from {{from}} to {{to}}."
+    },
+    {
+      "oldPath": "PLACE.muster",
+      "oldFullKey": "apresults:PLACE.muster",
+      "uid": "muster",
+      "resultType": "PLACE",
+      "newLeaf": "default",
+      "newPath": "muster.PLACE.default",
+      "newFullKey": "apresults:muster.PLACE.default",
+      "english": "{{player}} placed a disc at {{where}}."
+    },
+    {
       "oldPath": "PLACE.nex",
       "oldFullKey": "apresults:PLACE.nex",
       "uid": "nex",

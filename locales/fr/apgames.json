@@ -2845,6 +2845,19 @@
       "TOOFAR": "Les tours ne peuvent se déplacer que de deux espaces.",
       "WALLS_IMMOBILE": "Les murs ne peuvent ni se déplacer ni capturer."
     },
+    "muster": {
+      "INITIAL_INSTRUCTIONS_PLACE": "Vous devez placer un disque sur une case vide qui n'est pas adjacente à l'un de vos autres disques.",
+      "INITIAL_INSTRUCTIONS_MOVE": "Sélectionnez l'un de vos disques, puis cliquez sur une case adjacente vide pour le déplacer.",
+      "INITIAL_INSTRUCTIONS_MUSTER_UP": "Sélectionnez l'un de vos disques, puis cliquez sur une case vide pour vous déplacer ou sauter.",
+      "PARTIAL_MOVE": "Sélectionnez la destination de votre disque, ou sélectionnez un disque différent.",
+      "MUST_PLACE": "Vous devez placer un disque lorsqu'un placement légal est disponible.",
+      "PLACE_REQUIRED_NO_MOVE": "Vous ne pouvez pas vous déplacer lorsqu'un placement valide est possible.",
+      "PLACE_ADJACENT_TO_OWN": "Vous ne pouvez pas placer une pièce adjacente à l'une de vos autres pièces.",
+      "NOT_PLACEMENT": "{{where}} n'est pas un placement légal.",
+      "NOT_MOVE": "Ce n'est pas un déplacement légal pour le disque sélectionné.",
+      "NO_RESERVE": "Vous n'avez plus de disques en réserve.",
+      "GAMEOVER": "La partie est déjà terminée."
+    },
     "mutternland": {
       "INITIAL_PLACE": "Placez une pièce alliée, puis une pièce adverse, toutes deux sur le bord du terrain de jeu. Les cases ayant moins de trois voisins ne peuvent pas être utilisées pour placer des pièces.",
       "INITIAL_PLACE_STEP2": "Placez une pièce adverse sur le bord du terrain de jeu. Les cases ayant moins de trois voisins ne peuvent pas être utilisées pour placer des pièces.",
@@ -4773,6 +4786,7 @@
     "morelli": "Morelli est un jeu de conversion par encadrement sur un plateau carré arc-en-ciel. Faites glisser les pièces vers l'intérieur en direction du trône, retournez les pièces ennemies prises en sandwich, complétez un cadre pour couronner votre roi, et gagnez si votre roi occupe le trône lorsque l'adversaire n'a plus aucun coup légal.",
     "morphos": "Jeu de connexion sur grille carrée uniquement orthogonale. À votre tour, placez une pierre amie ou retournez une pierre ennemie selon l'un des trois motifs prédéterminés. Gagnez en reliant vos deux côtés opposés du plateau avec une chaîne de pierres de votre couleur.",
     "murus": "Murus Gallicus est un jeu de percée pour deux joueurs dans lequel les joueurs tentent de créer des murs de pierre impénétrables à mesure que des formations menaçantes approchent, rappelant la guerre des Gaules de Jules César.",
+    "muster": "Déployez des disques sans toucher les vôtres, ou déplacez-vous lorsque vous ne pouvez plus poser. Rassemblez votre armée sur le plateau et bloquez tout placement ultérieur, ou piégez une partie des forces adverses.",
     "mutternland": "Un plateau changeant d'écrous et de piles à la recherche de tours.",
     "mvolcano": "Un jeu de puzzle Icehouse pour 2 joueurs. Les piles de pyramides sont des volcans, dont certains sont recouverts d'un chapeau. En déplaçant les chapeaux, vous provoquez des éruptions qui peuvent vous amener à capturer des pièces. Il s'agit d'une version ancienne du jeu. Il se joue sur un plateau 6x6, et la partie se termine dès qu'un joueur capture au moins une pièce de chaque couleur ou les trois pièces blanches. Les scores sont ensuite calculés. Le score le plus élevé gagne.",
     "nakatta": "Un jeu de connexion carré où deux configurations spécifiques de pièces sont interdites.",
@@ -5097,6 +5111,7 @@
     "morelli": "Morelli",
     "morphos": "Morphos",
     "murus": "Murus Gallicus",
+    "muster": "Make Muster",
     "mutternland": "Mutternland",
     "mvolcano": "Mega-Volcano",
     "nakatta": "Nakatta",
@@ -5297,6 +5312,7 @@
     "mirador": "Déclarer prend l'intégralité de votre tour. Complétez d'abord votre connexion inattaquable, puis déclarez lors de votre tour suivant ; vous ne pouvez pas placer un mirador et déclarer lors du même tour.",
     "morelli": "Le Morelli de Richard Moxham (nommé d'après un personnage de _Marelle_ de Cortázar) se joue sur des bandes de couleur concentriques. La mise en place positionne des armées égales aléatoirement sur la bande extérieure avec un appariement diamétral des couleurs.\n\nSource des règles : Richard Moxham, règles révisées (2015).",
     "murus": "Le jeu de règles par défaut est « Advanced Murus Gallicus » (avec catapultes). Par défaut, votre premier coup consiste à redistribuer l'une de vos tours de départ sous forme de murs sur votre deuxième rangée. De plus, la règle du gâteau standard est également disponible. Il y a trois variantes que vous pouvez combiner :\n\n* « Basic » ramène le jeu à l'état « sans catapulte ».\n* « Static » désactive la redistribution initiale des tours.\n* « Escape » élimine la condition de victoire par percée.",
+    "muster": "Le Joueur 1 commence. Passer son tour n'est pas autorisé. Si la même position de plateau se produit deux fois, la partie est nulle. **Muster Up** utilise un damier prédéfini et permet des sauts par-dessus des lignes de pièces. La version physique utilise deux couleurs de disques ; AP utilise les palettes de sièges par défaut.",
     "mutternland": "Mutternland a été conçu par Hartmut Witt en 1997. Cette implémentation traite les placements initiaux de pièces différemment. Alors que le jeu original demandait aux joueurs, lors de la mise en place, de placer une pièce _ennemie_ par tour, ici les joueurs placent une pièce alliée puis une pièce adverse (avec certaines restrictions pour éviter des départs déséquilibrés dus à la génération aléatoire du plateau). Cela rend la mise en place plus rapide et offre un certain contrôle sur ses propres pièces. De plus, les pièces expulsées qui retournent dans la réserve d'un joueur sont replacées par leur propriétaire.",
     "narrows": "Narrows, conçu par Mark Steere en 2026, est un jeu d'unification inspiré de l'ancien jeu hawaïen Kōnane. Fidèle à l'esprit de Kōnane, Ūnane commence avec une disposition de pierres en damier et reste extrêmement simple. Dans ce cas, l'objectif d'unification inclut l'utilisation de chemins orthogonaux de cases vides pour connecter différents groupes de pièces alliées.",
     "neutron": "Chaque tour (sauf l'ouverture du premier joueur dans le Neutron standard) consiste à faire glisser le neutron, puis à faire glisser l'un de vos pions. Toutes les pièces glissent en ligne droite aussi loin que possible sans sauter. **CoNeutron** déplace la rangée victorieuse vers la rangée de fond de votre adversaire et supprime l'ouverture uniquement pion du premier joueur.\n\nLes restrictions de **mobilité** s'appliquent uniquement aux déplacements des pions. Avec une mobilité **restreinte**, les pions ne peuvent pas s'arrêter sur la rangée de départ de l'adversaire. Avec une mobilité **doublement restreinte**, les pions ne peuvent pas non plus revenir sur leur propre rangée de départ après l'avoir quittée ; les pions se trouvant toujours sur leur rangée de départ peuvent glisser le long de celle-ci.\n\nLes coups sont notés `neutronDest,pawnFrom-pawnTo`, ou `pawnFrom-pawnTo` lors de l'ouverture du premier joueur dans le Neutron standard. Un déplacement victorieux du neutron seul est noté uniquement par sa case de destination.",
@@ -8403,6 +8419,18 @@
       "static": {
         "description": "Pas de redistribution initiale d'une tour de départ.",
         "name": "Départ statique"
+      }
+    },
+    "muster": {
+      "size-7": {
+        "name": "Plateau 7×7"
+      },
+      "#board": {
+        "name": "Plateau 10×10"
+      },
+      "muster-up": {
+        "name": "Muster Up",
+        "description": "Les pièces commencent sur des cases prédéterminées ; les déplacements peuvent sauter par-dessus des lignes de pièces jusqu'à la première case vide au-delà."
       }
     },
     "nakatta": {

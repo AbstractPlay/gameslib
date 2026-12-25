@@ -2079,6 +2079,10 @@
     "src": "Murus Gallicus is a two-player breakthrough game in which players try to create impenetrable walls of stone as menacing formations approach, reminiscent of Julius Caesar's Gallic Wars.",
     "out": "Murus Gallicus è un gioco di sfondamento per due giocatori in cui i giocatori cercano di creare mura di pietra impenetrabili mentre si avvicinano formazioni minacciose, ricordando le guerre galliche di Giulio Cesare."
   },
+  "descriptions.muster": {
+    "src": "Deploy discs without touching your own, or move when you cannot place. Unite your on-board army and block further placement, or trap part of the opponent's force.",
+    "out": "Schiera dischi senza toccare i tuoi, oppure muoviti quando non puoi piazzare. Unisci il tuo esercito sulla scacchiera e blocca ulteriori piazzamenti, oppure intrappola parte delle forze avversarie."
+  },
   "descriptions.mutternland": {
     "src": "A shifting board of nuts and stacks searching for towers.",
     "out": "Un tabellone dinamico di dadi e pile alla ricerca di torri."
@@ -4391,6 +4395,10 @@
     "src": "Murus Gallicus",
     "out": "Murus Gallicus"
   },
+  "names.muster": {
+    "src": "Make Muster",
+    "out": "Make Muster"
+  },
   "names.mutternland": {
     "src": "Mutternland",
     "out": "Mutternland"
@@ -5182,6 +5190,10 @@
   "notes.murus": {
     "src": "The default ruleset is \"Advanced Murus Gallicus\" (with catapults). By default, your first move is to redistribute one of your starting towers as walls on your second row. Additionally, the standard pie rule is also available. There are three variants you can mix and match:\n\n* \"Basic\" reverts the game to the \"no catapult\" state.\n* \"Static\" disables the initial tower redistribution.\n* \"Escape\" eliminates the breakthrough win condition.",
     "out": "Il regolamento predefinito è \"Advanced Murus Gallicus\" (con catapulte). Per impostazione predefinita, la tua prima mossa consiste nel ridistribuire una delle tue torri iniziali come mura sulla tua seconda riga. Inoltre, è disponibile anche la regola della torta (pie rule) standard. Ci sono tre varianti che puoi combinare tra loro:\n\n* \"Base\" riporta il gioco allo stato \"senza catapulte\".\n* \"Estatico\" disabilita la ridistribuzione iniziale delle torri.\n* \"Fuga\" elimina la condizione di vittoria per sfondamento."
+  },
+  "notes.muster": {
+    "src": "Player 1 moves first. Passing is not allowed. If the same board position occurs twice, the game is drawn. **Muster Up** uses a preset checkerboard and allows jumps over lines of pieces. The boxed game uses two disc colours; AP uses the default seat palettes.",
+    "out": "Il Giocatore 1 muove per primo. Passare il turno non è consentito. Se la stessa posizione sulla scacchiera si verifica due volte, la partita finisce in parità. **Muster Up** utilizza una scacchiera preimpostata e consente di saltare oltre linee di pezzi. Il gioco in scatola utilizza due colori di dischi; AP utilizza le palette predefinite delle posizioni."
   },
   "notes.mutternland": {
     "src": "Mutternland was designed by Hartmut Witt in 1997. This implementation deals differently with the initial piece placements. While the original game had players, in the setup, place one _enemy_ piece per turn, here players place one friendly piece and then one opponent piece (including some restrictions to prevent unbalanced starts due to the random generation of the playing field). This makes the setup faster and provides some control of the player's own pieces. Also, pushed-off pieces, which go back to the player's reserve, are placed again by the owner.",
@@ -12682,6 +12694,50 @@
   "validation.murus.WALLS_IMMOBILE": {
     "src": "Walls may not move or capture.",
     "out": "Le mura non possono muoversi o catturare."
+  },
+  "validation.muster.GAMEOVER": {
+    "src": "The game is already over.",
+    "out": "La partita è già terminata."
+  },
+  "validation.muster.INITIAL_INSTRUCTIONS_MOVE": {
+    "src": "Select one of your discs, then click an empty adjacent cell to move it.",
+    "out": "Seleziona uno dei tuoi dischi, poi clicca su una casella adiacente vuota per muoverlo."
+  },
+  "validation.muster.INITIAL_INSTRUCTIONS_MUSTER_UP": {
+    "src": "Select one of your discs, then click an empty cell to move or jump to.",
+    "out": "Seleziona uno dei tuoi dischi, poi clicca su una casella vuota per muoverti o saltare."
+  },
+  "validation.muster.INITIAL_INSTRUCTIONS_PLACE": {
+    "src": "You must place a disc on an empty cell that is not adjacent to any of your other discs.",
+    "out": "Devi piazzare un disco su una casella vuota che non sia adiacente a nessuno dei tuoi altri dischi."
+  },
+  "validation.muster.MUST_PLACE": {
+    "src": "You must place a disc when a legal placement is available.",
+    "out": "Devi piazzare un disco quando è disponibile un piazzamento legale."
+  },
+  "validation.muster.NOT_MOVE": {
+    "src": "That is not a legal move for the selected disc.",
+    "out": "Questa non è una mossa legale per il disco selezionato."
+  },
+  "validation.muster.NOT_PLACEMENT": {
+    "src": "{{where}} is not a legal placement.",
+    "out": "{{where}} non è un piazzamento legale."
+  },
+  "validation.muster.NO_RESERVE": {
+    "src": "You have no discs left in reserve.",
+    "out": "Non hai più dischi in riserva."
+  },
+  "validation.muster.PARTIAL_MOVE": {
+    "src": "Select the destination for your disc, or select a different disc.",
+    "out": "Seleziona la destinazione per il tuo disco, oppure seleziona un disco diverso."
+  },
+  "validation.muster.PLACE_ADJACENT_TO_OWN": {
+    "src": "You may not place a piece adjacent to any of your other pieces.",
+    "out": "Non puoi piazzare un pezzo adiacente a nessuno dei tuoi altri pezzi."
+  },
+  "validation.muster.PLACE_REQUIRED_NO_MOVE": {
+    "src": "You may not move when a valid placement is possible.",
+    "out": "Non puoi muoverti quando è possibile un piazzamento valido."
   },
   "validation.mutternland.CELL_VOID": {
     "src": "Void cells are not playable!",
@@ -21978,6 +22034,22 @@
   "variants.murus.static.name": {
     "src": "Static Start",
     "out": "Inizio statico"
+  },
+  "variants.muster.#board.name": {
+    "src": "10×10 board",
+    "out": "Scacchiera 10×10"
+  },
+  "variants.muster.muster-up.description": {
+    "src": "Pieces start on predetermined cells; moves may jump over lines of pieces to the first empty cell beyond.",
+    "out": "I pezzi iniziano su caselle predeterminate; le mosse possono saltare oltre linee di pezzi fino alla prima casella vuota successiva."
+  },
+  "variants.muster.muster-up.name": {
+    "src": "Muster Up",
+    "out": "Muster Up"
+  },
+  "variants.muster.size-7.name": {
+    "src": "7×7 board",
+    "out": "Tavoliere 7×7"
   },
   "variants.nakatta.#board.name": {
     "src": "22x22 board",

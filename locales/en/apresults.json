@@ -1320,6 +1320,18 @@
       "default": "{{player}} fired a catapult from {{from}} to {{to}}."
     }
   },
+  "muster": {
+    "PLACE": {
+      "default": "{{player}} placed a disc at {{where}}."
+    },
+    "MOVE": {
+      "jump": "{{player}} jumped from {{from}} to {{to}}."
+    },
+    "EOG": {
+      "unify": "{{player}} united all discs on the board and cannot place another.",
+      "trap": "{{player}} trapped part of the opponent's army."
+    }
+  },
   "nex": {
     "PLACE": {
       "default": "{{player}} placed a piece of their colour at {{where}}.",

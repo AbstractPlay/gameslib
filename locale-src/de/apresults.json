@@ -2171,6 +2171,22 @@
     "src": "{{player}} fired a catapult from {{from}} to {{to}}.",
     "out": "{{player}} hat ein Katapult von {{from}} nach {{to}} abgefeuert."
   },
+  "muster.EOG.trap": {
+    "src": "{{player}} trapped part of the opponent's army.",
+    "out": "{{player}} hat einen Teil der gegnerischen Armee eingeschlossen."
+  },
+  "muster.EOG.unify": {
+    "src": "{{player}} united all discs on the board and cannot place another.",
+    "out": "{{player}} hat alle Spielsteine auf dem Brett vereint und kann keinen weiteren platzieren."
+  },
+  "muster.MOVE.jump": {
+    "src": "{{player}} jumped from {{from}} to {{to}}.",
+    "out": "{{player}} sprang von {{from}} nach {{to}}."
+  },
+  "muster.PLACE.default": {
+    "src": "{{player}} placed a disc at {{where}}.",
+    "out": "{{player}} hat einen Spielstein auf {{where}} platziert."
+  },
   "nex.PLACE.default": {
     "src": "{{player}} placed a piece of their colour at {{where}}.",
     "out": "{{player}} hat einen Stein in eigener Farbe bei {{where}} platziert."

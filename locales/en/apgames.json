@@ -2845,6 +2845,19 @@
       "TOOFAR": "Towers may only move two spaces.",
       "WALLS_IMMOBILE": "Walls may not move or capture."
     },
+    "muster": {
+      "INITIAL_INSTRUCTIONS_PLACE": "You must place a disc on an empty cell that is not adjacent to any of your other discs.",
+      "INITIAL_INSTRUCTIONS_MOVE": "Select one of your discs, then click an empty adjacent cell to move it.",
+      "INITIAL_INSTRUCTIONS_MUSTER_UP": "Select one of your discs, then click an empty cell to move or jump to.",
+      "PARTIAL_MOVE": "Select the destination for your disc, or select a different disc.",
+      "MUST_PLACE": "You must place a disc when a legal placement is available.",
+      "PLACE_REQUIRED_NO_MOVE": "You may not move when a valid placement is possible.",
+      "PLACE_ADJACENT_TO_OWN": "You may not place a piece adjacent to any of your other pieces.",
+      "NOT_PLACEMENT": "{{where}} is not a legal placement.",
+      "NOT_MOVE": "That is not a legal move for the selected disc.",
+      "NO_RESERVE": "You have no discs left in reserve.",
+      "GAMEOVER": "The game is already over."
+    },
     "mutternland": {
       "INITIAL_PLACE": "Place a friendly piece, then an opponent piece, both at the edge of the playing field. Cells with less than three neighbors cannot be used to place pieces.",
       "INITIAL_PLACE_STEP2": "Place an opponent piece at the edge of the playing field. Cells with less than three neighbors cannot be used to place pieces.",
@@ -4773,6 +4786,7 @@
     "morelli": "Morelli is a game of custodial conversion on a rainbow square board. Slide pieces inward toward the throne, flip sandwiched enemies, complete a frame to enthrone your king, and win if your king occupies the throne when the opponent has no legal move.",
     "morphos": "Orthogonal-only square connection game. On your turn, place a friendly stone or flip an enemy stone in one of three predetermined patterns. Win by connecting your two opposite sides of the board with a chain of stones of your color.",
     "murus": "Murus Gallicus is a two-player breakthrough game in which players try to create impenetrable walls of stone as menacing formations approach, reminiscent of Julius Caesar's Gallic Wars.",
+    "muster": "Deploy discs without touching your own, or move when you cannot place. Unite your on-board army and block further placement, or trap part of the opponent's force.",
     "mutternland": "A shifting board of nuts and stacks searching for towers.",
     "mvolcano": "An Icehouse puzzle game for 2 players. Stacks of pyramids are volcanos, some of which are capped. As you move caps around, you cause eruptions that may lead to you capturing pieces. This is an older version of the game. It is played on a 6x6 board, and the game ends as soon as someone captures at least one piece of each colour or all three white pieces. Scores are then calculated. Highest score wins.",
     "nakatta": "A square connection game where two specific piece configurations are forbidden.",
@@ -5097,6 +5111,7 @@
     "morelli": "Morelli",
     "morphos": "Morphos",
     "murus": "Murus Gallicus",
+    "muster": "Make Muster",
     "mutternland": "Mutternland",
     "mvolcano": "Mega-Volcano",
     "nakatta": "Nakatta",
@@ -5297,6 +5312,7 @@
     "mirador": "Declaring takes your entire turn. Complete your unassailable connection first, then declare on your next turn; you cannot place a mirador and declare on the same turn.",
     "morelli": "Richard Moxham's Morelli (named for a character in Cortázar's _Hopscotch_) is played on concentric colour bands. Setup places equal armies randomly on the outer band with diametric colour pairing.\n\nRules source: Richard Moxham, revised rules (2015).",
     "murus": "The default ruleset is \"Advanced Murus Gallicus\" (with catapults). By default, your first move is to redistribute one of your starting towers as walls on your second row. Additionally, the standard pie rule is also available. There are three variants you can mix and match:\n\n* \"Basic\" reverts the game to the \"no catapult\" state.\n* \"Static\" disables the initial tower redistribution.\n* \"Escape\" eliminates the breakthrough win condition.",
+    "muster": "Player 1 moves first. Passing is not allowed. If the same board position occurs twice, the game is drawn. **Muster Up** uses a preset checkerboard and allows jumps over lines of pieces. The boxed game uses two disc colours; AP uses the default seat palettes.",
     "mutternland": "Mutternland was designed by Hartmut Witt in 1997. This implementation deals differently with the initial piece placements. While the original game had players, in the setup, place one _enemy_ piece per turn, here players place one friendly piece and then one opponent piece (including some restrictions to prevent unbalanced starts due to the random generation of the playing field). This makes the setup faster and provides some control of the player's own pieces. Also, pushed-off pieces, which go back to the player's reserve, are placed again by the owner.",
     "narrows": "Narrows, designed by Mark Steere in 2026, is an unification game inspired by the ancient Hawiian game of Kōnane. True to the spirit of Kōnane, Ūnane begins with a checkerboard pattern of stones and is extremely simple. In this case, the unification goal includes the use of orthogonal paths of empty cells to connect different groups of friendly pieces.",
     "neutron": "Each turn (except the first player's opening in standard Neutron) consists of sliding the neutron, then sliding one of your pawns. All pieces slide in straight lines as far as possible without jumping. **CoNeutron** swaps the winning row to your opponent's back rank and removes the first player's pawn-only opening.\n\n**Mobility** restrictions apply to pawn moves only. With **restricted** mobility, pawns may not land on the opponent's home row. With **double restricted** mobility, pawns also may not re-enter their own home row after leaving it; pawns still on the home row may slide along that row.\n\nMoves are notated `neutronDest,pawnFrom-pawnTo`, or `pawnFrom-pawnTo` on the first player's opening in standard Neutron. A winning neutron slide alone is notated as just the destination cell.",
@@ -8403,6 +8419,18 @@
       "static": {
         "description": "No initial redistribution of a starting tower.",
         "name": "Static Start"
+      }
+    },
+    "muster": {
+      "size-7": {
+        "name": "7×7 board"
+      },
+      "#board": {
+        "name": "10×10 board"
+      },
+      "muster-up": {
+        "name": "Muster Up",
+        "description": "Pieces start on predetermined cells; moves may jump over lines of pieces to the first empty cell beyond."
       }
     },
     "nakatta": {

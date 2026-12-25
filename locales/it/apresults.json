@@ -1320,6 +1320,18 @@
       "default": "{{player}} ha sparato con una catapulta da {{from}} a {{to}}."
     }
   },
+  "muster": {
+    "PLACE": {
+      "default": "{{player}} ha posizionato un disco in {{where}}."
+    },
+    "MOVE": {
+      "jump": "{{player}} ha saltato da {{from}} a {{to}}."
+    },
+    "EOG": {
+      "unify": "{{player}} ha unito tutti i dischi sulla plancia e non può posizionarne un altro.",
+      "trap": "{{player}} ha intrappolato parte dell'esercito avversario."
+    }
+  },
   "nex": {
     "PLACE": {
       "default": "{{player}} ha posizionato un pezzo del proprio colore in {{where}}.",

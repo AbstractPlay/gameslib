@@ -2845,6 +2845,19 @@
       "TOOFAR": "Türme dürfen sich nur zwei Felder weit bewegen.",
       "WALLS_IMMOBILE": "Mauern dürfen sich weder bewegen noch schlagen."
     },
+    "muster": {
+      "INITIAL_INSTRUCTIONS_PLACE": "Du musst eine Scheibe auf einem leeren Feld platzieren, das an keine deiner anderen Scheiben angrenzt.",
+      "INITIAL_INSTRUCTIONS_MOVE": "Wähle eine deiner Scheiben aus und klicke dann auf ein angrenzendes leeres Feld, um sie zu bewegen.",
+      "INITIAL_INSTRUCTIONS_MUSTER_UP": "Wähle eine deiner Scheiben aus und klicke dann auf ein leeres Feld, um dorthin zu ziehen oder zu springen.",
+      "PARTIAL_MOVE": "Wähle das Ziel für deine Scheibe oder wähle eine andere Scheibe aus.",
+      "MUST_PLACE": "Du musst eine Scheibe platzieren, wenn eine regelkonforme Platzierung möglich ist.",
+      "PLACE_REQUIRED_NO_MOVE": "Du darfst nicht ziehen, wenn eine gültige Platzierung möglich ist.",
+      "PLACE_ADJACENT_TO_OWN": "Du darfst einen Stein nicht angrenzend an einen deiner anderen Steine platzieren.",
+      "NOT_PLACEMENT": "{{where}} ist keine regelkonforme Platzierung.",
+      "NOT_MOVE": "Das ist kein regelkonformer Zug für die gewählte Scheibe.",
+      "NO_RESERVE": "Du hast keine Scheiben mehr in der Reserve.",
+      "GAMEOVER": "Das Spiel ist bereits beendet."
+    },
     "mutternland": {
       "INITIAL_PLACE": "Platziere eine eigene Figur, dann eine gegnerische Figur, beide am Rand des Spielfelds. Felder mit weniger als drei Nachbarn können nicht zum Platzieren von Figuren verwendet werden.",
       "INITIAL_PLACE_STEP2": "Platziere eine gegnerische Figur am Rand des Spielfelds. Felder mit weniger als drei Nachbarn können nicht zum Platzieren von Figuren verwendet werden.",
@@ -4773,6 +4786,7 @@
     "morelli": "Morelli ist ein Spiel der Umwandlung durch Einschließen auf einem regenbogenfarbenen quadratischen Spielbrett. Schiebe Steine nach innen in Richtung des Throns, drehe eingeklemmte gegnerische Steine um, vervollständige einen Rahmen, um deinen König auf den Thron zu setzen, und gewinne, wenn dein König den Thron besetzt und der Gegner keinen legalen Zug mehr hat.",
     "morphos": "Rein orthogonales Quadrat-Verbindungsspiel. In Ihrem Zug platzieren Sie einen eigenen Stein oder drehen einen gegnerischen Stein in einem von drei vorgegebenen Mustern um. Gewinnen Sie, indem Sie Ihre zwei gegenüberliegenden Seiten des Bretts mit einer Kette aus Steinen Ihrer Farbe verbinden.",
     "murus": "Murus Gallicus ist ein Durchbruchsspiel für zwei Spieler, bei dem die Spieler versuchen, undurchdringliche Steinmauern zu errichten, während sich bedrohliche Formationen nähern, ganz im Stile von Julius Cäsars Gallischem Krieg.",
+    "muster": "Setze Scheiben ein, ohne deine eigenen zu berühren, oder ziehe, wenn du nicht platzieren kannst. Vereine deine Armee auf dem Spielbrett und blockiere weitere Platzierungen oder schließe einen Teil der gegnerischen Streitkräfte ein.",
     "mutternland": "Ein sich veränderndes Spielbrett aus Muttern und Stapeln auf der Suche nach Türmen.",
     "mvolcano": "Ein Icehouse-Puzzlespiel für 2 Spieler. Pyramidenstapel sind Vulkane, von denen einige abgedeckt sind. Wenn Sie Abdeckungen bewegen, lösen Sie Ausbrüche aus, die dazu führen können, dass Sie Steine schlagen. Dies ist eine ältere Version des Spiels. Es wird auf einem 6x6-Brett gespielt, und das Spiel endet, sobald jemand mindestens einen Stein jeder Farbe oder alle drei weißen Steine geschlagen hat. Danach werden die Punkte berechnet. Die höchste Punktzahl gewinnt.",
     "nakatta": "Ein Quadrat-Verbindungsspiel, bei dem zwei bestimmte Figurenkonfigurationen verboten sind.",
@@ -5097,6 +5111,7 @@
     "morelli": "Morelli",
     "morphos": "Morphos",
     "murus": "Murus Gallicus",
+    "muster": "Make Muster",
     "mutternland": "Mutternland",
     "mvolcano": "Mega-Volcano",
     "nakatta": "Nakatta",
@@ -5297,6 +5312,7 @@
     "mirador": "Das Deklarieren verbraucht deinen gesamten Zug. Stelle zuerst deine unangreifbare Verbindung fertig und deklariere erst in deinem nächsten Zug; du kannst nicht im selben Zug einen Mirador setzen und deklarieren.",
     "morelli": "Richard Moxhams Morelli (benannt nach einer Figur in Cortázars _Hopscotch_) wird auf konzentrischen Farbbändern gespielt. Bei der Aufstellung werden gleich große Armeen zufällig auf dem äußeren Band mit diametraler Farbpaarung platziert.\n\nRegelquelle: Richard Moxham, überarbeitete Regeln (2015).",
     "murus": "Das Standard-Regelwerk ist \"Advanced Murus Gallicus\" (mit Katapulten). Standardmäßig besteht dein erster Zug darin, einen deiner Starttürme als Mauern in deiner zweiten Reihe neu zu verteilen. Zusätzlich ist auch die Standard-Tortenregel (Pie-Rule) verfügbar. Es gibt drei Varianten, die du kombinieren kannst:\n\n* \"Basic\" setzt das Spiel in den Zustand \"ohne Katapult\" zurück.\n* \"Static\" deaktiviert die anfängliche Turmverteilung.\n* \"Escape\" eliminiert die Durchbruchs-Siegbedingung.",
+    "muster": "Spieler 1 beginnt. Passen ist nicht erlaubt. Wenn dieselbe Brettposition zweimal auftritt, endet das Spiel unentschieden. **Muster Up** verwendet ein vorgegebenes Schachbrettmuster und erlaubt Sprünge über Steinreihen. Die Schachtelversion verwendet zwei Scheibenfarben; AP nutzt die Standard-Spielerfarben.",
     "mutternland": "Mutternland wurde 1997 von Hartmut Witt entworfen. Diese Implementierung handhabt die anfängliche Steinplatzierung anders. Während im Originalspiel die Spieler beim Aufbau einen _gegnerischen_ Stein pro Zug platzierten, platzieren die Spieler hier einen eigenen Stein und dann einen gegnerischen Stein (einschließlich einiger Einschränkungen, um unbewältigte Starts durch die zufällige Generierung des Spielfelds zu verhindern). Dies macht den Aufbau schneller und bietet etwas Kontrolle über die eigenen Steine. Auch heruntergeschubste Steine, die in die Reserve des Spielers zurückkehren, werden vom Besitzer erneut platziert.",
     "narrows": "Narrows, entworfen von Mark Steere im Jahr 2026, ist ein Vereinigungsspiel, das vom alten hawaiianischen Spiel Kōnane inspiriert wurde. Ganz im Geiste von Kōnane beginnt Ūnane mit einem Schachbrettmuster aus Steinen und ist extrem einfach. In diesem Fall beinhaltet das Vereinigungsziel die Nutzung orthogonaler Pfade aus leeren Feldern, um verschiedene Gruppen eigener Steine zu verbinden.",
     "neutron": "Jeder Zug (außer der Eröffnung des ersten Spielers im Standard-Neutron) besteht darin, den Neutron und anschließend einen der eigenen Bauern zu ziehen. Alle Steine gleiten in gerader Linie so weit wie möglich, ohne zu überspringen. **CoNeutron** wechselt die Siegreihe zur gegnerischen Grundreihe und entfernt die reine Bauern-Eröffnung des ersten Spielers.\n\nEinschränkungen der **Beweglichkeit** gelten nur für Bauernzüge. Bei **eingeschränkter** Beweglichkeit dürfen Bauern nicht auf der gegnerischen Grundreihe landen. Bei **doppelt eingeschränkter** Beweglichkeit dürfen Bauern nach dem Verlassen ihrer eigenen Grundreihe diese auch nicht mehr betreten; Bauern, die sich noch auf ihrer Grundreihe befinden, dürfen entlang dieser Reihe ziehen.\n\nZüge werden als `neutronDest,pawnFrom-pawnTo` notiert, oder als `pawnFrom-pawnTo` bei der Eröffnung des ersten Spielers im Standard-Neutron. Ein gewinnender Neutron-Zug allein wird nur als Zielfeld notiert.",
@@ -8403,6 +8419,18 @@
       "static": {
         "description": "Keine anfängliche Umverteilung eines Startturms.",
         "name": "Statischer Start"
+      }
+    },
+    "muster": {
+      "size-7": {
+        "name": "7×7-Brett"
+      },
+      "#board": {
+        "name": "10×10-Brett"
+      },
+      "muster-up": {
+        "name": "Muster Up",
+        "description": "Die Steine beginnen auf vorgegebenen Feldern; Züge dürfen über Steinreihen hinweg auf das erste dahinterliegende freie Feld springen."
       }
     },
     "nakatta": {

@@ -1320,6 +1320,18 @@
       "default": "{{player}} disparó una catapulta desde {{from}} hacia {{to}}."
     }
   },
+  "muster": {
+    "PLACE": {
+      "default": "{{player}} colocó un disco en {{where}}."
+    },
+    "MOVE": {
+      "jump": "{{player}} saltó de {{from}} a {{to}}."
+    },
+    "EOG": {
+      "unify": "{{player}} unió todos los discos en el tablero y no puede colocar otro.",
+      "trap": "{{player}} atrapó parte del ejército del oponente."
+    }
+  },
   "nex": {
     "PLACE": {
       "default": "{{player}} colocó una pieza de su color en {{where}}.",

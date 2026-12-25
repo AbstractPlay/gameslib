@@ -2171,6 +2171,22 @@
     "src": "{{player}} fired a catapult from {{from}} to {{to}}.",
     "out": "{{player}} ha sparato con una catapulta da {{from}} a {{to}}."
   },
+  "muster.EOG.trap": {
+    "src": "{{player}} trapped part of the opponent's army.",
+    "out": "{{player}} ha intrappolato parte dell'esercito avversario."
+  },
+  "muster.EOG.unify": {
+    "src": "{{player}} united all discs on the board and cannot place another.",
+    "out": "{{player}} ha unito tutti i dischi sulla plancia e non può posizionarne un altro."
+  },
+  "muster.MOVE.jump": {
+    "src": "{{player}} jumped from {{from}} to {{to}}.",
+    "out": "{{player}} ha saltato da {{from}} a {{to}}."
+  },
+  "muster.PLACE.default": {
+    "src": "{{player}} placed a disc at {{where}}.",
+    "out": "{{player}} ha posizionato un disco in {{where}}."
+  },
   "nex.PLACE.default": {
     "src": "{{player}} placed a piece of their colour at {{where}}.",
     "out": "{{player}} ha posizionato un pezzo del proprio colore in {{where}}."

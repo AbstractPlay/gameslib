@@ -13,7 +13,7 @@ Since the `1.0.0-beta` release, the version in `package.json` has stayed at `1.0
 
 ### Added
 
-- **New games (dev / experimental only):** Bagh Chal, Colorfield, Golomb's Game, Ice Palace, Sleepers, Squares.
+- **New games (dev / experimental only):** Bagh Chal, Colorfield, Golomb's Game, Ice Palace, Rout, Sleepers, Squares.
 
 ## [1.0.0-ci] - 2026-12-24
 

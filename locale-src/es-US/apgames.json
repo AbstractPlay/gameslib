@@ -2303,6 +2303,10 @@
     "src": "In Root Bound, two groups of ‘plants’ spread in lifelike ways and vie for control of territory as space for new growth rapidly dwindles.",
     "out": "En Root Bound, dos grupos de ‘plantas’ se extienden de formas muy realistas y compiten por el control del territorio a medida que el espacio para nuevos brotes se reduce rápidamente."
   },
+  "descriptions.rout": {
+    "src": "Place a stone on any empty cell. If any enemy stone anywhere on the board has at least three neighbours of either or both colours, capture one such stone and place again. Capture the last enemy stone to win.",
+    "out": "Coloca una piedra en cualquier casilla vacía. Si alguna piedra enemiga en cualquier parte del tablero tiene al menos tres vecinas de uno o ambos colores, captura una de esas piedras y vuelve a colocar. Captura la última piedra enemiga para ganar."
+  },
   "descriptions.saltire": {
     "src": "Connect your two opposite sides of the board by placing stones and swapping pairs of orthogonally or diagonally adjacent stones. A swap must decrease either the number of crosscuts or the number of supercuts on the board, and it must not increase the number of crosscuts.",
     "out": "Conecta tus dos lados opuestos del tablero colocando fichas y cambiando pares de fichas adyacentes ortogonal o diagonalmente. Un intercambio debe reducir la cantidad de cortes cruzados (crosscuts) o de supercortes (supercuts) en el tablero, y no debe aumentar la cantidad de cortes cruzados."
@@ -5266,6 +5270,10 @@
   "notes.rootbound": {
     "src": "The estimated score shows the scores that the board would resolve to if the game were to end in the current board state. Consequently, the first player who forms a partition will briefly appear to have a maximum score. This will correct itself over the course of the game.\n\nThe implementation currently only provides beginner protection for the first move of the game. Be careful not to merge down to one Dead Group.",
     "out": "La puntuación estimada muestra las puntuaciones en las que se resolvería el tablero si el juego terminara en el estado actual. En consecuencia, el primer jugador que forme una partición parecerá tener brevemente una puntuación máxima. Esto se corregirá a lo largo de la partida.\n\nActualmente, la implementación solo proporciona protección de principiante para el primer movimiento de la partida. Ten cuidado de no fusionar todo en un solo Grupo Muerto."
+  },
+  "notes.rout": {
+    "src": "Mark Steere designed Rout with AI assistance in December 2026.\n\nBlack plays first. After the opening placement the second player may swap colours. The stone stays where it is and White plays next.\n\nStones are neighbours if their cells share a side. After each placement, click one marked enemy stone if any are marked. You must then place again, even if the only empty cell is the one you just vacated. A placement without a capture ends your turn. Taking the last enemy stone wins immediately.\n\nIn the side 3 example on the rule sheet, Black wins with c3xc4,a2xd2,b3xa3. Each x identifies a capture. Commas separate placements in the same turn.",
+    "out": "Mark Steere diseñó Rout con ayuda de IA en diciembre de 2026.\n\nLas negras juegan primero. Después de la colocación inicial, el segundo jugador puede cambiar de color. La piedra se queda donde está y las blancas juegan a continuación.\n\nLas piedras son vecinas si sus casillas comparten un lado. Después de cada colocación, haz clic en una piedra enemiga marcada si hay alguna. Luego debes colocar otra piedra, incluso si la única casilla vacía es la que acabas de desocupar. Una colocación sin captura termina tu turno. Capturar la última piedra enemiga gana inmediatamente.\n\nEn el ejemplo de lado 3 en la hoja de reglas, las negras ganan con c3xc4,a2xd2,b3xa3. Cada x identifica una captura. Las comas separan las colocaciones dentro del mismo turno."
   },
   "notes.scribe": {
     "src": "The glyph reference chart is shown in the left margin. A dot marks each player's most recent placement. When a mini grid fills, glyph points are tallied and the higher score wins that grid (ties go to the player who completed it).",
@@ -14899,6 +14907,30 @@
     "src": "Your pieces cannot form a small triangle.",
     "out": "Tus piezas no pueden formar un triángulo pequeño."
   },
+  "validation.rout.BAD_CAPTURE": {
+    "src": "You must take an enemy stone with at least three occupied neighbours.",
+    "out": "Debes capturar una piedra enemiga que tenga al menos tres vecinas ocupadas."
+  },
+  "validation.rout.CAPTURE": {
+    "src": "Select one of the marked enemy stones to capture it.",
+    "out": "Selecciona una de las piedras enemigas marcadas para capturarla."
+  },
+  "validation.rout.CONTINUE": {
+    "src": "Place another stone. You can use the cell you just emptied.",
+    "out": "Coloca otra piedra. Puedes usar la casilla que acabas de vaciar."
+  },
+  "validation.rout.INITIAL_INSTRUCTIONS": {
+    "src": "Place a stone on an unoccupied cell.",
+    "out": "Coloca una piedra en una casilla vacía."
+  },
+  "validation.rout.QUIET": {
+    "src": "A placement without a capture ends your turn.",
+    "out": "Una colocación sin captura termina tu turno."
+  },
+  "validation.rout.WON": {
+    "src": "You have captured the last enemy stone. Your turn is over.",
+    "out": "Has capturado la última piedra enemiga. Tu turno ha terminado."
+  },
   "validation.saltire.EMPTY_FROM": {
     "src": "You are indicating to swap but there is no piece at {{where}}.",
     "out": "Estás indicando un intercambio pero no hay ninguna pieza en {{where}}."
@@ -22990,6 +23022,30 @@
   "variants.reversi.standard-6.name": {
     "src": "Smaller board (6x6)",
     "out": "Tablero más pequeño (6x6)"
+  },
+  "variants.rout.#board.name": {
+    "src": "Side 5 (61 cells)",
+    "out": "Lado 5 (61 casillas)"
+  },
+  "variants.rout.size-2.name": {
+    "src": "Side 2 (7 cells)",
+    "out": "Lado 2 (7 casillas)"
+  },
+  "variants.rout.size-3.name": {
+    "src": "Side 3 (19 cells)",
+    "out": "Lado 3 (19 casillas)"
+  },
+  "variants.rout.size-4.name": {
+    "src": "Side 4 (37 cells)",
+    "out": "Lado 4 (37 casillas)"
+  },
+  "variants.rout.size-6.name": {
+    "src": "Side 6 (91 cells)",
+    "out": "Lado 6 (91 casillas)"
+  },
+  "variants.rout.size-7.name": {
+    "src": "Side 7 (127 cells)",
+    "out": "Lado 7 (127 casillas)"
   },
   "variants.saltire.#board.name": {
     "src": "13x13 board",

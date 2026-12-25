@@ -2303,6 +2303,10 @@
     "src": "In Root Bound, two groups of ‘plants’ spread in lifelike ways and vie for control of territory as space for new growth rapidly dwindles.",
     "out": "Dans Root Bound, deux groupes de « plantes » se propagent de manière réaliste et se disputent le contrôle du territoire à mesure que l'espace pour la nouvelle croissance diminue rapidement."
   },
+  "descriptions.rout": {
+    "src": "Place a stone on any empty cell. If any enemy stone anywhere on the board has at least three neighbours of either or both colours, capture one such stone and place again. Capture the last enemy stone to win.",
+    "out": "Placez une pierre sur n'importe quelle case vide. Si une pierre adverse, où qu'elle se trouve sur le plateau, a au moins trois voisines de l'une ou l'autre couleur (ou des deux), capturez l'une de ces pierres et placez à nouveau une pierre. Capturez la dernière pierre adverse pour gagner."
+  },
   "descriptions.saltire": {
     "src": "Connect your two opposite sides of the board by placing stones and swapping pairs of orthogonally or diagonally adjacent stones. A swap must decrease either the number of crosscuts or the number of supercuts on the board, and it must not increase the number of crosscuts.",
     "out": "Reliez vos deux côtés opposés du plateau en plaçant des pierres et en échangeant des paires de pierres adjacentes de manière orthogonale ou diagonale. Un échange doit réduire le nombre de coupes croisées ou de surcoupes sur le plateau, et ne doit pas augmenter le nombre de coupes croisées."
@@ -5266,6 +5270,10 @@
   "notes.rootbound": {
     "src": "The estimated score shows the scores that the board would resolve to if the game were to end in the current board state. Consequently, the first player who forms a partition will briefly appear to have a maximum score. This will correct itself over the course of the game.\n\nThe implementation currently only provides beginner protection for the first move of the game. Be careful not to merge down to one Dead Group.",
     "out": "Le score estimé indique les scores auxquels le plateau aboutirait si la partie se terminait dans l'état actuel du plateau. Par conséquent, le premier joueur à former une partition semblera brièvement avoir un score maximum. Cela se corrigera au cours de la partie.\n\nL'implémentation n'offre actuellement une protection pour débutant que pour le premier coup de la partie. Veillez à ne pas fusionner l'ensemble jusqu'à n'obtenir qu'un seul groupe mort."
+  },
+  "notes.rout": {
+    "src": "Mark Steere designed Rout with AI assistance in December 2026.\n\nBlack plays first. After the opening placement the second player may swap colours. The stone stays where it is and White plays next.\n\nStones are neighbours if their cells share a side. After each placement, click one marked enemy stone if any are marked. You must then place again, even if the only empty cell is the one you just vacated. A placement without a capture ends your turn. Taking the last enemy stone wins immediately.\n\nIn the side 3 example on the rule sheet, Black wins with c3xc4,a2xd2,b3xa3. Each x identifies a capture. Commas separate placements in the same turn.",
+    "out": "Mark Steere a conçu Rout avec l'aide d'une IA en décembre 2026.\n\nLes Noirs jouent en premier. Après le placement d'ouverture, le second joueur peut échanger les couleurs. La pierre reste là où elle se trouve et les Blancs jouent ensuite.\n\nDes pierres sont voisines si leurs cases partagent un côté. Après chaque placement, cliquez sur une pierre adverse marquée s'il y en a. Vous devez ensuite placer une autre pierre, même si la seule case vide est celle que vous venez de libérer. Un placement sans capture termine votre tour. Prendre la dernière pierre adverse gagne immédiatement.\n\nDans l'exemple du plateau de côté 3 sur la règle du jeu, les Noirs gagnent avec c3xc4,a2xd2,b3xa3. Chaque x indique une capture. Les virgules séparent les placements d'un même tour."
   },
   "notes.scribe": {
     "src": "The glyph reference chart is shown in the left margin. A dot marks each player's most recent placement. When a mini grid fills, glyph points are tallied and the higher score wins that grid (ties go to the player who completed it).",
@@ -14899,6 +14907,30 @@
     "src": "Your pieces cannot form a small triangle.",
     "out": "Vos pièces ne peuvent pas former un petit triangle."
   },
+  "validation.rout.BAD_CAPTURE": {
+    "src": "You must take an enemy stone with at least three occupied neighbours.",
+    "out": "Vous devez prendre une pierre adverse ayant au moins trois voisines occupées."
+  },
+  "validation.rout.CAPTURE": {
+    "src": "Select one of the marked enemy stones to capture it.",
+    "out": "Sélectionnez l'une des pierres adverses marquées pour la capturer."
+  },
+  "validation.rout.CONTINUE": {
+    "src": "Place another stone. You can use the cell you just emptied.",
+    "out": "Placez une autre pierre. Vous pouvez utiliser la case que vous venez de libérer."
+  },
+  "validation.rout.INITIAL_INSTRUCTIONS": {
+    "src": "Place a stone on an unoccupied cell.",
+    "out": "Placez une pierre sur une case non occupée."
+  },
+  "validation.rout.QUIET": {
+    "src": "A placement without a capture ends your turn.",
+    "out": "Un placement sans capture termine votre tour."
+  },
+  "validation.rout.WON": {
+    "src": "You have captured the last enemy stone. Your turn is over.",
+    "out": "Vous avez capturé la dernière pierre adverse. Votre tour est terminé."
+  },
   "validation.saltire.EMPTY_FROM": {
     "src": "You are indicating to swap but there is no piece at {{where}}.",
     "out": "Vous indiquez vouloir faire un échange, mais il n'y a pas de pièce en {{where}}."
@@ -22990,6 +23022,30 @@
   "variants.reversi.standard-6.name": {
     "src": "Smaller board (6x6)",
     "out": "Plateau plus petit (6x6)"
+  },
+  "variants.rout.#board.name": {
+    "src": "Side 5 (61 cells)",
+    "out": "Côté 5 (61 cases)"
+  },
+  "variants.rout.size-2.name": {
+    "src": "Side 2 (7 cells)",
+    "out": "Côté 2 (7 cases)"
+  },
+  "variants.rout.size-3.name": {
+    "src": "Side 3 (19 cells)",
+    "out": "Côté 3 (19 cases)"
+  },
+  "variants.rout.size-4.name": {
+    "src": "Side 4 (37 cells)",
+    "out": "Côté 4 (37 cases)"
+  },
+  "variants.rout.size-6.name": {
+    "src": "Side 6 (91 cells)",
+    "out": "Côté 6 (91 cases)"
+  },
+  "variants.rout.size-7.name": {
+    "src": "Side 7 (127 cells)",
+    "out": "Côté 7 (127 cases)"
   },
   "variants.saltire.#board.name": {
     "src": "13x13 board",

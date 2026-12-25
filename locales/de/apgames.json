@@ -3513,6 +3513,14 @@
       "RAPID_GROWTH": "Sie können eine Gruppe nicht in einem einzelnen Zug in einer geraden Linie von einem bestehenden Stein aus vergrößern.",
       "TOO_MANY_NEIGHBORS": "Ihre Steine dürfen kein kleines Dreieck bilden."
     },
+    "rout": {
+      "INITIAL_INSTRUCTIONS": "Setze einen Stein auf ein unbesetztes Feld.",
+      "CAPTURE": "Wähle einen der markierten gegnerischen Steine aus, um ihn zu schlagen.",
+      "CONTINUE": "Setze einen weiteren Stein. Du kannst das Feld nutzen, das du gerade geleert hast.",
+      "BAD_CAPTURE": "Du musst einen gegnerischen Stein mit mindestens drei besetzten Nachbarn schlagen.",
+      "QUIET": "Ein Setzen ohne Schlagen beendet deinen Zug.",
+      "WON": "Du hast den letzten gegnerischen Stein geschlagen. Dein Zug ist beendet."
+    },
     "saltire": {
       "EMPTY_FROM": "Sie geben an zu tauschen, aber bei {{where}} befindet sich kein Stein.",
       "INITIAL_INSTRUCTIONS": "Wählen Sie einen Punkt, um einen Stein zu platzieren, oder wählen Sie einen Stein zum Tauschen aus.",
@@ -4821,6 +4829,7 @@
     "reversi": "Reversi ist ein Spielklassiker, bei dem Sie versuchen, gegnerische Steine zu schlagen, indem Sie sie zwischen Ihren eigenen Steinen einschließen.",
     "rincala": "Ein rundes Säspiel im Mancala-Stil, bei dem verschiedenfarbige Steine unterschiedliche Werte haben. Sammeln Sie die höchste Punktzahl, um zu gewinnen.",
     "rootbound": "In Root Bound breiten sich zwei Gruppen von „Pflanzen“ auf lebensnahe Weise aus und wetteifern um die Kontrolle über Territorium, während der Platz für neues Wachstum rasch schwindet.",
+    "rout": "Setze einen Stein auf ein beliebiges freies Feld. Wenn ein gegnerischer Stein irgendwo auf dem Brett mindestens drei Nachbarn einer oder beider Farben hat, schlage einen solchen Stein und setze erneut. Schlage den letzten gegnerischen Stein, um zu gewinnen.",
     "saltire": "Verbinden Sie Ihre zwei gegenüberliegenden Seiten des Bretts, indem Sie Steine platzieren und Paare orthogonal oder diagonal benachbarter Steine tauschen. Ein Tausch muss entweder die Anzahl der Kreuzschnitte oder die Anzahl der Supercuts auf dem Brett verringern und darf die Anzahl der Kreuzschnitte nicht erhöhen.",
     "scaffold": "Scaffold ist ein unentschiedenfreies Verbindungsspiel, das auf den Schnittpunkten eines Quadratgitters mit Steinen (wie bei Go) gespielt wird. Schwarz versucht, die N-S-Ränder des Bretts zu verbinden, Weiß die O-W-Ränder mit einer orthogonal verbundenen Gruppe. Platzieren Sie in Ihrem Zug einen Stein Ihrer Farbe auf einem freien Punkt. Platzieren Sie dann, wenn möglich, einen Stein Ihrer Farbe auf einem freien Punkt, der orthogonal an zwei Gruppen Ihrer Farbe angrenzt, und fahren Sie mit solchen Platzierungen fort, bis keine mehr möglich sind.",
     "scribe": "Ein Stift-und-Papier-Spiel auf einem 9×9-Supergitter aus neun 3×3-Minigittern. Gewinne die meisten Minigitter oder bilde in der fortgeschrittenen Variante die wertvollste Superglyphe aus deinen Siegen.",
@@ -5310,6 +5319,7 @@
     "quincunx": "Ein Spiel besteht aus so vielen Runden, wie es Spieler gibt. Die höchste angesammelte Punktzahl gewinnt.\n\nGrundwertung: Addiere für jede orthogonal angrenzende Karte die Ränge zusammen.\n* 2-9 mit passendem Ass: Gewinn, ansonsten Verlust\n* 10: keine Wirkung\n* 11: eine Karte ziehen\n* 12-19: Gewinn Summe - 10\n* 20: eine Karte ziehen\n\nPaare: Für jede orthogonal angrenzende Karte desselben Rangs erhältst du 5 Punkte. (**Ausnahme:** Wenn dieses Paar auch Teil eines Sets ist, wird es *nicht* zusätzlich als Paar gewertet.)\n\nSets: Wenn die platzierte Karte eine Linie (einschließlich diagonal) aus drei *oder mehr* Karten desselben Rangs bildet, erhältst du 30 Punkte für jede Linie.\n\nStraßen: Wenn die platzierte Karte eine Sequenz von drei oder mehr Karten in Rangfolge entlang einer Linie (einschließlich diagonal) bildet oder erweitert, erhältst du 20 Punkte für jede Linie.\n\nPower Play: Wenn du ein Ass oder eine Krone orthogonal angrenzend an das passende Ass oder die passende Krone gespielt hast, erhältst du die Anzahl an Punkten, die der Summe der Ränge aller *anderen* Karten im Tableau entspricht, die diese Farbe teilen.\n\nWeitere Informationen zum Decktet-System findest du auf der [offiziellen Decktet-Website](https://www.decktet.com). Karten auf den Händen der Spieler sind vor Beobachtern und Gegnern verborgen.",
     "rincala": "Aus bestimmten Gründen sind die Farben stattdessen Rot (4 Punkte), Blau (3 Punkte), Grün (2 Punkte), Gelb (1 Punkt). Außerdem endet das Spiel, sobald ein Spieler mehr als die Hälfte der Punkte erzielt (>=26 Punkte).",
     "rootbound": "Die geschätzte Punktzahl zeigt die Punkte an, die das Spielbrett ergeben würde, wenn das Spiel im aktuellen Brettzustand enden würde. Folglich sieht es für den ersten Spieler, der eine Partition bildet, kurzzeitig so aus, als hätte er eine maximale Punktzahl. Dies korrigiert sich im Laufe des Spiels von selbst.\n\nDie Implementierung bietet derzeit nur einen Anfängerschutz für den ersten Zug des Spiels. Achte darauf, dich nicht zu einer einzigen toten Gruppe (Dead Group) zusammenzuschließen.",
+    "rout": "Mark Steere hat Rout im Dezember 2026 mit Hilfe von KI entworfen.\n\nSchwarz beginnt. Nach dem ersten Setzen darf der zweite Spieler die Farben tauschen. Der Stein bleibt an seiner Position und Weiß zieht als Nächstes.\n\nSteine sind Nachbarn, wenn ihre Felder eine Seite teilen. Klicke nach jedem Setzen auf einen markierten gegnerischen Stein, falls einer markiert ist. Du musst dann erneut setzen, selbst wenn das einzige freie Feld dasjenige ist, das du gerade geleert hast. Ein Setzen ohne Schlagen beendet deinen Zug. Das Schlagen des letzten gegnerischen Steins gewinnt sofort.\n\nIm Beispiel der Seitenlänge 3 auf dem Regelblatt gewinnt Schwarz mit c3xc4,a2xd2,b3xa3. Jedes x kennzeichnet einen Schlagzug. Kommas trennen Setzaktionen im selben Zug.",
     "scribe": "Die Glyphen-Referenztabelle wird am linken Rand angezeigt. Ein Punkt markiert die jeweils letzte Platzierung jedes Spielers. Wenn sich ein Minigitter füllt, werden die Glyphenpunkte zusammengezählt und die höhere Punktzahl gewinnt dieses Gitter (bei Gleichstand gewinnt der Spieler, der es fertiggestellt hat).",
     "selfo": "Die Startaufstellung ist zufällig: Die Steine beider Spieler sind über das Spielbrett verstreut, wobei kein Stein bereits eingeschlossen ist, kein Spieler bereits verbunden ist und es keinen sofortigen Sieg für den ersten Spieler gibt.\n\nWenn Sie an der Reihe sind, bewegen Sie einen Ihrer Steine auf ein angrenzendes freies Feld. Sie gewinnen, indem Sie so ziehen, dass alle Ihre Steine eine einzige Gruppe aus untereinander angrenzenden Steinen bilden; nur der Spieler, der gerade gezogen hat, kann auf diese Weise gewinnen. Ein Spieler, der keinen legalen Zug hat, verliert.\n\nEin Stein ist _eingeschlossen_, wenn Ihre Steine sich nicht mehr alle über Felder erreichen können, die nicht vom Gegner besetzt sind, weil gegnerische Steine und der Brettrand sie begrenzen. Wenn nach einem Zug beide Spieler eingeschlossene Steine haben, kann keiner mehr alle Steine verbinden und das Spiel endet unentschieden. In der Variante **Kein Einschließen** ist ein Zug, der einen gegnerischen Stein einschließen würde, nicht erlaubt, es sei denn, dieser Zug gewinnt das Spiel direkt.\n\nDer zweite Spieler darf nach dem ersten Zug die Pie-Regel anwenden, um die Seiten zu tauschen.",
     "sentinel": "Vigil-Spiele sind eine Klasse von Strategiespielen, bei denen die Spieler eine ununterbrochene Sichtlinie zwischen ihren Steinen und einem bestimmten Referenzpunkt oder einer Region des Spielbretts aufrechterhalten müssen. Das erste dokumentierte Vigil-Spiel ist Kastellet aus dem Jahr 1892.\n\nSentinel ist ein Vigil-Spiel, bei dem die Spieler immer mindestens eine Sichtlinie zum Zentrum des Spielbretts haben müssen. Sentinel ist das zweite abstrakte Spiel dieses Genres (nach mehr als 130 Jahren!), das typische Bewegungs- und Schlagludeme mit permanenter Sichtlinienkontrolle des zentralen Feldes kombiniert.\n\nDas Spiel kombiniert Vorwärtsbewegung mit dem Säen von Stapeln, was die einzige Möglichkeit für Armeen ist, ihre Größe zu vergrößern.",
@@ -9108,6 +9118,26 @@
       },
       "#objective": {
         "name": "Standard-Spielziel"
+      }
+    },
+    "rout": {
+      "size-2": {
+        "name": "Seitenlänge 2 (7 Felder)"
+      },
+      "size-3": {
+        "name": "Seitenlänge 3 (19 Felder)"
+      },
+      "size-4": {
+        "name": "Seitenlänge 4 (37 Felder)"
+      },
+      "#board": {
+        "name": "Seitenlänge 5 (61 Felder)"
+      },
+      "size-6": {
+        "name": "Seitenlänge 6 (91 Felder)"
+      },
+      "size-7": {
+        "name": "Seitenlänge 7 (127 Felder)"
       }
     },
     "saltire": {

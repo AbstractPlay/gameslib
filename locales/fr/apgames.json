@@ -3513,6 +3513,14 @@
       "RAPID_GROWTH": "Vous ne pouvez pas agrandir un groupe en ligne droite depuis une pièce existante au cours d'un seul tour.",
       "TOO_MANY_NEIGHBORS": "Vos pièces ne peuvent pas former un petit triangle."
     },
+    "rout": {
+      "INITIAL_INSTRUCTIONS": "Placez une pierre sur une case non occupée.",
+      "CAPTURE": "Sélectionnez l'une des pierres adverses marquées pour la capturer.",
+      "CONTINUE": "Placez une autre pierre. Vous pouvez utiliser la case que vous venez de libérer.",
+      "BAD_CAPTURE": "Vous devez prendre une pierre adverse ayant au moins trois voisines occupées.",
+      "QUIET": "Un placement sans capture termine votre tour.",
+      "WON": "Vous avez capturé la dernière pierre adverse. Votre tour est terminé."
+    },
     "saltire": {
       "EMPTY_FROM": "Vous indiquez vouloir faire un échange, mais il n'y a pas de pièce en {{where}}.",
       "INITIAL_INSTRUCTIONS": "Sélectionnez un point pour placer une pièce, ou sélectionnez une pièce à échanger.",
@@ -4821,6 +4829,7 @@
     "reversi": "Reversi est un jeu classique où vous tentez de capturer les pièces de votre adversaire en les prenant en sandwich entre les vôtres.",
     "rincala": "Un jeu de semailles circulaire de style Mancala où les pièces de différentes couleurs ont des valeurs différentes. Accumulez le score le plus élevé pour gagner.",
     "rootbound": "Dans Root Bound, deux groupes de « plantes » se propagent de manière réaliste et se disputent le contrôle du territoire à mesure que l'espace pour la nouvelle croissance diminue rapidement.",
+    "rout": "Placez une pierre sur n'importe quelle case vide. Si une pierre adverse, où qu'elle se trouve sur le plateau, a au moins trois voisines de l'une ou l'autre couleur (ou des deux), capturez l'une de ces pierres et placez à nouveau une pierre. Capturez la dernière pierre adverse pour gagner.",
     "saltire": "Reliez vos deux côtés opposés du plateau en plaçant des pierres et en échangeant des paires de pierres adjacentes de manière orthogonale ou diagonale. Un échange doit réduire le nombre de coupes croisées ou de surcoupes sur le plateau, et ne doit pas augmenter le nombre de coupes croisées.",
     "scaffold": "Scaffold est un jeu de connexion sans égalité joué sur les intersections d'une grille carrée à l'aide de pierres (comme au Go). Noir tente de relier les bords N-S du plateau, Blanc E-O avec un groupe connecté orthogonalement. À votre tour, placez une pierre de votre couleur sur un point vide. Ensuite, si possible, placez une pierre de votre couleur sur un point vide orthogonalement adjacent à deux groupes de votre couleur, et continuez à effectuer de tels placements jusqu'à ce que ce ne soit plus possible.",
     "scribe": "Un jeu papier-crayon sur une super-grille 9×9 composée de neuf mini-grilles 3×3. Remportez le plus grand nombre de mini-grilles ou, dans la variante avancée, formez le super-glyphe de plus grande valeur grâce à vos victoires.",
@@ -5310,6 +5319,7 @@
     "quincunx": "Une partie se compose d'autant de manches qu'il y a de joueurs. Le score cumulé le plus élevé l'emporte.\n\nDécompte de base des points : Pour chaque carte orthogonalement adjacente, additionnez les valeurs.\n* 2-9 avec As correspondant : gain, sinon perte\n* 10 : aucun effet\n* 11 : piochez une carte\n* 12-19 : gagnez la somme - 10\n* 20 : piochez une carte\n\nPaires : Pour chaque carte orthogonalement adjacente de même valeur, gagnez 5 points. (**Exception :** Si cette paire fait également partie d'un brelan/carré, elle ne *compte pas* aussi comme une paire.)\n\nSéries : Si la carte posée crée une ligne (y compris en diagonale) de trois cartes *ou plus* de même valeur, gagnez 30 points pour chaque ligne.\n\nSuites : Si la carte posée crée ou prolonge une séquence de trois cartes ou plus par ordre de valeur le long d'une ligne (y compris en diagonale), gagnez 20 points pour chaque ligne.\n\nCoup d'éclat (Power play) : Si vous avez joué un As ou une Couronne de manière orthogonalement adjacente à l'As ou la Couronne correspondante, marquez un nombre de points égal à la somme des valeurs de toutes les *autres* cartes du tableau partageant cette enseigne.\n\nPlus d'informations sur le système Decktet sont disponibles sur le [site officiel de Decktet](https://www.decktet.com). Les cartes dans la main des joueurs sont cachées aux spectateurs et aux adversaires.",
     "rincala": "Pour certaines raisons, les couleurs sont plutôt le rouge (4 pts), le bleu (3 pts), le vert (2 pts) et le jaune (1 pt). De plus, la partie se termine dès qu'un joueur obtient plus de la moitié des points (>=26 pts).",
     "rootbound": "Le score estimé indique les scores auxquels le plateau aboutirait si la partie se terminait dans l'état actuel du plateau. Par conséquent, le premier joueur à former une partition semblera brièvement avoir un score maximum. Cela se corrigera au cours de la partie.\n\nL'implémentation n'offre actuellement une protection pour débutant que pour le premier coup de la partie. Veillez à ne pas fusionner l'ensemble jusqu'à n'obtenir qu'un seul groupe mort.",
+    "rout": "Mark Steere a conçu Rout avec l'aide d'une IA en décembre 2026.\n\nLes Noirs jouent en premier. Après le placement d'ouverture, le second joueur peut échanger les couleurs. La pierre reste là où elle se trouve et les Blancs jouent ensuite.\n\nDes pierres sont voisines si leurs cases partagent un côté. Après chaque placement, cliquez sur une pierre adverse marquée s'il y en a. Vous devez ensuite placer une autre pierre, même si la seule case vide est celle que vous venez de libérer. Un placement sans capture termine votre tour. Prendre la dernière pierre adverse gagne immédiatement.\n\nDans l'exemple du plateau de côté 3 sur la règle du jeu, les Noirs gagnent avec c3xc4,a2xd2,b3xa3. Chaque x indique une capture. Les virgules séparent les placements d'un même tour.",
     "scribe": "Le tableau de référence des glyphes est affiché dans la marge de gauche. Un point indique le dernier coup de chaque joueur. Lorsqu'une mini-grille est remplie, les points de glyphe sont comptabilisés et le score le plus élevé remporte cette grille (en cas d'égalité, la victoire revient au joueur qui l'a complétée).",
     "selfo": "La position de départ est aléatoire : les pièces des deux joueurs sont dispersées sur le plateau, sans qu'aucune pièce ne soit déjà encerclée, qu'aucun joueur ne soit déjà connecté et sans victoire immédiate pour le premier joueur.\n\nÀ votre tour, déplacez l'une de vos pièces vers une case vide adjacente. Vous gagnez en vous déplaçant de sorte que toutes vos pièces forment un groupe unique de pièces mutuellement adjacentes ; seul le joueur qui vient de jouer peut gagner de cette façon. Un joueur qui n'a aucun coup légal perd.\n\nUne pièce est _encerclée_ lorsque vos pièces ne peuvent pas toutes s'atteindre via des cases non occupées par votre adversaire, car les pièces adverses et le bord du plateau en isolent certaines. Si, après un coup, les deux joueurs ont des pièces encerclées, aucun ne pourra jamais se connecter et la partie est nulle. Avec la variante **Sans encerclement**, un coup qui encerclerait une pièce adverse n'est pas autorisé, à moins que ce coup ne gagne immédiatement la partie.\n\nLe second joueur peut utiliser la règle du gâteau pour échanger les rôles après le premier coup.",
     "sentinel": "Les jeux de vigilance (Vigil Games) sont une catégorie de jeux de stratégie dans lesquels les joueurs doivent maintenir une ligne de vue ininterrompue entre leurs pièces et un point ou une région de référence désigné sur le plateau. Le premier jeu de vigilance répertorié est Kastellet en 1892.\n\nSentinel est un jeu de vigilance où les joueurs doivent toujours conserver au moins une ligne de vue vers le centre du plateau. Sentinel est le deuxième jeu abstrait de ce genre (après plus de 130 ans !), combinant des ludèmes classiques de déplacement et de capture avec un contrôle permanent par ligne de vue de la case centrale.\n\nLe jeu mêle déplacement vers l'avant et égrenage de piles, ce qui constitue le seul moyen pour les armées d'augmenter leur taille.",
@@ -9108,6 +9118,26 @@
       },
       "#objective": {
         "name": "Objectif par défaut"
+      }
+    },
+    "rout": {
+      "size-2": {
+        "name": "Côté 2 (7 cases)"
+      },
+      "size-3": {
+        "name": "Côté 3 (19 cases)"
+      },
+      "size-4": {
+        "name": "Côté 4 (37 cases)"
+      },
+      "#board": {
+        "name": "Côté 5 (61 cases)"
+      },
+      "size-6": {
+        "name": "Côté 6 (91 cases)"
+      },
+      "size-7": {
+        "name": "Côté 7 (127 cases)"
       }
     },
     "saltire": {

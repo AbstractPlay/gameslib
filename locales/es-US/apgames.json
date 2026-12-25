@@ -3513,6 +3513,14 @@
       "RAPID_GROWTH": "No puedes hacer crecer un grupo en línea recta desde una pieza existente en un solo turno.",
       "TOO_MANY_NEIGHBORS": "Tus piezas no pueden formar un triángulo pequeño."
     },
+    "rout": {
+      "INITIAL_INSTRUCTIONS": "Coloca una piedra en una casilla vacía.",
+      "CAPTURE": "Selecciona una de las piedras enemigas marcadas para capturarla.",
+      "CONTINUE": "Coloca otra piedra. Puedes usar la casilla que acabas de vaciar.",
+      "BAD_CAPTURE": "Debes capturar una piedra enemiga que tenga al menos tres vecinas ocupadas.",
+      "QUIET": "Una colocación sin captura termina tu turno.",
+      "WON": "Has capturado la última piedra enemiga. Tu turno ha terminado."
+    },
     "saltire": {
       "EMPTY_FROM": "Estás indicando un intercambio pero no hay ninguna pieza en {{where}}.",
       "INITIAL_INSTRUCTIONS": "Selecciona un punto para colocar una pieza, o selecciona una pieza para intercambiar.",
@@ -4821,6 +4829,7 @@
     "reversi": "Reversi es un juego clásico en el que intentas capturar las piezas de tu oponente atrapándolas entre las tuyas.",
     "rincala": "Un juego de siembra estilo Mancala por rondas donde las piezas de diferentes colores tienen diferentes valores. Acumula la puntuación más alta para ganar.",
     "rootbound": "En Root Bound, dos grupos de ‘plantas’ se extienden de formas muy realistas y compiten por el control del territorio a medida que el espacio para nuevos brotes se reduce rápidamente.",
+    "rout": "Coloca una piedra en cualquier casilla vacía. Si alguna piedra enemiga en cualquier parte del tablero tiene al menos tres vecinas de uno o ambos colores, captura una de esas piedras y vuelve a colocar. Captura la última piedra enemiga para ganar.",
     "saltire": "Conecta tus dos lados opuestos del tablero colocando fichas y cambiando pares de fichas adyacentes ortogonal o diagonalmente. Un intercambio debe reducir la cantidad de cortes cruzados (crosscuts) o de supercortes (supercuts) en el tablero, y no debe aumentar la cantidad de cortes cruzados.",
     "scaffold": "Scaffold es un juego de conexión sin empates que se juega en las intersecciones de una cuadrícula cuadrada utilizando fichas (como en Go). Las negras intentan conectar los bordes N-S del tablero y las blancas los bordes E-O con un grupo conectado ortogonalmente. En tu turno, coloca una ficha de tu color en un punto vacío. Luego, si es posible, coloca una ficha de tu color en un punto vacío que esté ortogonalmente adyacente a dos grupos de tu color, y continúa haciendo dichas colocaciones hasta que no queden más posibles.",
     "scribe": "Un juego de papel y lápiz en una supercuadrícula de 9×9 compuesta por nueve minicuadrículas de 3×3. Gana la mayor cantidad de minicuadrículas o, en el juego avanzado, forma el superglifo de mayor valor a partir de tus victorias.",
@@ -5310,6 +5319,7 @@
     "quincunx": "Una partida consta de tantas rondas como jugadores haya. La puntuación acumulada más alta gana.\n\nPuntuación básica: Por cada carta adyacente ortogonalmente, suma los rangos.\n* 2-9 con As coincidente: gana puntos, de lo contrario pierde\n* 10: sin efecto\n* 11: roba una carta\n* 12-19: gana la suma - 10\n* 20: roba una carta\n\nParejas: Por cada carta adyacente ortogonalmente que sea del mismo rango, gana 5 puntos. (**Excepción:** Si esa pareja también forma parte de un conjunto, *no* puntúa también como pareja).\n\nConjuntos: Si la carta colocada crea una línea (incluida la diagonal) de tres *o más* cartas del mismo rango, gana 30 ptos por cada línea.\n\nEscaleras: Si la carta colocada crea o extiende una secuencia de tres o más cartas en orden de rango a lo largo de una línea (incluida la diagonal), gana 20 puntos por cada línea.\n\nJugada de poder: Si jugaste un As o Corona adyacente ortogonalmente al As o Corona coincidente, obtén la cantidad de puntos igual a la suma de los rangos de todas las *demás* cartas en la mesa que compartan ese palo.\n\nPuedes encontrar más información sobre el sistema Decktet en el [sitio web oficial de Decktet](https://www.decktet.com). Las cartas en las manos de los jugadores están ocultas para observadores y oponentes.",
     "rincala": "Por ciertas razones, los colores son en su lugar rojo (4 ptos), azul (3 ptos), verde (2 ptos), amarillo (1 pto). Además, el juego termina tan pronto como un jugador gana más de la mitad de los puntos (>=26 ptos).",
     "rootbound": "La puntuación estimada muestra las puntuaciones en las que se resolvería el tablero si el juego terminara en el estado actual. En consecuencia, el primer jugador que forme una partición parecerá tener brevemente una puntuación máxima. Esto se corregirá a lo largo de la partida.\n\nActualmente, la implementación solo proporciona protección de principiante para el primer movimiento de la partida. Ten cuidado de no fusionar todo en un solo Grupo Muerto.",
+    "rout": "Mark Steere diseñó Rout con ayuda de IA en diciembre de 2026.\n\nLas negras juegan primero. Después de la colocación inicial, el segundo jugador puede cambiar de color. La piedra se queda donde está y las blancas juegan a continuación.\n\nLas piedras son vecinas si sus casillas comparten un lado. Después de cada colocación, haz clic en una piedra enemiga marcada si hay alguna. Luego debes colocar otra piedra, incluso si la única casilla vacía es la que acabas de desocupar. Una colocación sin captura termina tu turno. Capturar la última piedra enemiga gana inmediatamente.\n\nEn el ejemplo de lado 3 en la hoja de reglas, las negras ganan con c3xc4,a2xd2,b3xa3. Cada x identifica una captura. Las comas separan las colocaciones dentro del mismo turno.",
     "scribe": "La tabla de referencia de glifos se muestra en el margen izquierdo. Un punto marca la colocación más reciente de cada jugador. Cuando una minicuadrícula se llena, se cuentan los puntos de los glifos y la puntuación más alta gana esa cuadrícula (los empates son para el jugador que la completó).",
     "selfo": "La posición inicial es aleatoria: las piezas de ambos jugadores están dispersas por el tablero, sin ninguna pieza rodeada previamente, ningún jugador conectado aún y sin victoria inmediata para el primer jugador.\n\nEn tu turno, mueve una de tus piezas a una casilla vacía adyacente. Ganas si realizas un movimiento de modo que todas tus piezas formen un solo grupo de piezas adyacentes entre sí; solo el jugador que acaba de mover puede ganar de esta forma. Un jugador que no tenga movimientos legales pierde.\n\nUna pieza está _encerrada_ cuando tus piezas no pueden alcanzarse todas entre sí a través de casillas no ocupadas por tu oponente, debido a que las piezas opuestas y el borde del tablero bloquean a algunas de ellas. Si, después de un movimiento, ambos jugadores tienen piezas encerradas, ninguno podrá conectarse jamás y la partida termina en empate. Con la variante **Sin encierro**, no se permite un movimiento que encierre a una pieza oponente, a menos que ese movimiento gane la partida de inmediato.\n\nEl segundo jugador puede usar la regla del pastel para cambiar de bando después del primer movimiento.",
     "sentinel": "Los juegos de vigilia (Vigil Games) son una clase de juegos de estrategia en los que los jugadores deben mantener una línea de visión ininterrumpida entre sus piezas y un punto de referencia o región designada del tablero. El primer juego de vigilia registrado es Kastellet de 1892.\n\nSentinel es un juego de vigilia donde los jugadores siempre necesitan tener al menos una línea de visión hacia el centro del tablero. ¡Sentinel es el segundo juego abstracto de este género (después de más de 130 años!), mezclando ludemas típicos de movimiento y captura con un control permanente de la línea de visión de la casilla central.\n\nEl juego combina el movimiento hacia adelante con la siembra de pilas, que son la única forma en que los ejércitos aumentan su tamaño.",
@@ -9108,6 +9118,26 @@
       },
       "#objective": {
         "name": "Objetivo por defecto"
+      }
+    },
+    "rout": {
+      "size-2": {
+        "name": "Lado 2 (7 casillas)"
+      },
+      "size-3": {
+        "name": "Lado 3 (19 casillas)"
+      },
+      "size-4": {
+        "name": "Lado 4 (37 casillas)"
+      },
+      "#board": {
+        "name": "Lado 5 (61 casillas)"
+      },
+      "size-6": {
+        "name": "Lado 6 (91 casillas)"
+      },
+      "size-7": {
+        "name": "Lado 7 (127 casillas)"
       }
     },
     "saltire": {

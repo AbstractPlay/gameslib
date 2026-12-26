@@ -1975,6 +1975,10 @@
     "src": "A 4-in-a-row game where pieces enter from active sides that rotate after each turn, and placing a piece flips all adjacent pieces.",
     "out": "Ein 4-in-einer-Reihe-Spiel, bei dem Steine von aktiven Seiten eingebracht werden, die sich nach jedem Zug drehen, und das Platzieren eines Steins alle benachbarten Steine umdreht."
   },
+  "descriptions.lag": {
+    "src": "On a hexagonal board, move a pawn as many cells as the number of your connected groups. Fewest groups when your opponent cannot move wins.",
+    "out": "Bewege auf einem sechseckigen Spielbrett einen Bauern um so viele Felder, wie du verbundene Gruppen hast. Wer die wenigsten Gruppen hat, wenn der Gegner nicht mehr ziehen kann, gewinnt."
+  },
   "descriptions.lasca": {
     "src": "A Draughts variant where captured pieces remain on the board and can be freed later. Immobilize your opponent to win.",
     "out": "Eine Dame-Variante, bei der geschlagene Steine auf dem Brett bleiben und später befreit werden können. Machen Sie Ihren Gegner zugunfähig, um zu gewinnen."
@@ -4311,6 +4315,10 @@
     "src": "Krypte",
     "out": "Krypte"
   },
+  "names.lag": {
+    "src": "Lag",
+    "out": "Lag"
+  },
   "names.lasca": {
     "src": "Lasca",
     "out": "Lasca"
@@ -5175,6 +5183,10 @@
     "src": "Several competing opening protocols exist, but the most common ruleset is the Naihe Ruleset, used by tournaments at the Bishop Museum in Hawaii and described in the BGG reference. This is what is implemented here.",
     "out": "Es gibt mehrere konkurrierende Eröffnungsprotokolle, aber das gebräuchlichste Regelwerk ist das Naihe-Regelwerk, das bei Turnieren im Bishop Museum auf Hawaii verwendet und in der BGG-Referenz beschrieben wird. Dieses ist hier implementiert."
   },
+  "notes.lag": {
+    "src": "Designed by Takuro Kawasaki. Each player begins with eleven pawns on the two rows nearest their side. A set of adjacent friendly pawns is one **object**; your movement distance equals your object count on the meter. You may jump over any pawns along a straight line, capture on the destination, and never land on a friend. Moves are forward by default; sideways only when they reduce your object count; never backward. After each move both players update their object counts. If the player to move has no legal move, the game ends; fewer objects wins, with ties going to the player who could not move.",
+    "out": "Entworfen von Takuro Kawasaki. Jeder Spieler beginnt mit elf Bauern auf den zwei Reihen, die seiner Seite am nächsten liegen. Eine Gruppe angrenzender eigener Bauern bildet ein **Objekt**; deine Zugweite entspricht deiner Objektanzahl auf der Leiste. Du darfst beliebige Bauern in gerader Linie überspringen, auf dem Zielfeld schlagen und niemals auf einem eigenen Bauern landen. Züge verlaufen standardmäßig nach vorne; seitwärts nur, wenn sie deine Objektanzahl verringern; niemals rückwärts. Nach jedem Zug aktualisieren beide Spieler ihre Objektanzahl. Hat der Spieler am Zug keinen legalen Zug mehr, endet das Spiel; wer weniger Objekte hat, gewinnt. Bei Gleichstand gewinnt der Spieler, der nicht mehr ziehen konnte."
+  },
   "notes.lasca": {
     "src": "Maneuverability is a measure of how close your pieces are to promoting. Your maximum maneuverability is the board size times the number of stacks you control.\n\nMaterial is calculated by giving you a point for every friendly piece in a stack you control, plus an extra point if you have an officer on top of that stack.",
     "out": "Manövrierfähigkeit ist ein Maß dafür, wie nah deine Steine an der Umwandlung sind. Deine maximale Manövrierfähigkeit entspricht der Brettgröße multipliziert mit der Anzahl der Stapel, die du kontrollierst.\n\nMaterial wird berechnet, indem du einen Punkt für jeden eigenen Stein in einem von dir kontrollierten Stapel erhältst, plus einen Extra-Punkt, wenn sich ein Offizier an der Spitze dieses Stapels befindet."
@@ -5822,6 +5834,10 @@
   "status.killallgo.UNDECIDED": {
     "src": "Not yet chosen",
     "out": "Noch nicht gewählt"
+  },
+  "status.lag.OBJECTS": {
+    "src": "Objects",
+    "out": "Objekte"
   },
   "status.lasca.MATERIAL": {
     "src": "Material",
@@ -11790,6 +11806,38 @@
   "validation.krypte.SIMULTANEOUS": {
     "src": "Moves that would create winning lines for both players simultaneously are not allowed.",
     "out": "Züge, die gleichzeitig Gewinnlinien für beide Spieler erzeugen würden, sind nicht erlaubt."
+  },
+  "validation.lag.BACKWARD": {
+    "src": "Pawns cannot move backward.",
+    "out": "Bauern dürfen sich nicht rückwärts bewegen."
+  },
+  "validation.lag.BAD_MOVE": {
+    "src": "That move is not legal.",
+    "out": "Dieser Zug ist nicht erlaubt."
+  },
+  "validation.lag.FRIENDLY_DEST": {
+    "src": "You cannot land on a friendly pawn.",
+    "out": "Du kannst nicht auf einem eigenen Bauern landen."
+  },
+  "validation.lag.GAMEOVER": {
+    "src": "The game is already over.",
+    "out": "Das Spiel ist bereits beendet."
+  },
+  "validation.lag.INITIAL_INSTRUCTIONS": {
+    "src": "Select one of your pawns then a destination in a legal direction.",
+    "out": "Wähle einen deiner Bauern und dann ein Zielfeld in einer erlaubten Richtung."
+  },
+  "validation.lag.NOT_YOURS": {
+    "src": "You can only move your own pawns.",
+    "out": "Du kannst nur deine eigenen Bauern bewegen."
+  },
+  "validation.lag.PARTIAL": {
+    "src": "Select the destination for this pawn, or select a different pawn.",
+    "out": "Wähle das Zielfeld für diesen Bauern oder wähle einen anderen Bauern."
+  },
+  "validation.lag.SIDEWAYS": {
+    "src": "Sideways moves are only allowed when they reduce your number of objects.",
+    "out": "Seitwärtszüge sind nur erlaubt, wenn sie deine Objektanzahl verringern."
   },
   "validation.lasca.INITIAL_INSTRUCTIONS": {
     "src": "Select a stack with your piece on top to move.",

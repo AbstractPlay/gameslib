@@ -1975,6 +1975,10 @@
     "src": "A 4-in-a-row game where pieces enter from active sides that rotate after each turn, and placing a piece flips all adjacent pieces.",
     "out": "Un gioco 4-in-fila in cui i pezzi entrano da lati attivi che ruotano dopo ogni turno, e il posizionamento di un pezzo ribalta tutti i pezzi adiacenti."
   },
+  "descriptions.lag": {
+    "src": "On a hexagonal board, move a pawn as many cells as the number of your connected groups. Fewest groups when your opponent cannot move wins.",
+    "out": "Su una scacchiera esagonale, muovi una pedina di un numero di caselle pari al numero dei tuoi gruppi connessi. Vince chi possiede meno gruppi quando l'avversario non può muoversi."
+  },
   "descriptions.lasca": {
     "src": "A Draughts variant where captured pieces remain on the board and can be freed later. Immobilize your opponent to win.",
     "out": "Una variante della Dama in cui i pezzi catturati rimangono sul tabellone e possono essere liberati in seguito. Immobilizza il tuo avversario per vincere."
@@ -4311,6 +4315,10 @@
     "src": "Krypte",
     "out": "Krypte"
   },
+  "names.lag": {
+    "src": "Lag",
+    "out": "Lag"
+  },
   "names.lasca": {
     "src": "Lasca",
     "out": "Lasca"
@@ -5175,6 +5183,10 @@
     "src": "Several competing opening protocols exist, but the most common ruleset is the Naihe Ruleset, used by tournaments at the Bishop Museum in Hawaii and described in the BGG reference. This is what is implemented here.",
     "out": "Esistono diversi protocolli di apertura in concorrenza tra loro, ma il regolamento più comune è il regolamento Naihe, utilizzato nei tornei presso il Bishop Museum alle Hawaii e descritto nel riferimento su BGG. Questo è ciò che è implementato qui."
   },
+  "notes.lag": {
+    "src": "Designed by Takuro Kawasaki. Each player begins with eleven pawns on the two rows nearest their side. A set of adjacent friendly pawns is one **object**; your movement distance equals your object count on the meter. You may jump over any pawns along a straight line, capture on the destination, and never land on a friend. Moves are forward by default; sideways only when they reduce your object count; never backward. After each move both players update their object counts. If the player to move has no legal move, the game ends; fewer objects wins, with ties going to the player who could not move.",
+    "out": "Ideato da Takuro Kawasaki. Ogni giocatore inizia con undici pedine sulle due righe più vicine al proprio lato. Un insieme di pedine amiche adiacenti costituisce un **oggetto**; la tua distanza di movimento equivale al numero dei tuoi oggetti indicato sul contatore. Puoi scavalcare qualsiasi pedina lungo una linea retta, catturare sulla casella di destinazione e mai atterrare su una pedina amica. Le mosse sono in avanti per impostazione predefinita; lateralmente solo se riducono il tuo numero di oggetti; mai all'indietro. Dopo ogni mossa entrambi i giocatori aggiornano il proprio conteggio degli oggetti. Se il giocatore di turno non ha mosse legali, la partita termina; vince chi ha meno oggetti, con la parità a favore del giocatore che non poteva muovere."
+  },
   "notes.lasca": {
     "src": "Maneuverability is a measure of how close your pieces are to promoting. Your maximum maneuverability is the board size times the number of stacks you control.\n\nMaterial is calculated by giving you a point for every friendly piece in a stack you control, plus an extra point if you have an officer on top of that stack.",
     "out": "La manovrabilità è una misura di quanto i tuoi pezzi siano vicini alla promozione. La tua manovrabilità massima è pari alla dimensione del tabellone moltiplicata per il numero di pile che controlli.\n\nIl materiale viene calcolato assegnandoti un punto per ogni pezzo amico in una pila che controlli, più un punto extra se hai un ufficiale in cima a quella pila."
@@ -5822,6 +5834,10 @@
   "status.killallgo.UNDECIDED": {
     "src": "Not yet chosen",
     "out": "Non ancora scelto"
+  },
+  "status.lag.OBJECTS": {
+    "src": "Objects",
+    "out": "Oggetti"
   },
   "status.lasca.MATERIAL": {
     "src": "Material",
@@ -11790,6 +11806,38 @@
   "validation.krypte.SIMULTANEOUS": {
     "src": "Moves that would create winning lines for both players simultaneously are not allowed.",
     "out": "Le mosse che creerebbero linee vincenti per entrambi i giocatori contemporaneamente non sono consentite."
+  },
+  "validation.lag.BACKWARD": {
+    "src": "Pawns cannot move backward.",
+    "out": "Le pedine non possono muoversi all'indietro."
+  },
+  "validation.lag.BAD_MOVE": {
+    "src": "That move is not legal.",
+    "out": "Questa mossa non è valida."
+  },
+  "validation.lag.FRIENDLY_DEST": {
+    "src": "You cannot land on a friendly pawn.",
+    "out": "Non puoi atterrare su una pedina amica."
+  },
+  "validation.lag.GAMEOVER": {
+    "src": "The game is already over.",
+    "out": "La partita è già terminata."
+  },
+  "validation.lag.INITIAL_INSTRUCTIONS": {
+    "src": "Select one of your pawns then a destination in a legal direction.",
+    "out": "Seleziona una delle tue pedine, poi una destinazione in una direzione legale."
+  },
+  "validation.lag.NOT_YOURS": {
+    "src": "You can only move your own pawns.",
+    "out": "Puoi muovere solo le tue pedine."
+  },
+  "validation.lag.PARTIAL": {
+    "src": "Select the destination for this pawn, or select a different pawn.",
+    "out": "Seleziona la destinazione per questa pedina, oppure seleziona una pedina diversa."
+  },
+  "validation.lag.SIDEWAYS": {
+    "src": "Sideways moves are only allowed when they reduce your number of objects.",
+    "out": "Le mosse laterali sono consentite solo se riducono il tuo numero di oggetti."
   },
   "validation.lasca.INITIAL_INSTRUCTIONS": {
     "src": "Select a stack with your piece on top to move.",

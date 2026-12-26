@@ -1975,6 +1975,10 @@
     "src": "A 4-in-a-row game where pieces enter from active sides that rotate after each turn, and placing a piece flips all adjacent pieces.",
     "out": "Un juego de 4 en fila donde las piezas entran desde lados activos que rotan tras cada turno, y al colocar una pieza se voltean todas las piezas adyacentes."
   },
+  "descriptions.lag": {
+    "src": "On a hexagonal board, move a pawn as many cells as the number of your connected groups. Fewest groups when your opponent cannot move wins.",
+    "out": "En un tablero hexagonal, mueve un peón tantas casillas como la cantidad de tus grupos conectados. Gana quien tenga menos grupos cuando su oponente no pueda mover."
+  },
   "descriptions.lasca": {
     "src": "A Draughts variant where captured pieces remain on the board and can be freed later. Immobilize your opponent to win.",
     "out": "Una variante de las damas donde las piezas capturadas permanecen en el tablero y pueden liberarse más tarde. Inmoviliza a tu oponente para ganar."
@@ -4311,6 +4315,10 @@
     "src": "Krypte",
     "out": "Krypte"
   },
+  "names.lag": {
+    "src": "Lag",
+    "out": "Lag"
+  },
   "names.lasca": {
     "src": "Lasca",
     "out": "Lasca"
@@ -5175,6 +5183,10 @@
     "src": "Several competing opening protocols exist, but the most common ruleset is the Naihe Ruleset, used by tournaments at the Bishop Museum in Hawaii and described in the BGG reference. This is what is implemented here.",
     "out": "Existen varios protocolos de apertura en competencia, pero el reglamento más común es el Reglamento Naihe, utilizado en torneos en el Museo Bishop en Hawái y descrito en la referencia de BGG. Esto es lo que se implementa aquí."
   },
+  "notes.lag": {
+    "src": "Designed by Takuro Kawasaki. Each player begins with eleven pawns on the two rows nearest their side. A set of adjacent friendly pawns is one **object**; your movement distance equals your object count on the meter. You may jump over any pawns along a straight line, capture on the destination, and never land on a friend. Moves are forward by default; sideways only when they reduce your object count; never backward. After each move both players update their object counts. If the player to move has no legal move, the game ends; fewer objects wins, with ties going to the player who could not move.",
+    "out": "Diseñado por Takuro Kawasaki. Cada jugador comienza con once peones en las dos filas más cercanas a su lado. Un conjunto de peones aliados adyacentes se considera un **objeto**; tu distancia de movimiento es igual a tu cantidad de objetos en el medidor. Puedes saltar sobre cualquier peón en línea recta, capturar en la casilla de destino y nunca caer sobre un peón aliado. Los movimientos son hacia adelante por defecto; hacia los lados solo cuando reduzcan tu cantidad de objetos; nunca hacia atrás. Después de cada movimiento, ambos jugadores actualizan su cantidad de objetos. Si el jugador en turno no tiene movimientos legales, el juego termina; gana quien tenga menos objetos, y en caso de empate, gana el jugador que no pudo mover."
+  },
   "notes.lasca": {
     "src": "Maneuverability is a measure of how close your pieces are to promoting. Your maximum maneuverability is the board size times the number of stacks you control.\n\nMaterial is calculated by giving you a point for every friendly piece in a stack you control, plus an extra point if you have an officer on top of that stack.",
     "out": "La maniobrabilidad es una medida de qué tan cerca están tus piezas de coronarse. Tu maniobrabilidad máxima es el tamaño del tablero multiplicado por el número de pilas que controlas.\n\nEl material se calcula dándote un punto por cada pieza propia en una pila que controlas, más un punto extra si tienes un oficial en la parte superior de esa pila."
@@ -5822,6 +5834,10 @@
   "status.killallgo.UNDECIDED": {
     "src": "Not yet chosen",
     "out": "Aún no elegido"
+  },
+  "status.lag.OBJECTS": {
+    "src": "Objects",
+    "out": "Objetos"
   },
   "status.lasca.MATERIAL": {
     "src": "Material",
@@ -11790,6 +11806,38 @@
   "validation.krypte.SIMULTANEOUS": {
     "src": "Moves that would create winning lines for both players simultaneously are not allowed.",
     "out": "No se permiten movimientos que creen líneas ganadoras para ambos jugadores de manera simultánea."
+  },
+  "validation.lag.BACKWARD": {
+    "src": "Pawns cannot move backward.",
+    "out": "Los peones no pueden moverse hacia atrás."
+  },
+  "validation.lag.BAD_MOVE": {
+    "src": "That move is not legal.",
+    "out": "Ese movimiento no es legal."
+  },
+  "validation.lag.FRIENDLY_DEST": {
+    "src": "You cannot land on a friendly pawn.",
+    "out": "No puedes caer sobre un peón aliado."
+  },
+  "validation.lag.GAMEOVER": {
+    "src": "The game is already over.",
+    "out": "La partida ya terminó."
+  },
+  "validation.lag.INITIAL_INSTRUCTIONS": {
+    "src": "Select one of your pawns then a destination in a legal direction.",
+    "out": "Selecciona uno de tus peones y luego un destino en una dirección válida."
+  },
+  "validation.lag.NOT_YOURS": {
+    "src": "You can only move your own pawns.",
+    "out": "Solo puedes mover tus propios peones."
+  },
+  "validation.lag.PARTIAL": {
+    "src": "Select the destination for this pawn, or select a different pawn.",
+    "out": "Selecciona el destino para este peón o elige un peón diferente."
+  },
+  "validation.lag.SIDEWAYS": {
+    "src": "Sideways moves are only allowed when they reduce your number of objects.",
+    "out": "Los movimientos hacia los lados solo están permitidos si reducen tu cantidad de objetos."
   },
   "validation.lasca.INITIAL_INSTRUCTIONS": {
     "src": "Select a stack with your piece on top to move.",

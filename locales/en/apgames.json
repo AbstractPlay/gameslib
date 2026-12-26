@@ -704,6 +704,9 @@
       "PHASE_HOC_CHOOSE": "{{player}} chooses a side",
       "PHASE_HOC_BATCH_B": "{{player}} places the second batch of Attacker stones"
     },
+    "lag": {
+      "OBJECTS": "Objects"
+    },
     "lasca": {
       "STEPS": "Maneuverability",
       "MATERIAL": "Material"
@@ -2562,6 +2565,16 @@
       "AMBIGUOUS": "Ambiguous moves (moves that could be entered from both active sides simultaneously) are forbidden.",
       "SIMULTANEOUS": "Moves that would create winning lines for both players simultaneously are not allowed.",
       "ACTIVE": "Pieces must be entered from one of the active sides of the board, sliding over existing pieces to the first empty square."
+    },
+    "lag": {
+      "INITIAL_INSTRUCTIONS": "Select one of your pawns then a destination in a legal direction.",
+      "PARTIAL": "Select the destination for this pawn, or select a different pawn.",
+      "NOT_YOURS": "You can only move your own pawns.",
+      "GAMEOVER": "The game is already over.",
+      "BAD_MOVE": "That move is not legal.",
+      "BACKWARD": "Pawns cannot move backward.",
+      "SIDEWAYS": "Sideways moves are only allowed when they reduce your number of objects.",
+      "FRIENDLY_DEST": "You cannot land on a friendly pawn."
     },
     "lasca": {
       "INITIAL_INSTRUCTIONS": "Select a stack with your piece on top to move.",
@@ -4767,6 +4780,7 @@
     "knightline": "A four-in-a-row connection game played by splitting a stack of knights on an unbounded grid.",
     "konane": "A traditional Hawaiian game that was almost completely lost to time but for the memory of a single woman, Kaʻahaʻaina Naihe of Kailua-Kona. Played on a rectangular board, each player captures by jumping over their opponent's pieces. Last to move wins.",
     "krypte": "A 4-in-a-row game where pieces enter from active sides that rotate after each turn, and placing a piece flips all adjacent pieces.",
+    "lag": "On a hexagonal board, move a pawn as many cells as the number of your connected groups. Fewest groups when your opponent cannot move wins.",
     "lasca": "A Draughts variant where captured pieces remain on the board and can be freed later. Immobilize your opponent to win.",
     "lielow": "A wartime tale of Machiavellian usurpership. You win if your piece lands on your opponent's king. You also win if your opponent chooses to move their king off the board.",
     "lifeline": "Conquer territory and capture enemy groups by cutting them off from all their allies. A group is cut off when it has no free path (straight or otherwise) to other groups of its color. Win by leaving your opponent with no moves.",
@@ -5093,6 +5107,7 @@
     "knightline": "Knight Line",
     "konane": "Konane",
     "krypte": "Krypte",
+    "lag": "Lag",
     "lasca": "Lasca",
     "lielow": "Lielow",
     "lifeline": "Lifeline",
@@ -5311,6 +5326,7 @@
     "killallgo": "The Defender must form an unconditionally alive string (pass-alive according to Benson's algorithm): one that can survive any sequence of opposing moves without responding. Life dependent on seki or ko does not count. The Attacker wins when their unconditionally alive stones leave no room for such a string. Passing is not allowed after the opening, and a player with no legal placement loses.\n\nStones are placed and captured as in Go with Tromp-Taylor clearing: after a placement, opponent strings without liberties are removed, then your own string if it has none. Multi-stone suicide is therefore legal. Positional superko applies: no placement may recreate an earlier board position.",
     "knightline": "For convenience, your stack is split approximately in half on your first click.  Subsequent clicks on the source or target stack move one piece at a time.  When done, click on an empty cell or use the Complete Move button.\n\nThe coordinate system is adapted from the coder's coordinate system for Hive, a game on an unbounded (but still reasonably sized) hex board.  The y axis is labeled with Cartesian coordinates (positive and negative integers).  The x axis is labeled with letters in alphabetical order, with the origin at (m, 0).  If motion on the x-axis exceeds the confines of the alphabet in either direction, the letters are prefixed with another letter (z is followed by aa, ab, ac, etc., and a is preceded by zz, zy, zx, etc.).  The game is not expected to reach a width that requires more double coordinates, but for the record, az is followed by ba, za is preceded by yz, and so forth.  The board cannot reach a size that would result in ambiguity.",
     "konane": "Several competing opening protocols exist, but the most common ruleset is the Naihe Ruleset, used by tournaments at the Bishop Museum in Hawaii and described in the BGG reference. This is what is implemented here.",
+    "lag": "Designed by Takuro Kawasaki. Each player begins with eleven pawns on the two rows nearest their side. A set of adjacent friendly pawns is one **object**; your movement distance equals your object count on the meter. You may jump over any pawns along a straight line, capture on the destination, and never land on a friend. Moves are forward by default; sideways only when they reduce your object count; never backward. After each move both players update their object counts. If the player to move has no legal move, the game ends; fewer objects wins, with ties going to the player who could not move.",
     "lasca": "Maneuverability is a measure of how close your pieces are to promoting. Your maximum maneuverability is the board size times the number of stacks you control.\n\nMaterial is calculated by giving you a point for every friendly piece in a stack you control, plus an extra point if you have an officer on top of that stack.",
     "lielow": "\"Moves until suicide\" totals for each player how many moves each of their stacks could still make — growing by one each move and always choosing the direction that survives longest — before being forced to bear off. It ignores every other stack on the board, friendly or enemy, so it's a rough measure of how exposed a player's pieces are, not a count of actual legal moves remaining.",
     "linage": "Linage is a 2016 game designed by Luis Bolaños Mures. The game is based on the following definitions: A **region** is a maximal set of orthogonally contiguous empty points. A **line** is a set of N orthogonally contiguous empty points on the same row or column (default is N=3); and a region is **owned** by Vertical if it contains no horizontal lines, and by Horizontal if it contains no vertical lines. A region is free if it is owned by neither player. Regions must always have at least one line.\n\nOn his turn, the player passes or places a stone in a free region. The game ends when both players pass in succession, and wins the one with highest score (i.e., the number of points in the regions the player owns, plus komi).",

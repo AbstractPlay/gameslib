@@ -1424,6 +1424,35 @@
     "CONVERT_one": "{{player}} hat 1 Stein auf {{where}} umgewandelt.",
     "CONVERT_other": "{{player}} hat {{count}} Steine beginnend bei {{where}} umgewandelt."
   },
+  "pallanguli": {
+    "CAPTURE": {
+      "default_one": "{{count}} Samen wurde in {{pit}} geschlagen.",
+      "default_other": "{{count}} Samen wurden in {{pit}} geschlagen."
+    },
+    "PASU": {
+      "default": "{{player}} hat ein Pasu ({{count}} Samen) in {{pit}} gebildet."
+    },
+    "RESET_FRESH": {
+      "default": "Ein neues Spiel hat mit einem zurückgesetzten Spielbrett begonnen."
+    },
+    "RESET_REFILL": {
+      "default": "Die Mulden wurden aus den Speichern wieder aufgefüllt; Überschuss- und Müllmulden bleiben erhalten."
+    },
+    "STALEMATE_CLOCK": {
+      "default": "{{count}} Halbzüge ohne Schlag oder Pasu (Runde endet bei 60)."
+    },
+    "STALEMATE_CLOCK_URGENT": {
+      "default_one": "Noch {{remaining}} Halbzug, bis ein Patt die Runde beendet.",
+      "default_other": "Noch {{remaining}} Halbzüge, bis ein Patt die Runde beendet."
+    },
+    "STALEMATE_ROUND": {
+      "default": "Seit 60 Halbzügen keine Schläge; die Runde endet und die verbleibenden Samen auf dem Brett gehen in den Speicher des jeweiligen Reihenbesitzers."
+    },
+    "SOW": {
+      "default_one": "{{player}} hat {{count}} Samen aus {{pit}} gesät.",
+      "default_other": "{{player}} hat {{count}} Samen aus {{pit}} gesät."
+    }
+  },
   "penguin": {
     "CLAIM": {
       "default": "Der Pinguin auf {{where}} hat die Kugel beansprucht!"

@@ -2163,6 +2163,10 @@
     "src": "An elimination game where you flip groups of opposing pieces until only yours remain.",
     "out": "Un juego de eliminación en el que volteas grupos de piezas enemigas hasta que solo queden las tuyas."
   },
+  "descriptions.pallanguli": {
+    "src": "A traditional South Indian sowing game on a 2×7 mancala board: relay sowing, pasu (cow) bonuses, and store captures.",
+    "out": "Un juego tradicional de siembra del sur de la India en un tablero de mancala de 2×7: siembra por relevo, bonificaciones de pasu (vaca) y capturas de almacén."
+  },
   "descriptions.penguin": {
     "src": "It is a truth universally acknowledged that everybody loves seeing penguins sliding around on the ice. And soccer is the world's game, right? So take some cute families of penguins, give them an icy soccer field and a ball, and watch the slippery goodness that ensues.",
     "out": "Es una verdad universalmente aceptada que a todo el mundo le encanta ver a los pingüinos deslizarse por el hielo. Y el fútbol es el juego del mundo, ¿verdad? Así que toma unas lindas familias de pingüinos, dales un campo de fútbol helado y un balón, y contempla la resbaladiza diversión resultante."
@@ -3271,6 +3275,14 @@
     "src": "Pips",
     "out": "Puntos"
   },
+  "displays.pallanguli.pips.description": {
+    "src": "Display the seeds as pips instead of as numerals.",
+    "out": "Muestra las semillas como puntos en lugar de números."
+  },
+  "displays.pallanguli.pips.name": {
+    "src": "Pips",
+    "out": "Puntos"
+  },
   "displays.pente.hide-threatened.description": {
     "src": "Don't highlight pieces that are threatened to be captured.",
     "out": "No resaltar piezas amenazadas con ser capturadas."
@@ -3374,6 +3386,14 @@
   "displays.skisma.hide-enclosed.name": {
     "src": "Hide enclosed zones",
     "out": "Ocultar zonas encerradas"
+  },
+  "displays.sleepers.hide-agent-key.description": {
+    "src": "Hide the agent icon reference beside the board.",
+    "out": "Oculta la leyenda de iconos de agente al lado del tablero."
+  },
+  "displays.sleepers.hide-agent-key.name": {
+    "src": "Hide agent key",
+    "out": "Ocultar leyenda de agentes"
   },
   "displays.spire.orb-3d.description": {
     "src": "Use plain 3D orb textures.",
@@ -4478,6 +4498,10 @@
   "names.paintbucket": {
     "src": "Paintbucket",
     "out": "Paintbucket"
+  },
+  "names.pallanguli": {
+    "src": "Pallanguli",
+    "out": "Pallanguli"
   },
   "names.penguin": {
     "src": "Penguin Soccer",
@@ -5866,6 +5890,14 @@
   "status.pacru.TILES": {
     "src": "Tiles on board",
     "out": "Fichas en el tablero"
+  },
+  "status.pallanguli.GAME_WINS": {
+    "src": "Games won",
+    "out": "Partidas ganadas"
+  },
+  "status.pallanguli.ROUND": {
+    "src": "Round {{n}}",
+    "out": "Ronda {{n}}"
   },
   "status.queensland.GAME1": {
     "src": "Game 1",
@@ -13399,6 +13431,10 @@
     "src": "Select any enemy cell to convert that group.",
     "out": "Selecciona cualquier casilla enemiga para convertir ese grupo."
   },
+  "validation.pallanguli.INITIAL_INSTRUCTIONS": {
+    "src": "Select one of your pits containing seeds to sow them.",
+    "out": "Selecciona uno de tus hoyos con semillas para sembrarlas."
+  },
   "validation.penguin.INITIAL_INSTRUCTIONS": {
     "src": "Select one of your penguins on the board or in your hand.",
     "out": "Selecciona uno de tus pingüinos en el tablero o en tu mano."
@@ -15236,8 +15272,8 @@
     "out": "Elige un agente activo adyacente con una habilidad de activación: usa disguise@cell (el científico y la milicia no se pueden copiar)."
   },
   "validation.sleepers.FINISH_DIVERSION": {
-    "src": "An adjacent agent can be relocated: use diversion@from,to to move any agent to an empty cell.",
-    "out": "Se puede reubicar un agente adyacente: usa diversion@from,to para mover cualquier agente a una casilla vacía."
+    "src": "Move any agent to an empty cell: use diversion@from,to (for example diversion@b2,e4).",
+    "out": "Mueve cualquier agente a una casilla vacía: usa diversion@from,to (por ejemplo, diversion@b2,e4)."
   },
   "validation.sleepers.FINISH_DOUBLE": {
     "src": "Choose an agent to swap with: use double@cell to exchange position and identity.",
@@ -22354,6 +22390,158 @@
   "variants.paintbucket.size-16.name": {
     "src": "16x16 board",
     "out": "Tablero de 16x16"
+  },
+  "variants.pallanguli.#campaign-end.description": {
+    "src": "Multi-round match ends if either player cannot fill at least two pits after a refill.",
+    "out": "La partida multironda termina si cualquier jugador no puede llenar al menos dos hoyos tras reponer."
+  },
+  "variants.pallanguli.#campaign-end.name": {
+    "src": "Mercy (fewer than 2 pits)",
+    "out": "Clemencia (menos de 2 hoyos)"
+  },
+  "variants.pallanguli.#capture.description": {
+    "src": "After relay sowing ends, if the next pit is empty, capture the pit beyond it.",
+    "out": "Después de que termina la siembra por relevo, si el siguiente hoyo está vacío, captura el hoyo posterior."
+  },
+  "variants.pallanguli.#capture.name": {
+    "src": "Single capture (Thodai)",
+    "out": "Captura individual (Thodai)"
+  },
+  "variants.pallanguli.#length.description": {
+    "src": "One round; highest store total wins.",
+    "out": "Una ronda; gana el total más alto en el almacén."
+  },
+  "variants.pallanguli.#length.name": {
+    "src": "Single game",
+    "out": "Partida única"
+  },
+  "variants.pallanguli.#pasu.description": {
+    "src": "When a pit reaches exactly four seeds, they go to that row's owner.",
+    "out": "Cuando un hoyo llega a exactamente cuatro semillas, estas pasan al dueño de esa fila."
+  },
+  "variants.pallanguli.#pasu.name": {
+    "src": "Pasu to row owner",
+    "out": "Pasu al dueño de la fila"
+  },
+  "variants.pallanguli.#round-opener.description": {
+    "src": "Players alternate who opens each new round or game.",
+    "out": "Los jugadores alternan quién abre cada nueva ronda o partida."
+  },
+  "variants.pallanguli.#round-opener.name": {
+    "src": "Alternate opener",
+    "out": "Apertura alternada"
+  },
+  "variants.pallanguli.#setup.description": {
+    "src": "Six seeds in each pit at the start of each fresh board (84 seeds).",
+    "out": "Seis semillas en cada hoyo al comienzo de cada tablero nuevo (84 semillas)."
+  },
+  "variants.pallanguli.#setup.name": {
+    "src": "6 seeds per pit",
+    "out": "6 semillas por hoyo"
+  },
+  "variants.pallanguli.#sow.description": {
+    "src": "The first seed is sown in the next pit (standard).",
+    "out": "La primera semilla se siembra en el siguiente hoyo (estándar)."
+  },
+  "variants.pallanguli.#sow.name": {
+    "src": "Sow from next pit",
+    "out": "Sembrar desde el siguiente hoyo"
+  },
+  "variants.pallanguli.best-of-3.description": {
+    "src": "Win two full games (fresh board each time; no store refill between games).",
+    "out": "Gana dos partidas completas (tablero nuevo cada vez; sin reponer el almacén entre partidas)."
+  },
+  "variants.pallanguli.best-of-3.name": {
+    "src": "Best of 3",
+    "out": "Al mejor de 3"
+  },
+  "variants.pallanguli.best-of-5.description": {
+    "src": "Win three full games (fresh board each time).",
+    "out": "Gana tres partidas completas (tablero nuevo cada vez)."
+  },
+  "variants.pallanguli.best-of-5.name": {
+    "src": "Best of 5",
+    "out": "Al mejor de 5"
+  },
+  "variants.pallanguli.campaign-end-bankruptcy.description": {
+    "src": "Traditional campaign end: a player who cannot fill even one pit loses. Often lengthens the match compared with mercy.",
+    "out": "Final de campaña tradicional: el jugador que no pueda llenar ni siquiera un hoyo pierde. A menudo alarga la partida en comparación con la clemencia."
+  },
+  "variants.pallanguli.campaign-end-bankruptcy.name": {
+    "src": "Bankruptcy (no pits)",
+    "out": "Bancarrota (sin hoyos)"
+  },
+  "variants.pallanguli.capture-chained.description": {
+    "src": "Thodai captures may chain along empty gaps.",
+    "out": "Las capturas Thodai pueden encadenarse a lo largo de huecos vacíos."
+  },
+  "variants.pallanguli.capture-chained.name": {
+    "src": "Chained capture",
+    "out": "Captura encadenada"
+  },
+  "variants.pallanguli.capture-opposite.description": {
+    "src": "Landing in an empty pit on your row captures the opposite pit (no Thodai).",
+    "out": "Caer en un hoyo vacío de tu fila captura el hoyo opuesto (sin Thodai)."
+  },
+  "variants.pallanguli.capture-opposite.name": {
+    "src": "Opposite-pit capture",
+    "out": "Captura de hoyo opuesto"
+  },
+  "variants.pallanguli.capture-relay.description": {
+    "src": "After a Thodai capture, scoop the next pit and keep sowing if it still holds seeds (not with opposite-pit capture).",
+    "out": "Después de una captura Thodai, recoge las semillas del siguiente hoyo y sigue sembrando si aún contiene semillas (no aplica con la captura de hoyo opuesto)."
+  },
+  "variants.pallanguli.capture-relay.name": {
+    "src": "Sow after Thodai capture",
+    "out": "Sembrar tras captura Thodai"
+  },
+  "variants.pallanguli.multi-open.description": {
+    "src": "Expert campaign: refill pits from stores, rubbish pits, until mercy or concession. Evenly matched play can last a very long time.",
+    "out": "Campaña para expertos: repone hoyos desde los almacenes y hoyos inutilizados, hasta la clemencia o la rendición. Las partidas equilibradas pueden durar mucho tiempo."
+  },
+  "variants.pallanguli.multi-open.name": {
+    "src": "Multi-round (classic)",
+    "out": "Multironda (clásico)"
+  },
+  "variants.pallanguli.pasu-mover.description": {
+    "src": "Pasu seeds go to the active player instead of the row owner.",
+    "out": "Las semillas pasu van al jugador activo en lugar de al dueño de la fila."
+  },
+  "variants.pallanguli.pasu-mover.name": {
+    "src": "Pasu to mover",
+    "out": "Pasu al jugador activo"
+  },
+  "variants.pallanguli.round-opener-loser.description": {
+    "src": "The loser of the previous round or game opens next.",
+    "out": "El perdedor de la ronda o partida anterior abre a continuación."
+  },
+  "variants.pallanguli.round-opener-loser.name": {
+    "src": "Loser opens",
+    "out": "Abre el perdedor"
+  },
+  "variants.pallanguli.round-opener-winner.description": {
+    "src": "The winner of the previous round or game opens next.",
+    "out": "El ganador de la ronda o partida anterior abre a continuación."
+  },
+  "variants.pallanguli.round-opener-winner.name": {
+    "src": "Winner opens",
+    "out": "Abre el ganador"
+  },
+  "variants.pallanguli.seeds-5.description": {
+    "src": "Five seeds in each pit for shorter games (70 seeds).",
+    "out": "Cinco semillas en cada hoyo para partidas más cortas (70 semillas)."
+  },
+  "variants.pallanguli.seeds-5.name": {
+    "src": "5 seeds per pit",
+    "out": "5 semillas por hoyo"
+  },
+  "variants.pallanguli.sow-origin.description": {
+    "src": "The first seed is dropped back into the pit you emptied.",
+    "out": "La primera semilla se coloca de nuevo en el hoyo que vaciaste."
+  },
+  "variants.pallanguli.sow-origin.name": {
+    "src": "Sow from origin pit",
+    "out": "Sembrar desde el hoyo de origen"
   },
   "variants.pente.#board.name": {
     "src": "Default 15x15 board",

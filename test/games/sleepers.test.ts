@@ -4,9 +4,12 @@ import { games } from "../../src/games";
 import { replacer } from "../../src/common/index.js";
 import { SleepersGame } from "../../src/games/sleepers.js";
 import { emptyOpeningStack, gameFrom, gameFromStack0 } from "../fixtures/sleepers/helpers.js";
+import { beforeRingleaderPlyBoard } from "../fixtures/sleepers/ringleader-diversion-regression.js";
 import {
     AGENT_COUNTS,
     AGENT_TYPE_CODE,
+    AGENT_TYPES,
+    RESERVE_SORT_NAMES,
     TILES_PER_PLAYER,
     buildSeatBagUids,
     expandAgentMultiset,
@@ -14,6 +17,7 @@ import {
     type AgentType,
 } from "../../src/games/sleepers/agents.js";
 import { drawFromBag, buildSeatBags } from "../../src/games/sleepers/pool.js";
+import { plyStateAfterInProgress } from "../../src/games/sleepers/moves.js";
 import {
     SLEEPERS_GRAPH,
     cellCount,
@@ -606,6 +610,16 @@ describe("Sleepers", () => {
             expect(overlay?.name).to.equal("scientist");
         });
 
+        function pieceKeyInArea(
+            area: NonNullable<APRenderRep["areas"]>[number],
+            key: string,
+        ): boolean {
+            if (area.type !== "pieces") {
+                return false;
+            }
+            return area.pieces.some((p) => (typeof p === "string" ? p : p.piece) === key);
+        }
+
         it("renders unknown hand tiles as disc-only glyphs", () => {
             const uid = "1/scientist/9";
             const types = new Map([[uid, { type: "scientist" as AgentType, owner: 1 as playerid }]]);
@@ -619,10 +633,66 @@ describe("Sleepers", () => {
             g.typesByUid.delete(uid);
             const rep = g.render();
             const unknownKey = agentPieceKey(1, undefined, "unknown");
-            expect(rep.areas?.some((a) => a.type === "pieces" && a.pieces.includes(unknownKey))).to.equal(
-                true,
-            );
+            expect(rep.areas?.some((a) => pieceKeyInArea(a, unknownKey))).to.equal(true);
             expect(symbolOpacity(rep, unknownKey)).to.equal(undefined);
+        });
+
+        it("hand tiles are plain legend keys without name captions", () => {
+            const uid = "1/scientist/0";
+            const types = new Map([[uid, { type: "scientist" as AgentType, owner: 1 as playerid }]]);
+            const g = gameFrom({ hands: [[uid], []], typesByUid: types }, 2);
+            const handArea = g
+                .render()
+                .areas?.find(
+                    (a) =>
+                        a.type === "pieces" &&
+                        typeof a.label !== "string" &&
+                        a.label.textKey.includes("LABEL_HAND"),
+                );
+            expect(handArea).to.not.equal(undefined);
+            expect(typeof handArea!.pieces[0]).to.equal("string");
+        });
+
+        it("reserve rows show only × counts under glyphs", () => {
+            const militiaUid = "1/militia/1";
+            const types = new Map([
+                [militiaUid, { type: "militia" as AgentType, owner: 1 as playerid }],
+            ]);
+            const g = gameFrom({ bags: [[militiaUid], []], typesByUid: types }, 2);
+            const reserveArea = g
+                .render()
+                .areas?.find(
+                    (a) =>
+                        a.type === "pieces" &&
+                        typeof a.label !== "string" &&
+                        a.label.textKey.includes("LABEL_RESERVE"),
+                );
+            const militiaKey = agentPieceKey(1, "militia", "active");
+            const row = reserveArea!.pieces.find(
+                (p) => typeof p !== "string" && p.piece === militiaKey,
+            );
+            expect((row as { text?: string }).text).to.equal("×1");
+        });
+
+        it("includes a non-clickable agent key with all eleven types by default", () => {
+            const g = gameFrom({}, 2);
+            const key = g.render().areas?.find((a) => a.type === "key");
+            expect(key).to.not.equal(undefined);
+            if (key === undefined || key.type !== "key") {
+                return;
+            }
+            expect(key.clickable).to.equal(false);
+            expect(key.list).to.have.length(AGENT_TYPES.length);
+            const names = key.list.map((e) => e.name);
+            for (const type of AGENT_TYPES) {
+                expect(names).to.include(RESERVE_SORT_NAMES[type]);
+            }
+        });
+
+        it("hide-agent-key omits the key area", () => {
+            const g = gameFrom({}, 2);
+            const rep = g.render({ altDisplays: ["hide-agent-key"] });
+            expect(rep.areas?.find((a) => a.type === "key")).to.equal(undefined);
         });
 
         it("omits hand and reserve areas for eliminated seats", () => {
@@ -743,7 +813,7 @@ describe("Sleepers", () => {
             expect(marked.sort()).to.deep.equal([...new Set(destroyed)].sort());
         });
 
-        it("diversion with no adjacent agents completes on wake alone", () => {
+        it("diversion alone on the board completes on wake alone", () => {
             const board = new Map<string, BoardAgent>([
                 ["c4", { uid: "1/diversion/0", owner: 1, type: "diversion", faceUp: false }],
             ]);
@@ -754,6 +824,26 @@ describe("Sleepers", () => {
             g.move("wake@c4");
             expect(g.board.get("c4")?.faceUp).to.equal(true);
             expect(g.currplayer).to.equal(2);
+        });
+
+        it("diversion with a non-adjacent agent requires diversion@from,to", () => {
+            const diversionCell = "c4";
+            const distant = (SLEEPERS_GRAPH.listCells() as string[]).find(
+                (c) => c !== diversionCell && !neighbours(diversionCell).includes(c),
+            )!;
+            const board = new Map<string, BoardAgent>([
+                [diversionCell, { uid: "1/diversion/0", owner: 1, type: "diversion", faceUp: false }],
+                [distant, { uid: "2/militia/0", owner: 2, type: "militia", faceUp: false }],
+            ]);
+            const g = abilityFixture(board);
+            const pending = g.validateMove(`wake@${diversionCell}`);
+            expect(pending.valid).to.equal(true);
+            expect(pending.complete).to.equal(-1);
+            const empty = (SLEEPERS_GRAPH.listCells() as string[]).find(
+                (c) => !board.has(c),
+            )!;
+            g.move(`wake@${diversionCell}; diversion@${distant},${empty}`);
+            expect(g.board.get(empty)?.uid).to.equal("2/militia/0");
         });
 
         it("diversion with an adjacent agent requires diversion@from,to", () => {
@@ -1864,6 +1954,56 @@ describe("Sleepers", () => {
             expect(g.board.get(victim)?.faceUp).to.equal(false);
             expect(g.results.some((r) => r.type === "use" && r.what === "informant")).to.equal(true);
             expect(g.results.filter((r) => r.type === "flip").length).to.be.greaterThan(0);
+        });
+
+        it("ringleader diversion follow-up blocks optional second ringleader until diversion resolves", () => {
+            const types = new Map(
+                [...beforeRingleaderPlyBoard.values()]
+                    .filter((a) => a.type !== undefined)
+                    .map((a) => [a.uid, { type: a.type!, owner: a.owner }]),
+            );
+            types.set("1/immigration/1", { type: "immigration", owner: 1 });
+            types.set("1/militia/4", { type: "militia", owner: 1 });
+            const g = gameFrom(
+                {
+                    currplayer: 2,
+                    board: beforeRingleaderPlyBoard,
+                    hands: [[], ["2/recruiter/0", "2/militia/1", "2/diversion/0", "2/militia/4"]],
+                    typesByUid: types,
+                },
+                2,
+            );
+            const prefix = "wake@f8; ringleader@d8";
+            expect(g.validateMove(prefix).complete).to.equal(-1);
+            const afterDiversion = `${prefix}; diversion@f4,g2`;
+            const v = g.validateMove(afterDiversion);
+            expect(v.complete).to.equal(0);
+            expect(v.valid).to.equal(true);
+            const midPly = plyStateAfterInProgress(g.validationCtx(), afterDiversion);
+            expect(midPly.pendingAbility?.type).to.equal("ringleader");
+            expect(midPly.pendingAbility?.awakened).to.deep.equal(["d8"]);
+            const [e7c, e7r] = SLEEPERS_GRAPH.algebraic2coords("e7");
+            const secondRingClick = g.handleClick(afterDiversion, e7r, e7c);
+            expect(secondRingClick.valid).to.equal(true);
+            expect(secondRingClick.move).to.equal(`${afterDiversion}; ringleader@e7`);
+            const threeAwake = `${afterDiversion}; ringleader@e7`;
+            expect(g.validateMove(threeAwake).complete).to.equal(0);
+            const fourAwake = `${threeAwake}; wake@f6`;
+            expect(g.validateMove(fourAwake).complete).to.equal(1);
+            const g2 = gameFrom(
+                {
+                    currplayer: 2,
+                    board: beforeRingleaderPlyBoard,
+                    hands: [[], ["2/recruiter/0", "2/militia/1", "2/diversion/0", "2/militia/4"]],
+                    typesByUid: types,
+                },
+                2,
+            );
+            g2.move(fourAwake);
+            expect(g2.board.get("f8")?.faceUp).to.equal(true);
+            expect(g2.board.get("d8")?.faceUp).to.equal(true);
+            expect(g2.board.get("e7")?.faceUp).to.equal(true);
+            expect(g2.board.get("f6")?.faceUp).to.equal(true);
         });
 
         it("nested diversion follow-up after ringleader wake resolves in one ply", () => {

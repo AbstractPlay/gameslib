@@ -1424,6 +1424,35 @@
     "CONVERT_one": "{{player}} ha convertito 1 pezzo in {{where}}.",
     "CONVERT_other": "{{player}} ha convertito {{count}} pezzi a partire da {{where}}."
   },
+  "pallanguli": {
+    "CAPTURE": {
+      "default_one": "{{count}} seme è stato catturato in {{pit}}.",
+      "default_other": "{{count}} semi sono stati catturati in {{pit}}."
+    },
+    "PASU": {
+      "default": "{{player}} ha formato un pasu ({{count}} semi) in {{pit}}."
+    },
+    "RESET_FRESH": {
+      "default": "È iniziata una nuova partita con un nuovo tabellone."
+    },
+    "RESET_REFILL": {
+      "default": "Le buche sono state riempite dalle riserve; le buche in eccedenza e di scarto vengono conservate."
+    },
+    "STALEMATE_CLOCK": {
+      "default": "{{count}} semimosse senza catture o pasu (il round termina a 60)."
+    },
+    "STALEMATE_CLOCK_URGENT": {
+      "default_one": "{{remaining}} semimossa prima che lo stallo concluda il round.",
+      "default_other": "{{remaining}} semimosse prima che lo stallo concluda il round."
+    },
+    "STALEMATE_ROUND": {
+      "default": "Nessuna cattura per 60 semimosse; il round termina e i semi rimanenti sul tabellone vanno alla riserva del proprietario di ciascuna riga."
+    },
+    "SOW": {
+      "default_one": "{{player}} ha seminato {{count}} seme da {{pit}}.",
+      "default_other": "{{player}} ha seminato {{count}} semi da {{pit}}."
+    }
+  },
   "penguin": {
     "CLAIM": {
       "default": "Il pinguino in {{where}} ha reclamato la palla!"

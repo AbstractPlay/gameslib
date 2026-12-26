@@ -1424,6 +1424,35 @@
     "CONVERT_one": "{{player}} a converti 1 pièce en {{where}}.",
     "CONVERT_other": "{{player}} a converti {{count}} pièces à partir de {{where}}."
   },
+  "pallanguli": {
+    "CAPTURE": {
+      "default_one": "{{count}} graine a été capturée dans la fosse {{pit}}.",
+      "default_other": "{{count}} graines ont été capturées dans la fosse {{pit}}."
+    },
+    "PASU": {
+      "default": "{{player}} a formé un pasu ({{count}} graines) dans la fosse {{pit}}."
+    },
+    "RESET_FRESH": {
+      "default": "Une nouvelle partie a commencé avec un plateau réinitialisé."
+    },
+    "RESET_REFILL": {
+      "default": "Les fosses ont été remplies à partir des réserves ; les surplus et les fosses condamnées sont reportés."
+    },
+    "STALEMATE_CLOCK": {
+      "default": "{{count}} demi-coups sans capture ni pasu (la manche se termine à 60)."
+    },
+    "STALEMATE_CLOCK_URGENT": {
+      "default_one": "{{remaining}} demi-coup avant que l'impasse ne termine la manche.",
+      "default_other": "{{remaining}} demi-coups avant que l'impasse ne termine la manche."
+    },
+    "STALEMATE_ROUND": {
+      "default": "Aucune capture pendant 60 demi-coups ; la manche se termine et les graines restantes sur le plateau vont dans la réserve du propriétaire de chaque rangée."
+    },
+    "SOW": {
+      "default_one": "{{player}} a semé {{count}} graine depuis la fosse {{pit}}.",
+      "default_other": "{{player}} a semé {{count}} graines depuis la fosse {{pit}}."
+    }
+  },
   "penguin": {
     "CLAIM": {
       "default": "Le pingouin en {{where}} a réclamé la bille !"

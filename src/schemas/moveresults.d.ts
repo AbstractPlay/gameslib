@@ -268,6 +268,7 @@ export type APMoveResult =
       from?: string[];
       to?: string[];
       pieces?: string[];
+      count?: number;
     }
   | {
       type: "select";

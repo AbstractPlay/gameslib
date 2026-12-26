@@ -2339,6 +2339,50 @@
     "src": "{{player}} converted {{count}} pieces starting at {{where}}.",
     "out": "{{player}} a converti {{count}} pièces à partir de {{where}}."
   },
+  "pallanguli.CAPTURE.default_one": {
+    "src": "{{count}} seed was captured at {{pit}}.",
+    "out": "{{count}} graine a été capturée dans la fosse {{pit}}."
+  },
+  "pallanguli.CAPTURE.default_other": {
+    "src": "{{count}} seeds were captured at {{pit}}.",
+    "out": "{{count}} graines ont été capturées dans la fosse {{pit}}."
+  },
+  "pallanguli.PASU.default": {
+    "src": "{{player}} formed a pasu ({{count}} seeds) at {{pit}}.",
+    "out": "{{player}} a formé un pasu ({{count}} graines) dans la fosse {{pit}}."
+  },
+  "pallanguli.RESET_FRESH.default": {
+    "src": "A new game has begun with a fresh board.",
+    "out": "Une nouvelle partie a commencé avec un plateau réinitialisé."
+  },
+  "pallanguli.RESET_REFILL.default": {
+    "src": "Pits were refilled from the stores; surplus and rubbish pits carry over.",
+    "out": "Les fosses ont été remplies à partir des réserves ; les surplus et les fosses condamnées sont reportés."
+  },
+  "pallanguli.SOW.default_one": {
+    "src": "{{player}} sowed {{count}} seed from {{pit}}.",
+    "out": "{{player}} a semé {{count}} graine depuis la fosse {{pit}}."
+  },
+  "pallanguli.SOW.default_other": {
+    "src": "{{player}} sowed {{count}} seeds from {{pit}}.",
+    "out": "{{player}} a semé {{count}} graines depuis la fosse {{pit}}."
+  },
+  "pallanguli.STALEMATE_CLOCK.default": {
+    "src": "{{count}} plies without a capture or pasu (round ends at 60).",
+    "out": "{{count}} demi-coups sans capture ni pasu (la manche se termine à 60)."
+  },
+  "pallanguli.STALEMATE_CLOCK_URGENT.default_one": {
+    "src": "{{remaining}} ply until stalemate ends the round.",
+    "out": "{{remaining}} demi-coup avant que l'impasse ne termine la manche."
+  },
+  "pallanguli.STALEMATE_CLOCK_URGENT.default_other": {
+    "src": "{{remaining}} plies until stalemate ends the round.",
+    "out": "{{remaining}} demi-coups avant que l'impasse ne termine la manche."
+  },
+  "pallanguli.STALEMATE_ROUND.default": {
+    "src": "No captures for 60 plies; the round ends and remaining seeds on the board go to each row owner's store.",
+    "out": "Aucune capture pendant 60 demi-coups ; la manche se termine et les graines restantes sur le plateau vont dans la réserve du propriétaire de chaque rangée."
+  },
   "penguin.CLAIM.default": {
     "src": "The penguin at {{where}} claimed the ball!",
     "out": "Le pingouin en {{where}} a réclamé la bille !"

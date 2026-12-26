@@ -811,6 +811,9 @@
                     "items": {
                         "type": "string"
                     }
+                },
+                "count": {
+                    "type": "number"
                 }
             },
             "required": ["type"],

@@ -2339,6 +2339,50 @@
     "src": "{{player}} converted {{count}} pieces starting at {{where}}.",
     "out": "{{player}} hat {{count}} Steine beginnend bei {{where}} umgewandelt."
   },
+  "pallanguli.CAPTURE.default_one": {
+    "src": "{{count}} seed was captured at {{pit}}.",
+    "out": "{{count}} Samen wurde in {{pit}} geschlagen."
+  },
+  "pallanguli.CAPTURE.default_other": {
+    "src": "{{count}} seeds were captured at {{pit}}.",
+    "out": "{{count}} Samen wurden in {{pit}} geschlagen."
+  },
+  "pallanguli.PASU.default": {
+    "src": "{{player}} formed a pasu ({{count}} seeds) at {{pit}}.",
+    "out": "{{player}} hat ein Pasu ({{count}} Samen) in {{pit}} gebildet."
+  },
+  "pallanguli.RESET_FRESH.default": {
+    "src": "A new game has begun with a fresh board.",
+    "out": "Ein neues Spiel hat mit einem zurückgesetzten Spielbrett begonnen."
+  },
+  "pallanguli.RESET_REFILL.default": {
+    "src": "Pits were refilled from the stores; surplus and rubbish pits carry over.",
+    "out": "Die Mulden wurden aus den Speichern wieder aufgefüllt; Überschuss- und Müllmulden bleiben erhalten."
+  },
+  "pallanguli.SOW.default_one": {
+    "src": "{{player}} sowed {{count}} seed from {{pit}}.",
+    "out": "{{player}} hat {{count}} Samen aus {{pit}} gesät."
+  },
+  "pallanguli.SOW.default_other": {
+    "src": "{{player}} sowed {{count}} seeds from {{pit}}.",
+    "out": "{{player}} hat {{count}} Samen aus {{pit}} gesät."
+  },
+  "pallanguli.STALEMATE_CLOCK.default": {
+    "src": "{{count}} plies without a capture or pasu (round ends at 60).",
+    "out": "{{count}} Halbzüge ohne Schlag oder Pasu (Runde endet bei 60)."
+  },
+  "pallanguli.STALEMATE_CLOCK_URGENT.default_one": {
+    "src": "{{remaining}} ply until stalemate ends the round.",
+    "out": "Noch {{remaining}} Halbzug, bis ein Patt die Runde beendet."
+  },
+  "pallanguli.STALEMATE_CLOCK_URGENT.default_other": {
+    "src": "{{remaining}} plies until stalemate ends the round.",
+    "out": "Noch {{remaining}} Halbzüge, bis ein Patt die Runde beendet."
+  },
+  "pallanguli.STALEMATE_ROUND.default": {
+    "src": "No captures for 60 plies; the round ends and remaining seeds on the board go to each row owner's store.",
+    "out": "Seit 60 Halbzügen keine Schläge; die Runde endet und die verbleibenden Samen auf dem Brett gehen in den Speicher des jeweiligen Reihenbesitzers."
+  },
   "penguin.CLAIM.default": {
     "src": "The penguin at {{where}} claimed the ball!",
     "out": "Der Pinguin auf {{where}} hat die Kugel beansprucht!"

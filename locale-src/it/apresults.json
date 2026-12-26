@@ -2339,6 +2339,50 @@
     "src": "{{player}} converted {{count}} pieces starting at {{where}}.",
     "out": "{{player}} ha convertito {{count}} pezzi a partire da {{where}}."
   },
+  "pallanguli.CAPTURE.default_one": {
+    "src": "{{count}} seed was captured at {{pit}}.",
+    "out": "{{count}} seme è stato catturato in {{pit}}."
+  },
+  "pallanguli.CAPTURE.default_other": {
+    "src": "{{count}} seeds were captured at {{pit}}.",
+    "out": "{{count}} semi sono stati catturati in {{pit}}."
+  },
+  "pallanguli.PASU.default": {
+    "src": "{{player}} formed a pasu ({{count}} seeds) at {{pit}}.",
+    "out": "{{player}} ha formato un pasu ({{count}} semi) in {{pit}}."
+  },
+  "pallanguli.RESET_FRESH.default": {
+    "src": "A new game has begun with a fresh board.",
+    "out": "È iniziata una nuova partita con un nuovo tabellone."
+  },
+  "pallanguli.RESET_REFILL.default": {
+    "src": "Pits were refilled from the stores; surplus and rubbish pits carry over.",
+    "out": "Le buche sono state riempite dalle riserve; le buche in eccedenza e di scarto vengono conservate."
+  },
+  "pallanguli.SOW.default_one": {
+    "src": "{{player}} sowed {{count}} seed from {{pit}}.",
+    "out": "{{player}} ha seminato {{count}} seme da {{pit}}."
+  },
+  "pallanguli.SOW.default_other": {
+    "src": "{{player}} sowed {{count}} seeds from {{pit}}.",
+    "out": "{{player}} ha seminato {{count}} semi da {{pit}}."
+  },
+  "pallanguli.STALEMATE_CLOCK.default": {
+    "src": "{{count}} plies without a capture or pasu (round ends at 60).",
+    "out": "{{count}} semimosse senza catture o pasu (il round termina a 60)."
+  },
+  "pallanguli.STALEMATE_CLOCK_URGENT.default_one": {
+    "src": "{{remaining}} ply until stalemate ends the round.",
+    "out": "{{remaining}} semimossa prima che lo stallo concluda il round."
+  },
+  "pallanguli.STALEMATE_CLOCK_URGENT.default_other": {
+    "src": "{{remaining}} plies until stalemate ends the round.",
+    "out": "{{remaining}} semimosse prima che lo stallo concluda il round."
+  },
+  "pallanguli.STALEMATE_ROUND.default": {
+    "src": "No captures for 60 plies; the round ends and remaining seeds on the board go to each row owner's store.",
+    "out": "Nessuna cattura per 60 semimosse; il round termina e i semi rimanenti sul tabellone vanno alla riserva del proprietario di ciascuna riga."
+  },
   "penguin.CLAIM.default": {
     "src": "The penguin at {{where}} claimed the ball!",
     "out": "Il pinguino in {{where}} ha reclamato la palla!"

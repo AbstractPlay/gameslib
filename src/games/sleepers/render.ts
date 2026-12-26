@@ -1,5 +1,6 @@
 import type {
     APRenderRep,
+    AreaKey,
     AreaPieces,
     Colourfuncs,
     PiecesAreaLabeledPiece,
@@ -9,7 +10,7 @@ import type { StructuredRenderLabel } from "../_base.js";
 import type { APMoveResult } from "../../schemas/moveresults.js";
 import type { BoardAgent } from "../sleepers.js";
 import type { AgentType, playerid } from "./agents.js";
-import { AGENT_TYPES, compareAgentTypesForReserve } from "./agents.js";
+import { AGENT_TYPES, RESERVE_SORT_NAMES, compareAgentTypesForReserve } from "./agents.js";
 import { SLEEPERS_GRAPH } from "./graph.js";
 import type { TypesByUid } from "./pool.js";
 import { agentGlyphMode, ensureAgentLegendEntry } from "./glyphs.js";
@@ -29,6 +30,8 @@ export interface SleepersRenderInput {
     results: APMoveResult[];
     pendingAbility?: PendingAbility;
     partialMove?: string;
+    /** When true (default), include the agent icon key area. */
+    showAgentKey?: boolean;
     getPlayerColour: (p: playerid) => number | string | Colourfuncs;
     seatAreaLabel: (seat: playerid, key: string) => StructuredRenderLabel;
     neutralAreaLabel: (key: string) => StructuredRenderLabel;
@@ -115,6 +118,27 @@ function buildBoardString(
     return lines.join("\n");
 }
 
+function buildAgentKeyArea(
+    input: SleepersRenderInput,
+    legend: NonNullable<APRenderRep["legend"]>,
+): AreaKey | undefined {
+    if (input.showAgentKey === false) {
+        return undefined;
+    }
+    const keyColour = input.getPlayerColour(1);
+    const list = [...AGENT_TYPES].sort(compareAgentTypesForReserve).map((type) => {
+        const piece = ensureAgentLegendEntry(legend, 1, type, "active", keyColour);
+        return { piece, name: RESERVE_SORT_NAMES[type] };
+    });
+    return {
+        type: "key",
+        height: 0.7,
+        buffer: 0.12,
+        list,
+        clickable: false,
+    };
+}
+
 function buildHandAreas(
     input: SleepersRenderInput,
     legend: NonNullable<APRenderRep["legend"]>,
@@ -130,16 +154,14 @@ function buildHandAreas(
             continue;
         }
         const pieces: string[] = [];
+        const colour = input.getPlayerColour(seat as playerid);
         for (const uid of hand) {
-            const colour = input.getPlayerColour(seat as playerid);
             const type = typeForUid(input.typesByUid, uid);
-            if (type === undefined) {
-                pieces.push(ensureAgentLegendEntry(legend, seat as playerid, undefined, "unknown", colour));
-            } else {
-                pieces.push(
-                    ensureAgentLegendEntry(legend, seat as playerid, type, "active", colour),
-                );
-            }
+            const key =
+                type === undefined
+                    ? ensureAgentLegendEntry(legend, seat as playerid, undefined, "unknown", colour)
+                    : ensureAgentLegendEntry(legend, seat as playerid, type, "active", colour);
+            pieces.push(key);
         }
         areas.push({
             type: "pieces",
@@ -308,10 +330,12 @@ function appendInProgressAnnotations(rep: APRenderRep, input: SleepersRenderInpu
 export function buildSleepersRender(input: SleepersRenderInput): APRenderRep {
     const legend: NonNullable<APRenderRep["legend"]> = {};
 
-    const areas: AreaPieces[] = [
-        ...buildHandAreas(input, legend),
-        ...buildReserveAreas(input, legend),
-    ];
+    const areas: (AreaPieces | AreaKey)[] = [];
+    const key = buildAgentKeyArea(input, legend);
+    if (key !== undefined) {
+        areas.push(key);
+    }
+    areas.push(...buildHandAreas(input, legend), ...buildReserveAreas(input, legend));
     const grave = buildGraveyardArea(input, legend);
     if (grave !== undefined) {
         areas.push(grave);

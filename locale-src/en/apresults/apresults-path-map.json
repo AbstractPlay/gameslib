@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-25",
+  "generatedAt": "2026-12-26",
   "schemaVersion": 1,
   "entries": [
     {
@@ -5851,6 +5851,116 @@
       "newPath": "paintbucket.CONVERT_other",
       "newFullKey": "apresults:paintbucket.CONVERT_other",
       "english": "{{player}} converted {{count}} pieces starting at {{where}}."
+    },
+    {
+      "oldPath": "CAPTURE.pallanguli_default_one",
+      "oldFullKey": "apresults:CAPTURE.pallanguli_default_one",
+      "uid": "pallanguli",
+      "resultType": "CAPTURE",
+      "newLeaf": "default_one",
+      "newPath": "pallanguli.CAPTURE.default_one",
+      "newFullKey": "apresults:pallanguli.CAPTURE.default_one",
+      "english": "{{count}} seed was captured at {{pit}}."
+    },
+    {
+      "oldPath": "CAPTURE.pallanguli_default_other",
+      "oldFullKey": "apresults:CAPTURE.pallanguli_default_other",
+      "uid": "pallanguli",
+      "resultType": "CAPTURE",
+      "newLeaf": "default_other",
+      "newPath": "pallanguli.CAPTURE.default_other",
+      "newFullKey": "apresults:pallanguli.CAPTURE.default_other",
+      "english": "{{count}} seeds were captured at {{pit}}."
+    },
+    {
+      "oldPath": "PASU.pallanguli",
+      "oldFullKey": "apresults:PASU.pallanguli",
+      "uid": "pallanguli",
+      "resultType": "PASU",
+      "newLeaf": "default",
+      "newPath": "pallanguli.PASU.default",
+      "newFullKey": "apresults:pallanguli.PASU.default",
+      "english": "{{player}} formed a pasu ({{count}} seeds) at {{pit}}."
+    },
+    {
+      "oldPath": "RESET_FRESH.pallanguli",
+      "oldFullKey": "apresults:RESET_FRESH.pallanguli",
+      "uid": "pallanguli",
+      "resultType": "RESET_FRESH",
+      "newLeaf": "default",
+      "newPath": "pallanguli.RESET_FRESH.default",
+      "newFullKey": "apresults:pallanguli.RESET_FRESH.default",
+      "english": "A new game has begun with a fresh board."
+    },
+    {
+      "oldPath": "RESET_REFILL.pallanguli",
+      "oldFullKey": "apresults:RESET_REFILL.pallanguli",
+      "uid": "pallanguli",
+      "resultType": "RESET_REFILL",
+      "newLeaf": "default",
+      "newPath": "pallanguli.RESET_REFILL.default",
+      "newFullKey": "apresults:pallanguli.RESET_REFILL.default",
+      "english": "Pits were refilled from the stores; surplus and rubbish pits carry over."
+    },
+    {
+      "oldPath": "SOW.pallanguli_default_one",
+      "oldFullKey": "apresults:SOW.pallanguli_default_one",
+      "uid": "pallanguli",
+      "resultType": "SOW",
+      "newLeaf": "default_one",
+      "newPath": "pallanguli.SOW.default_one",
+      "newFullKey": "apresults:pallanguli.SOW.default_one",
+      "english": "{{player}} sowed {{count}} seed from {{pit}}."
+    },
+    {
+      "oldPath": "SOW.pallanguli_default_other",
+      "oldFullKey": "apresults:SOW.pallanguli_default_other",
+      "uid": "pallanguli",
+      "resultType": "SOW",
+      "newLeaf": "default_other",
+      "newPath": "pallanguli.SOW.default_other",
+      "newFullKey": "apresults:pallanguli.SOW.default_other",
+      "english": "{{player}} sowed {{count}} seeds from {{pit}}."
+    },
+    {
+      "oldPath": "STALEMATE_CLOCK.pallanguli",
+      "oldFullKey": "apresults:STALEMATE_CLOCK.pallanguli",
+      "uid": "pallanguli",
+      "resultType": "STALEMATE_CLOCK",
+      "newLeaf": "default",
+      "newPath": "pallanguli.STALEMATE_CLOCK.default",
+      "newFullKey": "apresults:pallanguli.STALEMATE_CLOCK.default",
+      "english": "{{count}} plies without a capture or pasu (round ends at 60)."
+    },
+    {
+      "oldPath": "STALEMATE_CLOCK_URGENT.pallanguli_default_one",
+      "oldFullKey": "apresults:STALEMATE_CLOCK_URGENT.pallanguli_default_one",
+      "uid": "pallanguli",
+      "resultType": "STALEMATE_CLOCK_URGENT",
+      "newLeaf": "default_one",
+      "newPath": "pallanguli.STALEMATE_CLOCK_URGENT.default_one",
+      "newFullKey": "apresults:pallanguli.STALEMATE_CLOCK_URGENT.default_one",
+      "english": "{{remaining}} ply until stalemate ends the round."
+    },
+    {
+      "oldPath": "STALEMATE_CLOCK_URGENT.pallanguli_default_other",
+      "oldFullKey": "apresults:STALEMATE_CLOCK_URGENT.pallanguli_default_other",
+      "uid": "pallanguli",
+      "resultType": "STALEMATE_CLOCK_URGENT",
+      "newLeaf": "default_other",
+      "newPath": "pallanguli.STALEMATE_CLOCK_URGENT.default_other",
+      "newFullKey": "apresults:pallanguli.STALEMATE_CLOCK_URGENT.default_other",
+      "english": "{{remaining}} plies until stalemate ends the round."
+    },
+    {
+      "oldPath": "STALEMATE_ROUND.pallanguli",
+      "oldFullKey": "apresults:STALEMATE_ROUND.pallanguli",
+      "uid": "pallanguli",
+      "resultType": "STALEMATE_ROUND",
+      "newLeaf": "default",
+      "newPath": "pallanguli.STALEMATE_ROUND.default",
+      "newFullKey": "apresults:pallanguli.STALEMATE_ROUND.default",
+      "english": "No captures for 60 plies; the round ends and remaining seeds on the board go to each row owner's store."
     },
     {
       "oldPath": "CLAIM.penguin",

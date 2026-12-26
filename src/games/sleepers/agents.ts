@@ -63,9 +63,9 @@ export const RESERVE_SORT_NAMES: Record<AgentType, string> = {
     recruiter: "Recruiter",
     informant: "Informant",
     immigration: "Immigration",
-    double: "Double agent",
+    double: "Double",
     diversion: "Diversion",
-    disguise: "Master of Disguise",
+    disguise: "Disguise",
 };
 
 export function compareAgentTypesForReserve(a: AgentType, b: AgentType): number {

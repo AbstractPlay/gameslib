@@ -737,6 +737,10 @@
       "TARGET": "Tiles to win",
       "TILES": "Tiles on board"
     },
+    "pallanguli": {
+      "ROUND": "Round {{n}}",
+      "GAME_WINS": "Games won"
+    },
     "pontedd": {},
     "queensland": {
       "GAME1": "Game 1",
@@ -3063,6 +3067,9 @@
     "paintbucket": {
       "INITIAL_INSTRUCTIONS": "Select any enemy cell to convert that group."
     },
+    "pallanguli": {
+      "INITIAL_INSTRUCTIONS": "Select one of your pits containing seeds to sow them."
+    },
     "penguin": {
       "INITIAL_INSTRUCTIONS": "Select one of your penguins on the board or in your hand.",
       "PARTIAL_DIRECTION_kick": "Select a neigbouring cell to kick the ball in that direction.",
@@ -3620,7 +3627,7 @@
       "DUPLICATE_WAKE": "You already activated {{where}} this turn.",
       "FINISH_SECOND_WAKE": "Finish or correct the second activation before submitting.",
       "OPTIONAL_SECOND_WAKE": "You may submit now or activate one more sleeper.",
-      "FINISH_DIVERSION": "An adjacent agent can be relocated: use diversion@from,to to move any agent to an empty cell.",
+      "FINISH_DIVERSION": "Move any agent to an empty cell: use diversion@from,to (for example diversion@b2,e4).",
       "INVALID_DIVERSION": "Use diversion@from,to (for example diversion@b2,e4).",
       "INVALID_ACTION": "That action is not valid in this activation.",
       "DIVERSION_NO_AGENT": "There is no agent at {{where}} to move.",
@@ -4807,6 +4814,7 @@
     "pacru": "A territory-control game where directional pieces navigate a subdivided board to claim cells.",
     "pahtum": "Accumulate points by establishing lines of your own pieces of various lengths, but five cells each game are blocked. A capturing option is also available.",
     "paintbucket": "An elimination game where you flip groups of opposing pieces until only yours remain.",
+    "pallanguli": "A traditional South Indian sowing game on a 2×7 mancala board: relay sowing, pasu (cow) bonuses, and store captures.",
     "penguin": "It is a truth universally acknowledged that everybody loves seeing penguins sliding around on the ice. And soccer is the world's game, right? So take some cute families of penguins, give them an icy soccer field and a ball, and watch the slippery goodness that ensues.",
     "pente": "In Pente, players take turns placing stones on the intersections of the board. The first player to get five in a row or capture ten stones wins.",
     "petrary": "Each side's soldiers, general, and sovereign advance across a hexagonal board. Pair soldiers into stacks and launch the bottom soldier of a stack at an enemy piece in a straight line, removing both. Hit the enemy sovereign, or begin your turn with your own sovereign on the far row, to win.",
@@ -5132,6 +5140,7 @@
     "pacru": "Pacru",
     "pahtum": "Pah-Tum",
     "paintbucket": "Paintbucket",
+    "pallanguli": "Pallanguli",
     "penguin": "Penguin Soccer",
     "pente": "Pente",
     "petrary": "Petrary",
@@ -5808,6 +5817,12 @@
         "name": "Pips"
       }
     },
+    "pallanguli": {
+      "pips": {
+        "description": "Display the seeds as pips instead of as numerals.",
+        "name": "Pips"
+      }
+    },
     "pente": {
       "hide-threatened": {
         "description": "Don't highlight pieces that are threatened to be captured.",
@@ -5882,6 +5897,12 @@
       "hide-enclosed": {
         "name": "Hide enclosed zones",
         "description": "Don't shade the zones enclosed by each player's groups, where the other player may only play a winning move."
+      }
+    },
+    "sleepers": {
+      "hide-agent-key": {
+        "name": "Hide agent key",
+        "description": "Hide the agent icon reference beside the board."
       }
     },
     "spire": {
@@ -8653,6 +8674,84 @@
       },
       "size-16": {
         "name": "16x16 board"
+      }
+    },
+    "pallanguli": {
+      "#setup": {
+        "description": "Six seeds in each pit at the start of each fresh board (84 seeds).",
+        "name": "6 seeds per pit"
+      },
+      "seeds-5": {
+        "description": "Five seeds in each pit for shorter games (70 seeds).",
+        "name": "5 seeds per pit"
+      },
+      "#length": {
+        "description": "One round; highest store total wins.",
+        "name": "Single game"
+      },
+      "best-of-3": {
+        "description": "Win two full games (fresh board each time; no store refill between games).",
+        "name": "Best of 3"
+      },
+      "best-of-5": {
+        "description": "Win three full games (fresh board each time).",
+        "name": "Best of 5"
+      },
+      "multi-open": {
+        "description": "Expert campaign: refill pits from stores, rubbish pits, until mercy or concession. Evenly matched play can last a very long time.",
+        "name": "Multi-round (classic)"
+      },
+      "#pasu": {
+        "description": "When a pit reaches exactly four seeds, they go to that row's owner.",
+        "name": "Pasu to row owner"
+      },
+      "pasu-mover": {
+        "description": "Pasu seeds go to the active player instead of the row owner.",
+        "name": "Pasu to mover"
+      },
+      "#capture": {
+        "description": "After relay sowing ends, if the next pit is empty, capture the pit beyond it.",
+        "name": "Single capture (Thodai)"
+      },
+      "capture-opposite": {
+        "description": "Landing in an empty pit on your row captures the opposite pit (no Thodai).",
+        "name": "Opposite-pit capture"
+      },
+      "capture-chained": {
+        "description": "Thodai captures may chain along empty gaps.",
+        "name": "Chained capture"
+      },
+      "capture-relay": {
+        "description": "After a Thodai capture, scoop the next pit and keep sowing if it still holds seeds (not with opposite-pit capture).",
+        "name": "Sow after Thodai capture"
+      },
+      "#campaign-end": {
+        "description": "Multi-round match ends if either player cannot fill at least two pits after a refill.",
+        "name": "Mercy (fewer than 2 pits)"
+      },
+      "campaign-end-bankruptcy": {
+        "description": "Traditional campaign end: a player who cannot fill even one pit loses. Often lengthens the match compared with mercy.",
+        "name": "Bankruptcy (no pits)"
+      },
+      "#sow": {
+        "description": "The first seed is sown in the next pit (standard).",
+        "name": "Sow from next pit"
+      },
+      "sow-origin": {
+        "description": "The first seed is dropped back into the pit you emptied.",
+        "name": "Sow from origin pit"
+      },
+      "#round-opener": {
+        "description": "Players alternate who opens each new round or game.",
+        "name": "Alternate opener"
+      },
+      "round-opener-loser": {
+        "description": "The loser of the previous round or game opens next.",
+        "name": "Loser opens"
+      },
+      "round-opener-winner": {
+        "description": "The winner of the previous round or game opens next.",
+        "name": "Winner opens"
       }
     },
     "pente": {

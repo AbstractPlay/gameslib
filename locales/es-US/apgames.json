@@ -737,6 +737,10 @@
       "TARGET": "Fichas para ganar",
       "TILES": "Fichas en el tablero"
     },
+    "pallanguli": {
+      "ROUND": "Ronda {{n}}",
+      "GAME_WINS": "Partidas ganadas"
+    },
     "pontedd": {},
     "queensland": {
       "GAME1": "Partida 1",
@@ -3063,6 +3067,9 @@
     "paintbucket": {
       "INITIAL_INSTRUCTIONS": "Selecciona cualquier casilla enemiga para convertir ese grupo."
     },
+    "pallanguli": {
+      "INITIAL_INSTRUCTIONS": "Selecciona uno de tus hoyos con semillas para sembrarlas."
+    },
     "penguin": {
       "INITIAL_INSTRUCTIONS": "Selecciona uno de tus pingüinos en el tablero o en tu mano.",
       "PARTIAL_DIRECTION_kick": "Selecciona una casilla vecina para patear el balón en esa dirección.",
@@ -3620,7 +3627,7 @@
       "DUPLICATE_WAKE": "Ya activaste {{where}} este turno.",
       "FINISH_SECOND_WAKE": "Finaliza o corrige la segunda activación antes de enviar.",
       "OPTIONAL_SECOND_WAKE": "Puedes enviar ahora o activar a un durmiente más.",
-      "FINISH_DIVERSION": "Se puede reubicar un agente adyacente: usa diversion@from,to para mover cualquier agente a una casilla vacía.",
+      "FINISH_DIVERSION": "Mueve cualquier agente a una casilla vacía: usa diversion@from,to (por ejemplo, diversion@b2,e4).",
       "INVALID_DIVERSION": "Usa diversion@from,to (por ejemplo, diversion@b2,e4).",
       "INVALID_ACTION": "Esa acción no es válida en esta activación.",
       "DIVERSION_NO_AGENT": "No hay ningún agente en {{where}} para mover.",
@@ -4807,6 +4814,7 @@
     "pacru": "Un juego de control territorial donde piezas direccionales navegan por un tablero subdividido para reclamar casillas.",
     "pahtum": "Acumula puntos estableciendo líneas de tus propias piezas de varias longitudes, pero cinco casillas por partida están bloqueadas. También hay disponible una opción de captura.",
     "paintbucket": "Un juego de eliminación en el que volteas grupos de piezas enemigas hasta que solo queden las tuyas.",
+    "pallanguli": "Un juego tradicional de siembra del sur de la India en un tablero de mancala de 2×7: siembra por relevo, bonificaciones de pasu (vaca) y capturas de almacén.",
     "penguin": "Es una verdad universalmente aceptada que a todo el mundo le encanta ver a los pingüinos deslizarse por el hielo. Y el fútbol es el juego del mundo, ¿verdad? Así que toma unas lindas familias de pingüinos, dales un campo de fútbol helado y un balón, y contempla la resbaladiza diversión resultante.",
     "pente": "En Pente, los jugadores se turnan para colocar fichas en las intersecciones del tablero. El primer jugador en conseguir cinco en fila o capturar diez fichas gana.",
     "petrary": "Los soldados, el general y el soberano de cada bando avanzan por un tablero hexagonal. Agrupa soldados en pilas y lanza el soldado inferior de una pila contra una pieza enemiga en línea recta, eliminando a ambos. Para ganar, ataca al soberano enemigo o comienza tu turno con tu propio soberano en la fila más lejana.",
@@ -5132,6 +5140,7 @@
     "pacru": "Pacru",
     "pahtum": "Pah-Tum",
     "paintbucket": "Paintbucket",
+    "pallanguli": "Pallanguli",
     "penguin": "Penguin Soccer",
     "pente": "Pente",
     "petrary": "Petrary",
@@ -5808,6 +5817,12 @@
         "name": "Puntos"
       }
     },
+    "pallanguli": {
+      "pips": {
+        "description": "Muestra las semillas como puntos en lugar de números.",
+        "name": "Puntos"
+      }
+    },
     "pente": {
       "hide-threatened": {
         "description": "No resaltar piezas amenazadas con ser capturadas.",
@@ -5882,6 +5897,12 @@
       "hide-enclosed": {
         "name": "Ocultar zonas encerradas",
         "description": "No sombrear las zonas encerradas por los grupos de cada jugador, donde el otro jugador solo puede realizar un movimiento ganador."
+      }
+    },
+    "sleepers": {
+      "hide-agent-key": {
+        "name": "Ocultar leyenda de agentes",
+        "description": "Oculta la leyenda de iconos de agente al lado del tablero."
       }
     },
     "spire": {
@@ -8653,6 +8674,84 @@
       },
       "size-16": {
         "name": "Tablero de 16x16"
+      }
+    },
+    "pallanguli": {
+      "#setup": {
+        "description": "Seis semillas en cada hoyo al comienzo de cada tablero nuevo (84 semillas).",
+        "name": "6 semillas por hoyo"
+      },
+      "seeds-5": {
+        "description": "Cinco semillas en cada hoyo para partidas más cortas (70 semillas).",
+        "name": "5 semillas por hoyo"
+      },
+      "#length": {
+        "description": "Una ronda; gana el total más alto en el almacén.",
+        "name": "Partida única"
+      },
+      "best-of-3": {
+        "description": "Gana dos partidas completas (tablero nuevo cada vez; sin reponer el almacén entre partidas).",
+        "name": "Al mejor de 3"
+      },
+      "best-of-5": {
+        "description": "Gana tres partidas completas (tablero nuevo cada vez).",
+        "name": "Al mejor de 5"
+      },
+      "multi-open": {
+        "description": "Campaña para expertos: repone hoyos desde los almacenes y hoyos inutilizados, hasta la clemencia o la rendición. Las partidas equilibradas pueden durar mucho tiempo.",
+        "name": "Multironda (clásico)"
+      },
+      "#pasu": {
+        "description": "Cuando un hoyo llega a exactamente cuatro semillas, estas pasan al dueño de esa fila.",
+        "name": "Pasu al dueño de la fila"
+      },
+      "pasu-mover": {
+        "description": "Las semillas pasu van al jugador activo en lugar de al dueño de la fila.",
+        "name": "Pasu al jugador activo"
+      },
+      "#capture": {
+        "description": "Después de que termina la siembra por relevo, si el siguiente hoyo está vacío, captura el hoyo posterior.",
+        "name": "Captura individual (Thodai)"
+      },
+      "capture-opposite": {
+        "description": "Caer en un hoyo vacío de tu fila captura el hoyo opuesto (sin Thodai).",
+        "name": "Captura de hoyo opuesto"
+      },
+      "capture-chained": {
+        "description": "Las capturas Thodai pueden encadenarse a lo largo de huecos vacíos.",
+        "name": "Captura encadenada"
+      },
+      "capture-relay": {
+        "description": "Después de una captura Thodai, recoge las semillas del siguiente hoyo y sigue sembrando si aún contiene semillas (no aplica con la captura de hoyo opuesto).",
+        "name": "Sembrar tras captura Thodai"
+      },
+      "#campaign-end": {
+        "description": "La partida multironda termina si cualquier jugador no puede llenar al menos dos hoyos tras reponer.",
+        "name": "Clemencia (menos de 2 hoyos)"
+      },
+      "campaign-end-bankruptcy": {
+        "description": "Final de campaña tradicional: el jugador que no pueda llenar ni siquiera un hoyo pierde. A menudo alarga la partida en comparación con la clemencia.",
+        "name": "Bancarrota (sin hoyos)"
+      },
+      "#sow": {
+        "description": "La primera semilla se siembra en el siguiente hoyo (estándar).",
+        "name": "Sembrar desde el siguiente hoyo"
+      },
+      "sow-origin": {
+        "description": "La primera semilla se coloca de nuevo en el hoyo que vaciaste.",
+        "name": "Sembrar desde el hoyo de origen"
+      },
+      "#round-opener": {
+        "description": "Los jugadores alternan quién abre cada nueva ronda o partida.",
+        "name": "Apertura alternada"
+      },
+      "round-opener-loser": {
+        "description": "El perdedor de la ronda o partida anterior abre a continuación.",
+        "name": "Abre el perdedor"
+      },
+      "round-opener-winner": {
+        "description": "El ganador de la ronda o partida anterior abre a continuación.",
+        "name": "Abre el ganador"
       }
     },
     "pente": {

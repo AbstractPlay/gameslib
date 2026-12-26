@@ -737,6 +737,10 @@
       "TARGET": "Tessere per vincere",
       "TILES": "Tessere sulla plancia"
     },
+    "pallanguli": {
+      "ROUND": "Round {{n}}",
+      "GAME_WINS": "Partite vinte"
+    },
     "pontedd": {},
     "queensland": {
       "GAME1": "Partita 1",
@@ -3063,6 +3067,9 @@
     "paintbucket": {
       "INITIAL_INSTRUCTIONS": "Seleziona qualsiasi casella nemica per convertire quel gruppo."
     },
+    "pallanguli": {
+      "INITIAL_INSTRUCTIONS": "Seleziona una delle tue conche contenenti semi per seminarli."
+    },
     "penguin": {
       "INITIAL_INSTRUCTIONS": "Seleziona uno dei tuoi pinguini sulla plancia o nella tua mano.",
       "PARTIAL_DIRECTION_kick": "Seleziona una casella adiacente per calciare la palla in quella direzione.",
@@ -3620,7 +3627,7 @@
       "DUPLICATE_WAKE": "Hai già attivato {{where}} in questo turno.",
       "FINISH_SECOND_WAKE": "Completa o correggi la seconda attivazione prima di confermare.",
       "OPTIONAL_SECOND_WAKE": "Puoi confermare ora o attivare un altro dormiente.",
-      "FINISH_DIVERSION": "Un agente adiacente può essere riposizionato: usa diversion@from,to per spostare qualsiasi agente in una casella vuota.",
+      "FINISH_DIVERSION": "Sposta un qualsiasi agente in una casella vuota: usa diversion@from,to (ad esempio diversion@b2,e4).",
       "INVALID_DIVERSION": "Usa diversion@from,to (ad esempio diversion@b2,e4).",
       "INVALID_ACTION": "Quella mossa non è valida in questa attivazione.",
       "DIVERSION_NO_AGENT": "Non c'è alcun agente in {{where}} da spostare.",
@@ -4807,6 +4814,7 @@
     "pacru": "Un gioco di controllo del territorio in cui pezzi direzionali navigano su una plancia suddivisa per rivendicare le caselle.",
     "pahtum": "Accumula punti stabilendo linee di pezzi del tuo colore di varie lunghezze, ma cinque caselle in ogni partita sono bloccate. È disponibile anche un'opzione di cattura.",
     "paintbucket": "Un gioco di eliminazione in cui ribalti gruppi di pezzi avversari finché non rimangono solo i tuoi.",
+    "pallanguli": "Un gioco di semina tradizionale dell'India del Sud su una plancia mancala 2×7: semina continua, bonus pasu (mucca) e catture dal deposito.",
     "penguin": "È una verità universalmente riconosciuta che a tutti piace vedere i pinguini scivolare sul ghiaccio. E il calcio è il gioco del mondo, giusto? Quindi prendi alcune simpatiche famiglie di pinguini, dai loro un campo da calcio ghiacciato e un pallone, e goditi la scivolosa meraviglia che ne consegue.",
     "pente": "In Pente, i giocatori, a turno, posizionano pietre sulle intersezioni del tabellone. Il primo giocatore che allinea cinque pietre in fila o cattura dieci pietre vince.",
     "petrary": "I soldati, il generale e il sovrano di ciascun giocatore avanzano su una plancia esagonale. Unisci i soldati in pile e lancia il soldato alla base di una pila contro un pezzo nemico in linea retta, rimuovendoli entrambi. Colpisci il sovrano nemico, o inizia il tuo turno con il tuo sovrano sulla riga opposta, per vincere.",
@@ -5132,6 +5140,7 @@
     "pacru": "Pacru",
     "pahtum": "Pah-Tum",
     "paintbucket": "Paintbucket",
+    "pallanguli": "Pallanguli",
     "penguin": "Penguin Soccer",
     "pente": "Pente",
     "petrary": "Petrary",
@@ -5808,6 +5817,12 @@
         "name": "Pallini"
       }
     },
+    "pallanguli": {
+      "pips": {
+        "description": "Mostra i semi come pallini anziché come numeri.",
+        "name": "Pallini"
+      }
+    },
     "pente": {
       "hide-threatened": {
         "description": "Non evidenziare i pezzi a rischio di cattura.",
@@ -5882,6 +5897,12 @@
       "hide-enclosed": {
         "name": "Nascondi zone racchiuse",
         "description": "Non ombreggiare le zone racchiuse dai gruppi di ciascun giocatore, dove l'altro giocatore può giocare solo una mossa vincente."
+      }
+    },
+    "sleepers": {
+      "hide-agent-key": {
+        "name": "Nascondi legenda agenti",
+        "description": "Nascondi la legenda delle icone degli agenti a fianco della plancia."
       }
     },
     "spire": {
@@ -8653,6 +8674,84 @@
       },
       "size-16": {
         "name": "Tabellone 16x16"
+      }
+    },
+    "pallanguli": {
+      "#setup": {
+        "description": "Sei semi in ogni conca all'inizio di ogni nuova plancia (84 semi).",
+        "name": "6 semi per conca"
+      },
+      "seeds-5": {
+        "description": "Cinque semi in ogni conca per partite più brevi (70 semi).",
+        "name": "5 semi per conca"
+      },
+      "#length": {
+        "description": "Un singolo round; vince chi ottiene il totale più alto nel deposito.",
+        "name": "Partita singola"
+      },
+      "best-of-3": {
+        "description": "Vinci due partite intere (plancia nuova ogni volta; nessun ripristino del deposito tra le partite).",
+        "name": "Al meglio delle 3"
+      },
+      "best-of-5": {
+        "description": "Vinci tre partite intere (plancia nuova ogni volta).",
+        "name": "Al meglio delle 5"
+      },
+      "multi-open": {
+        "description": "Campagna per esperti: riempi le conche dai depositi, metti fuori uso le conche non riempite, fino alla grazia o alla resa. Le partite tra giocatori di pari livello possono durare molto a lungo.",
+        "name": "Multi-round (classico)"
+      },
+      "#pasu": {
+        "description": "Quando una conca raggiunge esattamente quattro semi, questi vanno al proprietario di quella riga.",
+        "name": "Pasu al proprietario della riga"
+      },
+      "pasu-mover": {
+        "description": "I semi pasu vanno al giocatore attivo anziché al proprietario della riga.",
+        "name": "Pasu al giocatore attivo"
+      },
+      "#capture": {
+        "description": "Al termine della semina continua, se la conca successiva è vuota, cattura il contenuto della conca oltre di essa.",
+        "name": "Cattura singola (Thodai)"
+      },
+      "capture-opposite": {
+        "description": "Atterrare in una conca vuota sulla propria riga cattura la conca opposta (senza Thodai).",
+        "name": "Cattura conca opposta"
+      },
+      "capture-chained": {
+        "description": "Le catture Thodai possono incatenarsi lungo gli spazi vuoti.",
+        "name": "Cattura a catena"
+      },
+      "capture-relay": {
+        "description": "Dopo una cattura Thodai, raccogli il contenuto della conca successiva e continua a seminare se contiene ancora semi (non si applica alla cattura della conca opposta).",
+        "name": "Semina dopo cattura Thodai"
+      },
+      "#campaign-end": {
+        "description": "La partita a più round termina se un giocatore non può riempire almeno due conche dopo un ripristino.",
+        "name": "Grazia (meno di 2 conche)"
+      },
+      "campaign-end-bankruptcy": {
+        "description": "Fine campagna tradizionale: un giocatore che non riesce a riempire nemmeno una conca perde. Spesso allunga la partita rispetto alla regola di grazia.",
+        "name": "Bancarotta (nessuna conca)"
+      },
+      "#sow": {
+        "description": "Il primo seme viene seminato nella conca successiva (standard).",
+        "name": "Semina dalla conca successiva"
+      },
+      "sow-origin": {
+        "description": "Il primo seme viene rilasciato nella conca appena svuotata.",
+        "name": "Semina dalla conca di origine"
+      },
+      "#round-opener": {
+        "description": "I giocatori si alternano ad aprire ogni nuovo round o partita.",
+        "name": "Apertura alternata"
+      },
+      "round-opener-loser": {
+        "description": "Il perdente del round o della partita precedente apre la successiva.",
+        "name": "Apre lo sconfitto"
+      },
+      "round-opener-winner": {
+        "description": "Il vincitore del round o della partita precedente apre la successiva.",
+        "name": "Apre il vincitore"
       }
     },
     "pente": {

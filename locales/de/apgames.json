@@ -737,6 +737,10 @@
       "TARGET": "Plättchen zum Sieg",
       "TILES": "Plättchen auf dem Spielplan"
     },
+    "pallanguli": {
+      "ROUND": "Runde {{n}}",
+      "GAME_WINS": "Gewonnene Spiele"
+    },
     "pontedd": {},
     "queensland": {
       "GAME1": "Spiel 1",
@@ -3063,6 +3067,9 @@
     "paintbucket": {
       "INITIAL_INSTRUCTIONS": "Wähle ein beliebiges gegnerisches Feld, um diese Gruppe umzuwandeln."
     },
+    "pallanguli": {
+      "INITIAL_INSTRUCTIONS": "Wähle eine deiner Mulden mit Samen aus, um diese auszusäen."
+    },
     "penguin": {
       "INITIAL_INSTRUCTIONS": "Wähle einen deiner Pinguine auf dem Brett oder auf deiner Hand.",
       "PARTIAL_DIRECTION_kick": "Wähle ein Nachbarfeld, um den Ball in diese Richtung zu kicken.",
@@ -3620,7 +3627,7 @@
       "DUPLICATE_WAKE": "Du hast {{where}} in diesem Zug bereits aktiviert.",
       "FINISH_SECOND_WAKE": "Schließe die zweite Aktivierung ab oder korrigiere sie vor dem Absenden.",
       "OPTIONAL_SECOND_WAKE": "Du kannst jetzt bestätigen oder einen weiteren Schläfer aktivieren.",
-      "FINISH_DIVERSION": "Ein angrenzender Agent kann versetzt werden: Nutze diversion@from,to, um einen beliebigen Agenten auf ein leeres Feld zu bewegen.",
+      "FINISH_DIVERSION": "Bewege einen beliebigen Agenten auf ein leeres Feld: Verwende diversion@from,to (zum Beispiel diversion@b2,e4).",
       "INVALID_DIVERSION": "Nutze diversion@from,to (zum Beispiel diversion@b2,e4).",
       "INVALID_ACTION": "Diese Aktion ist in dieser Aktivierung nicht gültig.",
       "DIVERSION_NO_AGENT": "An {{where}} befindet sich kein Agent zum Bewegen.",
@@ -4807,6 +4814,7 @@
     "pacru": "Ein Gebietskontrollspiel, bei dem gerichtete Steine ein unterteiltes Brett navigieren, um Felder zu beanspruchen.",
     "pahtum": "Sammeln Sie Punkte, indem Sie Linien aus eigenen Steinen verschiedener Längen bilden, aber fünf Felder pro Spiel sind blockiert. Eine Schlagoption ist ebenfalls verfügbar.",
     "paintbucket": "Ein Eliminationsspiel, bei dem Sie Gruppen gegnerischer Steine umdrehen, bis nur noch Ihre eigenen übrig bleiben.",
+    "pallanguli": "Ein traditionelles südindisches Sägespiel auf einem 2×7-Mancala-Brett: Fortlaufendes Säen, Pasu-Boni (Kuh) und Speicher-Fänge.",
     "penguin": "Es ist eine allgemein anerkannte Wahrheit, dass jeder gerne Pinguine über das Eis rutschen sieht. Und Fußball ist der Weltsport, oder? Nehmen Sie also ein paar niedliche Pinguinfamilien, geben Sie ihnen ein eisiges Fußballfeld und einen Ball, und schauen Sie zu, was für ein rutschiger Spaß entsteht.",
     "pente": "In Pente platzieren die Spieler abwechselnd Steine auf den Schnittpunkten des Bretts. Der erste Spieler, der fünf in eine Reihe bringt oder zehn Steine schlägt, gewinnt.",
     "petrary": "Die Soldaten, der General und der Herrscher jeder Seite rücken auf einem sechseckigen Spielbrett vor. Verbinde Soldaten zu Stapeln und feuere den untersten Soldaten eines Stapels in gerader Linie auf einen feindlichen Stein ab, wodurch beide entfernt werden. Triff den feindlichen Herrscher oder beginne deinen Zug mit deinem eigenen Herrscher auf der gegenüberliegenden Grundreihe, um zu gewinnen.",
@@ -5132,6 +5140,7 @@
     "pacru": "Pacru",
     "pahtum": "Pah-Tum",
     "paintbucket": "Paintbucket",
+    "pallanguli": "Pallanguli",
     "penguin": "Penguin Soccer",
     "pente": "Pente",
     "petrary": "Petrary",
@@ -5808,6 +5817,12 @@
         "name": "Augen"
       }
     },
+    "pallanguli": {
+      "pips": {
+        "description": "Zeige die Samen als Pips anstelle von Zahlen an.",
+        "name": "Augen"
+      }
+    },
     "pente": {
       "hide-threatened": {
         "description": "Figuren, denen das Geschlagenwerden droht, nicht hervorheben.",
@@ -5882,6 +5897,12 @@
       "hide-enclosed": {
         "name": "Eingeschlossene Zonen ausblenden",
         "description": "Die von den Gruppen der Spieler eingeschlossenen Zonen nicht schattieren, in denen der andere Spieler nur einen Gewinnzug ausführen darf."
+      }
+    },
+    "sleepers": {
+      "hide-agent-key": {
+        "name": "Agenten-Legende ausblenden",
+        "description": "Blende die Agenten-Legende neben dem Brett aus."
       }
     },
     "spire": {
@@ -8653,6 +8674,84 @@
       },
       "size-16": {
         "name": "16x16-Brett"
+      }
+    },
+    "pallanguli": {
+      "#setup": {
+        "description": "Sechs Samen in jeder Mulde zu Beginn jedes neuen Bretts (84 Samen).",
+        "name": "6 Samen pro Mulde"
+      },
+      "seeds-5": {
+        "description": "Fünf Samen in jeder Mulde für kürzere Spiele (70 Samen).",
+        "name": "5 Samen pro Mulde"
+      },
+      "#length": {
+        "description": "Eine Runde; die höchste Anzahl im Speicher gewinnt.",
+        "name": "Einzelspiel"
+      },
+      "best-of-3": {
+        "description": "Gewinne zwei vollständige Spiele (jedes Mal ein neues Brett; kein Nachfüllen des Speichers zwischen den Spielen).",
+        "name": "Best of 3"
+      },
+      "best-of-5": {
+        "description": "Gewinne drei vollständige Spiele (jedes Mal ein neues Brett).",
+        "name": "Best of 5"
+      },
+      "multi-open": {
+        "description": "Experten-Partie: Mulden aus Speichern nachfüllen, unbespielbare Mulden aufgeben, bis zur Gnadenregel oder Aufgabe. Ausgeglichene Partien können sehr lange dauern.",
+        "name": "Mehrere Runden (klassisch)"
+      },
+      "#pasu": {
+        "description": "Wenn eine Mulde genau vier Samen erreicht, gehen diese an den Besitzer dieser Reihe.",
+        "name": "Pasu an Reihenbesitzer"
+      },
+      "pasu-mover": {
+        "description": "Pasu-Samen gehen an den aktiven Spieler anstatt an den Besitzer der Reihe.",
+        "name": "Pasu an aktiven Spieler"
+      },
+      "#capture": {
+        "description": "Wenn nach dem fortlaufenden Säen die nächste Mulde leer ist, werden die Samen aus der darauffolgenden Mulde geschlagen.",
+        "name": "Einzelnes Schlagen (Thodai)"
+      },
+      "capture-opposite": {
+        "description": "Das Landen in einer leeren Mulde in der eigenen Reihe schlägt die gegenüberliegende Mulde (kein Thodai).",
+        "name": "Gegenüberliegende Mulde schlagen"
+      },
+      "capture-chained": {
+        "description": "Thodai-Schläge können sich über leere Lücken hinweg fortsetzen.",
+        "name": "Kettenschlagen"
+      },
+      "capture-relay": {
+        "description": "Nimm nach einem Thodai-Schlag die nächste Mulde auf und säe weiter, falls sie noch Samen enthält (nicht beim Schlagen gegenüberliegender Mulden).",
+        "name": "Säen nach Thodai-Schlag"
+      },
+      "#campaign-end": {
+        "description": "Eine Partie über mehrere Runden endet, wenn ein Spieler nach dem Nachfüllen nicht mindestens zwei Mulden füllen kann.",
+        "name": "Gnadenregel (weniger als 2 Mulden)"
+      },
+      "campaign-end-bankruptcy": {
+        "description": "Traditionelles Partienende: Ein Spieler, der nicht einmal eine Mulde füllen kann, verliert. Verlängert die Partie im Vergleich zur Gnadenregel oft.",
+        "name": "Bankrott (keine Mulden)"
+      },
+      "#sow": {
+        "description": "Der erste Samen wird in die nächste Mulde gesät (Standard).",
+        "name": "Ab der nächsten Mulde säen"
+      },
+      "sow-origin": {
+        "description": "Der erste Samen wird zurück in die Mulde gelegt, die du geleert hast.",
+        "name": "Aus der Startmulde säen"
+      },
+      "#round-opener": {
+        "description": "Die Spieler wechseln sich ab, wer jede neue Runde oder jedes neue Spiel eröffnet.",
+        "name": "Abwechselnde Eröffnung"
+      },
+      "round-opener-loser": {
+        "description": "Der Verlierer der vorherigen Runde oder des vorherigen Spiels eröffnet als Nächstes.",
+        "name": "Verlierer eröffnet"
+      },
+      "round-opener-winner": {
+        "description": "Der Gewinner der vorherigen Runde oder des vorherigen Spiels eröffnet als Nächstes.",
+        "name": "Gewinner eröffnet"
       }
     },
     "pente": {

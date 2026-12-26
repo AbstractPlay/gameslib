@@ -1424,6 +1424,35 @@
     "CONVERT_one": "{{player}} convirtió 1 pieza en {{where}}.",
     "CONVERT_other": "{{player}} convirtió {{count}} piezas comenzando en {{where}}."
   },
+  "pallanguli": {
+    "CAPTURE": {
+      "default_one": "Se capturó {{count}} semilla en {{pit}}.",
+      "default_other": "Se capturaron {{count}} semillas en {{pit}}."
+    },
+    "PASU": {
+      "default": "{{player}} formó un pasu ({{count}} semillas) en {{pit}}."
+    },
+    "RESET_FRESH": {
+      "default": "Ha comenzado una nueva partida con un tablero limpio."
+    },
+    "RESET_REFILL": {
+      "default": "Se volvieron a llenar los hoyos desde las reservas; los hoyos de excedentes y de basura se conservan."
+    },
+    "STALEMATE_CLOCK": {
+      "default": "{{count}} jugadas sin capturas ni pasu (la ronda termina a las 60)."
+    },
+    "STALEMATE_CLOCK_URGENT": {
+      "default_one": "Queda {{remaining}} jugada para que las tablas terminen la ronda.",
+      "default_other": "Quedan {{remaining}} jugadas para que las tablas terminen la ronda."
+    },
+    "STALEMATE_ROUND": {
+      "default": "Sin capturas durante 60 jugadas; la ronda termina y las semillas restantes en el tablero van a la reserva del dueño de cada fila."
+    },
+    "SOW": {
+      "default_one": "{{player}} sembró {{count}} semilla desde {{pit}}.",
+      "default_other": "{{player}} sembró {{count}} semillas desde {{pit}}."
+    }
+  },
   "penguin": {
     "CLAIM": {
       "default": "¡El pingüino en {{where}} reclamó la bola!"

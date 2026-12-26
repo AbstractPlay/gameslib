@@ -737,6 +737,10 @@
       "TARGET": "Tuiles pour gagner",
       "TILES": "Tuiles sur le plateau"
     },
+    "pallanguli": {
+      "ROUND": "Manche {{n}}",
+      "GAME_WINS": "Parties gagnées"
+    },
     "pontedd": {},
     "queensland": {
       "GAME1": "Partie 1",
@@ -3063,6 +3067,9 @@
     "paintbucket": {
       "INITIAL_INSTRUCTIONS": "Sélectionnez n'importe quelle case ennemie pour convertir ce groupe."
     },
+    "pallanguli": {
+      "INITIAL_INSTRUCTIONS": "Sélectionnez l'une de vos fosses contenant des graines pour les semer."
+    },
     "penguin": {
       "INITIAL_INSTRUCTIONS": "Sélectionnez l'un de vos pingouins sur le plateau ou dans votre main.",
       "PARTIAL_DIRECTION_kick": "Sélectionnez une case voisine pour tirer la balle dans cette direction.",
@@ -3620,7 +3627,7 @@
       "DUPLICATE_WAKE": "Vous avez déjà activé {{where}} ce tour-ci.",
       "FINISH_SECOND_WAKE": "Terminez ou corrigez la seconde activation avant de valider.",
       "OPTIONAL_SECOND_WAKE": "Vous pouvez valider dès maintenant ou activer un agent dormant supplémentaire.",
-      "FINISH_DIVERSION": "Un agent adjacent peut être replacé : utilisez diversion@from,to pour déplacer n'importe quel agent vers une case vide.",
+      "FINISH_DIVERSION": "Déplacez n'importe quel agent vers une case vide : utilisez diversion@from,to (par exemple diversion@b2,e4).",
       "INVALID_DIVERSION": "Utilisez diversion@from,to (par exemple diversion@b2,e4).",
       "INVALID_ACTION": "Cette action n'est pas valide pour cette activation.",
       "DIVERSION_NO_AGENT": "Il n'y a aucun agent en {{where}} à déplacer.",
@@ -4807,6 +4814,7 @@
     "pacru": "Un jeu de contrôle de territoire où des pièces directionnelles naviguent sur un plateau subdivisé pour revendiquer des cases.",
     "pahtum": "Accumulez des points en établissant des lignes de vos propres pièces de différentes longueurs, mais cinq cases par partie sont bloquées. Une option de capture est également disponible.",
     "paintbucket": "Un jeu d'élimination où vous retournez des groupes de pièces adverses jusqu'à ce qu'il ne reste que les vôtres.",
+    "pallanguli": "Un jeu de semis traditionnel de l'Inde du Sud sur un plateau de mancala 2×7 : semis en relais, bonus pasu (vache) et captures dans le grenier.",
     "penguin": "C'est une vérité universellement reconnue que tout le monde aime voir des pingouins glisser sur la glace. Et le football est le jeu roi, n'est-ce pas ? Prenez donc quelques mignonnes familles de pingouins, donnez-leur un terrain de football glacé et un ballon, et observez le spectacle glissant qui s'ensuit.",
     "pente": "Au Pente, les joueurs placent à tour de rôle des pierres sur les intersections du plateau. Le premier joueur à aligner cinq pierres ou à en capturer dix gagne.",
     "petrary": "Les soldats, le général et le souverain de chaque camp avancent sur un plateau hexagonal. Associez des soldats en piles et lancez le soldat du bas d'une pile sur une pièce ennemie en ligne droite, éliminant les deux. Touchez le souverain ennemi ou commencez votre tour avec votre propre souverain sur la rangée la plus éloignée pour gagner.",
@@ -5132,6 +5140,7 @@
     "pacru": "Pacru",
     "pahtum": "Pah-Tum",
     "paintbucket": "Paintbucket",
+    "pallanguli": "Pallanguli",
     "penguin": "Penguin Soccer",
     "pente": "Pente",
     "petrary": "Petrary",
@@ -5808,6 +5817,12 @@
         "name": "Points"
       }
     },
+    "pallanguli": {
+      "pips": {
+        "description": "Afficher les graines sous forme de pépins plutôt que de chiffres.",
+        "name": "Points"
+      }
+    },
     "pente": {
       "hide-threatened": {
         "description": "Ne pas mettre en surbrillance les pièces menacées de capture.",
@@ -5882,6 +5897,12 @@
       "hide-enclosed": {
         "name": "Masquer les zones encerclées",
         "description": "Ne pas griser les zones encerclées par les groupes de chaque joueur, dans lesquelles l'autre joueur ne peut jouer qu'un coup gagnant."
+      }
+    },
+    "sleepers": {
+      "hide-agent-key": {
+        "name": "Masquer la légende des agents",
+        "description": "Masquer la légende des icônes d'agent à côté du plateau."
       }
     },
     "spire": {
@@ -8653,6 +8674,84 @@
       },
       "size-16": {
         "name": "Plateau 16x16"
+      }
+    },
+    "pallanguli": {
+      "#setup": {
+        "description": "Six graines dans chaque fosse au début de chaque nouveau plateau (84 graines).",
+        "name": "6 graines par fosse"
+      },
+      "seeds-5": {
+        "description": "Cinq graines dans chaque fosse pour des parties plus courtes (70 graines).",
+        "name": "5 graines par fosse"
+      },
+      "#length": {
+        "description": "Une seule manche ; le total le plus élevé dans le grenier l'emporte.",
+        "name": "Partie unique"
+      },
+      "best-of-3": {
+        "description": "Gagner deux parties complètes (nouveau plateau à chaque fois ; pas de réapprovisionnement depuis les greniers entre les parties).",
+        "name": "Au meilleur des 3"
+      },
+      "best-of-5": {
+        "description": "Gagner trois parties complètes (nouveau plateau à chaque fois).",
+        "name": "Au meilleur des 5"
+      },
+      "multi-open": {
+        "description": "Campagne expert : remplissez les fosses à partir des greniers, condamnez les fosses inutilisables, jusqu'à la miséricorde ou l'abandon. Une partie équilibrée peut durer très longtemps.",
+        "name": "Multi-manches (classique)"
+      },
+      "#pasu": {
+        "description": "Lorsqu'une fosse atteint exactement quatre graines, elles vont au propriétaire de cette rangée.",
+        "name": "Pasu au propriétaire de la rangée"
+      },
+      "pasu-mover": {
+        "description": "Les graines Pasu vont au joueur actif au lieu du propriétaire de la rangée.",
+        "name": "Pasu au joueur actif"
+      },
+      "#capture": {
+        "description": "Une fois le semis en relais terminé, si la fosse suivante est vide, capturez le contenu de la fosse située juste après.",
+        "name": "Capture simple (Thodai)"
+      },
+      "capture-opposite": {
+        "description": "Atterrir dans une fosse vide de votre rangée capture la fosse en face (sans Thodai).",
+        "name": "Capture de la fosse opposée"
+      },
+      "capture-chained": {
+        "description": "Les captures Thodai peuvent s'enchaîner à travers les espaces vides.",
+        "name": "Capture en chaîne"
+      },
+      "capture-relay": {
+        "description": "Après une capture Thodai, ramassez la fosse suivante et continuez à semer si elle contient encore des graines (ne s'applique pas à la capture de la fosse opposée).",
+        "name": "Semer après une capture Thodai"
+      },
+      "#campaign-end": {
+        "description": "Le match en plusieurs manches se termine si l'un des joueurs ne peut pas remplir au moins deux fosses après un réapprovisionnement.",
+        "name": "Miséricorde (moins de 2 fosses)"
+      },
+      "campaign-end-bankruptcy": {
+        "description": "Fin de campagne traditionnelle : un joueur qui ne peut remplir aucune fosse perd la partie. Rallonge souvent le match par rapport à la règle de miséricorde.",
+        "name": "Banqueroute (aucune fosse)"
+      },
+      "#sow": {
+        "description": "La première graine est semée dans la fosse suivante (standard).",
+        "name": "Semer depuis la fosse suivante"
+      },
+      "sow-origin": {
+        "description": "La première graine est déposée dans la fosse que vous venez de vider.",
+        "name": "Semer depuis la fosse d'origine"
+      },
+      "#round-opener": {
+        "description": "Les joueurs alternent pour commencer chaque nouvelle manche ou partie.",
+        "name": "Ouverture alternée"
+      },
+      "round-opener-loser": {
+        "description": "Le perdant de la manche ou partie précédente commence la suivante.",
+        "name": "Le perdant commence"
+      },
+      "round-opener-winner": {
+        "description": "Le gagnant de la manche ou partie précédente commence la suivante.",
+        "name": "Le gagnant commence"
       }
     },
     "pente": {

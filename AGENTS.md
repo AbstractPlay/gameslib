@@ -115,6 +115,7 @@ Tests must be **self-contained** and **deterministic**.
 - **Never** read `bin/`, `docs/`, `src/`, or other repo paths at test runtime (`readFileSync("bin/state.json")`, `import` of JSON outside `test/`, etc.). CI cwd must not matter.
 - Reproduce bugs from `bin/state.json` by **copying** state into a fixture, not pointing tests at `bin/`.
 - After `new SomeGame(...)`, set `hands`, `board`, `deferred`, and every seat that affects assertions — do not rely on random deals.
+- **No flaky randomness:** do not `randomMove()` / `move(randomMove())` and then assert specific follow-on state (cells, scores, `complete` on a named next move). Use **fixed move strings** or fixtures. `randomMove` tests are only for legality/format; pin `Math.random` when the engine deals or shuffles (see `test/games/golomb.test.ts`). Details: `.cursor/rules/test-fixtures.mdc` (Randomness section).
 - Assert **behaviour and contracts** (ordering, presence, public APIs), not tunable visuals or private legend key strings when a pattern-based check is enough.
 - Do **not** assert **`experimental`** in per-game tests (transitory catalogue metadata). Test stable `flags` when behaviour depends on them; registry filtering stays in `test/registry-filter.test.ts`.
 

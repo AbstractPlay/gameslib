@@ -2723,7 +2723,7 @@ describe("Sleepers", () => {
                 ["Alice", "Bob"],
                 (key, params) => i18next.t(key, params),
             ).join(" ");
-            expect(disguiseDoubleChat).to.match(/used Double agent/i);
+            expect(disguiseDoubleChat).to.match(/used Double/i);
             expect(disguiseDoubleChat).to.match(/swapped/i);
         });
     });

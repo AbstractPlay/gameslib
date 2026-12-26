@@ -10,6 +10,10 @@ npm test
 
 Game-specific tests live in `test/games/`. Good unit tests will save future you (and future maintainers) a lot of headaches. No need to test basic stuff tested elsewhere (like graph/grid functions), but it's wise to test end-of-game resolution and any edge cases. See existing tests for patterns.
 
+### Determinism and randomness
+
+Tests must give the same result on every run. **Do not** drive a scenario with `randomMove()` (or an unseeded constructor deal) and then assert a **specific** board, score, or follow-up `validateMove("cell").complete` — use a fixed legal move or a `test/fixtures/` stack. It is fine to test that `randomMove()` returns something `validateMove` accepts; fuzz tests must use a **fixed seed** (see `test/games/golomb.test.ts`, `test/games/colorfield.test.ts`). Contributors using Cursor: see also `.cursor/rules/test-fixtures.mdc` (Randomness section).
+
 Do **not** assert `experimental` on `gameinfo.flags` or on variant/display entries in per-game tests — that metadata is transitory (dev catalogue / production filtering only). Test stable capability flags when behaviour depends on them (`no-moves`, `custom-randomization`, etc.). Registry-wide filtering belongs in `test/registry-filter.test.ts`, not in individual game suites.
 
 ### Cubeo move-generation gates

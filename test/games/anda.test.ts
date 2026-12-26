@@ -173,8 +173,9 @@ describe("Anda", () => {
         expect(single.valid).to.equal(true);
         expect(single.complete).to.equal(-1);
         expect(() => g.move("f5")).to.throw();
-        const pair = g.randomMove();
-        expect(pair).to.match(/,.+/);
+        const pair = "f5,h2";
+        expect(g.validateMove(pair).valid).to.equal(true);
+        expect(g.validateMove(pair).complete).to.equal(1);
         g.move(pair);
         expect(g.stack[g.stack.length - 1]!.board.size).to.equal(4);
         expect(g.currplayer).to.equal(1);

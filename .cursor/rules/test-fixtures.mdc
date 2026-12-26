@@ -12,6 +12,48 @@ This is non-negotiable. Relative paths like `bin/state.json` or `readFileSync("b
 
 Tests must also be **deterministic**. Do not rely on random deals, shuffles, or other init side effects unless the test explicitly fixes or seeds that randomness. Prefer **fixed fixtures** (inline or under `test/fixtures/`) that set every field the assertion depends on.
 
+## Randomness (`randomMove`, `Math.random`, deals)
+
+**Every assertion must pass on every run.** CI runs the full suite once; probabilistic tests will eventually fail (e.g. `randomMove()` then `move()` then expect a specific cell, score, or `validateMove(…).complete`).
+
+### Do not
+
+- Call `game.randomMove()` (or `move(game.randomMove())`) and then assert **anything beyond** “the returned wire is legal” — board size, `currplayer`, a named cell, track keys, winner, `complete` on a **specific** follow-up move, etc.
+- Use `new SomeGame()` when the constructor **deals, shuffles, or randomizes** setup and assertions depend on **which** pieces landed where — fixture the stack or assign `board` / `hands` / `bags` explicitly.
+- Leave `Math.random` unseeded when game code under test reads it (blockers, hands, `randomMove` in the engine). Either **pin** randomness for that test/describe block or avoid random paths in the assertion.
+- Use “try random until it works” loops in tests without a fixed seed and a documented bound.
+
+### Allowed
+
+- **`randomMove` smoke:** one call, assert format and/or `validateMove(mv).valid` (and `complete` only when **any** legal `randomMove` on that position must share the same `complete` — rare).
+- **Explicit equivalence:** `expect(g.randomMove()).to.be.oneOf([…])` only when every listed outcome is acceptable **and** subsequent steps do not depend on which branch was returned — otherwise play a **fixed** move string.
+- **Fuzz / soak:** dedicated tests with a **named seed** (`seededRandom`, mulberry32 `beforeEach`, documented seed constant) and sane ply/time limits.
+- **Testing randomness itself:** e.g. “two draws from a fresh bag are not always the same tile” — bounded trials, assert statistical property, not a single frozen outcome unless seeded.
+
+### Patterns
+
+```typescript
+// ❌ BAD — flaky: P2 pair from randomMove; later asserts depend on that branch
+g.move("c4,g1");
+const pair = g.randomMove();
+g.move(pair);
+expect(g.validateMove("e5").complete).to.equal(1);
+
+// ✅ GOOD — fixed legal pair when the test cares about the next position
+g.move("c4,g1");
+g.move("f5,h2");
+expect(g.validateMove("e5").complete).to.equal(1);
+
+// ✅ GOOD — randomMove contract only
+const mv = g.randomMove();
+expect(mv).to.match(/^-?\d+$/);
+expect(g.validateMove(mv).valid).to.equal(true);
+
+// ✅ GOOD — seed Math.random for deals/blockers (see test/games/golomb.test.ts)
+beforeEach(() => { Math.random = seeded(SEED); });
+afterEach(() => { Math.random = realRandom; });
+```
+
 ## Rules
 
 - Define game states, render JSON, legend data, and other inputs **inline in the test file** or in a module under **`test/fixtures/`**.

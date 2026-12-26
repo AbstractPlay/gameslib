@@ -286,9 +286,6 @@ export function evaluateUidAvailability(
     const { active, groupChoice } = resolveUidSelection(defs, activeUids);
     const result = new Map<string, UidAvailability>();
     for (const v of defs ?? []) {
-        if (v.uid.startsWith("#")) {
-            continue;
-        }
         const reasons = constraintReasonsForUid(v.uid, defs, active, groupChoice);
         result.set(v.uid, { selectable: reasons.length === 0, reasons });
     }

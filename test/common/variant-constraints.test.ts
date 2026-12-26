@@ -187,6 +187,30 @@ describe("variant-constraints", () => {
             expect(map.get("scrambled")?.selectable).to.be.false;
             expect(map.get("scrambled")?.reasons).to.include("enabledWhen");
         });
+
+        it("marks group default sentinels with enabledWhen unavailable when the gate does not match", () => {
+            const variants: Variant[] = [
+                { uid: "single", group: "length", default: true },
+                { uid: "multi-open", group: "length" },
+                {
+                    uid: "#campaign-end",
+                    group: "campaign-end",
+                    default: true,
+                    enabledWhen: { length: ["multi-open"] },
+                },
+                {
+                    uid: "campaign-end-bankruptcy",
+                    group: "campaign-end",
+                    enabledWhen: { length: ["multi-open"] },
+                },
+            ];
+            const map = evaluateAvailability(variants, []);
+            expect(map.get("#campaign-end")?.selectable).to.be.false;
+            expect(map.get("campaign-end-bankruptcy")?.selectable).to.be.false;
+            const onCampaign = evaluateAvailability(variants, ["multi-open"]);
+            expect(onCampaign.get("#campaign-end")?.selectable).to.be.true;
+            expect(onCampaign.get("campaign-end-bankruptcy")?.selectable).to.be.true;
+        });
     });
 
     describe("validateVariantSelection", () => {

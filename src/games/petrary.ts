@@ -528,6 +528,7 @@ export class PetraryGame extends GameBase {
                     fg: ["#ffffff", "#000000"],
                 },
                 scale: 0.6,
+                orientation: "vertical",
             },
         ];
     }

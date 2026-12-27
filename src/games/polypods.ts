@@ -180,7 +180,7 @@ export class PolypodsGame extends GameBase {
             }
         ],
         categories: ["goal>score>eog", "goal>majority", "mechanic>place", "board>shape>rect", "board>connect>snub"],
-        flags: ["scores", "automove"]
+        flags: ["scores", "automove", "custom-colours"]
     };
 
     public numplayers = 2;

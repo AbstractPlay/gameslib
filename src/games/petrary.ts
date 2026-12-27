@@ -89,7 +89,7 @@ export class PetraryGame extends GameBase {
             }
         ],
         categories: ["goal>royal-capture", "goal>breakthrough", "mechanic>capture", "mechanic>move", "mechanic>stack", "mechanic>differentiate", "board>shape>hex", "board>connect>hex", "components>special"],
-        flags: ["custom-buttons"],
+        flags: ["custom-buttons", "custom-rotation", "perspective"],
     };
 
     public numplayers = 2;
@@ -612,6 +612,10 @@ export class PetraryGame extends GameBase {
             return true;
         }
         return super.collectChatLogLine(lines, r, ctx);
+    }
+
+    public getCustomRotation(): number | undefined {
+        return 180;
     }
 
     public clone(): PetraryGame {

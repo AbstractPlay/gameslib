@@ -9,6 +9,7 @@ import {
     resolveEogCatalogKey,
     type ChatLogCollectContext,
     type ChatLogLine,
+    type IRenderOpts,
 } from "./_base.js";
 import type { APGamesInformation } from "../schemas/gameinfo.js";
 import type { APRenderRep, Colourfuncs } from "@abstractplay/renderer/build/schemas/schema";
@@ -78,7 +79,7 @@ export const gameApgamesEn = {
         FINISH_SECOND_WAKE: "Finish or correct the second activation before submitting.",
         OPTIONAL_SECOND_WAKE: "You may submit now or activate one more sleeper.",
         FINISH_DIVERSION:
-            "An adjacent agent can be relocated: use diversion@from,to to move any agent to an empty cell.",
+            "Move any agent to an empty cell: use diversion@from,to (for example diversion@b2,e4).",
         INVALID_DIVERSION: "Use diversion@from,to (for example diversion@b2,e4).",
         INVALID_ACTION: "That action is not valid in this activation.",
         DIVERSION_NO_AGENT: "There is no agent at {{where}} to move.",
@@ -137,6 +138,12 @@ export const gameApgamesEn = {
     },
     status: {
         SUPPLY: "Supply (hand + reserve)",
+    },
+    displays: {
+        "hide-agent-key": {
+            name: "Hide agent key",
+            description: "Hide the agent icon reference beside the board.",
+        },
     },
 };
 
@@ -292,6 +299,7 @@ export class SleepersGame extends GameBaseSkipTurn {
             "other>2+players",
         ],
         flags: ["experimental", "custom-colours", "no-moves", "custom-randomization"],
+        displays: [{ uid: "hide-agent-key" }],
         customizations: [
             { num: 1, default: SLEEPERS_P1, player: 1, explanation: "Player 1 agents (White)" },
             { num: 2, default: SLEEPERS_P2, player: 2, explanation: "Player 2 agents (Black)" },
@@ -855,7 +863,7 @@ export class SleepersGame extends GameBaseSkipTurn {
         ];
     }
 
-    public render(): APRenderRep {
+    public render(opts?: IRenderOpts): APRenderRep {
         return buildSleepersRender({
             numplayers: this.numplayers,
             currplayer: this.currplayer,
@@ -868,6 +876,7 @@ export class SleepersGame extends GameBaseSkipTurn {
             results: this.results,
             pendingAbility: this.pendingAbility,
             partialMove: this.partialMove,
+            showAgentKey: !this.hasDisplay(opts, "hide-agent-key"),
             getPlayerColour: (p) => this.getPlayerColour(p),
             seatAreaLabel: (seat, key) => this.seatAreaLabel(seat, key),
             neutralAreaLabel: (key) => this.neutralAreaLabel(key),

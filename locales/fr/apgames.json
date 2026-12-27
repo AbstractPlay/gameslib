@@ -704,6 +704,9 @@
       "PHASE_HOC_CHOOSE": "{{player}} choisit son camp",
       "PHASE_HOC_BATCH_B": "{{player}} pose le second lot de pierres d'Attaquant"
     },
+    "lag": {
+      "OBJECTS": "Objets"
+    },
     "lasca": {
       "STEPS": "Maniabilité",
       "MATERIAL": "Matériel"
@@ -736,6 +739,10 @@
     "pacru": {
       "TARGET": "Tuiles pour gagner",
       "TILES": "Tuiles sur le plateau"
+    },
+    "pallanguli": {
+      "ROUND": "Manche {{n}}",
+      "GAME_WINS": "Parties gagnées"
     },
     "pontedd": {},
     "queensland": {
@@ -2559,6 +2566,16 @@
       "SIMULTANEOUS": "Les coups qui créeraient des lignes gagnantes pour les deux joueurs simultanément ne sont pas autorisés.",
       "ACTIVE": "Les pièces doivent être entrées depuis l'un des côtés actifs du plateau, en glissant sur les pièces existantes jusqu'à la première case vide."
     },
+    "lag": {
+      "INITIAL_INSTRUCTIONS": "Sélectionnez l'un de vos pions, puis une destination dans une direction autorisée.",
+      "PARTIAL": "Sélectionnez la destination de ce pion ou choisissez un autre pion.",
+      "NOT_YOURS": "Vous ne pouvez déplacer que vos propres pions.",
+      "GAMEOVER": "La partie est déjà terminée.",
+      "BAD_MOVE": "Ce coup n'est pas légal.",
+      "BACKWARD": "Les pions ne peuvent pas reculer.",
+      "SIDEWAYS": "Les déplacements latéraux ne sont autorisés que s'ils réduisent votre nombre d'objets.",
+      "FRIENDLY_DEST": "Vous ne pouvez pas atterrir sur un pion allié."
+    },
     "lasca": {
       "INITIAL_INSTRUCTIONS": "Sélectionnez une pile au sommet de laquelle se trouve votre pièce pour la déplacer.",
       "INVALID_MOVE": "Le coup ne semble pas légal. La capture est obligatoire et vous devez continuer tant que d'autres captures sont possibles.",
@@ -2845,6 +2862,19 @@
       "TOOFAR": "Les tours ne peuvent se déplacer que de deux espaces.",
       "WALLS_IMMOBILE": "Les murs ne peuvent ni se déplacer ni capturer."
     },
+    "muster": {
+      "INITIAL_INSTRUCTIONS_PLACE": "Vous devez placer un disque sur une case vide qui n'est pas adjacente à l'un de vos autres disques.",
+      "INITIAL_INSTRUCTIONS_MOVE": "Sélectionnez l'un de vos disques, puis cliquez sur une case adjacente vide pour le déplacer.",
+      "INITIAL_INSTRUCTIONS_MUSTER_UP": "Sélectionnez l'un de vos disques, puis cliquez sur une case vide pour vous déplacer ou sauter.",
+      "PARTIAL_MOVE": "Sélectionnez la destination de votre disque, ou sélectionnez un disque différent.",
+      "MUST_PLACE": "Vous devez placer un disque lorsqu'un placement légal est disponible.",
+      "PLACE_REQUIRED_NO_MOVE": "Vous ne pouvez pas vous déplacer lorsqu'un placement valide est possible.",
+      "PLACE_ADJACENT_TO_OWN": "Vous ne pouvez pas placer une pièce adjacente à l'une de vos autres pièces.",
+      "NOT_PLACEMENT": "{{where}} n'est pas un placement légal.",
+      "NOT_MOVE": "Ce n'est pas un déplacement légal pour le disque sélectionné.",
+      "NO_RESERVE": "Vous n'avez plus de disques en réserve.",
+      "GAMEOVER": "La partie est déjà terminée."
+    },
     "mutternland": {
       "INITIAL_PLACE": "Placez une pièce alliée, puis une pièce adverse, toutes deux sur le bord du terrain de jeu. Les cases ayant moins de trois voisins ne peuvent pas être utilisées pour placer des pièces.",
       "INITIAL_PLACE_STEP2": "Placez une pièce adverse sur le bord du terrain de jeu. Les cases ayant moins de trois voisins ne peuvent pas être utilisées pour placer des pièces.",
@@ -3049,6 +3079,9 @@
     },
     "paintbucket": {
       "INITIAL_INSTRUCTIONS": "Sélectionnez n'importe quelle case ennemie pour convertir ce groupe."
+    },
+    "pallanguli": {
+      "INITIAL_INSTRUCTIONS": "Sélectionnez l'une de vos fosses contenant des graines pour les semer."
     },
     "penguin": {
       "INITIAL_INSTRUCTIONS": "Sélectionnez l'un de vos pingouins sur le plateau ou dans votre main.",
@@ -3513,6 +3546,14 @@
       "RAPID_GROWTH": "Vous ne pouvez pas agrandir un groupe en ligne droite depuis une pièce existante au cours d'un seul tour.",
       "TOO_MANY_NEIGHBORS": "Vos pièces ne peuvent pas former un petit triangle."
     },
+    "rout": {
+      "INITIAL_INSTRUCTIONS": "Placez une pierre sur une case non occupée.",
+      "CAPTURE": "Sélectionnez l'une des pierres adverses marquées pour la capturer.",
+      "CONTINUE": "Placez une autre pierre. Vous pouvez utiliser la case que vous venez de libérer.",
+      "BAD_CAPTURE": "Vous devez prendre une pierre adverse ayant au moins trois voisines occupées.",
+      "QUIET": "Un placement sans capture termine votre tour.",
+      "WON": "Vous avez capturé la dernière pierre adverse. Votre tour est terminé."
+    },
     "saltire": {
       "EMPTY_FROM": "Vous indiquez vouloir faire un échange, mais il n'y a pas de pièce en {{where}}.",
       "INITIAL_INSTRUCTIONS": "Sélectionnez un point pour placer une pièce, ou sélectionnez une pièce à échanger.",
@@ -3599,7 +3640,7 @@
       "DUPLICATE_WAKE": "Vous avez déjà activé {{where}} ce tour-ci.",
       "FINISH_SECOND_WAKE": "Terminez ou corrigez la seconde activation avant de valider.",
       "OPTIONAL_SECOND_WAKE": "Vous pouvez valider dès maintenant ou activer un agent dormant supplémentaire.",
-      "FINISH_DIVERSION": "Un agent adjacent peut être replacé : utilisez diversion@from,to pour déplacer n'importe quel agent vers une case vide.",
+      "FINISH_DIVERSION": "Déplacez n'importe quel agent vers une case vide : utilisez diversion@from,to (par exemple diversion@b2,e4).",
       "INVALID_DIVERSION": "Utilisez diversion@from,to (par exemple diversion@b2,e4).",
       "INVALID_ACTION": "Cette action n'est pas valide pour cette activation.",
       "DIVERSION_NO_AGENT": "Il n'y a aucun agent en {{where}} à déplacer.",
@@ -4739,6 +4780,7 @@
     "knightline": "Un jeu de connexion à quatre alignés joué en divisant une pile de cavaliers sur une grille illimitée.",
     "konane": "Un jeu traditionnel hawaïen qui a failli disparaître sans la mémoire d'une seule femme, Kaʻahaʻaina Naihe de Kailua-Kona. Joué sur un plateau rectangulaire, chaque joueur capture en sautant par-dessus les pièces adverses. Le dernier à pouvoir jouer gagne.",
     "krypte": "Un jeu d'alignement de 4 pièces où les pièces entrent par des côtés actifs qui tournent après chaque tour, et placer une pièce retourne toutes les pièces adjacentes.",
+    "lag": "Sur un plateau hexagonal, déplacez un pion d'autant de cases que votre nombre de groupes connectés. Le joueur ayant le moins de groupes lorsque son adversaire ne peut plus jouer gagne.",
     "lasca": "Une variante des Dames où les pièces capturées restent sur le plateau et peuvent être libérées plus tard. Immobilisez votre adversaire pour gagner.",
     "lielow": "Un conte de guerre sur l'usurpation machiavélique. Vous gagnez si votre pièce atterrit sur le roi de votre adversaire. Vous gagnez également si votre adversaire choisit de faire sortir son roi du plateau.",
     "lifeline": "Conquérez du territoire et capturez les groupes ennemis en les isolant de tous leurs alliés. Un groupe est isolé lorsqu'il n'a pas de chemin libre (en ligne droite ou autre) vers d'autres groupes de sa couleur. Gagnez en ne laissant aucun coup à votre adversaire.",
@@ -4765,6 +4807,7 @@
     "morelli": "Morelli est un jeu de conversion par encadrement sur un plateau carré arc-en-ciel. Faites glisser les pièces vers l'intérieur en direction du trône, retournez les pièces ennemies prises en sandwich, complétez un cadre pour couronner votre roi, et gagnez si votre roi occupe le trône lorsque l'adversaire n'a plus aucun coup légal.",
     "morphos": "Jeu de connexion sur grille carrée uniquement orthogonale. À votre tour, placez une pierre amie ou retournez une pierre ennemie selon l'un des trois motifs prédéterminés. Gagnez en reliant vos deux côtés opposés du plateau avec une chaîne de pierres de votre couleur.",
     "murus": "Murus Gallicus est un jeu de percée pour deux joueurs dans lequel les joueurs tentent de créer des murs de pierre impénétrables à mesure que des formations menaçantes approchent, rappelant la guerre des Gaules de Jules César.",
+    "muster": "Déployez des disques sans toucher les vôtres, ou déplacez-vous lorsque vous ne pouvez plus poser. Rassemblez votre armée sur le plateau et bloquez tout placement ultérieur, ou piégez une partie des forces adverses.",
     "mutternland": "Un plateau changeant d'écrous et de piles à la recherche de tours.",
     "mvolcano": "Un jeu de puzzle Icehouse pour 2 joueurs. Les piles de pyramides sont des volcans, dont certains sont recouverts d'un chapeau. En déplaçant les chapeaux, vous provoquez des éruptions qui peuvent vous amener à capturer des pièces. Il s'agit d'une version ancienne du jeu. Il se joue sur un plateau 6x6, et la partie se termine dès qu'un joueur capture au moins une pièce de chaque couleur ou les trois pièces blanches. Les scores sont ensuite calculés. Le score le plus élevé gagne.",
     "nakatta": "Un jeu de connexion carré où deux configurations spécifiques de pièces sont interdites.",
@@ -4785,6 +4828,7 @@
     "pacru": "Un jeu de contrôle de territoire où des pièces directionnelles naviguent sur un plateau subdivisé pour revendiquer des cases.",
     "pahtum": "Accumulez des points en établissant des lignes de vos propres pièces de différentes longueurs, mais cinq cases par partie sont bloquées. Une option de capture est également disponible.",
     "paintbucket": "Un jeu d'élimination où vous retournez des groupes de pièces adverses jusqu'à ce qu'il ne reste que les vôtres.",
+    "pallanguli": "Un jeu de semis traditionnel de l'Inde du Sud sur un plateau de mancala 2×7 : semis en relais, bonus pasu (vache) et captures dans le grenier.",
     "penguin": "C'est une vérité universellement reconnue que tout le monde aime voir des pingouins glisser sur la glace. Et le football est le jeu roi, n'est-ce pas ? Prenez donc quelques mignonnes familles de pingouins, donnez-leur un terrain de football glacé et un ballon, et observez le spectacle glissant qui s'ensuit.",
     "pente": "Au Pente, les joueurs placent à tour de rôle des pierres sur les intersections du plateau. Le premier joueur à aligner cinq pierres ou à en capturer dix gagne.",
     "petrary": "Les soldats, le général et le souverain de chaque camp avancent sur un plateau hexagonal. Associez des soldats en piles et lancez le soldat du bas d'une pile sur une pièce ennemie en ligne droite, éliminant les deux. Touchez le souverain ennemi ou commencez votre tour avec votre propre souverain sur la rangée la plus éloignée pour gagner.",
@@ -4821,6 +4865,7 @@
     "reversi": "Reversi est un jeu classique où vous tentez de capturer les pièces de votre adversaire en les prenant en sandwich entre les vôtres.",
     "rincala": "Un jeu de semailles circulaire de style Mancala où les pièces de différentes couleurs ont des valeurs différentes. Accumulez le score le plus élevé pour gagner.",
     "rootbound": "Dans Root Bound, deux groupes de « plantes » se propagent de manière réaliste et se disputent le contrôle du territoire à mesure que l'espace pour la nouvelle croissance diminue rapidement.",
+    "rout": "Placez une pierre sur n'importe quelle case vide. Si une pierre adverse, où qu'elle se trouve sur le plateau, a au moins trois voisines de l'une ou l'autre couleur (ou des deux), capturez l'une de ces pierres et placez à nouveau une pierre. Capturez la dernière pierre adverse pour gagner.",
     "saltire": "Reliez vos deux côtés opposés du plateau en plaçant des pierres et en échangeant des paires de pierres adjacentes de manière orthogonale ou diagonale. Un échange doit réduire le nombre de coupes croisées ou de surcoupes sur le plateau, et ne doit pas augmenter le nombre de coupes croisées.",
     "scaffold": "Scaffold est un jeu de connexion sans égalité joué sur les intersections d'une grille carrée à l'aide de pierres (comme au Go). Noir tente de relier les bords N-S du plateau, Blanc E-O avec un groupe connecté orthogonalement. À votre tour, placez une pierre de votre couleur sur un point vide. Ensuite, si possible, placez une pierre de votre couleur sur un point vide orthogonalement adjacent à deux groupes de votre couleur, et continuez à effectuer de tels placements jusqu'à ce que ce ne soit plus possible.",
     "scribe": "Un jeu papier-crayon sur une super-grille 9×9 composée de neuf mini-grilles 3×3. Remportez le plus grand nombre de mini-grilles ou, dans la variante avancée, formez le super-glyphe de plus grande valeur grâce à vos victoires.",
@@ -5062,6 +5107,7 @@
     "knightline": "Knight Line",
     "konane": "Konane",
     "krypte": "Krypte",
+    "lag": "Lag",
     "lasca": "Lasca",
     "lielow": "Lielow",
     "lifeline": "Lifeline",
@@ -5088,6 +5134,7 @@
     "morelli": "Morelli",
     "morphos": "Morphos",
     "murus": "Murus Gallicus",
+    "muster": "Make Muster",
     "mutternland": "Mutternland",
     "mvolcano": "Mega-Volcano",
     "nakatta": "Nakatta",
@@ -5108,6 +5155,7 @@
     "pacru": "Pacru",
     "pahtum": "Pah-Tum",
     "paintbucket": "Paintbucket",
+    "pallanguli": "Pallanguli",
     "penguin": "Penguin Soccer",
     "pente": "Pente",
     "petrary": "Petrary",
@@ -5144,6 +5192,7 @@
     "reversi": "Reversi",
     "rincala": "Rincala",
     "rootbound": "Root Bound",
+    "rout": "Rout",
     "saltire": "Saltire",
     "scaffold": "Scaffold",
     "scribe": "Scribe",
@@ -5277,6 +5326,7 @@
     "killallgo": "L'Attaquant, dont les pierres sont déjà sur le plateau lorsque la partie normale commence, gagne en empêchant le Défenseur de former la moindre chaîne vivante. Le Défenseur gagne en formant une chaîne qui ne peut pas être capturée. Il n'y a pas de décompte de points.\n\nLes pierres sont posées et capturées comme au Go avec le nettoyage de Tromp-Taylor : après avoir posé une pierre, les chaînes adverses sans libertés sont retirées, puis votre propre chaîne si elle n'en a pas, le suicide de plusieurs pierres est donc légal. Le superko positionnel s'applique : aucun coup ne peut récréer une position antérieure du plateau. Chaque joueur peut passer ; si les deux passent consécutivement, l'Attaquant gagne.\n\nLe Défenseur gagne dès que l'une de ses chaînes est inconditionnellement vivante : vivante par passe selon l'algorithme de Benson, ce qui signifie que l'Attaquant ne pourrait jamais la capturer même avec un nombre illimité de coups consécutifs. C'est la seule façon de gagner pour le Défenseur. Une chaîne simplement vivante en seki ou en ko ne compte pas, le Défenseur doit donc continuer à jouer pour la transformer en une chaîne totalement incapturable.\n\nL'Attaquant gagne dès que cela devient impossible. Les pierres de l'Attaquant qui sont inconditionnellement vivantes ne peuvent jamais être retirées, et aucun point adjacent à l'une d'elles ne peut se trouver dans l'œil d'une chaîne vivante du Défenseur. Lorsqu'aucune zone restante en dehors de ces pierres ne contient deux points qui ne sont ni adjacents entre eux ni adjacents à ces pierres, il n'y a plus de place pour les deux yeux dont une chaîne vivante a besoin, et la partie prend fin. La vérification ne reconnaît pas toutes les positions perdues ; lorsqu'elle ne s'active pas, la partie continue simplement.\n\nOuvertures : avec le Pieboxing, les joueurs posent à tour de rôle des pierres d'Attaquant jusqu'à ce que l'un d'eux choisisse le camp de l'Attaquant ; l'autre joueur joue alors le premier coup en tant que Défenseur. L'ouverture à handicap fonctionne de la même manière, sauf que le Joueur 1 (le joueur le plus fort, placez donc le donneur de handicap en premier lors de la création du défi) définit d'abord le nombre de pierres de handicap et le Joueur 2 commence à poser ; si le Joueur 2 choisit le camp de l'Attaquant, il pose toutes ces pierres supplémentaires d'un coup. L'ouverture classique utilise la position traditionnelle à 17 pierres sur le plateau 19x19, avec le Défenseur (Joueur 1) qui commence. Dans le gâteau simple (pie rule), le Joueur 1 pose un nombre quelconque de pierres d'Attaquant et le Joueur 2 choisit son camp. Dans le gâteau généralisé de Hoctaph, le Joueur 1 choisit les tailles de deux lots (chacun d'au moins 1, totalisant au maximum le nombre de points moins 2, aucun ne dépassant le double de l'autre), le Joueur 2 décide qui pose le premier lot, l'autre joueur choisit ensuite son camp, et l'Attaquant pose le second lot. Dans chaque ouverture, le Défenseur joue le premier coup normal.",
     "knightline": "Pour votre commodité, votre pile est séparée environ en deux lors de votre premier clic. Les clics ultérieurs sur la pile source ou cible déplacent une pièce à la fois. Lorsque vous avez terminé, cliquez sur une case vide ou utilisez le bouton Valider le coup.\n\nLe système de coordonnées est adapté du système de coordonnées du développeur pour Hive, un jeu sur un plateau hexagonal non borné (mais de taille raisonnable). L'axe y est étiqueté avec des coordonnées cartésiennes (entiers positifs et négatifs). L'axe x est étiqueté avec des lettres par ordre alphabétique, avec l'origine en (m, 0). Si le déplacement sur l'axe x dépasse les limites de l'alphabet dans un sens ou dans l'autre, les lettres sont précédées d'une autre lettre (z est suivi de aa, ab, ac, etc., et a est précédé de zz, zy, zx, etc.). Il n'est pas prévu que le jeu atteigne une largeur nécessitant plus de doubles coordonnées, mais pour mémoire, az est suivi de ba, za est précédé de yz, et ainsi de suite. Le plateau ne peut pas atteindre une taille qui entraînerait une ambiguïté.",
     "konane": "Plusieurs protocoles d'ouverture existent, mais le jeu de règles le plus courant est le Naihe Ruleset, utilisé lors des tournois au Bishop Museum d'Hawaï et décrit dans la référence BGG. C'est ce qui est implémenté ici.",
+    "lag": "Conçu par Takuro Kawasaki. Chaque joueur commence avec onze pions sur les deux rangées les plus proches de son côté. Un ensemble de pions alliés adjacents constitue un **objet** ; votre distance de déplacement est égale à votre nombre d'objets sur le compteur. Vous pouvez sauter par-dessus n'importe quel pion en ligne droite, capturer sur la case d'arrivée, et ne pouvez jamais atterrir sur un pion allié. Les déplacements se font vers l'avant par défaut ; latéralement uniquement s'ils réduisent votre nombre d'objets ; jamais vers l'arrière. Après chaque coup, les deux joueurs mettent à jour leur nombre d'objets. Si le joueur dont c'est le tour n'a aucun coup légal, la partie s'arrête ; le joueur ayant le moins d'objets gagne, et les égalités vont au joueur qui ne pouvait pas jouer.",
     "lasca": "La manœuvrabilité mesure à quel point vos pièces sont proches de la promotion. Votre manœuvrabilité maximale est égale à la taille du plateau multipliée par le nombre de piles que vous contrôlez.\n\nLe matériel est calculé en vous accordant un point pour chaque pièce alliée dans une pile que vous contrôlez, plus un point supplémentaire si vous avez un officier au sommet de cette pile.",
     "lielow": "\"Coups avant suicide\" totalise pour chaque joueur le nombre de coups que chacune de ses piles pourrait encore effectuer — augmentant d'un à chaque coup et choisissant toujours la direction qui survit le plus longtemps — avant d'être contrainte de sortir du plateau. Cet indicateur ignore toutes les autres piles sur le plateau, alliées comme ennemies ; c'est donc une mesure approximative de l'exposition des pièces d'un joueur, et non un décompte des coups légaux réellement restants.",
     "linage": "Linage est un jeu de 2016 conçu par Luis Bolaños Mures. Le jeu repose sur les définitions suivantes : Une **région** est un ensemble maximal de points vides contigus de manière orthogonale. Une **ligne** est un ensemble de N points vides contigus de manière orthogonale sur la même rangée ou colonne (par défaut N=3) ; et une région est **possédée** par Vertical si elle ne contient aucune ligne horizontale, et par Horizontal si elle ne contient aucune ligne verticale. Une région est libre si elle n'appartient à aucun des deux joueurs. Les régions doivent toujours contenir au moins une ligne.\n\nÀ son tour, le joueur passe ou place une pierre dans une région libre. La partie se termine lorsque les deux joueurs passent consécutivement, et le joueur avec le score le plus élevé l'emporte (c'est-à-dire le nombre de points dans les régions que le joueur possède, plus le komi).",
@@ -5287,6 +5337,7 @@
     "mirador": "Déclarer prend l'intégralité de votre tour. Complétez d'abord votre connexion inattaquable, puis déclarez lors de votre tour suivant ; vous ne pouvez pas placer un mirador et déclarer lors du même tour.",
     "morelli": "Le Morelli de Richard Moxham (nommé d'après un personnage de _Marelle_ de Cortázar) se joue sur des bandes de couleur concentriques. La mise en place positionne des armées égales aléatoirement sur la bande extérieure avec un appariement diamétral des couleurs.\n\nSource des règles : Richard Moxham, règles révisées (2015).",
     "murus": "Le jeu de règles par défaut est « Advanced Murus Gallicus » (avec catapultes). Par défaut, votre premier coup consiste à redistribuer l'une de vos tours de départ sous forme de murs sur votre deuxième rangée. De plus, la règle du gâteau standard est également disponible. Il y a trois variantes que vous pouvez combiner :\n\n* « Basic » ramène le jeu à l'état « sans catapulte ».\n* « Static » désactive la redistribution initiale des tours.\n* « Escape » élimine la condition de victoire par percée.",
+    "muster": "Le Joueur 1 commence. Passer son tour n'est pas autorisé. Si la même position de plateau se produit deux fois, la partie est nulle. **Muster Up** utilise un damier prédéfini et permet des sauts par-dessus des lignes de pièces. La version physique utilise deux couleurs de disques ; AP utilise les palettes de sièges par défaut.",
     "mutternland": "Mutternland a été conçu par Hartmut Witt en 1997. Cette implémentation traite les placements initiaux de pièces différemment. Alors que le jeu original demandait aux joueurs, lors de la mise en place, de placer une pièce _ennemie_ par tour, ici les joueurs placent une pièce alliée puis une pièce adverse (avec certaines restrictions pour éviter des départs déséquilibrés dus à la génération aléatoire du plateau). Cela rend la mise en place plus rapide et offre un certain contrôle sur ses propres pièces. De plus, les pièces expulsées qui retournent dans la réserve d'un joueur sont replacées par leur propriétaire.",
     "narrows": "Narrows, conçu par Mark Steere en 2026, est un jeu d'unification inspiré de l'ancien jeu hawaïen Kōnane. Fidèle à l'esprit de Kōnane, Ūnane commence avec une disposition de pierres en damier et reste extrêmement simple. Dans ce cas, l'objectif d'unification inclut l'utilisation de chemins orthogonaux de cases vides pour connecter différents groupes de pièces alliées.",
     "neutron": "Chaque tour (sauf l'ouverture du premier joueur dans le Neutron standard) consiste à faire glisser le neutron, puis à faire glisser l'un de vos pions. Toutes les pièces glissent en ligne droite aussi loin que possible sans sauter. **CoNeutron** déplace la rangée victorieuse vers la rangée de fond de votre adversaire et supprime l'ouverture uniquement pion du premier joueur.\n\nLes restrictions de **mobilité** s'appliquent uniquement aux déplacements des pions. Avec une mobilité **restreinte**, les pions ne peuvent pas s'arrêter sur la rangée de départ de l'adversaire. Avec une mobilité **doublement restreinte**, les pions ne peuvent pas non plus revenir sur leur propre rangée de départ après l'avoir quittée ; les pions se trouvant toujours sur leur rangée de départ peuvent glisser le long de celle-ci.\n\nLes coups sont notés `neutronDest,pawnFrom-pawnTo`, ou `pawnFrom-pawnTo` lors de l'ouverture du premier joueur dans le Neutron standard. Un déplacement victorieux du neutron seul est noté uniquement par sa case de destination.",
@@ -5309,6 +5360,7 @@
     "quincunx": "Une partie se compose d'autant de manches qu'il y a de joueurs. Le score cumulé le plus élevé l'emporte.\n\nDécompte de base des points : Pour chaque carte orthogonalement adjacente, additionnez les valeurs.\n* 2-9 avec As correspondant : gain, sinon perte\n* 10 : aucun effet\n* 11 : piochez une carte\n* 12-19 : gagnez la somme - 10\n* 20 : piochez une carte\n\nPaires : Pour chaque carte orthogonalement adjacente de même valeur, gagnez 5 points. (**Exception :** Si cette paire fait également partie d'un brelan/carré, elle ne *compte pas* aussi comme une paire.)\n\nSéries : Si la carte posée crée une ligne (y compris en diagonale) de trois cartes *ou plus* de même valeur, gagnez 30 points pour chaque ligne.\n\nSuites : Si la carte posée crée ou prolonge une séquence de trois cartes ou plus par ordre de valeur le long d'une ligne (y compris en diagonale), gagnez 20 points pour chaque ligne.\n\nCoup d'éclat (Power play) : Si vous avez joué un As ou une Couronne de manière orthogonalement adjacente à l'As ou la Couronne correspondante, marquez un nombre de points égal à la somme des valeurs de toutes les *autres* cartes du tableau partageant cette enseigne.\n\nPlus d'informations sur le système Decktet sont disponibles sur le [site officiel de Decktet](https://www.decktet.com). Les cartes dans la main des joueurs sont cachées aux spectateurs et aux adversaires.",
     "rincala": "Pour certaines raisons, les couleurs sont plutôt le rouge (4 pts), le bleu (3 pts), le vert (2 pts) et le jaune (1 pt). De plus, la partie se termine dès qu'un joueur obtient plus de la moitié des points (>=26 pts).",
     "rootbound": "Le score estimé indique les scores auxquels le plateau aboutirait si la partie se terminait dans l'état actuel du plateau. Par conséquent, le premier joueur à former une partition semblera brièvement avoir un score maximum. Cela se corrigera au cours de la partie.\n\nL'implémentation n'offre actuellement une protection pour débutant que pour le premier coup de la partie. Veillez à ne pas fusionner l'ensemble jusqu'à n'obtenir qu'un seul groupe mort.",
+    "rout": "Mark Steere a conçu Rout avec l'aide d'une IA en décembre 2026.\n\nLes Noirs jouent en premier. Après le placement d'ouverture, le second joueur peut échanger les couleurs. La pierre reste là où elle se trouve et les Blancs jouent ensuite.\n\nDes pierres sont voisines si leurs cases partagent un côté. Après chaque placement, cliquez sur une pierre adverse marquée s'il y en a. Vous devez ensuite placer une autre pierre, même si la seule case vide est celle que vous venez de libérer. Un placement sans capture termine votre tour. Prendre la dernière pierre adverse gagne immédiatement.\n\nDans l'exemple du plateau de côté 3 sur la règle du jeu, les Noirs gagnent avec c3xc4,a2xd2,b3xa3. Chaque x indique une capture. Les virgules séparent les placements d'un même tour.",
     "scribe": "Le tableau de référence des glyphes est affiché dans la marge de gauche. Un point indique le dernier coup de chaque joueur. Lorsqu'une mini-grille est remplie, les points de glyphe sont comptabilisés et le score le plus élevé remporte cette grille (en cas d'égalité, la victoire revient au joueur qui l'a complétée).",
     "selfo": "La position de départ est aléatoire : les pièces des deux joueurs sont dispersées sur le plateau, sans qu'aucune pièce ne soit déjà encerclée, qu'aucun joueur ne soit déjà connecté et sans victoire immédiate pour le premier joueur.\n\nÀ votre tour, déplacez l'une de vos pièces vers une case vide adjacente. Vous gagnez en vous déplaçant de sorte que toutes vos pièces forment un groupe unique de pièces mutuellement adjacentes ; seul le joueur qui vient de jouer peut gagner de cette façon. Un joueur qui n'a aucun coup légal perd.\n\nUne pièce est _encerclée_ lorsque vos pièces ne peuvent pas toutes s'atteindre via des cases non occupées par votre adversaire, car les pièces adverses et le bord du plateau en isolent certaines. Si, après un coup, les deux joueurs ont des pièces encerclées, aucun ne pourra jamais se connecter et la partie est nulle. Avec la variante **Sans encerclement**, un coup qui encerclerait une pièce adverse n'est pas autorisé, à moins que ce coup ne gagne immédiatement la partie.\n\nLe second joueur peut utiliser la règle du gâteau pour échanger les rôles après le premier coup.",
     "sentinel": "Les jeux de vigilance (Vigil Games) sont une catégorie de jeux de stratégie dans lesquels les joueurs doivent maintenir une ligne de vue ininterrompue entre leurs pièces et un point ou une région de référence désigné sur le plateau. Le premier jeu de vigilance répertorié est Kastellet en 1892.\n\nSentinel est un jeu de vigilance où les joueurs doivent toujours conserver au moins une ligne de vue vers le centre du plateau. Sentinel est le deuxième jeu abstrait de ce genre (après plus de 130 ans !), combinant des ludèmes classiques de déplacement et de capture avec un contrôle permanent par ligne de vue de la case centrale.\n\nLe jeu mêle déplacement vers l'avant et égrenage de piles, ce qui constitue le seul moyen pour les armées d'augmenter leur taille.",
@@ -5781,6 +5833,12 @@
         "name": "Points"
       }
     },
+    "pallanguli": {
+      "pips": {
+        "description": "Afficher les graines sous forme de pépins plutôt que de chiffres.",
+        "name": "Points"
+      }
+    },
     "pente": {
       "hide-threatened": {
         "description": "Ne pas mettre en surbrillance les pièces menacées de capture.",
@@ -5855,6 +5913,12 @@
       "hide-enclosed": {
         "name": "Masquer les zones encerclées",
         "description": "Ne pas griser les zones encerclées par les groupes de chaque joueur, dans lesquelles l'autre joueur ne peut jouer qu'un coup gagnant."
+      }
+    },
+    "sleepers": {
+      "hide-agent-key": {
+        "name": "Masquer la légende des agents",
+        "description": "Masquer la légende des icônes d'agent à côté du plateau."
       }
     },
     "spire": {
@@ -8394,6 +8458,18 @@
         "name": "Départ statique"
       }
     },
+    "muster": {
+      "size-7": {
+        "name": "Plateau 7×7"
+      },
+      "#board": {
+        "name": "Plateau 10×10"
+      },
+      "muster-up": {
+        "name": "Muster Up",
+        "description": "Les pièces commencent sur des cases prédéterminées ; les déplacements peuvent sauter par-dessus des lignes de pièces jusqu'à la première case vide au-delà."
+      }
+    },
     "nakatta": {
       "#board": {
         "name": "Plateau 22x22"
@@ -8614,6 +8690,84 @@
       },
       "size-16": {
         "name": "Plateau 16x16"
+      }
+    },
+    "pallanguli": {
+      "#setup": {
+        "description": "Six graines dans chaque fosse au début de chaque nouveau plateau (84 graines).",
+        "name": "6 graines par fosse"
+      },
+      "seeds-5": {
+        "description": "Cinq graines dans chaque fosse pour des parties plus courtes (70 graines).",
+        "name": "5 graines par fosse"
+      },
+      "#length": {
+        "description": "Une seule manche ; le total le plus élevé dans le grenier l'emporte.",
+        "name": "Partie unique"
+      },
+      "best-of-3": {
+        "description": "Gagner deux parties complètes (nouveau plateau à chaque fois ; pas de réapprovisionnement depuis les greniers entre les parties).",
+        "name": "Au meilleur des 3"
+      },
+      "best-of-5": {
+        "description": "Gagner trois parties complètes (nouveau plateau à chaque fois).",
+        "name": "Au meilleur des 5"
+      },
+      "multi-open": {
+        "description": "Campagne expert : remplissez les fosses à partir des greniers, condamnez les fosses inutilisables, jusqu'à la miséricorde ou l'abandon. Une partie équilibrée peut durer très longtemps.",
+        "name": "Multi-manches (classique)"
+      },
+      "#pasu": {
+        "description": "Lorsqu'une fosse atteint exactement quatre graines, elles vont au propriétaire de cette rangée.",
+        "name": "Pasu au propriétaire de la rangée"
+      },
+      "pasu-mover": {
+        "description": "Les graines Pasu vont au joueur actif au lieu du propriétaire de la rangée.",
+        "name": "Pasu au joueur actif"
+      },
+      "#capture": {
+        "description": "Une fois le semis en relais terminé, si la fosse suivante est vide, capturez le contenu de la fosse située juste après.",
+        "name": "Capture simple (Thodai)"
+      },
+      "capture-opposite": {
+        "description": "Atterrir dans une fosse vide de votre rangée capture la fosse en face (sans Thodai).",
+        "name": "Capture de la fosse opposée"
+      },
+      "capture-chained": {
+        "description": "Les captures Thodai peuvent s'enchaîner à travers les espaces vides.",
+        "name": "Capture en chaîne"
+      },
+      "capture-relay": {
+        "description": "Après une capture Thodai, ramassez la fosse suivante et continuez à semer si elle contient encore des graines (ne s'applique pas à la capture de la fosse opposée).",
+        "name": "Semer après une capture Thodai"
+      },
+      "#campaign-end": {
+        "description": "Le match en plusieurs manches se termine si l'un des joueurs ne peut pas remplir au moins deux fosses après un réapprovisionnement.",
+        "name": "Miséricorde (moins de 2 fosses)"
+      },
+      "campaign-end-bankruptcy": {
+        "description": "Fin de campagne traditionnelle : un joueur qui ne peut remplir aucune fosse perd la partie. Rallonge souvent le match par rapport à la règle de miséricorde.",
+        "name": "Banqueroute (aucune fosse)"
+      },
+      "#sow": {
+        "description": "La première graine est semée dans la fosse suivante (standard).",
+        "name": "Semer depuis la fosse suivante"
+      },
+      "sow-origin": {
+        "description": "La première graine est déposée dans la fosse que vous venez de vider.",
+        "name": "Semer depuis la fosse d'origine"
+      },
+      "#round-opener": {
+        "description": "Les joueurs alternent pour commencer chaque nouvelle manche ou partie.",
+        "name": "Ouverture alternée"
+      },
+      "round-opener-loser": {
+        "description": "Le perdant de la manche ou partie précédente commence la suivante.",
+        "name": "Le perdant commence"
+      },
+      "round-opener-winner": {
+        "description": "Le gagnant de la manche ou partie précédente commence la suivante.",
+        "name": "Le gagnant commence"
       }
     },
     "pente": {
@@ -9107,6 +9261,26 @@
       },
       "#objective": {
         "name": "Objectif par défaut"
+      }
+    },
+    "rout": {
+      "size-2": {
+        "name": "Côté 2 (7 cases)"
+      },
+      "size-3": {
+        "name": "Côté 3 (19 cases)"
+      },
+      "size-4": {
+        "name": "Côté 4 (37 cases)"
+      },
+      "#board": {
+        "name": "Côté 5 (61 cases)"
+      },
+      "size-6": {
+        "name": "Côté 6 (91 cases)"
+      },
+      "size-7": {
+        "name": "Côté 7 (127 cases)"
       }
     },
     "saltire": {

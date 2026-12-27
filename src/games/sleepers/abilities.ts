@@ -68,15 +68,6 @@ export function hasOtherBoardAgent(board: Map<string, BoardAgent>, cell: string)
     return false;
 }
 
-export function hasAdjacentBoardAgent(board: Map<string, BoardAgent>, cell: string): boolean {
-    for (const n of neighbours(cell)) {
-        if (board.has(n)) {
-            return true;
-        }
-    }
-    return false;
-}
-
 /** Scientist and militia have no on-reveal effect; disguise cannot copy them as no-ops. */
 export function agentTypeHasActivatableOnReveal(type: AgentType): boolean {
     return type !== "scientist" && type !== "militia";
@@ -196,8 +187,7 @@ export function runOnRevealAbility(
             resolveSaboteurExplosion(state, cell);
             return { abilityComplete: true };
         case "diversion": {
-            // No adjacent agent → optional follow-up; otherwise `diversion@` is required.
-            if (!hasAdjacentBoardAgent(state.board, cell)) {
+            if (!hasOtherBoardAgent(state.board, cell)) {
                 return { abilityComplete: true };
             }
             state.pendingAbility = { type: "diversion", activatedAt: cell };

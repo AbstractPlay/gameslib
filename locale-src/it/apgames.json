@@ -1975,6 +1975,10 @@
     "src": "A 4-in-a-row game where pieces enter from active sides that rotate after each turn, and placing a piece flips all adjacent pieces.",
     "out": "Un gioco 4-in-fila in cui i pezzi entrano da lati attivi che ruotano dopo ogni turno, e il posizionamento di un pezzo ribalta tutti i pezzi adiacenti."
   },
+  "descriptions.lag": {
+    "src": "On a hexagonal board, move a pawn as many cells as the number of your connected groups. Fewest groups when your opponent cannot move wins.",
+    "out": "Su una scacchiera esagonale, muovi una pedina di un numero di caselle pari al numero dei tuoi gruppi connessi. Vince chi possiede meno gruppi quando l'avversario non può muoversi."
+  },
   "descriptions.lasca": {
     "src": "A Draughts variant where captured pieces remain on the board and can be freed later. Immobilize your opponent to win.",
     "out": "Una variante della Dama in cui i pezzi catturati rimangono sul tabellone e possono essere liberati in seguito. Immobilizza il tuo avversario per vincere."
@@ -2079,6 +2083,10 @@
     "src": "Murus Gallicus is a two-player breakthrough game in which players try to create impenetrable walls of stone as menacing formations approach, reminiscent of Julius Caesar's Gallic Wars.",
     "out": "Murus Gallicus è un gioco di sfondamento per due giocatori in cui i giocatori cercano di creare mura di pietra impenetrabili mentre si avvicinano formazioni minacciose, ricordando le guerre galliche di Giulio Cesare."
   },
+  "descriptions.muster": {
+    "src": "Deploy discs without touching your own, or move when you cannot place. Unite your on-board army and block further placement, or trap part of the opponent's force.",
+    "out": "Schiera dischi senza toccare i tuoi, oppure muoviti quando non puoi piazzare. Unisci il tuo esercito sulla scacchiera e blocca ulteriori piazzamenti, oppure intrappola parte delle forze avversarie."
+  },
   "descriptions.mutternland": {
     "src": "A shifting board of nuts and stacks searching for towers.",
     "out": "Un tabellone dinamico di dadi e pile alla ricerca di torri."
@@ -2158,6 +2166,10 @@
   "descriptions.paintbucket": {
     "src": "An elimination game where you flip groups of opposing pieces until only yours remain.",
     "out": "Un gioco di eliminazione in cui ribalti gruppi di pezzi avversari finché non rimangono solo i tuoi."
+  },
+  "descriptions.pallanguli": {
+    "src": "A traditional South Indian sowing game on a 2×7 mancala board: relay sowing, pasu (cow) bonuses, and store captures.",
+    "out": "Un gioco di semina tradizionale dell'India del Sud su una plancia mancala 2×7: semina continua, bonus pasu (mucca) e catture dal deposito."
   },
   "descriptions.penguin": {
     "src": "It is a truth universally acknowledged that everybody loves seeing penguins sliding around on the ice. And soccer is the world's game, right? So take some cute families of penguins, give them an icy soccer field and a ball, and watch the slippery goodness that ensues.",
@@ -2302,6 +2314,10 @@
   "descriptions.rootbound": {
     "src": "In Root Bound, two groups of ‘plants’ spread in lifelike ways and vie for control of territory as space for new growth rapidly dwindles.",
     "out": "In Root Bound, due gruppi di 'piante' si diffondono in modi realistici e lottano per il controllo del territorio mentre lo spazio per nuova crescita diminuisce rapidamente."
+  },
+  "descriptions.rout": {
+    "src": "Place a stone on any empty cell. If any enemy stone anywhere on the board has at least three neighbours of either or both colours, capture one such stone and place again. Capture the last enemy stone to win.",
+    "out": "Posiziona una pietra su una qualsiasi casella vuota. Se una pietra avversaria in qualunque punto della plancia ha almeno tre vicini di uno o entrambi i colori, cattura una di tali pietre e posiziona di nuovo. Cattura l'ultima pietra avversaria per vincere."
   },
   "descriptions.saltire": {
     "src": "Connect your two opposite sides of the board by placing stones and swapping pairs of orthogonally or diagonally adjacent stones. A swap must decrease either the number of crosscuts or the number of supercuts on the board, and it must not increase the number of crosscuts.",
@@ -3263,6 +3279,14 @@
     "src": "Pips",
     "out": "Pallini"
   },
+  "displays.pallanguli.pips.description": {
+    "src": "Display the seeds as pips instead of as numerals.",
+    "out": "Mostra i semi come pallini anziché come numeri."
+  },
+  "displays.pallanguli.pips.name": {
+    "src": "Pips",
+    "out": "Pallini"
+  },
   "displays.pente.hide-threatened.description": {
     "src": "Don't highlight pieces that are threatened to be captured.",
     "out": "Non evidenziare i pezzi a rischio di cattura."
@@ -3366,6 +3390,14 @@
   "displays.skisma.hide-enclosed.name": {
     "src": "Hide enclosed zones",
     "out": "Nascondi zone racchiuse"
+  },
+  "displays.sleepers.hide-agent-key.description": {
+    "src": "Hide the agent icon reference beside the board.",
+    "out": "Nascondi la legenda delle icone degli agenti a fianco della plancia."
+  },
+  "displays.sleepers.hide-agent-key.name": {
+    "src": "Hide agent key",
+    "out": "Nascondi legenda agenti"
   },
   "displays.spire.orb-3d.description": {
     "src": "Use plain 3D orb textures.",
@@ -4283,6 +4315,10 @@
     "src": "Krypte",
     "out": "Krypte"
   },
+  "names.lag": {
+    "src": "Lag",
+    "out": "Lag"
+  },
   "names.lasca": {
     "src": "Lasca",
     "out": "Lasca"
@@ -4387,6 +4423,10 @@
     "src": "Murus Gallicus",
     "out": "Murus Gallicus"
   },
+  "names.muster": {
+    "src": "Make Muster",
+    "out": "Make Muster"
+  },
   "names.mutternland": {
     "src": "Mutternland",
     "out": "Mutternland"
@@ -4466,6 +4506,10 @@
   "names.paintbucket": {
     "src": "Paintbucket",
     "out": "Paintbucket"
+  },
+  "names.pallanguli": {
+    "src": "Pallanguli",
+    "out": "Pallanguli"
   },
   "names.penguin": {
     "src": "Penguin Soccer",
@@ -4610,6 +4654,10 @@
   "names.rootbound": {
     "src": "Root Bound",
     "out": "Root Bound"
+  },
+  "names.rout": {
+    "src": "Rout",
+    "out": "Rout"
   },
   "names.saltire": {
     "src": "Saltire",
@@ -5135,6 +5183,10 @@
     "src": "Several competing opening protocols exist, but the most common ruleset is the Naihe Ruleset, used by tournaments at the Bishop Museum in Hawaii and described in the BGG reference. This is what is implemented here.",
     "out": "Esistono diversi protocolli di apertura in concorrenza tra loro, ma il regolamento più comune è il regolamento Naihe, utilizzato nei tornei presso il Bishop Museum alle Hawaii e descritto nel riferimento su BGG. Questo è ciò che è implementato qui."
   },
+  "notes.lag": {
+    "src": "Designed by Takuro Kawasaki. Each player begins with eleven pawns on the two rows nearest their side. A set of adjacent friendly pawns is one **object**; your movement distance equals your object count on the meter. You may jump over any pawns along a straight line, capture on the destination, and never land on a friend. Moves are forward by default; sideways only when they reduce your object count; never backward. After each move both players update their object counts. If the player to move has no legal move, the game ends; fewer objects wins, with ties going to the player who could not move.",
+    "out": "Ideato da Takuro Kawasaki. Ogni giocatore inizia con undici pedine sulle due righe più vicine al proprio lato. Un insieme di pedine amiche adiacenti costituisce un **oggetto**; la tua distanza di movimento equivale al numero dei tuoi oggetti indicato sul contatore. Puoi scavalcare qualsiasi pedina lungo una linea retta, catturare sulla casella di destinazione e mai atterrare su una pedina amica. Le mosse sono in avanti per impostazione predefinita; lateralmente solo se riducono il tuo numero di oggetti; mai all'indietro. Dopo ogni mossa entrambi i giocatori aggiornano il proprio conteggio degli oggetti. Se il giocatore di turno non ha mosse legali, la partita termina; vince chi ha meno oggetti, con la parità a favore del giocatore che non poteva muovere."
+  },
   "notes.lasca": {
     "src": "Maneuverability is a measure of how close your pieces are to promoting. Your maximum maneuverability is the board size times the number of stacks you control.\n\nMaterial is calculated by giving you a point for every friendly piece in a stack you control, plus an extra point if you have an officer on top of that stack.",
     "out": "La manovrabilità è una misura di quanto i tuoi pezzi siano vicini alla promozione. La tua manovrabilità massima è pari alla dimensione del tabellone moltiplicata per il numero di pile che controlli.\n\nIl materiale viene calcolato assegnandoti un punto per ogni pezzo amico in una pila che controlli, più un punto extra se hai un ufficiale in cima a quella pila."
@@ -5174,6 +5226,10 @@
   "notes.murus": {
     "src": "The default ruleset is \"Advanced Murus Gallicus\" (with catapults). By default, your first move is to redistribute one of your starting towers as walls on your second row. Additionally, the standard pie rule is also available. There are three variants you can mix and match:\n\n* \"Basic\" reverts the game to the \"no catapult\" state.\n* \"Static\" disables the initial tower redistribution.\n* \"Escape\" eliminates the breakthrough win condition.",
     "out": "Il regolamento predefinito è \"Advanced Murus Gallicus\" (con catapulte). Per impostazione predefinita, la tua prima mossa consiste nel ridistribuire una delle tue torri iniziali come mura sulla tua seconda riga. Inoltre, è disponibile anche la regola della torta (pie rule) standard. Ci sono tre varianti che puoi combinare tra loro:\n\n* \"Base\" riporta il gioco allo stato \"senza catapulte\".\n* \"Estatico\" disabilita la ridistribuzione iniziale delle torri.\n* \"Fuga\" elimina la condizione di vittoria per sfondamento."
+  },
+  "notes.muster": {
+    "src": "Player 1 moves first. Passing is not allowed. If the same board position occurs twice, the game is drawn. **Muster Up** uses a preset checkerboard and allows jumps over lines of pieces. The boxed game uses two disc colours; AP uses the default seat palettes.",
+    "out": "Il Giocatore 1 muove per primo. Passare il turno non è consentito. Se la stessa posizione sulla scacchiera si verifica due volte, la partita finisce in parità. **Muster Up** utilizza una scacchiera preimpostata e consente di saltare oltre linee di pezzi. Il gioco in scatola utilizza due colori di dischi; AP utilizza le palette predefinite delle posizioni."
   },
   "notes.mutternland": {
     "src": "Mutternland was designed by Hartmut Witt in 1997. This implementation deals differently with the initial piece placements. While the original game had players, in the setup, place one _enemy_ piece per turn, here players place one friendly piece and then one opponent piece (including some restrictions to prevent unbalanced starts due to the random generation of the playing field). This makes the setup faster and provides some control of the player's own pieces. Also, pushed-off pieces, which go back to the player's reserve, are placed again by the owner.",
@@ -5262,6 +5318,10 @@
   "notes.rootbound": {
     "src": "The estimated score shows the scores that the board would resolve to if the game were to end in the current board state. Consequently, the first player who forms a partition will briefly appear to have a maximum score. This will correct itself over the course of the game.\n\nThe implementation currently only provides beginner protection for the first move of the game. Be careful not to merge down to one Dead Group.",
     "out": "Il punteggio stimato mostra i punteggi che il tabellone assegnerebbe se la partita dovesse terminare nello stato attuale. Di conseguenza, il primo giocatore che forma una partizione sembrerà brevemente avere il punteggio massimo. Questo si correggerà nel corso della partita.\n\nAl momento, l'implementazione fornisce la protezione per principianti solo per la prima mossa della partita. Fai attenzione a non unificare tutto fino a un unico Gruppo Morto."
+  },
+  "notes.rout": {
+    "src": "Mark Steere designed Rout with AI assistance in December 2026.\n\nBlack plays first. After the opening placement the second player may swap colours. The stone stays where it is and White plays next.\n\nStones are neighbours if their cells share a side. After each placement, click one marked enemy stone if any are marked. You must then place again, even if the only empty cell is the one you just vacated. A placement without a capture ends your turn. Taking the last enemy stone wins immediately.\n\nIn the side 3 example on the rule sheet, Black wins with c3xc4,a2xd2,b3xa3. Each x identifies a capture. Commas separate placements in the same turn.",
+    "out": "Mark Steere ha progettato Rout con l'assistenza dell'IA nel dicembre 2026.\n\nIl Nero gioca per primo. Dopo il posizionamento iniziale, il secondo giocatore può scambiare i colori. La pietra rimane dove si trova e il Bianco gioca la mossa successiva.\n\nLe pietre sono vicine se le loro caselle condividono un lato. Dopo ogni posizionamento, fai clic su una pietra avversaria contrassegnata, se ce ne sono. Devi quindi posizionare nuovamente, anche se l'unica casella vuota è quella che hai appena liberato. Un posizionamento senza cattura termina il tuo turno. Catturare l'ultima pietra avversaria fa vincere immediatamente.\n\nNell'esempio con lato 3 nel foglio delle regole, il Nero vince con c3xc4,a2xd2,b3xa3. Ogni x identifica una cattura. Le virgole separano i posizionamenti nello stesso turno."
   },
   "notes.scribe": {
     "src": "The glyph reference chart is shown in the left margin. A dot marks each player's most recent placement. When a mini grid fills, glyph points are tallied and the higher score wins that grid (ties go to the player who completed it).",
@@ -5775,6 +5835,10 @@
     "src": "Not yet chosen",
     "out": "Non ancora scelto"
   },
+  "status.lag.OBJECTS": {
+    "src": "Objects",
+    "out": "Oggetti"
+  },
   "status.lasca.MATERIAL": {
     "src": "Material",
     "out": "Materiale"
@@ -5842,6 +5906,14 @@
   "status.pacru.TILES": {
     "src": "Tiles on board",
     "out": "Tessere sulla plancia"
+  },
+  "status.pallanguli.GAME_WINS": {
+    "src": "Games won",
+    "out": "Partite vinte"
+  },
+  "status.pallanguli.ROUND": {
+    "src": "Round {{n}}",
+    "out": "Round {{n}}"
   },
   "status.queensland.GAME1": {
     "src": "Game 1",
@@ -11735,6 +11807,38 @@
     "src": "Moves that would create winning lines for both players simultaneously are not allowed.",
     "out": "Le mosse che creerebbero linee vincenti per entrambi i giocatori contemporaneamente non sono consentite."
   },
+  "validation.lag.BACKWARD": {
+    "src": "Pawns cannot move backward.",
+    "out": "Le pedine non possono muoversi all'indietro."
+  },
+  "validation.lag.BAD_MOVE": {
+    "src": "That move is not legal.",
+    "out": "Questa mossa non è valida."
+  },
+  "validation.lag.FRIENDLY_DEST": {
+    "src": "You cannot land on a friendly pawn.",
+    "out": "Non puoi atterrare su una pedina amica."
+  },
+  "validation.lag.GAMEOVER": {
+    "src": "The game is already over.",
+    "out": "La partita è già terminata."
+  },
+  "validation.lag.INITIAL_INSTRUCTIONS": {
+    "src": "Select one of your pawns then a destination in a legal direction.",
+    "out": "Seleziona una delle tue pedine, poi una destinazione in una direzione legale."
+  },
+  "validation.lag.NOT_YOURS": {
+    "src": "You can only move your own pawns.",
+    "out": "Puoi muovere solo le tue pedine."
+  },
+  "validation.lag.PARTIAL": {
+    "src": "Select the destination for this pawn, or select a different pawn.",
+    "out": "Seleziona la destinazione per questa pedina, oppure seleziona una pedina diversa."
+  },
+  "validation.lag.SIDEWAYS": {
+    "src": "Sideways moves are only allowed when they reduce your number of objects.",
+    "out": "Le mosse laterali sono consentite solo se riducono il tuo numero di oggetti."
+  },
   "validation.lasca.INITIAL_INSTRUCTIONS": {
     "src": "Select a stack with your piece on top to move.",
     "out": "Seleziona una pila con un tuo pezzo in cima da muovere."
@@ -12671,6 +12775,50 @@
     "src": "Walls may not move or capture.",
     "out": "Le mura non possono muoversi o catturare."
   },
+  "validation.muster.GAMEOVER": {
+    "src": "The game is already over.",
+    "out": "La partita è già terminata."
+  },
+  "validation.muster.INITIAL_INSTRUCTIONS_MOVE": {
+    "src": "Select one of your discs, then click an empty adjacent cell to move it.",
+    "out": "Seleziona uno dei tuoi dischi, poi clicca su una casella adiacente vuota per muoverlo."
+  },
+  "validation.muster.INITIAL_INSTRUCTIONS_MUSTER_UP": {
+    "src": "Select one of your discs, then click an empty cell to move or jump to.",
+    "out": "Seleziona uno dei tuoi dischi, poi clicca su una casella vuota per muoverti o saltare."
+  },
+  "validation.muster.INITIAL_INSTRUCTIONS_PLACE": {
+    "src": "You must place a disc on an empty cell that is not adjacent to any of your other discs.",
+    "out": "Devi piazzare un disco su una casella vuota che non sia adiacente a nessuno dei tuoi altri dischi."
+  },
+  "validation.muster.MUST_PLACE": {
+    "src": "You must place a disc when a legal placement is available.",
+    "out": "Devi piazzare un disco quando è disponibile un piazzamento legale."
+  },
+  "validation.muster.NOT_MOVE": {
+    "src": "That is not a legal move for the selected disc.",
+    "out": "Questa non è una mossa legale per il disco selezionato."
+  },
+  "validation.muster.NOT_PLACEMENT": {
+    "src": "{{where}} is not a legal placement.",
+    "out": "{{where}} non è un piazzamento legale."
+  },
+  "validation.muster.NO_RESERVE": {
+    "src": "You have no discs left in reserve.",
+    "out": "Non hai più dischi in riserva."
+  },
+  "validation.muster.PARTIAL_MOVE": {
+    "src": "Select the destination for your disc, or select a different disc.",
+    "out": "Seleziona la destinazione per il tuo disco, oppure seleziona un disco diverso."
+  },
+  "validation.muster.PLACE_ADJACENT_TO_OWN": {
+    "src": "You may not place a piece adjacent to any of your other pieces.",
+    "out": "Non puoi piazzare un pezzo adiacente a nessuno dei tuoi altri pezzi."
+  },
+  "validation.muster.PLACE_REQUIRED_NO_MOVE": {
+    "src": "You may not move when a valid placement is possible.",
+    "out": "Non puoi muoverti quando è possibile un piazzamento valido."
+  },
   "validation.mutternland.CELL_VOID": {
     "src": "Void cells are not playable!",
     "out": "Le caselle vuote non sono giocabili!"
@@ -13330,6 +13478,10 @@
   "validation.paintbucket.INITIAL_INSTRUCTIONS": {
     "src": "Select any enemy cell to convert that group.",
     "out": "Seleziona qualsiasi casella nemica per convertire quel gruppo."
+  },
+  "validation.pallanguli.INITIAL_INSTRUCTIONS": {
+    "src": "Select one of your pits containing seeds to sow them.",
+    "out": "Seleziona una delle tue conche contenenti semi per seminarli."
   },
   "validation.penguin.INITIAL_INSTRUCTIONS": {
     "src": "Select one of your penguins on the board or in your hand.",
@@ -14895,6 +15047,30 @@
     "src": "Your pieces cannot form a small triangle.",
     "out": "I tuoi pezzi non possono formare un triangolo piccolo."
   },
+  "validation.rout.BAD_CAPTURE": {
+    "src": "You must take an enemy stone with at least three occupied neighbours.",
+    "out": "Devi catturare una pietra avversaria con almeno tre vicini occupati."
+  },
+  "validation.rout.CAPTURE": {
+    "src": "Select one of the marked enemy stones to capture it.",
+    "out": "Seleziona una delle pietre avversarie contrassegnate per catturarla."
+  },
+  "validation.rout.CONTINUE": {
+    "src": "Place another stone. You can use the cell you just emptied.",
+    "out": "Posiziona un'altra pietra. Puoi usare la casella che hai appena liberato."
+  },
+  "validation.rout.INITIAL_INSTRUCTIONS": {
+    "src": "Place a stone on an unoccupied cell.",
+    "out": "Posiziona una pietra su una casella non occupata."
+  },
+  "validation.rout.QUIET": {
+    "src": "A placement without a capture ends your turn.",
+    "out": "Un posizionamento senza cattura termina il tuo turno."
+  },
+  "validation.rout.WON": {
+    "src": "You have captured the last enemy stone. Your turn is over.",
+    "out": "Hai catturato l'ultima pietra avversaria. Il tuo turno è terminato."
+  },
   "validation.saltire.EMPTY_FROM": {
     "src": "You are indicating to swap but there is no piece at {{where}}.",
     "out": "Stai indicando di scambiare, ma non c'è alcun pezzo in {{where}}."
@@ -15144,8 +15320,8 @@
     "out": "Scegli un agente attivo adiacente con un'abilità di attivazione: usa disguise@cell (scienziato e milizia non possono essere copiati)."
   },
   "validation.sleepers.FINISH_DIVERSION": {
-    "src": "An adjacent agent can be relocated: use diversion@from,to to move any agent to an empty cell.",
-    "out": "Un agente adiacente può essere riposizionato: usa diversion@from,to per spostare qualsiasi agente in una casella vuota."
+    "src": "Move any agent to an empty cell: use diversion@from,to (for example diversion@b2,e4).",
+    "out": "Sposta un qualsiasi agente in una casella vuota: usa diversion@from,to (ad esempio diversion@b2,e4)."
   },
   "validation.sleepers.FINISH_DOUBLE": {
     "src": "Choose an agent to swap with: use double@cell to exchange position and identity.",
@@ -21943,6 +22119,22 @@
     "src": "Static Start",
     "out": "Inizio statico"
   },
+  "variants.muster.#board.name": {
+    "src": "10×10 board",
+    "out": "Scacchiera 10×10"
+  },
+  "variants.muster.muster-up.description": {
+    "src": "Pieces start on predetermined cells; moves may jump over lines of pieces to the first empty cell beyond.",
+    "out": "I pezzi iniziano su caselle predeterminate; le mosse possono saltare oltre linee di pezzi fino alla prima casella vuota successiva."
+  },
+  "variants.muster.muster-up.name": {
+    "src": "Muster Up",
+    "out": "Muster Up"
+  },
+  "variants.muster.size-7.name": {
+    "src": "7×7 board",
+    "out": "Tavoliere 7×7"
+  },
   "variants.nakatta.#board.name": {
     "src": "22x22 board",
     "out": "Tabellone 22x22"
@@ -22246,6 +22438,158 @@
   "variants.paintbucket.size-16.name": {
     "src": "16x16 board",
     "out": "Tabellone 16x16"
+  },
+  "variants.pallanguli.#campaign-end.description": {
+    "src": "Multi-round match ends if either player cannot fill at least two pits after a refill.",
+    "out": "La partita a più round termina se un giocatore non può riempire almeno due conche dopo un ripristino."
+  },
+  "variants.pallanguli.#campaign-end.name": {
+    "src": "Mercy (fewer than 2 pits)",
+    "out": "Grazia (meno di 2 conche)"
+  },
+  "variants.pallanguli.#capture.description": {
+    "src": "After relay sowing ends, if the next pit is empty, capture the pit beyond it.",
+    "out": "Al termine della semina continua, se la conca successiva è vuota, cattura il contenuto della conca oltre di essa."
+  },
+  "variants.pallanguli.#capture.name": {
+    "src": "Single capture (Thodai)",
+    "out": "Cattura singola (Thodai)"
+  },
+  "variants.pallanguli.#length.description": {
+    "src": "One round; highest store total wins.",
+    "out": "Un singolo round; vince chi ottiene il totale più alto nel deposito."
+  },
+  "variants.pallanguli.#length.name": {
+    "src": "Single game",
+    "out": "Partita singola"
+  },
+  "variants.pallanguli.#pasu.description": {
+    "src": "When a pit reaches exactly four seeds, they go to that row's owner.",
+    "out": "Quando una conca raggiunge esattamente quattro semi, questi vanno al proprietario di quella riga."
+  },
+  "variants.pallanguli.#pasu.name": {
+    "src": "Pasu to row owner",
+    "out": "Pasu al proprietario della riga"
+  },
+  "variants.pallanguli.#round-opener.description": {
+    "src": "Players alternate who opens each new round or game.",
+    "out": "I giocatori si alternano ad aprire ogni nuovo round o partita."
+  },
+  "variants.pallanguli.#round-opener.name": {
+    "src": "Alternate opener",
+    "out": "Apertura alternata"
+  },
+  "variants.pallanguli.#setup.description": {
+    "src": "Six seeds in each pit at the start of each fresh board (84 seeds).",
+    "out": "Sei semi in ogni conca all'inizio di ogni nuova plancia (84 semi)."
+  },
+  "variants.pallanguli.#setup.name": {
+    "src": "6 seeds per pit",
+    "out": "6 semi per conca"
+  },
+  "variants.pallanguli.#sow.description": {
+    "src": "The first seed is sown in the next pit (standard).",
+    "out": "Il primo seme viene seminato nella conca successiva (standard)."
+  },
+  "variants.pallanguli.#sow.name": {
+    "src": "Sow from next pit",
+    "out": "Semina dalla conca successiva"
+  },
+  "variants.pallanguli.best-of-3.description": {
+    "src": "Win two full games (fresh board each time; no store refill between games).",
+    "out": "Vinci due partite intere (plancia nuova ogni volta; nessun ripristino del deposito tra le partite)."
+  },
+  "variants.pallanguli.best-of-3.name": {
+    "src": "Best of 3",
+    "out": "Al meglio delle 3"
+  },
+  "variants.pallanguli.best-of-5.description": {
+    "src": "Win three full games (fresh board each time).",
+    "out": "Vinci tre partite intere (plancia nuova ogni volta)."
+  },
+  "variants.pallanguli.best-of-5.name": {
+    "src": "Best of 5",
+    "out": "Al meglio delle 5"
+  },
+  "variants.pallanguli.campaign-end-bankruptcy.description": {
+    "src": "Traditional campaign end: a player who cannot fill even one pit loses. Often lengthens the match compared with mercy.",
+    "out": "Fine campagna tradizionale: un giocatore che non riesce a riempire nemmeno una conca perde. Spesso allunga la partita rispetto alla regola di grazia."
+  },
+  "variants.pallanguli.campaign-end-bankruptcy.name": {
+    "src": "Bankruptcy (no pits)",
+    "out": "Bancarotta (nessuna conca)"
+  },
+  "variants.pallanguli.capture-chained.description": {
+    "src": "Thodai captures may chain along empty gaps.",
+    "out": "Le catture Thodai possono incatenarsi lungo gli spazi vuoti."
+  },
+  "variants.pallanguli.capture-chained.name": {
+    "src": "Chained capture",
+    "out": "Cattura a catena"
+  },
+  "variants.pallanguli.capture-opposite.description": {
+    "src": "Landing in an empty pit on your row captures the opposite pit (no Thodai).",
+    "out": "Atterrare in una conca vuota sulla propria riga cattura la conca opposta (senza Thodai)."
+  },
+  "variants.pallanguli.capture-opposite.name": {
+    "src": "Opposite-pit capture",
+    "out": "Cattura conca opposta"
+  },
+  "variants.pallanguli.capture-relay.description": {
+    "src": "After a Thodai capture, scoop the next pit and keep sowing if it still holds seeds (not with opposite-pit capture).",
+    "out": "Dopo una cattura Thodai, raccogli il contenuto della conca successiva e continua a seminare se contiene ancora semi (non si applica alla cattura della conca opposta)."
+  },
+  "variants.pallanguli.capture-relay.name": {
+    "src": "Sow after Thodai capture",
+    "out": "Semina dopo cattura Thodai"
+  },
+  "variants.pallanguli.multi-open.description": {
+    "src": "Expert campaign: refill pits from stores, rubbish pits, until mercy or concession. Evenly matched play can last a very long time.",
+    "out": "Campagna per esperti: riempi le conche dai depositi, metti fuori uso le conche non riempite, fino alla grazia o alla resa. Le partite tra giocatori di pari livello possono durare molto a lungo."
+  },
+  "variants.pallanguli.multi-open.name": {
+    "src": "Multi-round (classic)",
+    "out": "Multi-round (classico)"
+  },
+  "variants.pallanguli.pasu-mover.description": {
+    "src": "Pasu seeds go to the active player instead of the row owner.",
+    "out": "I semi pasu vanno al giocatore attivo anziché al proprietario della riga."
+  },
+  "variants.pallanguli.pasu-mover.name": {
+    "src": "Pasu to mover",
+    "out": "Pasu al giocatore attivo"
+  },
+  "variants.pallanguli.round-opener-loser.description": {
+    "src": "The loser of the previous round or game opens next.",
+    "out": "Il perdente del round o della partita precedente apre la successiva."
+  },
+  "variants.pallanguli.round-opener-loser.name": {
+    "src": "Loser opens",
+    "out": "Apre lo sconfitto"
+  },
+  "variants.pallanguli.round-opener-winner.description": {
+    "src": "The winner of the previous round or game opens next.",
+    "out": "Il vincitore del round o della partita precedente apre la successiva."
+  },
+  "variants.pallanguli.round-opener-winner.name": {
+    "src": "Winner opens",
+    "out": "Apre il vincitore"
+  },
+  "variants.pallanguli.seeds-5.description": {
+    "src": "Five seeds in each pit for shorter games (70 seeds).",
+    "out": "Cinque semi in ogni conca per partite più brevi (70 semi)."
+  },
+  "variants.pallanguli.seeds-5.name": {
+    "src": "5 seeds per pit",
+    "out": "5 semi per conca"
+  },
+  "variants.pallanguli.sow-origin.description": {
+    "src": "The first seed is dropped back into the pit you emptied.",
+    "out": "Il primo seme viene rilasciato nella conca appena svuotata."
+  },
+  "variants.pallanguli.sow-origin.name": {
+    "src": "Sow from origin pit",
+    "out": "Semina dalla conca di origine"
   },
   "variants.pente.#board.name": {
     "src": "Default 15x15 board",
@@ -22986,6 +23330,30 @@
   "variants.reversi.standard-6.name": {
     "src": "Smaller board (6x6)",
     "out": "Tabellone più piccolo (6x6)"
+  },
+  "variants.rout.#board.name": {
+    "src": "Side 5 (61 cells)",
+    "out": "Lato 5 (61 caselle)"
+  },
+  "variants.rout.size-2.name": {
+    "src": "Side 2 (7 cells)",
+    "out": "Lato 2 (7 caselle)"
+  },
+  "variants.rout.size-3.name": {
+    "src": "Side 3 (19 cells)",
+    "out": "Lato 3 (19 caselle)"
+  },
+  "variants.rout.size-4.name": {
+    "src": "Side 4 (37 cells)",
+    "out": "Lato 4 (37 caselle)"
+  },
+  "variants.rout.size-6.name": {
+    "src": "Side 6 (91 cells)",
+    "out": "Lato 6 (91 caselle)"
+  },
+  "variants.rout.size-7.name": {
+    "src": "Side 7 (127 cells)",
+    "out": "Lato 7 (127 caselle)"
   },
   "variants.saltire.#board.name": {
     "src": "13x13 board",

@@ -1320,6 +1320,18 @@
       "default": "{{player}} fired a catapult from {{from}} to {{to}}."
     }
   },
+  "muster": {
+    "PLACE": {
+      "default": "{{player}} placed a disc at {{where}}."
+    },
+    "MOVE": {
+      "jump": "{{player}} jumped from {{from}} to {{to}}."
+    },
+    "EOG": {
+      "unify": "{{player}} united all discs on the board and cannot place another.",
+      "trap": "{{player}} trapped part of the opponent's army."
+    }
+  },
   "nex": {
     "PLACE": {
       "default": "{{player}} placed a piece of their colour at {{where}}.",
@@ -1411,6 +1423,35 @@
   "paintbucket": {
     "CONVERT_one": "{{player}} converted 1 piece at {{where}}.",
     "CONVERT_other": "{{player}} converted {{count}} pieces starting at {{where}}."
+  },
+  "pallanguli": {
+    "CAPTURE": {
+      "default_one": "{{count}} seed was captured at {{pit}}.",
+      "default_other": "{{count}} seeds were captured at {{pit}}."
+    },
+    "PASU": {
+      "default": "{{player}} formed a pasu ({{count}} seeds) at {{pit}}."
+    },
+    "RESET_FRESH": {
+      "default": "A new game has begun with a fresh board."
+    },
+    "RESET_REFILL": {
+      "default": "Pits were refilled from the stores; surplus and rubbish pits carry over."
+    },
+    "STALEMATE_CLOCK": {
+      "default": "{{count}} plies without a capture or pasu (round ends at 60)."
+    },
+    "STALEMATE_CLOCK_URGENT": {
+      "default_one": "{{remaining}} ply until stalemate ends the round.",
+      "default_other": "{{remaining}} plies until stalemate ends the round."
+    },
+    "STALEMATE_ROUND": {
+      "default": "No captures for 60 plies; the round ends and remaining seeds on the board go to each row owner's store."
+    },
+    "SOW": {
+      "default_one": "{{player}} sowed {{count}} seed from {{pit}}.",
+      "default_other": "{{player}} sowed {{count}} seeds from {{pit}}."
+    }
   },
   "penguin": {
     "CLAIM": {

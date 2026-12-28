@@ -3232,31 +3232,78 @@
     },
     "biscuit": {
       "BAD_PASS": "Du får inte passa när det finns tillåtna drag.",
-      "INITIAL_INSTRUCTIONS": "Välj ett kort från handen att placera på brädet."
+      "INITIAL_INSTRUCTIONS": "Välj ett kort från handen att placera på brädet.",
+      "INVALID_MOVE": "Draget är ogiltigt. Du får bara placera kort bredvid kort som har minst en gemensam färg.",
+      "PARTIAL": "Välj rutan där du vill placera kortet."
     },
     "blastradius": {
-      "INITIAL_INSTRUCTIONS": "Klicka på en cell för att lägga till en pjäs på brädet."
+      "INITIAL_INSTRUCTIONS": "Klicka på en cell för att lägga till en pjäs på brädet.",
+      "INVALID": "Du får inte placera pjäser i strålningens uteslutningszoner och måste alltid skapa den minsta tillåtna stapeln."
     },
     "blockade": {
-      "INVALID_WALL": "Väggen {{wall}} är inte giltig."
+      "INVALID_WALL": "Väggen {{wall}} är inte giltig.",
+      "BLOCKS_GOAL_one": "Kan inte placera en vägg vid {{wall}} eftersom den blockerar målet för en av pjäserna på brädet.",
+      "BLOCKS_GOAL_other": "Kan inte placera en vägg vid {{wall}} eftersom den blockerar målen för en av pjäserna på brädet.",
+      "EXCLUSIVE": "Du får antingen flytta en pjäs eller placera en vägg, inte båda.",
+      "INITIAL_INSTRUCTIONS": "Välj en pjäs att flytta och placera sedan en vägg om du har någon kvar.",
+      "INITIAL_INSTRUCTIONS_EXCLUSIVE": "Välj en pjäs att flytta eller placera en vägg om du har någon kvar.",
+      "INITIAL_INSTRUCTIONS_OPTIONAL": "Välj en pjäs att flytta och placera sedan en vägg om du vill och har någon kvar.",
+      "INSUFFICIENT_HWALL": "Du har slut på vågräta väggar.",
+      "INSUFFICIENT_VWALL": "Du har slut på lodräta väggar.",
+      "INVALID_CELL": "Platsen {{cell}} är ogiltig.",
+      "INVALID_TO": "Du får inte flytta pjäsen från {{from}} till {{to}}.",
+      "MISSING_DASH": "Det saknas ett bindestreck i det ofullständiga draget ”{{move}}”.",
+      "NO_COMPLETEABLE_WALL": "Den ofullständiga väggen vid {{wall}} är ogiltig eftersom den inte går att slutföra.",
+      "NO_VALID_MOVES": "Pjäsen på {{where}} har inga giltiga drag.",
+      "NO_WALL": "Du måste placera en vägg",
+      "NO_WALL_OPTIONAL": "Placera en vägg om du vill, annars kan du slutföra draget.",
+      "OCCUPIED_WALL": "Kan inte placera en vägg vid {{wall}} eftersom platsen redan är upptagen.",
+      "SELECT_SECOND_WALL": "Det finns två sätt att slutföra väggen från {{wall}}. Välj den sida du vill slutföra.",
+      "SELECT_TO": "Välj ett mål att flytta till."
     },
     "blooms": {
-      "DESTINATION": "Välj en cell att placera pjäsen på."
+      "DESTINATION": "Välj en cell att placera pjäsen på.",
+      "INITIAL_INSTRUCTIONS": "Placera 1 eller 2 pjäser på brädet. Om du placerar 2 måste de ha olika färg.",
+      "INITIAL_INSTRUCTIONS_FIRST": "Placera 1 pjäs av valfri färg på brädet.",
+      "INVALID_PIECE": "De enda giltiga pjätyperna är ”1” och ”2”. Du angav ”{{ piece }}”.",
+      "INVALIDTILE": "Det första tecknet i draget måste vara ”1” eller ”2” för bricktypen.",
+      "PLACE_NEXT": "Klicka på den nyss placerade pjäsen för att byta färg eller på en annan plats för att placera en bricka av den andra färgen.",
+      "SAME_CELL": "Välj två olika rutor för brickorna.",
+      "SAME_TILE": "Du kan inte placera två brickor av samma typ i samma drag.",
+      "TOO_MANY_MOVES": "Du får bara placera två pjäser på brädet per omgång.",
+      "TOO_MANY_MOVES_FIRST": "Du får bara placera en pjäs på brädet under första omgången."
     },
     "bloqueo": {
-      "PARTIAL_dest": "Välj destinationen."
+      "PARTIAL_dest": "Välj destinationen.",
+      "INITIAL_INSTRUCTIONS_play": "Välj en bonde att flytta.",
+      "INITIAL_INSTRUCTIONS_setup": "Välj en tom plats för att placera en bonde.",
+      "PARTIAL_place": "Välj en ruta för att placera en av dina pjäser."
     },
     "boom": {
-      "TOOFAR": "Du kan inte spela ut härifrån."
+      "TOOFAR": "Du kan inte spela ut härifrån.",
+      "INITIAL_INSTRUCTIONS": "Välj en stapel att flytta eller anfalla med.",
+      "OUT_OF_RANGE": "Staplar får bara flytta eller anfalla en sträcka som motsvarar stapelns höjd.",
+      "PARTIAL": "Välj en tom plats att flytta till, motståndarens utgång för att ta ut pjäser eller en av motståndarens staplar att anfalla."
     },
     "boxes": {
-      "INVALID_WALL": "Väggen {{wall}} är inte giltig."
+      "INVALID_WALL": "Väggen {{wall}} är inte giltig.",
+      "INITIAL_INSTRUCTIONS": "Välj en kant för att rita en linje.",
+      "DUPLICATE": "Du har ritat en vägg vid {{where}}.",
+      "OCCUPIED": "Det finns redan en vägg vid {{where}}.",
+      "CONTINUE": "Du har slutfört en ruta. Välj en annan kant för att rita en linje.",
+      "INVALID_CONTINUE": "Du kan inte rita fler linjer."
     },
     "breakthrough": {
-      "ONLY_FORWARD": "Pjäser får bara flyttas framåt."
+      "ONLY_FORWARD": "Pjäser får bara flyttas framåt.",
+      "BADVARIANT": "Bombardemangsdrag är bara tillåtna när den varianten är aktiv.",
+      "DIAGONAL_CAPTURES": "Fångster får bara ske diagonalt framåt.",
+      "INITIAL_INSTRUCTIONS": "Välj en av dina bönder.",
+      "NOCAPTURES": "Fångster är inte tillåtna i varianten ”Bombardment”.",
+      "TOOFAR": "Pjäser kan bara flytta en plats i taget."
     },
     "bricka": {
-      "INITIAL_INSTRUCTIONS": "Välj en skärningspunkt att placera en pjäs på."
+      "INITIAL_INSTRUCTIONS": "Välj en skärningspunkt att placera en pjäs på.",
+      "BLOCKED": "Du får inte placera en sten på en skärningspunkt som delar ruta med den senast placerade stenen."
     },
     "buku": {
       "INVALID_MOVE": "Draget {{move}} är ogiltigt."
@@ -4036,7 +4083,52 @@
     },
     "bide": {
       "EMPTY_HAND": "Du har inga fler pjäser att placera.",
-      "INITIAL_INSTRUCTIONS": "Välj en tom plats för att placera en pjäs eller passa om du vill spara pjäsen till senare."
+      "INITIAL_INSTRUCTIONS": "Välj en tom plats för att placera en pjäs eller passa om du vill spara pjäsen till senare.",
+      "MAY_RELEASE": "Placera fler pjäser om du vill utlösa en frigöring.",
+      "MUST_RELEASE": "En frigöring har utlösts. Du måste placera alla dina pjäser."
+    },
+    "bitesize": {
+      "INSTRUCTIONS": "Placera en egen pjäs på en tom hexagon. Varelser får inte bli större än {{size}}.",
+      "GROUP_TOO_LARGE": "Placeringen skulle göra varelsen större än fyra pjäser!"
+    },
+    "blam": {
+      "BADSYNTAX": "Ogiltig syntax: {{move}}. Ange talet 1, 2 eller 3 följt av en tom ruta (till exempel 1e4 eller 3b2).",
+      "INITIAL_INSTRUCTIONS": "Ange storleken på pjäsen som ska placeras. Du kan klicka på ditt förråd.",
+      "MOVES_NOPASS": "Du kan inte passa när du har pjäser kvar att placera.",
+      "NOPIECE": "Du har ingen pjäs med storleken {{size}} att placera.",
+      "SIZEFIRST": "Ange först storleken på pjäsen som ska placeras. Du kan klicka på ditt förråd."
+    },
+    "bluestone": {
+      "INITIAL_INSTRUCTIONS_FIRST_TURN": "Placera en pjäs på valfri tom skärningspunkt.",
+      "INITIAL_INSTRUCTIONS": "Placera en eller två pjäser på tomma skärningspunkter.",
+      "FULL_INSTRUCTIONS": "Placera en eller två pjäser på tomma skärningspunkter. Du får inte placera båda i samma grupp eller där de omedelbart skulle tas bort."
+    },
+    "bounce": {
+      "INITIAL_INSTRUCTIONS": "Klicka på en pjäs för att flytta den eller vid behov ta bort den.",
+      "LARGER_GROUP": "Pjäser måste flytta från en mindre grupp till en större grupp.",
+      "MUST_MOVE": "Du får bara ta bort brickor om du inte har något annat tillåtet drag.",
+      "PARTIAL": "Välj en tom plats att flytta till eller klicka på brickan igen för att ta bort den."
+    },
+    "bridges": {
+      "INITIAL_INSTRUCTIONS_FIRST_TURN": "Välj en tom plats utom mitten för att placera en ny bas, eller passa.",
+      "INITIAL_INSTRUCTIONS": "Gör två drag. Välj en tom plats som inte ligger intill en befintlig bas, utom mitten, för att placera en ny bas, eller välj en av dina befintliga baser för att börja bygga en bro. Du kan också passa hela omgången.",
+      "BASE_HAS_BRIDGE_one": "En bas kan inte bära mer än en bro. Du måste göra ett drag till.",
+      "BASE_HAS_BRIDGE_other": "En bas kan inte bära mer än en bro. Du måste göra {{count}} drag till.",
+      "NO_LINE_OF_SIGHT_one": "Den här basen har fri sikt till ingen annan av dina baser. Du måste göra ett drag till.",
+      "NO_LINE_OF_SIGHT_other": "Den här basen har fri sikt till ingen annan av dina baser. Du måste göra {{count}} drag till.",
+      "ONE_MORE": "Du måste göra ett drag till. Välj en tom plats som inte ligger intill en befintlig bas, utom mitten, för att placera en ny bas, eller välj en av dina befintliga baser för att börja bygga en bro. Du kan också passa hela omgången.",
+      "SELECT_BRIDGE_END": "Välj en annan av dina baser inom synhåll för att bygga bron."
+    },
+    "btt": {
+      "BAD_NULL": "En nollruta får inte isolera en del av brädet.",
+      "INITIAL_INSTRUCTIONS": "Välj en ruta för att placera en av dina pyramider där.",
+      "NULL_INSTRUCTIONS": "Välj en nollruta.",
+      "ROOT_INSTRUCTIONS": "Välj en rotruta.",
+      "MALFORMED_MOVE": "Det gick inte att tolka draget ”{{move}}”.",
+      "NO_DIAGONALS": "Pyramiden kan inte peka på rutan ”{{cell}}” eftersom den inte ligger direkt intill vågrätt eller lodrätt.",
+      "NO_STASH": "Den begärda pyramiden finns inte i ditt förråd.",
+      "NO_TARGET": "Pyramiden pekar på en tom ruta.",
+      "NULL_TARGET": "Pyramiden pekar på en nollruta."
     }
   }
 }

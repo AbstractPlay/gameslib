@@ -2294,5 +2294,622 @@
     "yonkoma": "Yonkoma",
     "yonmoque": "Yonmoque",
     "zola": "Zola"
+  },
+  "displays": {
+    "acity": {
+      "roads": {
+        "description": "Visa det växande vägnätet.",
+        "name": "Vägar"
+      }
+    },
+    "agofmars": {
+      "hide-bag-pool": {
+        "description": "Visa inte pyramiderna som finns kvar i dragningspåsen.",
+        "name": "Dölj påsen"
+      }
+    },
+    "akron": {
+      "orb-3d": {
+        "description": "Använd enkla 3D-klottexturer.",
+        "name": "3D-klot"
+      }
+    },
+    "alta": {
+      "hide-panel": {
+        "description": "Visa inte panelen för att välja orientering.",
+        "name": "Dölj panelen"
+      }
+    },
+    "amazons": {
+      "#block": {
+        "description": "Visa blockerade rutor som en kvadratisk tegelsten.",
+        "name": "Tegelsten"
+      },
+      "blackbloc": {
+        "description": "Visa blockerade rutor som en svart ruta.",
+        "name": "Svart block"
+      },
+      "bricks": {
+        "description": "Visa blockerade rutor som en tegelvägg.",
+        "name": "Tegelstenar"
+      }
+    },
+    "anache": {
+      "hide-frozen": {
+        "description": "Markera inte frusna pjäser.",
+        "name": "Dölj frusna"
+      }
+    },
+    "archimedes": {
+      "hide-threatened": {
+        "description": "Markera inte pjäser som hotas av att tas bort nästa drag.",
+        "name": "Dölj hotade"
+      }
+    },
+    "asli": {
+      "hide-territories": {
+        "description": "Visa inte territorier.",
+        "name": "Dölj territorier"
+      },
+      "swap-prison": {
+        "description": "Byt färg på pjäserna i fängelset.",
+        "name": "Byt fängelsefärger"
+      }
+    },
+    "atoll": {
+      "show-labels": {
+        "description": "Visa etiketter för varje cell.",
+        "name": "Visa celletiketter"
+      }
+    },
+    "bao": {
+      "pips": {
+        "description": "Visa stenarna som prickar i stället för siffror.",
+        "name": "Prickar"
+      }
+    },
+    "bide": {
+      "#projection": {
+        "name": "Vy uppifrån"
+      },
+      "isometric": {
+        "description": "Ungefärlig 3D-vy, isometrisk",
+        "name": "Isometrisk"
+      }
+    },
+    "blastradius": {
+      "nums": {
+        "name": "Siffror",
+        "description": "Staplar som siffror"
+      }
+    },
+    "blockade": {
+      "differentiated-walls": {
+        "description": "Visa väggar som varje spelare placerat i olika färger.",
+        "name": "Färgkodade väggar"
+      }
+    },
+    "blooms": {
+      "hide-threatened": {
+        "description": "Visa inte hotade stenar.",
+        "name": "Dölj hotade"
+      }
+    },
+    "bug": {
+      "hide-moves": {
+        "description": "Visa inte möjliga drag.",
+        "name": "Dölj drag"
+      }
+    },
+    "cannon": {
+      "hide-threatened": {
+        "description": "Markera inte pjäser som hotas av kanoneld.",
+        "name": "Dölj hotade av kanoneld"
+      }
+    },
+    "carnac": {
+      "#projection": {
+        "name": "Isometrisk vy"
+      },
+      "flat": {
+        "description": "Visa brädet uppifrån.",
+        "name": "Plan vy"
+      }
+    },
+    "ccorridor": {
+      "hide-markers": {
+        "description": "Visa inte markeringar för korridorens läge eller poänggivande brickor.",
+        "name": "Dölj markeringar"
+      }
+    },
+    "compart": {
+      "show-viable-areas": {
+        "description": "Markera tillåtna områden där placering krävs.",
+        "name": "Visa tillåtna områden"
+      }
+    },
+    "conect": {
+      "display-hex": {
+        "description": "Visa spelet på rombbrädet.",
+        "name": "Visa på romb"
+      }
+    },
+    "connecticut": {
+      "hide-triominoes": {
+        "description": "Visa inte triominobrickorna.",
+        "name": "Dölj triominobrickor"
+      }
+    },
+    "control": {
+      "hide-control": {
+        "name": "Dölj kontroll",
+        "description": "Visa inte markeringar för kontrollerade rutor."
+      },
+      "vertex-style": {
+        "name": "Hörnstil",
+        "description": "Visa brädet med hörnpunkter i stället för hexagoner."
+      }
+    },
+    "crosscontrol": {
+      "hide-both": {
+        "description": "Markera inte tomma kontrollerade rutor eller möjliga ersättningar.",
+        "name": "Dölj båda"
+      },
+      "hide-influence": {
+        "description": "Markera inte tomma kontrollerade rutor.",
+        "name": "Dölj inflytande"
+      },
+      "hide-threatened": {
+        "description": "Markera inte möjliga ersättningar.",
+        "name": "Dölj hotade"
+      }
+    },
+    "crosshairs": {
+      "abstract": {
+        "description": "Använd abstrakta symboler för flygplanen och molnen.",
+        "name": "Abstrakta symboler"
+      },
+      "numeric": {
+        "description": "Flygplanssymboler med två små numeriska höjdindikatorer.",
+        "name": "Numerisk höjd"
+      },
+      "numeric-abstract": {
+        "description": "Abstrakta symboler med numeriska höjdindikatorer.",
+        "name": "Numeriska abstrakta symboler"
+      }
+    },
+    "diffusion": {
+      "pips": {
+        "description": "Visa stenarna som prickar i stället för siffror.",
+        "name": "Prickar"
+      }
+    },
+    "druid": {
+      "#projection": {
+        "name": "Isometrisk vy"
+      },
+      "flat": {
+        "description": "Vy uppifrån med stapelhöjder angivna på varje cell.",
+        "name": "Vy uppifrån"
+      }
+    },
+    "elOso": {
+      "#stack": {
+        "name": "Stapla pjäser"
+      },
+      "nums": {
+        "description": "Staplar visas som siffror",
+        "name": "Siffror"
+      }
+    },
+    "entropy": {
+      "piece-numbers": {
+        "name": "Pjäsnummer",
+        "description": "Lägg till siffror på pjäserna för att skilja dem åt."
+      }
+    },
+    "evenatodds": {
+      "#projection": {
+        "name": "Isometrisk vy"
+      },
+      "flat": {
+        "description": "Fågelperspektiv på dominostaplarna.",
+        "name": "Vy uppifrån"
+      }
+    },
+    "fourinarow": {
+      "hide-moves": {
+        "description": "Visa inte möjliga drag.",
+        "name": "Dölj drag"
+      }
+    },
+    "frogger": {
+      "#piece": {
+        "name": "Standardpjäser"
+      },
+      "frog-pieces": {
+        "description": "Använd grodformade pjäser.",
+        "name": "Grodpjäser"
+      }
+    },
+    "gess": {
+      "hide-piece-highlight": {
+        "description": "Markera inte 9×9-pjäserna.",
+        "name": "Dölj markering av 9×9-pjäser"
+      }
+    },
+    "go": {
+      "show-controlled-areas": {
+        "description": "Markera områdena som varje spelare för närvarande kontrollerar.",
+        "name": "Visa kontrollerade områden"
+      }
+    },
+    "gyve": {
+      "vertex-style": {
+        "name": "Hörnstil",
+        "description": "Visa brädet med hörnpunkter i stället för hexagoner."
+      }
+    },
+    "homeworlds": {
+      "#layout": {
+        "name": "Deterministisk",
+        "description": "De yttre systemen ordnas i kolumner efter storlek."
+      },
+      "rows": {
+        "name": "Deterministisk (rader)",
+        "description": "De yttre systemen ordnas i rader efter storlek, från små till stora."
+      },
+      "traditional": {
+        "name": "Traditionell",
+        "description": "En mer traditionell horisontell vy som bara gäller spel för två."
+      }
+    },
+    "icepalace": {
+      "#areas": {
+        "description": "Hand och pool uppifrån i två dimensioner.",
+        "name": "Hand och pool uppifrån"
+      },
+      "#board": {
+        "description": "Tvådimensionellt bräde där staplarna expanderar när pekaren hålls över dem.",
+        "name": "Expanderande"
+      },
+      "perspective": {
+        "description": "Tredimensionellt bräde med pyramider staplade i perspektiv.",
+        "name": "3D-staplar"
+      },
+      "perspective-areas": {
+        "description": "Hand och pool i tre dimensioner med pyramiderna ritade i perspektiv.",
+        "name": "Hand och pool i 3D"
+      }
+    },
+    "intermedium": {
+      "hide-diagonals": {
+        "description": "Visa inte diagonala linjer.",
+        "name": "Dölj diagonaler"
+      }
+    },
+    "irensei": {
+      "hide-restrictions": {
+        "description": "Visa inte skärningspunkter där en spelare skulle förlora genom en för lång rad.",
+        "name": "Dölj begränsningsmarkeringar"
+      }
+    },
+    "killallgo": {
+      "pass-alive-throughout": {
+        "name": "Markera stenar som säkert lever under hela spelet",
+        "description": "Markera ovillkorligt levande stenar i varje position, även innan spelet avslutats."
+      }
+    },
+    "knightline": {
+      "show-origin": {
+        "description": "Markera den första pjäsens position.",
+        "name": "Visa ursprung"
+      }
+    },
+    "krypte": {
+      "moves_no_sides_yes": {
+        "description": "Visa inte möjliga drag.",
+        "name": "Dölj drag"
+      },
+      "moves_yes_sides_no": {
+        "description": "Visa inte aktiva sidor.",
+        "name": "Dölj sidor"
+      },
+      "moves_no_sides_no": {
+        "description": "Visa varken möjliga drag eller aktiva sidor.",
+        "name": "Dölj båda"
+      }
+    },
+    "lox": {
+      "hide-focus-threatened": {
+        "description": "Ge inte extra markering åt pjäser som hotas av att tas.",
+        "name": "Dölj extra markering av hotade"
+      },
+      "dot-focus-threatened": {
+        "description": "Använd prickar för att dessutom markera pjäser som hotas av att tas.",
+        "name": "Prickar på hotade"
+      },
+      "hide-controlled": {
+        "description": "Markera inte kontrollerade celler eller hotade pjäser för respektive spelare.",
+        "name": "Dölj alla kontrollmarkeringar"
+      }
+    },
+    "margo": {
+      "orb-3d": {
+        "description": "Använd enkla 3D-klottexturer.",
+        "name": "3D-klot"
+      }
+    },
+    "mattock": {
+      "hide-blocked": {
+        "description": "Markera inte celler som inte kan mineras.",
+        "name": "Dölj blockerade"
+      }
+    },
+    "meridians": {
+      "hide-threatened": {
+        "description": "Visa inte hotade stenar.",
+        "name": "Dölj hotade"
+      }
+    },
+    "mvolcano": {
+      "#stack": {
+        "name": "3D-staplar"
+      },
+      "expanding": {
+        "description": "Tvådimensionellt bräde där staplarna expanderar när pekaren hålls över dem.",
+        "name": "Expanderande"
+      }
+    },
+    "onyx": {
+      "hide-threatened": {
+        "description": "Visa inte hotade pjäser.",
+        "name": "Dölj hotade"
+      }
+    },
+    "oonpia": {
+      "blocked_no": {
+        "description": "Markera inte blockerade celler"
+      }
+    },
+    "oust": {
+      "hide-moves": {
+        "description": "Visa inte möjliga drag.",
+        "name": "Dölj drag"
+      }
+    },
+    "outbound": {
+      "cross": {
+        "name": "Rita med hörnkors",
+        "description": "Rita brädet med både diagonala och ortogonala förbindelser."
+      }
+    },
+    "oware": {
+      "pips": {
+        "description": "Visa stenarna som prickar i stället för siffror.",
+        "name": "Prickar"
+      }
+    },
+    "pente": {
+      "hide-threatened": {
+        "description": "Markera inte pjäser som hotas av att tas.",
+        "name": "Dölj hotade pjäser"
+      }
+    },
+    "pletore": {
+      "hide-both": {
+        "description": "Markera inte tomma kontrollerade skärningspunkter eller möjliga ersättningar.",
+        "name": "Dölj båda"
+      },
+      "hide-influence": {
+        "description": "Markera inte tomma kontrollerade skärningspunkter.",
+        "name": "Dölj inflytande"
+      },
+      "hide-threatened": {
+        "description": "Markera inte möjliga ersättningar.",
+        "name": "Dölj hotade"
+      }
+    },
+    "pods": {
+      "hide-influence": {
+        "description": "Markera inte delar av brädet som den andra spelaren inte kan nå.",
+        "name": "Dölj inflytande"
+      }
+    },
+    "pontedd": {
+      "vertex-board": {
+        "name": "Spela på skärningspunkter i stället för rutor"
+      }
+    },
+    "quax": {
+      "diamond-board": {
+        "description": "Visa diagonala förbindelser som fyllda romber mellan stenar på ett bräde med rutor och romber.",
+        "name": "Rombbräde"
+      }
+    },
+    "queensland": {
+      "hide-scored": {
+        "description": "Markera inte poänggivande celler.",
+        "name": "Dölj poänggivande"
+      }
+    },
+    "renju": {
+      "hide-restrictions": {
+        "description": "Visa inte skärningspunkter där den första spelaren inte får placera sina stenar.",
+        "name": "Dölj begränsningsmarkeringar"
+      }
+    },
+    "reversi": {
+      "hide-moves": {
+        "description": "Visa inte möjliga drag.",
+        "name": "Dölj drag"
+      }
+    },
+    "rootbound": {
+      "hide-highlights": {
+        "description": "Markera inte de erövrade regionerna.",
+        "name": "Dölj markeringar"
+      }
+    },
+    "spire": {
+      "orb-3d": {
+        "description": "Använd enkla 3D-klottexturer.",
+        "name": "3D-klot"
+      }
+    },
+    "spline": {
+      "orb-3d": {
+        "description": "Använd enkla 3D-klottexturer.",
+        "name": "3D-klot"
+      }
+    },
+    "sploof": {
+      "orb-3d": {
+        "description": "Använd enkla 3D-klottexturer.",
+        "name": "3D-klot"
+      }
+    },
+    "sponnect": {
+      "orb-3d": {
+        "description": "Använd enkla 3D-klottexturer.",
+        "name": "3D-klot"
+      }
+    },
+    "spook": {
+      "orb-3d": {
+        "description": "Använd enkla 3D-klottexturer.",
+        "name": "3D-klot"
+      }
+    },
+    "spree": {
+      "orb-3d": {
+        "description": "Använd enkla 3D-klottexturer.",
+        "name": "3D-klot"
+      }
+    },
+    "stigmergy": {
+      "hide-both": {
+        "description": "Markera inte tomma kontrollerade rutor eller möjliga ersättningar.",
+        "name": "Dölj båda"
+      },
+      "hide-influence": {
+        "description": "Markera inte tomma kontrollerade rutor.",
+        "name": "Dölj inflytande"
+      },
+      "hide-threatened": {
+        "description": "Markera inte möjliga ersättningar.",
+        "name": "Dölj hotade"
+      },
+      "vertex-style": {
+        "description": "Visa brädet med hörnpunkter i stället för hexagoner.",
+        "name": "Hörnstil"
+      }
+    },
+    "strands": {
+      "always-show-numbers": {
+        "description": "Visa siffror ovanför pjäserna.",
+        "name": "Visa alltid siffror"
+      }
+    },
+    "sunspot": {
+      "hide-interior": {
+        "description": "Markera inte inre stenar.",
+        "name": "Dölj inre stenar"
+      }
+    },
+    "taiji": {
+      "fade-nonscoring": {
+        "description": "Ritar pjäser i grupper som inte ger poäng med 75 % opacitet.",
+        "name": "Tona ned grupper utan poäng"
+      }
+    },
+    "terrace": {
+      "#projection": {
+        "name": "Isometrisk vy"
+      },
+      "flat": {
+        "description": "En plan vy med skuggning som visar höjd.",
+        "name": "Plan vy"
+      }
+    },
+    "thuemorsego": {
+      "tms-tracker": {
+        "name": "TMS-räknare"
+      },
+      "hide-territory": {
+        "name": "Dölj territorieprickar"
+      },
+      "pass-alive-throughout": {
+        "name": "Markera stenar som säkert lever under hela spelet"
+      }
+    },
+    "toguz": {
+      "pips": {
+        "description": "Visa stenarna som prickar i stället för siffror.",
+        "name": "Prickar"
+      }
+    },
+    "trax": {
+      "show-origin": {
+        "description": "Markera den första pjäsens position.",
+        "name": "Visa ursprung"
+      }
+    },
+    "trike": {
+      "hide-moves": {
+        "description": "Visa inte möjliga drag.",
+        "name": "Dölj drag"
+      }
+    },
+    "tumbleweed": {
+      "fog-unseen-clouds": {
+        "description": "Visa molnikoner på celler du aldrig sett i varianten Krigsdimma. Påverkar inte andra varianter.",
+        "name": "Osedda moln"
+      },
+      "hide-both": {
+        "description": "Visa inte siktlinjer eller icke-självmordsslag.",
+        "name": "Dölj båda"
+      },
+      "hide-influence": {
+        "description": "Visa inte siktlinjer.",
+        "name": "Dölj inflytande"
+      },
+      "hide-threatened": {
+        "description": "Visa inte slag som inte är självmordsslag.",
+        "name": "Dölj hotade"
+      }
+    },
+    "twixt": {
+      "hide-diagonals": {
+        "description": "Visa inte diagonala linjer.",
+        "name": "Dölj diagonaler"
+      }
+    },
+    "upperhand": {
+      "orb-3d": {
+        "description": "Använd enkla 3D-klottexturer.",
+        "name": "3D-klot"
+      }
+    },
+    "volcano": {
+      "#stack": {
+        "name": "3D-staplar"
+      },
+      "expanding": {
+        "description": "Tvådimensionellt bräde där staplarna expanderar när pekaren hålls över dem.",
+        "name": "Expanderande"
+      }
+    },
+    "zola": {
+      "#projection": {
+        "name": "Vy uppifrån"
+      },
+      "isometric-20": {
+        "name": "Isometrisk: tydlig höjdskillnad"
+      },
+      "isometric-5": {
+        "name": "Isometrisk: svag höjdskillnad"
+      }
+    }
   }
 }

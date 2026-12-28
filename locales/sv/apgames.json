@@ -3453,24 +3453,52 @@
       "INITIAL_INSTRUCTIONS_BUTTON": "Placera en pjäs på en tom plats som motståndaren inte kontrollerar, ersätt en motståndarpjäs på en plats du kontrollerar eller välj ”Ta”-knappen (värd 0,5 poäng)."
     },
     "crossway": {
-      "INITIAL_INSTRUCTIONS": "Välj en punkt att placera en pjäs på."
+      "INITIAL_INSTRUCTIONS": "Välj en punkt att placera en pjäs på.",
+      "NO_CROSSINGS": "Linjer får inte korsa varandra."
     },
     "dama": {
       "INITIAL_INSTRUCTIONS": "Välj en pjäs att flytta.",
-      "VALID_PARTIAL": "Det ser bra ut hittills. Välj nästa tomma cell att flytta till."
+      "VALID_PARTIAL": "Det ser bra ut hittills. Välj nästa tomma cell att flytta till.",
+      "INVALID_MOVE": "Du måste fånga, och välja den längsta möjliga följden av fångster. Vanliga pjäser flyttar en ruta rakt fram eller åt sidan. Kungar glider valfritt antal rutor längs en rad eller kolumn."
     },
     "dameo": {
       "INITIAL_INSTRUCTIONS": "Välj en pjäs att flytta.",
-      "VALID_PARTIAL": "Det ser bra ut hittills. Välj nästa tomma cell att flytta till."
+      "VALID_PARTIAL": "Det ser bra ut hittills. Välj nästa tomma cell att flytta till.",
+      "INVALID_MOVE": "Kom ihåg att du måste fånga så många pjäser som möjligt. Förflyttning får bara ske framåt och fångst bara vågrätt eller lodrätt."
     },
     "deckfish": {
       "BAD_PASS": "Du får inte passa när det finns tillåtna drag.",
       "INITIAL_MOVE_INSTRUCTIONS": "Klicka på en pjäs att flytta.",
       "MUST_PASS": "Du måste passa som spelare 1 så att spelare 2 kan börja.",
-      "VALID_PLACEMENT": "Det ser ut som en bra placering."
+      "VALID_PLACEMENT": "Det ser ut som en bra placering.",
+      "EARLY_TO_MARKET": "Du kan inte göra ett marknadsbyte nu.",
+      "INITIAL_PLACEMENT_INSTRUCTIONS": "Klicka på ett kort för att placera din pjäs på brädet.",
+      "INITIAL_SWAP_INSTRUCTIONS": "Klicka på ett marknadskort för att byta det mot ett på brädet.",
+      "INVALID_FROM": "Du får bara flytta dina egna pjäser.",
+      "INVALID_PLACEMENT": "Du får bara placera din pjäs på ett ledigt ess eller en ledig krona.",
+      "INVALID_PLACEMENT_DOUBLE": "Du får bara placera din pjäs på ett ledigt ess.",
+      "INVALID_TO": "Målet {{cell}} är inte tillåtet.",
+      "LABEL_MARKET": "Marknadskort",
+      "LABEL_COLLECTION": "{{player}}s färger",
+      "LATE_TO_MARKET": "Du har redan valt ett marknadskort.",
+      "NO_SWAP": "Det finns inget kort att byta vid {{cell}}.",
+      "OCCUPIED_SWAP": "Kortet vid {{cell}} är upptaget av en pjäs och kan inte bytas.",
+      "PARTIAL_MOVE": "Klicka på ett kort på brädet för att flytta din pjäs dit.",
+      "PARTIAL_SWAP": "Klicka på ett kort på brädet för att byta det mot {{what}}.",
+      "REVERSED_MARKET": "Välj först marknadskortet du vill byta."
     },
     "dipole": {
-      "PARTIAL": "Välj en destination."
+      "PARTIAL": "Välj en destination.",
+      "FORWARD": "Drag utan fångst måste gå framåt.",
+      "INITIAL_INSTRUCTIONS": "Välj en av dina egna staplar.",
+      "INVALID_PASS": "Du får inte passa om du har andra giltiga drag.",
+      "MERGE4CAPTURE": "Du angav en sammanslagning, men målet är upptaget av motståndarens pjäser.",
+      "MERGE4MOVE": "Du angav en sammanslagning, men målet är tomt.",
+      "MOVE4MERGE": "Du angav en förflyttning, men målet innehåller redan några av dina egna pjäser.",
+      "NOTDARKSQUARE": "Du får bara spela på de mörka rutorna.",
+      "STACK_SIZE": "Du får bara fånga staplar som är lika stora eller mindre.",
+      "TOOFAR": "Du kan bara flytta lika långt som din stapel är hög.",
+      "TOOFAR_edge": "Stapeln vid {{from}} når inte kanten därifrån."
     },
     "emergo": {
       "INITIAL_INSTRUCTIONS_play": "Välj en stapel med din pjäs överst att flytta.",
@@ -4410,7 +4438,71 @@
       "CLOUD_TOO_BIG": "Du kan inte placera ett moln vid {{cell}}. Bara moln av storlek 2 är tillåtna. Det här molnet skulle bli för stort.",
       "MUST_PASS_BEFORE_ENTRY": "Du måste passa så att spelare 1 kan sätta ut det första planet.",
       "INITIAL_INSTRUCTIONS_one": "Välj ett plan att flytta eller sätt ut ett nytt plan vid din startkant. Du måste flytta eller sätta ut {{count}} plan den här omgången.",
-      "INITIAL_INSTRUCTIONS_other": "Välj ett plan att flytta eller sätt ut ett nytt plan vid din startkant. Du måste flytta eller sätta ut {{count}} plan den här omgången."
+      "INITIAL_INSTRUCTIONS_other": "Välj ett plan att flytta eller sätt ut ett nytt plan vid din startkant. Du måste flytta eller sätta ut {{count}} plan den här omgången.",
+      "INITIAL_INSTRUCTIONS_NO_ENTRY_one": "Välj ett plan att flytta. Du måste flytta {{count}} plan den här omgången. Klicka på fiendeplan om du tror att de kan skjutas ner.",
+      "INITIAL_INSTRUCTIONS_NO_ENTRY_other": "Välj ett plan att flytta. Du måste flytta {{count}} plan den här omgången. Klicka på fiendeplan om du tror att de kan skjutas ner.",
+      "INITIAL_INSTRUCTIONS_MOVE_ONLY_one": "Välj ett plan att flytta. Du måste flytta {{count}} plan den här omgången.",
+      "INITIAL_INSTRUCTIONS_MOVE_ONLY_other": "Välj ett plan att flytta. Du måste flytta {{count}} plan den här omgången.",
+      "INITIAL_INSTRUCTIONS_ENTRY_ONLY_one": "Sätt ut ett plan vid din startkant. Du måste sätta ut {{count}} plan den här omgången.",
+      "INITIAL_INSTRUCTIONS_ENTRY_ONLY_other": "Sätt ut plan vid din startkant. Du måste sätta ut {{count}} plan den här omgången.",
+      "PARTIAL_PLANE_MOVE": "Klicka dit du vill stiga (1 ruta framåt) eller flyga plant (2 rutor framåt), eller klicka på planet igen för att inleda en dykning.",
+      "PARTIAL_PLANE_MOVE_NO_DIVE": "Klicka dit du vill stiga (1 ruta framåt) eller flyga plant (2 rutor framåt).",
+      "PARTIAL_ENTRY": "Klicka på en angränsande ruta för att välja planets riktning.",
+      "PARTIAL_MOVEMENT": "Klicka på en angränsande ruta för att välja vilken riktning ditt plan ska ha efter förflyttningen.",
+      "PARTIAL_DIVE": "Klicka dit planet ska gå, en ruta framåt för att glidflyga, eller klicka på planet för att göra en brant dykning.",
+      "PARTIAL_DIVE_DIR": "Klicka på en angränsande ruta för att välja planets riktning efter manövern.",
+      "DIVE_CONTINUE_OR_END": "Fortsätt dykningen genom att glidflyga framåt eller störtdyka, eller välj ett annat plan för att avsluta dykningen.",
+      "NEED_MORE_PLANES_one": "Du måste flytta eller sätta ut {{count}} plan till den här omgången. Välj nästa plan.",
+      "NEED_MORE_PLANES_other": "Du måste flytta eller sätta ut {{count}} plan till den här omgången. Välj nästa plan.",
+      "NEED_MORE_PLANES_NO_ENTRY_one": "Du måste flytta {{count}} plan till den här omgången. Välj nästa plan. Klicka på fiendeplan om du tror att de kan skjutas ner.",
+      "NEED_MORE_PLANES_NO_ENTRY_other": "Du måste flytta {{count}} plan till den här omgången. Välj nästa plan. Klicka på fiendeplan om du tror att de kan skjutas ner.",
+      "INVALID_ENTRY_POSITION": "Du kan inte sätta ut ett plan vid {{cell}}. Plan får bara sättas ut vid den markerade startkanten.",
+      "CAN_SHOOT": "Du kan också klicka på ett fiendeplan för att skjuta ner det.",
+      "MOVE_COMPLETE_CAN_SHOOT": "Draget är slutfört. Du kan skjuta ner fiendeplan eller skicka in ditt drag."
+    },
+    "cubeo": {
+      "BAD_MERGE": "Du får bara slå samman tärningar om det finns minst tre i formationen. Du får inte ta bort en låst tärning eller en tärning som inte går att skjuta ut ur formationen.",
+      "BAD_MOVE_standard": "När tärningen flyttas måste den gå hela sträckan, även om den får gå tillbaka längs vägen. Slutplatsen måste hålla ihop formationen och får inte vara startplatsen.",
+      "BAD_MOVE_strict": "När tärningen flyttas måste den gå hela sträckan, även om den får gå tillbaka längs vägen. Slutplatsen måste hålla ihop formationen och flytten måste ändra den. Du får alltså inte bara rotera eller spegla den ursprungliga formationen.",
+      "BAD_PLACE": "Du får bara placera nya tärningar så att de delar en kant med minst en av dina egna tärningar och inte delar någon kant med motståndarens. Tärningen måste också gå att skjuta in i formationen utifrån.",
+      "INITIAL_INSTRUCTIONS": "Klicka på en tom ruta för att placera en ny tärning eller på en av dina egna tärningar för att börja flytta eller slå samman.",
+      "MAX_DICE": "Du får bara ha {{dice}} tärningar på brädet.",
+      "PINNED": "Låsta tärningar kan inte agera."
+    },
+    "dagnacht": {
+      "INITIAL_INSTRUCTIONS": "Placera en pjäs på en mörk ruta eller flytta en pjäs en ruta vågrätt eller lodrätt.",
+      "NOT_BLACK": "Du kan bara placera pjäser på mörka rutor.",
+      "NOT_ORTH_ADJ": "Du kan bara flytta pjäser en ruta vågrätt eller lodrätt.",
+      "PARTIAL_MOVE": "Det verkar som att du vill flytta pjäsen vid {{cell}}. Ange målet.",
+      "TOO_MANY": "Du kan bara flytta en pjäs en ruta"
+    },
+    "diffusion": {
+      "INITIAL_INSTRUCTIONS": "Välj valfri grop att så från."
+    },
+    "domineering": {
+      "INITIAL_INSTRUCTIONS": "Den första spelaren måste placera två pjäser på tomma rutor intill varandra i lodrät riktning, den andra på tomma rutor intill varandra i vågrät riktning. Spelaren utan tillåtna drag förlorar.",
+      "INITIAL_INSTRUCTIONS_QUELHAS": "Den första spelaren måste placera två pjäser på tomma rutor i samma kolumn utan andra pjäser emellan. Alla mellanliggande rutor fylls då också med egna stenar. Den andra spelaren gör samma sak längs raderna. Spelaren utan tillåtna drag vinner.",
+      "PLACE_NEXT_STONE_VERT": "Den andra pjäsen måste placeras på en tom ruta direkt ovanför eller nedanför den första",
+      "PLACE_NEXT_STONE_HORZ": "Den andra pjäsen måste placeras på en tom ruta direkt till vänster eller höger om den första",
+      "PLACE_NEXT_STONE_LINE_VERT": "Den andra pjäsen måste placeras på en tom ruta i samma kolumn, utan andra pjäser emellan",
+      "PLACE_NEXT_STONE_LINE_HORZ": "Den andra pjäsen måste placeras på en tom ruta i samma rad, utan andra pjäser emellan",
+      "OCCUPIED_CELL": "Det är inte tillåtet att placera på en upptagen ruta!",
+      "NO_SPACE_LEFT": "Det går inte att placera en domino här!",
+      "MUST_BE_DOMINO_VERT": "De två pjäserna måste ligga intill varandra och bilda en lodrät domino!",
+      "MUST_BE_DOMINO_HORZ": "De två pjäserna måste ligga intill varandra och bilda en vågrät domino!",
+      "MUST_BE_LINE_VERT": "De två pjäserna måste ligga på samma linje och bilda en lodrät polyomino på 1xN!",
+      "MUST_BE_LINE_HORZ": "De två pjäserna måste ligga på samma linje och bilda en vågrät polyomino på 1xN!"
+    },
+    "dragoneyes": {
+      "INITIAL_INSTRUCTIONS_CAPTURE": "Klicka på en pjäs eller plats med en punkt för att börja eller fortsätta en fångstkedja.",
+      "INITIAL_INSTRUCTIONS_ONE": "Klicka på en grå pjäs för att vända den och visa vem den tillhör.",
+      "INITIAL_INSTRUCTIONS_TWO": "Välj en av dina pjäser att flytta. Klicka sedan på en plats med en punkt för att välja mål."
+    },
+    "druid": {
+      "INVALID_LINTEL": "{{move}} är ingen giltig placering av en överliggare.",
+      "INVALID_SARSEN": "Du kan inte placera en sarsensten vid {{where}}.",
+      "SARSEN_OR_LINTEL": "Placera sarsenstenen här eller klicka på en ruta två steg bort för att lägga en överliggare.",
+      "SELECT_DRUID_DEST": "Välj vart din druid ska flytta."
     }
   }
 }

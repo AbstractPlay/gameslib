@@ -3018,24 +3018,64 @@
       "FRIENDLY_CAPTURE": "Du får inte täcka dina egna staplar.",
       "SAME_HEIGHT": "Pjäser får bara flyttas mellan staplar av samma höjd.",
       "ADJACENCY": "Du kan bara slå angränsande staplar.",
-      "EMPTY_MOVE": "Du får inte flytta till en tom ruta."
+      "EMPTY_MOVE": "Du får inte flytta till en tom ruta.",
+      "INITIAL_INSTRUCTIONS": "Välj en tom ruta att placera en pjäs på eller välj en pjäs att flytta.",
+      "PARTIAL": "Välj vart du vill flytta pjäsen."
     },
     "akron": {
       "CANNOT_MOVE": "Det valda klotet på {{where}} kan inte flyttas.",
       "CANNOT_PLACE": "{{where}} är ingen giltig plats att lägga ett klot på.",
       "INVALID_TO": "Det valda klotet på {{from}} kan inte flyttas till {{to}}",
       "MOVE_TO": "Välj en destination för klotet.",
-      "NO_TOS": "Det valda klotet på {{where}} har inga möjliga destinationer."
+      "NO_TOS": "Det valda klotet på {{where}} har inga möjliga destinationer.",
+      "INITIAL_INSTRUCTIONS": "Placera ett klot på brädet eller flytta ett befintligt klot till en spelbar förbunden punkt.",
+      "LEVEL1": "Du får bara placera på den nedersta nivån."
     },
     "almatafl": {
       "INITIAL_INSTRUCTIONS": "Välj en pjäs att flytta.",
-      "PARTIAL": "Välj destinationen."
+      "PARTIAL": "Välj destinationen.",
+      "BAD_DISTANCE": "Pjäser måste flyttas lika många rutor som deras stapels höjd.",
+      "BOUNCE_INVADER": "För att fortsätta studsa måste kungen landa på en inkräktare.",
+      "BOUNCE_KING": "Bara kungen får flytta flera gånger.",
+      "FRIENDLY_FIRE": "Försvararna får inte stapla sig ovanpå sin kung.",
+      "KING_ONLY": "Bara kungen får landa på tronen eller vid utgångarna.",
+      "PLUS_TOO_HIGH": "Enligt Plus-reglerna får du inte flytta direkt till en högre stapel.",
+      "TOO_HIGH": "Pjäser får inte staplas högre än tre."
     },
     "alta": {
-      "INVALID_VERTEX": "Hörnpunkten {{vertex}} finns inte på brädet."
+      "INVALID_VERTEX": "Hörnpunkten {{vertex}} finns inte på brädet.",
+      "INITIAL_INSTRUCTIONS": "Välj en ruta att placera en växel på.",
+      "SELECT_SPACE": "Välj en ruta att placera en växel med orienteringen ”{{orient}}” på.",
+      "NO_DOTS": "Hörnpunkten {{vertex}} tillåter ingen placering av din växel.",
+      "SELECT_TO": "Välj en hörnpunkt att lägga en växel vid.",
+      "USE_PLACE": "För att placera en växel från hörnpunkterna {{from}} till {{to}}, ange ”{{place}}.",
+      "INVALID_TO": "Hörnpunkten {{from}} kan inte förbindas med {{to}}",
+      "INVALID_SPACE": "Rutan {{space}} finns inte på brädet.",
+      "OPPONENT_SPACE": "Du får inte placera en växel på {{where}} eftersom området tillhör motståndaren.",
+      "ALREADY_OCCUPIED": "Du har redan en växel med orienteringen ”{{orient}}” på {{where}}",
+      "NO_ORIENT_SUFFIX": "När du växlar en växel måste draget sluta med ”+”. Försök med ”{{move}}”.",
+      "ORIENT_SUFFIX": "Du lade till ”+” i slutet av draget, men det var inget växlingsdrag. Försök med ”{{move}}”."
     },
     "anache": {
-      "SUPERKO": "Superko: du får inte upprepa en tidigare brädposition."
+      "SUPERKO": "Superko: du får inte upprepa en tidigare brädposition.",
+      "BARRIER": "Du får inte skapa en barriär.",
+      "CORNER_NO_MOVE": "Du får inte välja en drakpjäs mitt i ett vanligt drag.",
+      "DIR_MISSING": "Du saknar riktningen i ditt tidigare gruppdrag {{move}}.",
+      "DRAGON_MUST_INCLUDE": "Du måste ta med draken på {{cell}} om du vill fortsätta göra gruppdrag.",
+      "DRAGON_NO_CONTINUE": "Det föregående gruppdraget ledde inte till något slag, så du får inte fortsätta göra gruppdrag under ditt drakdrag.",
+      "DRAGON_SELECT_DESTINATION": "Välj en destination för drakens hopp.",
+      "DRAGON_SELECT_MORE": "Du får välja draken och fortsätta göra gruppdrag eftersom ditt föregående drag var ett slag.",
+      "DRAGON_SELECT_MORE_FIRST": "Du får välja draken och fortsätta med ett gruppdrag.",
+      "DRAGON_TOO_MANY": "Om du vill göra ett gruppdrag får du bara välja draken.",
+      "DUPLICATE": "Pjäsen {{where}} valdes två gånger i gruppdraget.",
+      "FIRST_MOVE_NO_DOUBLE": "Under det första draget får du bara flytta en grupp.",
+      "IMMOBILISED": "Pjäsen på {{where}} är frusen.",
+      "INCLUDE_UNMOVED": "Du måste ta med minst en pjäs som ännu inte har flyttats.",
+      "INITIAL_INSTRUCTIONS": "Välj dina pjäser att flytta.",
+      "INVALID_DIR": "Riktningen {{dir}} är inte giltig för att flytta gruppen.",
+      "NOT_CONNECTED": "Den valda gruppen är inte sammanhängande.",
+      "NOT_DRAGON_JUMPABLE": "Draken får inte hoppa till den motsatta kvadranten i motståndarens bas.",
+      "NOT_DRAGON_JUMPABLE_CORNER": "Draken kan inte hoppa till ett hörn."
     },
     "archimedes": {
       "PARTIAL": "Välj en destination."
@@ -3777,6 +3817,54 @@
       "TOOFAR": "Du kan bara flytta till en angränsande cell. {{to}} ligger inte intill {{from}}.",
       "TOOHIGH": "En flytt från {{from}} till {{to}} skulle skapa en stapel med fler än tre pjäser.",
       "TRIPLESTACK": "Du kan inte flytta staplar med tre pjäser."
+    },
+    "agofmars": {
+      "EMPTY_BAG": "Det finns inga pyramider kvar att dra.",
+      "INITIAL_INSTRUCTIONS": "Använd åtgärdsknapparna och klicka sedan på brädet för att flytta eller byta pyramider.",
+      "INITIAL_INSTRUCTIONS_setup1": "Uppställning för spelare 1: klicka på en av dina målpyramider och sedan på en multiplikatorkolumn för att tilldela den. Skicka in när alla färger placerats (till exempel RD1,BU2,GN-1,YE0).",
+      "INITIAL_INSTRUCTIONS_setup2": "Uppställning för spelare 2: klicka på varje målpyramid och sedan på multiplikatorkolumnen för färgen. Skicka in när alla färger placerats.",
+      "INITIAL_INSTRUCTIONS_play": "Skicka in ditt målbeslut med knapparna och dra, flytta eller byt sedan. Efter ett drag från påsen klickar du på en tom cell för att placera pyramiden.",
+      "SETUP_INCOMPLETE": "Tilldela varje färg en annan multiplikator innan du skickar in.",
+      "SETUP_PARTIAL": "Klicka på en annan pyramid och sedan på en multiplikatorkolumn, eller skicka in när alla färger tilldelats.",
+      "SETUP_PERM": "Använd färg- och multiplikatorpar åtskilda med kommatecken (till exempel RD1,BU2,GN-1,YE0). Varje färg och multiplikator får bara användas en gång.",
+      "KO": "Du får inte genast ångra motståndarens senaste drag eller byte.",
+      "MAIN_ACTION_CHOICE": "Välj Dra, Flytta eller Byt, eller klicka på en av knapparna.",
+      "MAIN_ACTION_MODE_move": "Klicka på en pyramid på brädet och sedan dit den ska flyttas.",
+      "MAIN_ACTION_MODE_swap": "Klicka på en pyramid på brädet och sedan på en annan pyramid att byta med.",
+      "MOVE": "Den pyramiden kan inte nå den cellen.",
+      "MOVE_BLACK": "Svarta pyramider får inte flyttas.",
+      "MOVE_DEST_OCCUPIED": "Cellen är upptagen. Klicka på en tom destination eller välj en annan pyramid att flytta.",
+      "MOVE_SELECT_DEST": "Klicka på en tom cell dit pyramiden kan flyttas.",
+      "MOVE_SELECT_PIECE": "Klicka på en av dina pyramider på brädet för att flytta den.",
+      "NO_PIECES_TO_MOVE": "Det finns inga pyramider på brädet att flytta. Dra från påsen och placera först en.",
+      "NO_PIECES_TO_SWAP": "Det finns inte två olika pyramider på brädet att byta. Dra och placera först pjäser.",
+      "SWAP_BLACK": "Svarta pyramider får inte bytas.",
+      "SWAP_SELECT_PIECE": "Klicka på en pyramid på brädet att byta.",
+      "SWAP_SELECT_SECOND": "Klicka på en annan pyramid på brädet att byta med.",
+      "OBJ_SWAP": "Du kan inte byta mål just nu.",
+      "OBJ_SWAP_SELECT": "Välj de två målkolumner du vill byta.",
+      "OBJ_SWAP_SELECT_SECOND": "Välj den andra målkolumnen att byta.",
+      "PLACE": "Klicka på en tom cell för att placera den dragna pyramiden.",
+      "PLACE_DRAWN": "Placeringen stämmer inte med pyramiden du drog.",
+      "SWAP": "Dessa pyramider kan inte bytas.",
+      "TURN_START": "Välj om du vill byta mål före din huvudåtgärd."
+    },
+    "akimbo": {
+      "INSTRUCTIONS": "Välj en punkt att placera en pjäs på. Varje spelare får bara ha en fri diagonal.",
+      "INSTRUCTIONS_OKIMBA": "Välj en punkt att placera en pjäs på. Det får bara finnas en fri diagonal på hela brädet.",
+      "EXCESS_NAKED_DIAGONALS": "Fler än en fri diagonal skulle skapas."
+    },
+    "amazons": {
+      "INITIAL_INSTRUCTIONS": "Välj en av dina amazoner att flytta.",
+      "NO_FIRST_SHOT": "Den första spelaren får inte skjuta en pil under sitt öppningsdrag.",
+      "POTENTIAL_BLOCK": "Så långt ser det bra ut. Ange rutan du vill blockera.",
+      "POTENTIAL_MOVE": "Så långt ser det bra ut. Ange rutan du vill flytta till.",
+      "STRAIGHTLINE": "Du kan bara flytta och blockera i räta linjer."
+    },
+    "amoeba": {
+      "BAD_DISTANCE": "Staplar måste flyttas exakt lika långt som deras höjd.",
+      "INITIAL_INSTRUCTIONS": "Klicka på en stapel du kontrollerar för att flytta eller så den.",
+      "PARTIAL": "För att flytta stapeln klickar du direkt på målcellen. För att så stapeln klickar du på den angränsande cellen i den riktning du vill färdas."
     }
   }
 }

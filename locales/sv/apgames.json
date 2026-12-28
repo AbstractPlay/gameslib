@@ -1,1 +1,1776 @@
-{}
+{
+  "variants": {
+    "fourinarow": {
+      "clear": {
+        "name": "Rensa"
+      },
+      "#board": {
+        "name": "Standard 8×8-bräde"
+      },
+      "standard-10": {
+        "name": "10×10-bräde"
+      }
+    },
+    "abande": {
+      "#board": {
+        "name": "Standard bräde"
+      }
+    },
+    "akimbo": {
+      "size-9": {
+        "name": "9×9-bräde"
+      },
+      "size-11": {
+        "name": "11×11-bräde"
+      },
+      "#board": {
+        "name": "13×13-bräde"
+      },
+      "size-15": {
+        "name": "15×15-bräde"
+      },
+      "size-17": {
+        "name": "17×17-bräde"
+      },
+      "size-19": {
+        "name": "19×19-bräde"
+      }
+    },
+    "akron": {
+      "#board": {
+        "name": "Bräde av storlek 9"
+      }
+    },
+    "alta": {
+      "#board": {
+        "name": "Bräde av storlek 9"
+      },
+      "size-13": {
+        "name": "Bräde av storlek 13"
+      }
+    },
+    "anache": {
+      "#board": {
+        "name": "Bräde av storlek 12"
+      },
+      "size-10": {
+        "name": "Bräde av storlek 10"
+      },
+      "size-15": {
+        "name": "Bräde av storlek 15"
+      }
+    },
+    "archimedes": {
+      "8x10": {
+        "name": "8×10-bräde"
+      }
+    },
+    "asli": {
+      "#board": {
+        "name": "13×13-bräde"
+      },
+      "board-9": {
+        "name": "9×9-bräde"
+      },
+      "board-11": {
+        "name": "11×11-bräde"
+      },
+      "board-15": {
+        "name": "15×15-bräde"
+      },
+      "board-17": {
+        "name": "17×17-bräde"
+      },
+      "board-19": {
+        "name": "19×19-bräde"
+      },
+      "board-23": {
+        "name": "23×23-bräde"
+      },
+      "board-27": {
+        "name": "27×27-bräde"
+      }
+    },
+    "atarigo": {
+      "size-9": {
+        "name": "9×9-bräde"
+      },
+      "size-11": {
+        "name": "11×11-bräde"
+      },
+      "size-13": {
+        "name": "13×13-bräde"
+      },
+      "size-15": {
+        "name": "15×15-bräde"
+      },
+      "#board": {
+        "name": "19×19-bräde"
+      }
+    },
+    "atoll": {
+      "#board": {
+        "name": "Bräde av storlek 11"
+      },
+      "size-15": {
+        "name": "Bräde av storlek 15"
+      },
+      "size-19": {
+        "name": "Bräde av storlek 19"
+      }
+    },
+    "attangle": {
+      "#board": {
+        "name": "Standard bräde"
+      }
+    },
+    "ayu": {
+      "#board": {
+        "name": "13×13-bräde"
+      },
+      "size-9": {
+        "name": "9×9-bräde"
+      },
+      "size-11": {
+        "name": "11×11-bräde"
+      },
+      "size-15": {
+        "name": "15×15-bräde"
+      },
+      "size-17": {
+        "name": "17×17-bräde"
+      },
+      "size-19": {
+        "name": "19×19-bräde"
+      }
+    },
+    "blockade": {
+      "#goal": {
+        "name": "13×13-bräde"
+      }
+    },
+    "bounce": {
+      "10": {
+        "name": "10×10-bräde"
+      },
+      "#board": {
+        "name": "8×8-bräde"
+      }
+    },
+    "boxes": {
+      "#board": {
+        "name": "5×5-bräde"
+      },
+      "size-4x4": {
+        "name": "4×4-bräde"
+      },
+      "size-5x7": {
+        "name": "5×7-bräde"
+      },
+      "size-7x7": {
+        "name": "7×7-bräde"
+      }
+    },
+    "bug": {
+      "#board": {
+        "name": "Bräde av storlek 4"
+      },
+      "size-3": {
+        "name": "Bräde av storlek 3"
+      },
+      "size-5": {
+        "name": "Bräde av storlek 5"
+      }
+    },
+    "buku": {
+      "#board": {
+        "name": "Bräde av storlek 8"
+      },
+      "size-6": {
+        "name": "Bräde av storlek 6"
+      },
+      "size-10": {
+        "name": "Bräde av storlek 10"
+      }
+    },
+    "byte": {
+      "#board": {
+        "name": "Standard bräde"
+      }
+    },
+    "calculus": {
+      "#board": {
+        "name": "Standard bräde"
+      },
+      "width-10": {
+        "name": "Mindre bräde"
+      },
+      "width-15": {
+        "name": "Större bräde"
+      }
+    },
+    "camelot": {
+      "#board": {
+        "name": "Standard bräde"
+      }
+    },
+    "ccorridor": {
+      "#board": {
+        "name": "Bräde av storlek 6"
+      },
+      "size-8": {
+        "name": "Bräde av storlek 8"
+      }
+    },
+    "ceph": {
+      "#size": {
+        "name": "5×5-bräde"
+      },
+      "size-3": {
+        "name": "3×3-bräde"
+      }
+    },
+    "cifra": {
+      "#board": {
+        "name": "5×5-bräde"
+      },
+      "size-9": {
+        "name": "9×9-bräde"
+      }
+    },
+    "clearcut": {
+      "#board": {
+        "name": "19×19-bräde"
+      },
+      "size-15": {
+        "name": "15×15-bräde"
+      }
+    },
+    "clearpath": {
+      "size-7": {
+        "name": "7×7-bräde"
+      },
+      "#board": {
+        "name": "9×9-bräde"
+      },
+      "size-11": {
+        "name": "11×11-bräde"
+      },
+      "size-13": {
+        "name": "13×13-bräde"
+      },
+      "size-15": {
+        "name": "15×15-bräde"
+      },
+      "size-19": {
+        "name": "19×19-bräde"
+      }
+    },
+    "compart": {
+      "size-7": {
+        "name": "7×7-bräde"
+      },
+      "#board": {
+        "name": "9×9-bräde"
+      },
+      "size-11": {
+        "name": "11×11-bräde"
+      },
+      "size-13": {
+        "name": "13×13-bräde"
+      },
+      "size-15": {
+        "name": "15×15-bräde"
+      }
+    },
+    "conect": {
+      "#board": {
+        "name": "Bräde av storlek 11"
+      },
+      "size-13": {
+        "name": "Bräde av storlek 13"
+      },
+      "size-15": {
+        "name": "Bräde av storlek 15"
+      }
+    },
+    "connect6": {
+      "#board": {
+        "name": "19×19-bräde"
+      },
+      "toroidal-15": {
+        "name": "Toroidalt 15×15-bräde"
+      }
+    },
+    "connecticut": {
+      "#board": {
+        "name": "Standard 19×19-bräde"
+      },
+      "size-15": {
+        "name": "15×15-bräde"
+      }
+    },
+    "connections": {
+      "#board": {
+        "name": "Bräde av storlek 9"
+      },
+      "size-5": {
+        "name": "Bräde av storlek 5"
+      }
+    },
+    "control": {
+      "#board": {
+        "name": "Bräde av storlek 7"
+      }
+    },
+    "courtesan": {
+      "#board": {
+        "name": "Standard 8×8-bräde"
+      }
+    },
+    "crosscontrol": {
+      "size-9": {
+        "name": "9×9-bräde"
+      },
+      "#board": {
+        "name": "13×13-bräde"
+      },
+      "size-15": {
+        "name": "15×15-bräde"
+      },
+      "size-19": {
+        "name": "19×19-bräde"
+      },
+      "size-25": {
+        "name": "25×25-bräde"
+      }
+    },
+    "dagnacht": {
+      "#board": {
+        "name": "Standard 15×15-bräde"
+      },
+      "11x11": {
+        "name": "11×11-bräde"
+      },
+      "13x13": {
+        "name": "13×13-bräde"
+      },
+      "17x17": {
+        "name": "17×17-bräde"
+      },
+      "19x19": {
+        "name": "19×19-bräde"
+      }
+    },
+    "dameo": {
+      "#board": {
+        "name": "Standard 8×8-bräde"
+      }
+    },
+    "domineering": {
+      "size-6": {
+        "name": "6×6-bräde"
+      },
+      "size-7": {
+        "name": "7×7-bräde"
+      },
+      "#board": {
+        "name": "8×8-bräde"
+      },
+      "size-9": {
+        "name": "9×9-bräde"
+      },
+      "size-10": {
+        "name": "10×10-bräde"
+      },
+      "size-11": {
+        "name": "11×11-bräde"
+      },
+      "size-12": {
+        "name": "12×12-bräde"
+      }
+    },
+    "entropy": {
+      "#board": {
+        "name": "7×7-bräde"
+      },
+      "6x6": {
+        "name": "6×6-bräde"
+      },
+      "5x5": {
+        "name": "5×5-bräde"
+      }
+    },
+    "fendo": {
+      "#board": {
+        "name": "Standard 7×7-bräde"
+      },
+      "size-9": {
+        "name": "9×9-bräde"
+      },
+      "size-11": {
+        "name": "11×11-bräde"
+      }
+    },
+    "flume": {
+      "#board": {
+        "name": "Standard bräde"
+      }
+    },
+    "forms": {
+      "#board": {
+        "name": "8×8-bräde"
+      },
+      "size-10": {
+        "name": "10×10-bräde"
+      },
+      "size-12": {
+        "name": "12×12-bräde"
+      },
+      "size-14": {
+        "name": "14×14-bräde"
+      },
+      "size-16": {
+        "name": "16×16-bräde"
+      },
+      "size-18": {
+        "name": "18×18-bräde"
+      }
+    },
+    "gliss": {
+      "#board": {
+        "name": "16×16-bräde"
+      },
+      "size-12": {
+        "name": "12×12-bräde"
+      },
+      "size-19": {
+        "name": "19×19-bräde"
+      }
+    },
+    "go": {
+      "size-5": {
+        "name": "5×5-bräde"
+      },
+      "size-9": {
+        "name": "9×9-bräde"
+      },
+      "size-13": {
+        "name": "13×13-bräde"
+      },
+      "size-17": {
+        "name": "17×17-bräde"
+      },
+      "#board": {
+        "name": "19×19-bräde"
+      },
+      "size-21": {
+        "name": "21×21-bräde"
+      },
+      "size-25": {
+        "name": "25×25-bräde"
+      },
+      "size-37": {
+        "name": "37×37-bräde"
+      }
+    },
+    "gomoku": {
+      "#board": {
+        "name": "Standard 15×15-bräde"
+      },
+      "standard-19": {
+        "name": "Standard 19×19-bräde"
+      }
+    },
+    "gonnect": {
+      "#board": {
+        "name": "Standard 13×13-bräde"
+      },
+      "size-9": {
+        "name": "9×9-bräde"
+      },
+      "size-19": {
+        "name": "19×19-bräde"
+      }
+    },
+    "halma": {
+      "#board": {
+        "name": "16×16-bräde"
+      }
+    },
+    "havannah": {
+      "#board": {
+        "name": "Bräde av storlek 8"
+      },
+      "size-4": {
+        "name": "Bräde av storlek 4"
+      },
+      "size-6": {
+        "name": "Bräde av storlek 6"
+      },
+      "size-10": {
+        "name": "Bräde av storlek 10"
+      }
+    },
+    "hex": {
+      "#board": {
+        "name": "Bräde av storlek 13"
+      },
+      "size-11": {
+        "name": "Bräde av storlek 11"
+      },
+      "size-14": {
+        "name": "Bräde av storlek 14"
+      },
+      "size-15": {
+        "name": "Bräde av storlek 15"
+      },
+      "size-17": {
+        "name": "Bräde av storlek 17"
+      },
+      "size-19": {
+        "name": "Bräde av storlek 19"
+      }
+    },
+    "hexentafl": {
+      "#board": {
+        "name": "Bräde av storlek 4"
+      },
+      "size-5": {
+        "name": "Bräde av storlek 5"
+      }
+    },
+    "hula": {
+      "#board": {
+        "name": "Bräde av storlek 6"
+      },
+      "size-5": {
+        "name": "Bräde av storlek 5"
+      },
+      "size-7": {
+        "name": "Bräde av storlek 7"
+      }
+    },
+    "invector": {
+      "size-6": {
+        "name": "5×6-bräde"
+      },
+      "#board": {
+        "name": "7×8-bräde"
+      },
+      "size-10": {
+        "name": "9×10-bräde"
+      },
+      "size-12": {
+        "name": "11×12-bräde"
+      },
+      "size-14": {
+        "name": "13×14-bräde"
+      },
+      "size-16": {
+        "name": "15×16-bräde"
+      }
+    },
+    "irensei": {
+      "#board": {
+        "name": "19×19-bräde"
+      },
+      "toroidal-15": {
+        "name": "Toroidalt 15×15-bräde"
+      }
+    },
+    "killallgo": {
+      "size-9": {
+        "name": "9×9-bräde"
+      },
+      "size-13": {
+        "name": "13×13-bräde"
+      },
+      "#board": {
+        "name": "19×19-bräde"
+      }
+    },
+    "konane": {
+      "#board": {
+        "name": "6×6-bräde"
+      },
+      "size-7": {
+        "name": "7×6-bräde"
+      },
+      "size-8": {
+        "name": "8×8-bräde"
+      },
+      "size-9": {
+        "name": "9×8-bräde"
+      },
+      "size-11": {
+        "name": "11×8-bräde"
+      },
+      "size-15": {
+        "name": "15×12-bräde"
+      }
+    },
+    "lielow": {
+      "#board": {
+        "name": "Bräde av storlek 8"
+      },
+      "size-9": {
+        "name": "Bräde av storlek 9"
+      }
+    },
+    "lifeline": {
+      "#board": {
+        "name": "Bräde av storlek 8"
+      },
+      "size-6": {
+        "name": "Bräde av storlek 6"
+      },
+      "size-7": {
+        "name": "Bräde av storlek 7"
+      },
+      "size-10": {
+        "name": "Bräde av storlek 10"
+      },
+      "size-12": {
+        "name": "Bräde av storlek 12"
+      }
+    },
+    "linage": {
+      "size-11": {
+        "name": "11×11-bräde"
+      },
+      "size-13": {
+        "name": "13×13-bräde"
+      },
+      "#board": {
+        "name": "15×15-bräde"
+      },
+      "size-17": {
+        "name": "17×17-bräde"
+      },
+      "size-19": {
+        "name": "19×19-bräde"
+      }
+    },
+    "loa": {
+      "#board": {
+        "name": "9×9-bräde"
+      },
+      "classic": {
+        "name": "8×8-bräde"
+      }
+    },
+    "lox": {
+      "#board": {
+        "name": "Bräde av storlek 11"
+      }
+    },
+    "majorities": {
+      "#board": {
+        "name": "Bräde av storlek 5"
+      },
+      "size-3": {
+        "name": "Bräde av storlek 3"
+      },
+      "size-7": {
+        "name": "Bräde av storlek 7"
+      }
+    },
+    "margo": {
+      "#board": {
+        "name": "Bräde av storlek 7"
+      }
+    },
+    "mattock": {
+      "random": {
+        "name": "Slumpat bräde"
+      }
+    },
+    "minefield": {
+      "size-8": {
+        "name": "8×8-bräde"
+      },
+      "size-9": {
+        "name": "9×9-bräde"
+      },
+      "#board": {
+        "name": "11×11-bräde"
+      },
+      "size-13": {
+        "name": "13×13-bräde"
+      },
+      "size-15": {
+        "name": "15×15-bräde"
+      },
+      "size-17": {
+        "name": "17×17-bräde"
+      },
+      "size-19": {
+        "name": "19×19-bräde"
+      }
+    },
+    "mirador": {
+      "#board": {
+        "name": "28×28-bräde"
+      },
+      "size-40": {
+        "name": "40×40-bräde"
+      }
+    },
+    "morphos": {
+      "#board": {
+        "name": "13×13-bräde"
+      },
+      "size-9": {
+        "name": "9×9-bräde"
+      },
+      "size-11": {
+        "name": "11×11-bräde"
+      },
+      "size-15": {
+        "name": "15×15-bräde"
+      },
+      "size-17": {
+        "name": "17×17-bräde"
+      }
+    },
+    "nakatta": {
+      "#board": {
+        "name": "22×22-bräde"
+      },
+      "size-19": {
+        "name": "19×19-bräde"
+      },
+      "size-25": {
+        "name": "25×25-bräde"
+      },
+      "size-29": {
+        "name": "29×29-bräde"
+      }
+    },
+    "narrows": {
+      "size-6": {
+        "name": "5×6-bräde"
+      },
+      "size-8": {
+        "name": "7×8-bräde"
+      },
+      "size-10": {
+        "name": "9×10-bräde"
+      },
+      "#board": {
+        "name": "11×12-bräde"
+      },
+      "size-14": {
+        "name": "13×14-bräde"
+      },
+      "size-16": {
+        "name": "15×16-bräde"
+      }
+    },
+    "neutron": {
+      "#board": {
+        "name": "5×5-bräde"
+      },
+      "5x7": {
+        "name": "5×7-bräde"
+      },
+      "7x5": {
+        "name": "7×5-bräde"
+      },
+      "7x7": {
+        "name": "7×7-bräde"
+      }
+    },
+    "nex": {
+      "#board": {
+        "name": "11×11-bräde"
+      },
+      "size-9": {
+        "name": "9×9-bräde"
+      }
+    },
+    "onyx": {
+      "#board": {
+        "name": "Bräde av storlek 12"
+      },
+      "size-16": {
+        "name": "Bräde av storlek 16"
+      },
+      "size-20": {
+        "name": "Bräde av storlek 20"
+      }
+    },
+    "oonpia": {
+      "size-5": {
+        "name": "Bräde av storlek 5"
+      },
+      "#board": {
+        "name": "Bräde av storlek 6"
+      },
+      "size-7": {
+        "name": "Bräde av storlek 7"
+      },
+      "size-8": {
+        "name": "Bräde av storlek 8"
+      },
+      "size-9": {
+        "name": "Bräde av storlek 9"
+      },
+      "size-10": {
+        "name": "Bräde av storlek 10"
+      },
+      "size-11": {
+        "name": "Bräde av storlek 11"
+      },
+      "size-12": {
+        "name": "Bräde av storlek 12"
+      }
+    },
+    "paintbucket": {
+      "#board": {
+        "name": "12×12-bräde"
+      },
+      "size-16": {
+        "name": "16×16-bräde"
+      }
+    },
+    "pente": {
+      "#board": {
+        "name": "Standard 15×15-bräde"
+      },
+      "standard-19": {
+        "name": "Standard 19×19-bräde"
+      }
+    },
+    "pilastri": {
+      "#board": {
+        "name": "Bräde av storlek 6"
+      },
+      "size-8": {
+        "name": "Bräde av storlek 8"
+      }
+    },
+    "pinch": {
+      "size-9": {
+        "name": "9×9-bräde"
+      },
+      "size-13": {
+        "name": "13×13-bräde"
+      },
+      "#board": {
+        "name": "17×17-bräde"
+      },
+      "size-19": {
+        "name": "19×19-bräde"
+      },
+      "size-21": {
+        "name": "21×21-bräde"
+      }
+    },
+    "pippinzip": {
+      "size-9": {
+        "name": "9×9-bräde"
+      },
+      "#board": {
+        "name": "11×11-bräde"
+      },
+      "size-13": {
+        "name": "13×13-bräde"
+      },
+      "size-15": {
+        "name": "15×15-bräde"
+      },
+      "size-19": {
+        "name": "19×19-bräde"
+      }
+    },
+    "plurality": {
+      "size-13": {
+        "name": "13×13-bräde"
+      },
+      "#board": {
+        "name": "15×15-bräde"
+      },
+      "size-19": {
+        "name": "19×19-bräde"
+      }
+    },
+    "pollux": {
+      "#board": {
+        "name": "10×10-bräde"
+      },
+      "size-12": {
+        "name": "12×12-bräde"
+      },
+      "size-14": {
+        "name": "14×14-bräde"
+      },
+      "size-16": {
+        "name": "16×16-bräde"
+      },
+      "size-18": {
+        "name": "18×18-bräde"
+      }
+    },
+    "pontedd": {
+      "size-8": {
+        "name": "8×8-bräde"
+      },
+      "#board": {
+        "name": "10×10-bräde"
+      },
+      "size-12": {
+        "name": "12×12-bräde"
+      }
+    },
+    "qbf": {
+      "#board": {
+        "name": "9×9-bräde"
+      },
+      "size-7": {
+        "name": "7×7-bräde"
+      },
+      "size-11": {
+        "name": "11×11-bräde"
+      },
+      "size-13": {
+        "name": "13×13-bräde"
+      }
+    },
+    "quax": {
+      "#board": {
+        "name": "11×11-bräde"
+      },
+      "size-15": {
+        "name": "15×15-bräde"
+      }
+    },
+    "query": {
+      "#board": {
+        "name": "13×13-bräde"
+      },
+      "size-9": {
+        "name": "9×9-bräde"
+      }
+    },
+    "rampart": {
+      "#board": {
+        "name": "11×11-bräde"
+      },
+      "13x13": {
+        "name": "13×13-bräde"
+      }
+    },
+    "resolve": {
+      "#board": {
+        "name": "9×9-bräde"
+      },
+      "size-13": {
+        "name": "13×13-bräde"
+      }
+    },
+    "reversi": {
+      "#board": {
+        "name": "Standard 8×8-bräde"
+      }
+    },
+    "saltire": {
+      "#board": {
+        "name": "13×13-bräde"
+      },
+      "size-9": {
+        "name": "9×9-bräde"
+      },
+      "size-11": {
+        "name": "11×11-bräde"
+      },
+      "size-15": {
+        "name": "15×15-bräde"
+      },
+      "size-17": {
+        "name": "17×17-bräde"
+      }
+    },
+    "scaffold": {
+      "#board": {
+        "name": "Standard 19×19-bräde"
+      },
+      "size-25": {
+        "name": "Större 25×25-bräde"
+      }
+    },
+    "sentinel": {
+      "#board": {
+        "name": "9×9-bräde"
+      }
+    },
+    "shapechess": {
+      "size-10": {
+        "name": "10×10-bräde"
+      },
+      "#board": {
+        "name": "12×12-bräde"
+      },
+      "size-14": {
+        "name": "14×14-bräde"
+      },
+      "size-16": {
+        "name": "16×16-bräde"
+      },
+      "size-18": {
+        "name": "18×18-bräde"
+      }
+    },
+    "shifty": {
+      "#board": {
+        "name": "9×9-bräde"
+      },
+      "size-13": {
+        "name": "13×13-bräde"
+      }
+    },
+    "slimetrail": {
+      "#board": {
+        "name": "8×8-bräde"
+      }
+    },
+    "slither": {
+      "#board": {
+        "name": "9×9-bräde"
+      },
+      "11x11": {
+        "name": "11×11-bräde"
+      },
+      "13x13": {
+        "name": "13×13-bräde"
+      }
+    },
+    "slyde": {
+      "#board": {
+        "name": "12×12-bräde"
+      },
+      "size-8": {
+        "name": "8×8-bräde"
+      },
+      "size-10": {
+        "name": "10×10-bräde"
+      },
+      "size-16": {
+        "name": "16×16-bräde"
+      }
+    },
+    "spire": {
+      "#board": {
+        "name": "4×4-bräde"
+      },
+      "size-5": {
+        "name": "5×5-bräde"
+      }
+    },
+    "spline": {
+      "#board": {
+        "name": "4×4-bräde"
+      },
+      "size-5": {
+        "name": "5×5-bräde"
+      }
+    },
+    "sploof": {
+      "#board": {
+        "name": "4×4-bräde"
+      },
+      "size-5": {
+        "name": "5×5-bräde"
+      }
+    },
+    "sponnect": {
+      "#board": {
+        "name": "4×4-bräde"
+      },
+      "size-5": {
+        "name": "5×5-bräde"
+      }
+    },
+    "spook": {
+      "#board": {
+        "name": "4×4-bräde"
+      },
+      "size-5": {
+        "name": "5×5-bräde"
+      }
+    },
+    "spree": {
+      "#board": {
+        "name": "4×4-bräde"
+      },
+      "size-5": {
+        "name": "5×5-bräde"
+      }
+    },
+    "stibro": {
+      "size-5": {
+        "name": "Bräde av storlek 5"
+      },
+      "size-6": {
+        "name": "Bräde av storlek 6"
+      },
+      "#board": {
+        "name": "Bräde av storlek 7"
+      },
+      "size-8": {
+        "name": "Bräde av storlek 8"
+      }
+    },
+    "stiletto": {
+      "#board": {
+        "name": "19×19-bräde"
+      }
+    },
+    "sunspot": {
+      "size-4": {
+        "name": "Bräde av storlek 4"
+      },
+      "size-5": {
+        "name": "Bräde av storlek 5"
+      },
+      "size-6": {
+        "name": "Bräde av storlek 6"
+      },
+      "#board": {
+        "name": "Bräde av storlek 7"
+      },
+      "size-8": {
+        "name": "Bräde av storlek 8"
+      }
+    },
+    "synapse": {
+      "#board": {
+        "name": "5×6-bräde"
+      }
+    },
+    "tanbo": {
+      "#board": {
+        "name": "7×7-bräde"
+      },
+      "size-11": {
+        "name": "11×11-bräde"
+      },
+      "size-15": {
+        "name": "15×15-bräde"
+      },
+      "size-19": {
+        "name": "19×19-bräde"
+      }
+    },
+    "terrace": {
+      "#board": {
+        "name": "6×6-bräde"
+      },
+      "board-8": {
+        "name": "8×8-bräde"
+      }
+    },
+    "thuemorsego": {
+      "size-11": {
+        "name": "11×11-bräde"
+      },
+      "#board": {
+        "name": "16×16-bräde"
+      },
+      "size-19": {
+        "name": "19×19-bräde"
+      },
+      "size-23": {
+        "name": "23×23-bräde"
+      }
+    },
+    "tintas": {
+      "#board": {
+        "name": "Standard bräde"
+      }
+    },
+    "tricouleur": {
+      "hex-7": {
+        "name": "Bräde av storlek 7"
+      },
+      "#board": {
+        "name": "Bräde av storlek 8"
+      },
+      "hex-9": {
+        "name": "Bräde av storlek 9"
+      },
+      "hex-10": {
+        "name": "Bräde av storlek 10"
+      }
+    },
+    "unane": {
+      "size-6": {
+        "name": "5×6-bräde"
+      },
+      "#board": {
+        "name": "7×8-bräde"
+      },
+      "size-10": {
+        "name": "9×10-bräde"
+      },
+      "size-12": {
+        "name": "11×12-bräde"
+      },
+      "size-14": {
+        "name": "13×14-bräde"
+      },
+      "size-16": {
+        "name": "15×16-bräde"
+      }
+    },
+    "unlur": {
+      "#board": {
+        "name": "Bräde av storlek 8"
+      },
+      "size-6": {
+        "name": "Bräde av storlek 6"
+      },
+      "size-10": {
+        "name": "Bräde av storlek 10"
+      }
+    },
+    "upperhand": {
+      "#board": {
+        "name": "5×5-bräde"
+      },
+      "size-7": {
+        "name": "7×7-bräde"
+      },
+      "size-9": {
+        "name": "9×9-bräde"
+      }
+    },
+    "veletas": {
+      "#board": {
+        "name": "10×10-bräde"
+      },
+      "size-7": {
+        "name": "7×7-bräde"
+      },
+      "size-9": {
+        "name": "9×9-bräde"
+      }
+    },
+    "volo": {
+      "#board": {
+        "name": "Bräde av storlek 7"
+      },
+      "size-6": {
+        "name": "Bräde av storlek 6"
+      },
+      "size-8": {
+        "name": "Bräde av storlek 8"
+      }
+    },
+    "wyke": {
+      "#size": {
+        "name": "4×4-bräde"
+      },
+      "6x6": {
+        "name": "6×6-bräde"
+      }
+    },
+    "y": {
+      "size-9": {
+        "name": "Bräde av storlek 9"
+      },
+      "size-11": {
+        "name": "Bräde av storlek 11"
+      },
+      "#board": {
+        "name": "Bräde av storlek 13"
+      },
+      "size-15": {
+        "name": "Bräde av storlek 15"
+      },
+      "size-19": {
+        "name": "Bräde av storlek 19"
+      },
+      "size-21": {
+        "name": "Bräde av storlek 21"
+      },
+      "size-25": {
+        "name": "Bräde av storlek 25"
+      }
+    },
+    "yonkoma": {
+      "#board": {
+        "name": "10×10-bräde"
+      },
+      "size-12": {
+        "name": "12×12-bräde"
+      }
+    },
+    "zola": {
+      "#board": {
+        "name": "6×6-bräde"
+      },
+      "8x8": {
+        "name": "8×8-bräde"
+      }
+    }
+  },
+  "buttons": {
+    "pass": "Passa",
+    "declare": "Deklarera",
+    "takebutton": "Ta knappen",
+    "acceptpie": "Spela som tvåa",
+    "playsecond": "Spela som tvåa",
+    "draw": "Begär remi",
+    "playfirst": "Spela först",
+    "swap": "Byt färg",
+    "roll1": "Slå en tärning",
+    "roll2": "Slå två tärningar",
+    "numbers": {
+      "one": "Ett (1)",
+      "two": "Två (2)",
+      "three": "Tre (3)"
+    },
+    "agofmars": {
+      "draw": "Remi",
+      "move": "Flytta",
+      "noObjSwap": "Byt inte mål",
+      "objSwap": "Byt mål",
+      "swap": "Byt på brädet"
+    },
+    "arimaa": {
+      "gold99": "Snabb uppställning"
+    },
+    "carnac": {
+      "tip_n": "Tippa norrut",
+      "tip_e": "Tippa österut",
+      "tip_s": "Tippa söderut",
+      "tip_w": "Tippa västerut"
+    },
+    "cifra": {
+      "lt": "Ljus, överst",
+      "lb": "Ljus, nederst",
+      "dt": "Mörk, överst",
+      "db": "Mörk, nederst",
+      "ll": "Ljus, vänster",
+      "lr": "Ljus, höger",
+      "dl": "Mörk, vänster",
+      "dr": "Mörk, höger"
+    },
+    "evenatodds": {
+      "evens": "Jämna",
+      "odds": "Udda"
+    },
+    "killallgo": {
+      "attacker": "Spela som angripare",
+      "defender": "Spela som försvarare",
+      "youplace": "Låt motståndaren placera den första omgången"
+    },
+    "pigs": {
+      "back": "Flytta bakåt",
+      "forward": "Flytta framåt",
+      "left": "Flytta framåt åt vänster",
+      "right": "Flytta framåt åt höger",
+      "cw": "Rotera medurs",
+      "ccw": "Rotera moturs",
+      "fire": "Skjut laser",
+      "hit": "Sväng nosen"
+    },
+    "squares": {
+      "stand": "Stå kvar",
+      "retreatReserve": "Dra dig tillbaka till reserven",
+      "retreat": "Dra dig tillbaka till …",
+      "option1": "Eliminera försvararen, dra tillbaka båda",
+      "option2": "Eliminera försvararen och stödet",
+      "option3": "Byt angriparen mot försvararen",
+      "option4": "Dra tillbaka angriparen",
+      "option5": "Dra tillbaka stödet",
+      "advance": "Avancera",
+      "stay": "Stanna",
+      "loseI": "Avstå från infanteri",
+      "loseA": "Avstå från artilleri",
+      "loseC": "Avstå från kavalleri"
+    },
+    "thuemorsego": {
+      "attacker": "Spela som angripare"
+    }
+  },
+  "categories": {
+    "board": {
+      "description": "Beskriver spelytans egenskaper",
+      "full": "Bräde",
+      "tag": "Bräde"
+    },
+    "board>3d": {
+      "description": "Brädet är tredimensionellt",
+      "full": "Bräde > 3D",
+      "tag": "Bräde: 3D"
+    },
+    "board>connect": {
+      "description": "Beskriver hur brädets celler är förbundna med varandra",
+      "full": "Bräde > Anslutning"
+    },
+    "board>connect>hex": {
+      "description": "Cellerna är förbundna hexagonalt",
+      "full": "Bräde > Anslutning > Hexagonal",
+      "tag": "Förbind: Hex"
+    },
+    "board>connect>linear": {
+      "description": "Cellerna är förbundna linjärt",
+      "full": "Bräde > Anslutning > Linjär",
+      "tag": "Förbind: Linjär"
+    },
+    "board>connect>other": {
+      "description": "Cellerna är förbundna på ett unikt sätt",
+      "full": "Bräde > Anslutning > Övrigt",
+      "tag": "Förbind: Övrigt"
+    },
+    "board>connect>pent": {
+      "description": "Cellerna är förbundna femkantigt",
+      "full": "Bräde > Anslutning > Femkantig",
+      "tag": "Förbind: Fem"
+    },
+    "board>connect>rect": {
+      "description": "Cellerna är förbundna ortogonalt och diagonalt",
+      "full": "Bräde > Anslutning > Rektangulär",
+      "tag": "Förbind: Rekt"
+    },
+    "board>connect>snub": {
+      "description": "Cellerna är förbundna i ett avhugget kvadratiskt mönster",
+      "full": "Bräde > Anslutning > Avhuggen kvadratisk",
+      "tag": "Förbind: Avhuggen"
+    },
+    "board>dynamic": {
+      "description": "Brädet byggs ut efter hand",
+      "full": "Bräde > Dynamisk",
+      "tag": "Bräde: Dynamisk"
+    },
+    "board>mancala": {
+      "full": "Bräde > Mancala",
+      "tag": "Bräde: Mancala"
+    },
+    "board>none": {
+      "full": "Bräde > Ingen",
+      "tag": "Bräde: Ingen"
+    },
+    "board>other": {
+      "description": "Brädet är unikt",
+      "full": "Bräde > Övrigt",
+      "tag": "Bräde: Övrigt"
+    },
+    "board>shape": {
+      "description": "Beskriver brädets form",
+      "full": "Bräde > Form"
+    },
+    "board>shape>circle": {
+      "description": "Brädet är cirkelformat",
+      "full": "Bräde > Form > Cirkel",
+      "tag": "Form: Cirkel"
+    },
+    "board>shape>hex": {
+      "description": "Brädet är sexkantigt",
+      "full": "Bräde > Form > Hexagon",
+      "tag": "Form: Hex"
+    },
+    "board>shape>pent": {
+      "description": "Brädet är femkantigt",
+      "full": "Bräde > Form > Femhörning",
+      "tag": "Form: Fem"
+    },
+    "board>shape>oct": {
+      "description": "Brädet är åttakantigt",
+      "full": "Bräde > Form > Åttahörning",
+      "tag": "Form: Ått"
+    },
+    "board>shape>other": {
+      "description": "Brädet har en unik form",
+      "full": "Bräde > Form > Övrigt",
+      "tag": "Form: Övrigt"
+    },
+    "board>shape>rect": {
+      "description": "Brädet är rektangulärt",
+      "full": "Bräde > Form > Rektangel",
+      "tag": "Form: Rekt"
+    },
+    "board>shape>tri": {
+      "description": "Brädet är triangulärt",
+      "full": "Bräde > Form > Triangel",
+      "tag": "Form: Tre"
+    },
+    "components>chess": {
+      "full": "Komponenter > Schack",
+      "tag": "C: Schack"
+    },
+    "components>dice": {
+      "full": "Komponenter > Tärningar",
+      "tag": "C: Tärningar"
+    },
+    "components>decktet": {
+      "full": "Komponenter > Decktet",
+      "tag": "C: Decktet"
+    },
+    "components>dominoes": {
+      "full": "Komponenter > Dominobrickor",
+      "tag": "C: Dominobrickor"
+    },
+    "components>piecepack": {
+      "full": "Komponenter > Piecepack",
+      "tag": "C: Piecepack"
+    },
+    "components>poly": {
+      "full": "Komponenter > Polyominoer",
+      "tag": "C: Polyominoer"
+    },
+    "components>pyramids": {
+      "full": "Komponenter > Looney Pyramids",
+      "tag": "C: Looney Pyramids"
+    },
+    "components>shibumi": {
+      "full": "Komponenter > Shibumi",
+      "tag": "C: Shibumi"
+    },
+    "components>simple": {
+      "full": "Komponenter > Enkel",
+      "tag": "C: Enkel"
+    },
+    "components>simple>1per": {
+      "tag": "C: Enkel, 1 per"
+    },
+    "components>simple>2per": {
+      "tag": "C: Enkel, 2 per"
+    },
+    "components>simple>1c": {
+      "full": "Komponenter > Enkel > 1 färg",
+      "tag": "C: Enkel, 1 färg"
+    },
+    "components>simple>2c": {
+      "full": "Komponenter > Enkel > 2 färger",
+      "tag": "C: Enkel, 2 färger"
+    },
+    "components>simple>3c": {
+      "full": "Komponenter > Enkel > 3 färger",
+      "tag": "C: Enkel, 3 färger"
+    },
+    "components>simple>4c": {
+      "full": "Komponenter > Enkel > 4 färger",
+      "tag": "C: Enkel, 4 färger"
+    },
+    "components>simple>5c": {
+      "full": "Komponenter > Enkel > 5 färger",
+      "tag": "C: Enkel, 5 färger"
+    },
+    "components>simple>7c": {
+      "full": "Komponenter > Enkel > 7 färger",
+      "tag": "C: Enkel, 7 färger"
+    },
+    "components>simple>pnp": {
+      "full": "Komponenter > Enkel > Papper och penna",
+      "tag": "C: Enkel, papper och penna"
+    },
+    "components>special": {
+      "full": "Komponenter > Specialiserad",
+      "tag": "C: Special"
+    },
+    "family": {
+      "full": "Spelfamilj",
+      "tag": "Spelfamilj"
+    },
+    "family>draughts": {
+      "full": "Spelfamilj > Dam",
+      "tag": "F: Dam"
+    },
+    "family>gomoku": {
+      "full": "Spelfamilj > Gomoku",
+      "tag": "F: Gomoku"
+    },
+    "family>mancala": {
+      "full": "Spelfamilj > Mancala",
+      "tag": "F: Mancala"
+    },
+    "family>tafl": {
+      "full": "Spelfamilj > Tafl",
+      "tag": "F: Tafl"
+    },
+    "goal>annihilate": {
+      "full": "Mål > Utplåna",
+      "tag": "G: Utplåna"
+    },
+    "goal>area": {
+      "full": "Mål > Områdeskontroll",
+      "tag": "G: Områdeskontroll"
+    },
+    "goal>arrange": {
+      "full": "Mål > Ordna",
+      "tag": "G: Ordna"
+    },
+    "goal>breakthrough": {
+      "full": "Mål > Genombrott",
+      "tag": "G: Genombrott"
+    },
+    "goal>connect": {
+      "full": "Mål > Förbind",
+      "tag": "G: Förbind"
+    },
+    "goal>cripple": {
+      "full": "Mål > Försvaga",
+      "tag": "G: Försvaga"
+    },
+    "goal>evacuate": {
+      "full": "Mål > Evakuera",
+      "tag": "G: Evakuera"
+    },
+    "goal>isolate": {
+      "full": "Mål > Isolera",
+      "tag": "G: Isolera"
+    },
+    "goal>majority": {
+      "full": "Mål > Majoritet",
+      "tag": "G: Majoritet"
+    },
+    "goal>royal-capture": {
+      "full": "Mål > Slå kunglig pjäs",
+      "tag": "G: Slå kunglig pjäs"
+    },
+    "goal>royal-escape": {
+      "full": "Mål > Kunglig flykt",
+      "tag": "G: Kunglig flykt"
+    },
+    "goal>score": {
+      "full": "Mål > Poäng",
+      "tag": "G: Poäng"
+    },
+    "goal>score>eog": {
+      "tag": "G: Poäng (spelslut)"
+    },
+    "goal>score>race": {
+      "full": "Mål > Poäng > Kapplöpning",
+      "tag": "G: Poäng (kapplöpning)"
+    },
+    "goal>set": {
+      "full": "Mål > Samla uppsättningar",
+      "tag": "G: Samla uppsättningar"
+    },
+    "goal>unify": {
+      "full": "Mål > Förena",
+      "tag": "G: Förena"
+    },
+    "goal>vigil": {
+      "full": "Mål > Vigil",
+      "tag": "G: Vigil"
+    },
+    "mechanic": {
+      "description": "Beskriver spelets allmänna mekanik",
+      "full": "Spelmekanik",
+      "tag": "Spelmekanik"
+    },
+    "mechanic>asymmetry": {
+      "full": "Spelmekanik > Asymmetri",
+      "tag": "M: Asymmetri"
+    },
+    "mechanic>bearoff": {
+      "full": "Spelmekanik > Spela ut",
+      "tag": "M: Spela ut"
+    },
+    "mechanic>block": {
+      "full": "Spelmekanik > Blockera",
+      "tag": "M: Blockera"
+    },
+    "mechanic>capture": {
+      "full": "Spelmekanik > Slag",
+      "tag": "M: Slag"
+    },
+    "mechanic>convert": {
+      "full": "Spelmekanik > Konvertera",
+      "tag": "M: Konvertera"
+    },
+    "mechanic>coopt": {
+      "full": "Spelmekanik > Ta över",
+      "tag": "M: Ta över"
+    },
+    "mechanic>differentiate": {
+      "full": "Spelmekanik > Särskilj",
+      "tag": "M: Särskilj"
+    },
+    "mechanic>displace": {
+      "full": "Spelmekanik > Förskjut",
+      "tag": "M: Förskjut"
+    },
+    "mechanic>enclose": {
+      "full": "Spelmekanik > Omringa",
+      "tag": "M: Omringa"
+    },
+    "mechanic>hidden": {
+      "full": "Spelmekanik > Dold information"
+    },
+    "mechanic>merge": {
+      "full": "Spelmekanik > Slå ihop/dela",
+      "tag": "M: Slå ihop/dela"
+    },
+    "mechanic>move": {
+      "full": "Spelmekanik > Förflyttning",
+      "tag": "M: Förflyttning"
+    },
+    "mechanic>move>group": {
+      "full": "Spelmekanik > Förflyttning > Grupp",
+      "tag": "M: Flytta (grupp)"
+    },
+    "mechanic>move>sow": {
+      "full": "Spelmekanik > Förflyttning > Så",
+      "tag": "M: Flytta (så)"
+    },
+    "mechanic>network": {
+      "full": "Spelmekanik > Nätverk",
+      "tag": "M: Nätverk"
+    },
+    "mechanic>place": {
+      "full": "Spelmekanik > Placera",
+      "tag": "M: Placera"
+    },
+    "mechanic>program": {
+      "full": "Spelmekanik > Program",
+      "tag": "M: Program"
+    },
+    "mechanic>random": {
+      "full": "Spelmekanik > Slumpmoment",
+      "tag": "M: Slumpmoment"
+    },
+    "mechanic>random>play": {
+      "full": "Spelmekanik > Slump > Spela",
+      "tag": "M: Slump (spel)"
+    },
+    "mechanic>random>setup": {
+      "full": "Spelmekanik > Slump > Uppställning",
+      "tag": "M: Slump (uppställning)"
+    },
+    "mechanic>set": {
+      "full": "Spelmekanik > Samla uppsättningar",
+      "tag": "M: Samla uppsättningar"
+    },
+    "mechanic>share": {
+      "full": "Spelmekanik > Dela",
+      "tag": "M: Dela"
+    },
+    "mechanic>simultaneous": {
+      "description": "Spelet innehåller samtidig handlingselecering",
+      "full": "Spelmekanik > Samtidig",
+      "tag": "M: Samtidig"
+    },
+    "mechanic>stack": {
+      "full": "Spelmekanik > Stapla",
+      "tag": "M: Stapla"
+    },
+    "mechanic>vigil": {
+      "full": "Spelmekanik > Vigil",
+      "tag": "M: Vigil"
+    },
+    "other>traditional": {
+      "full": "Övrigt > Traditionell",
+      "tag": "O: Traditionell"
+    },
+    "other>2+players": {
+      "full": "Övrigt > 2+ spelare",
+      "tag": "O: 2+ spelare"
+    }
+  }
+}

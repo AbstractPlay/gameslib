@@ -3172,30 +3172,58 @@
     },
     "atarigo": {
       "INSTRUCTIONS": "Välj en skärningspunkt att placera en pjäs på.",
-      "SELF_CAPTURE": "Du får inte placera dina stenar så att de slår sig själva."
+      "SELF_CAPTURE": "Du får inte placera dina stenar så att de slår sig själva.",
+      "INVALID_PASS": "Du får inte passa."
     },
     "ataxx": {
       "HOLE": "Cellen på {{where}} är blockerad.",
       "INITIAL_INSTRUCTIONS_PASS": "Du har inga drag och måste därför passa.",
       "MUST_PASS": "Det enda drag du kan göra är att passa.",
-      "ILLEGAL_PASS": "Du får bara passa om du saknar tillåtna drag."
+      "ILLEGAL_PASS": "Du får bara passa om du saknar tillåtna drag.",
+      "INITIAL_INSTRUCTIONS": "Välj en pjäs att dela eller hoppa med.",
+      "INVALID_TO": "Pjäsen på {{from}} kan inte delas eller hoppa till {{to}}.",
+      "NO_TOS": "Den valda pjäsen på {{from}} har inga möjliga mål för delning eller hopp.",
+      "SELECT_TO": "Välj ett mål för delningen eller hoppet.",
+      "SPLIT4JUMP": "Du har angett en delning när det ska vara ett hopp. Prova {{move}}.",
+      "JUMP4SPLIT": "Du har angett ett hopp när det ska vara en delning. Prova {{move}}."
     },
     "atoll": {
       "INITIAL_INSTRUCTIONS": "Välj en cell att placera en pjäs på."
     },
     "ayu": {
       "INITIAL_INSTRUCTIONS": "Välj en pjäs att flytta.",
-      "INVALID_TO": "Pjäsen på {{from}} kan inte flyttas till {{to}}."
+      "INVALID_TO": "Pjäsen på {{from}} kan inte flyttas till {{to}}.",
+      "NO_MOVES": "Pjäsen på {{where}} kan inte flyttas."
     },
     "azacru": {
       "BAD_PASS": "Du får inte passa när det finns tillåtna drag.",
-      "INITIAL_INSTRUCTIONS": "Välj en sparre att flytta."
+      "INITIAL_INSTRUCTIONS": "Välj en sparre att flytta.",
+      "BAD_MOVE": "Draget verkar inte vara giltigt. Pjäser får bara flyttas rakt fram eller i 45 graders vinkel. De får inte landa på motståndarens brickor eller vinklar och kan normalt inte hoppa över andra vinklar.",
+      "BAD_ORIENTATION": "De enda giltiga riktningsangivelserna är ”>”, ”<” och ”.”.",
+      "ENEMY_TILE": "Du kan inte landa på motståndarens brickor.",
+      "NEED_DESTINATION": "Välj målet. Giltiga mål är markerade.",
+      "NO_CAPTURES": "Du får inte flytta till en ruta med en annan vinkel.",
+      "REORIENT": "Klicka på en angränsande ruta eller kantzon för att välja riktning, eller klicka på ”Slutför drag” för att fortsätta peka rakt fram.",
+      "TOO_FAR": "Du får inte flytta längre än din rörelseförmåga tillåter (för närvarande {{pom}})."
     },
     "bamboo": {
-      "INITIAL_INSTRUCTIONS": "Välj en tom cell att placera en sten på."
+      "INITIAL_INSTRUCTIONS": "Välj en tom cell att placera en sten på.",
+      "BAD_PLACE": "Ingen av dina grupper får innehålla fler stenar än antalet grupper av din färg på brädet."
     },
     "basalt": {
-      "BAD_PASS": "Du får inte passa så länge du har tillåtna drag."
+      "BAD_PASS": "Du får inte passa så länge du har tillåtna drag.",
+      "BAD_MOVE": "Staplar får inte flytta längre än sin höjd och får inte passera staplar som motståndaren kontrollerar.",
+      "INITIAL_INSTRUCTIONS_play": "Välj en stapel du kontrollerar att flytta.",
+      "INITIAL_INSTRUCTIONS_offer": "Klicka på en pjäs till vänster om brädet och sedan på en ruta på brädet för att bygga ditt första pie-erbjudande. Du får placera två till fyra pjäser, minst en av varje färg och högst två av varje färg, i valfri kombination av enskilda pjäser och staplar.",
+      "INITIAL_INSTRUCTIONS_response": "Du måste nu välja vilken färg du vill spela. Klicka på ”Byt spelarplatser” för att spela först eller passa för att fortsätta som andra spelare.",
+      "PARTIAL": "Välj ett mål",
+      "PIE_BAD_CELL": "Rutan {{cell}} verkar inte vara giltig.",
+      "PIE_BOTH_PCS": "Du måste placera minst en pjäs av varje färg.",
+      "PIE_PARTIAL": "Du kan placera upp till fyra pjäser eller klicka på ”Slutför drag” för att stanna här.",
+      "PIE_PARTIAL_PLACE": "Klicka på en ruta för att placera pjäsen P{{pc}}.",
+      "PIE_PC_FIRST": "Du måste först välja en pjäs från sidan av brädet innan du väljer en ruta.",
+      "PIE_TWO_EACH": "Du får inte placera fler än två pjäser av samma färg.",
+      "PIE_TWO_FOUR": "Du får inte placera fler än fyra pjäser när du erbjuder pie."
     },
     "bashni": {
       "INITIAL_INSTRUCTIONS": "Välj en stapel med din pjäs överst att flytta.",
@@ -3946,7 +3974,69 @@
       "PARTIAL": "För att flytta stapeln klickar du direkt på målcellen. För att så stapeln klickar du på den angränsande cellen i den riktning du vill färdas."
     },
     "asli": {
-      "BAD_INCURSION": "Du får inte göra två minimala intrång i följd."
+      "BAD_INCURSION": "Du får inte göra två minimala intrång i följd.",
+      "BAD_INCURSION_pass": "Du får inte göra ett minimalt intrång direkt efter att motståndaren passat.",
+      "BAD_KOMI": "Spelets första drag måste vara ett heltal som anger antalet pjäser som ska placeras i det första fängelset. Ett positivt tal placerar den första spelarens pjäser. Ett negativt tal placerar den andra spelarens. Du får inte placera fler pjäser i fängelset än antalet rutor på brädet plus en.",
+      "BAD_KOMI_area": "Spelets första drag måste vara ett heltal som anger antalet komipoäng. Ett positivt tal ger komi till den andra spelaren. Ett negativt tal ger den till den första spelaren. Du får inte erbjuda mer komi än antalet punkter på brädet plus en.",
+      "BAD_PASS": "Du måste ta bort en motståndarpjäs från fängelset för att passa.",
+      "BAD_PIE": "Du får inte acceptera pie i det här skedet av spelet.",
+      "INITIAL_INSTRUCTIONS_area": "Placera en pjäs på en giltig tom punkt eller passa. Om du passar blockeras också motståndarens nästa minimala intrång.",
+      "INITIAL_INSTRUCTIONS_komi": "Ange hur många av den första spelarens pjäser du vill placera i det första fängelset. Den andra spelaren väljer sedan plats.",
+      "INITIAL_INSTRUCTIONS_komi_area": "Ange den komi i poäng som du vill erbjuda. Ett positivt tal ger komi till den andra spelaren. Ett negativt tal ger den till den första spelaren. Den andra spelaren väljer sedan plats.",
+      "INITIAL_INSTRUCTIONS_pie": "Klicka på ”Spela som andra spelare” för att stanna kvar och fortsätta spela som andra spelare, eller på ”Byt spelarplatser” för att byta plats.",
+      "INITIAL_INSTRUCTIONS_pie2": "Passa för att acceptera komierbjudandet och fortsätta spela som andra spelare, eller placera en pjäs för att ta över som första spelare.",
+      "INITIAL_INSTRUCTIONS_play": "Placera en pjäs på en giltig tom punkt eller passa för att i stället ta ut en motståndarpjäs ur fängelset, om det finns någon.",
+      "MUST_PIE": "I det här skedet av spelet får inga pjäser placeras.",
+      "NEGATIVE_KOMI": "Är du säker? Negativa komierbjudanden behövs bara i vissa handicapsituationer.",
+      "NO_CHANGE": "Vid områdespoängräkning måste ditt drag ändra brädet. Pjäsen skulle omedelbart tas bort igen utan att fånga något.",
+      "SUICIDE": "Du får inte placera en pjäs så att du har döda egna grupper vid dragets slut.",
+      "WOVEN_INCURSION": "I varianten ”Woven” är intrång inte tillåtna."
+    },
+    "assembly": {
+      "BAD_MOVE": "Det enda giltiga draget är ett tal mellan 1 och 3.",
+      "INITIAL_INSTRUCTIONS": "Välj ett tal mellan 1 och 3.",
+      "LABEL_BAG": "Pjäser i påsen"
+    },
+    "attangle": {
+      "EMPTYCAPTURE": "En av rutorna som ingår i fångsten saknar pjäser.",
+      "INITIAL_INSTRUCTIONS": "Placera en pjäs på en tom ruta utan punkt eller välj en befintlig pjäs för att påbörja en fångst.",
+      "MOVE2EMPTY": "Du kan inte fånga tomma rutor.",
+      "ONVOID": "Du kan inte placera pjäser på tomrum, alltså rutorna med en svart punkt.",
+      "POTENTIAL_ONE": "Det här kan vara en fångst. Ange var den andra stapeln finns.",
+      "POTENTIAL_TWO": "Det här kan vara en fångst. Ange målpositionen.",
+      "SAMESOURCE": "De två anfallande staplarna måste vara olika.",
+      "TOOHIGH": "Den sammanlagda stapeln blir för hög efter fångsten.",
+      "TRIPLESTACK": "Tredubbla staplar kan inte delta i fångster."
+    },
+    "baghchal": {
+      "INITIAL_INSTRUCTIONS_TIGER_MOVEMENT": "Välj en tiger att flytta.",
+      "INITIAL_INSTRUCTIONS_GOAT_MOVEMENT": "Välj en get att flytta.",
+      "INITIAL_INSTRUCTIONS_GOAT_PLACEMENT": "Placera en get på en tom skärningspunkt.",
+      "VALID_PARTIAL": "Välj en tom skärningspunkt att flytta till. Både getter och tigrar kan flytta till en ledig angränsande skärningspunkt som är förbunden med den nuvarande. Tigrar får hoppa över en get till den lediga punkten bakom den, men bara framåt, diagonalt framåt eller åt sidan, aldrig bakåt eller diagonalt bakåt."
+    },
+    "bao": {
+      "BAD_TAX": "Du får bara ”beskatta” nyumba om det är det enda upptagna fältet på din främre rad.",
+      "BLOCKED": "Du får inte påbörja ett kutakata-drag från en blockerad grop (i kutakatia).",
+      "CHOOSE_DIR_mtaji": "Välj den angränsande gropen i den riktning du vill så.",
+      "CHOOSE_DIR_namua": "Välj den angränsande gropen i den riktning du vill så eller, om du fångar, i riktning mot det kichwa du vill börja från.",
+      "EMPTY": "Du kan inte använda tomma gropar.",
+      "INITIAL_INSTRUCTIONS_mtaji|kutakata": "Välj en av dina gropar med minst två stenar för att börja så. Ingen fångst är möjlig.",
+      "INITIAL_INSTRUCTIONS_mtaji|mtaji": "Välj en av dina gropar med minst två stenar för att börja så. En fångst är möjlig.",
+      "INITIAL_INSTRUCTIONS_namua|kutakata": "Välj en av dina inre gropar som innehåller stenar. Du lägger en av stenarna du har i handen i den och börjar sedan så. Ingen fångst är möjlig.",
+      "INITIAL_INSTRUCTIONS_namua|mtaji": "Välj en av dina inre gropar som innehåller stenar. Du lägger en av stenarna du har i handen i den och fångar sedan motståndarens stenar. En fångst är möjlig.",
+      "KUTAKATA_ONLY": "Ingen fångst är möjlig. Du måste så (kutakata) från en av dina gropar med minst två stenar. Exempel: {{examples}}.",
+      "MUST_CAPTURE": "Du måste fånga. Tillåtna fångster är bland annat {{examples}}.",
+      "NEVER_SINGLE": "Under mtaji-fasen får du aldrig börja ditt drag från en grop med bara en sten.",
+      "NO_KUTAKATA_WHILE_CAPTURE": "Du får inte göra ett kutakata-drag när en fångst är möjlig. Tillåtna fångster är bland annat {{examples}}.",
+      "NO_BACK_ROW_mtaji": "Under mtaji-fasen får du bara börja från den bakre raden om det leder till en fångst eller om inget kutakata-drag är möjligt från den främre raden.",
+      "NO_BACK_ROW_namua": "Under kunamua-fasen får du inte börja från din bakre rad.",
+      "PLAY_HOUSE": "Din sådd har slutat i din nyumba. Du kan stanna eller ”gå på safari”, vilket gör din nyumba till en vanlig grop. För att fortsätta så klickar du på din nyumba eller skriver ett ”+” i fältet för drag.",
+      "TWO_PLUS": "Du får bara börja ett kutakata-drag under kunamua-fasen från en grop med en sten om du har ett fungerande hus eller om alla dina gropar på främre raden innehåller en enda sten.",
+      "WRONG_CAPTURE": "Den fångsten är inte tillåten. Tillåtna fångster är bland annat {{examples}}."
+    },
+    "bide": {
+      "EMPTY_HAND": "Du har inga fler pjäser att placera.",
+      "INITIAL_INSTRUCTIONS": "Välj en tom plats för att placera en pjäs eller passa om du vill spara pjäsen till senare."
     }
   }
 }

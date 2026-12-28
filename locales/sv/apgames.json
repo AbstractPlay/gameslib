@@ -3075,21 +3075,100 @@
       "INVALID_DIR": "Riktningen {{dir}} är inte giltig för att flytta gruppen.",
       "NOT_CONNECTED": "Den valda gruppen är inte sammanhängande.",
       "NOT_DRAGON_JUMPABLE": "Draken får inte hoppa till den motsatta kvadranten i motståndarens bas.",
-      "NOT_DRAGON_JUMPABLE_CORNER": "Draken kan inte hoppa till ett hörn."
+      "NOT_DRAGON_JUMPABLE_CORNER": "Draken kan inte hoppa till ett hörn.",
+      "SELECT_DIR": "Välj en riktning att flytta gruppen åt.",
+      "SELECT_MORE_BARRIER": "Du måste fortsätta göra gruppdrag eftersom du har skapat en barriär.",
+      "SELECT_MORE_many": "Du får fortsätta med {{count}} gruppdrag till.",
+      "SELECT_MORE_one": "Du får fortsätta med ett gruppdrag till.",
+      "SELECT_MORE_PIECES_one": "Du kan välja en pjäs till att flytta som grupp eller välja en riktning för gruppen.",
+      "SELECT_MORE_PIECES_other": "Du kan välja upp till {{count}} pjäser att flytta som grupp eller välja en riktning för gruppen.",
+      "SELECT_MORE_SUPERKO": "Du måste fortsätta göra gruppdrag eftersom brädpositionen är ogiltig enligt superko.",
+      "TOO_MANY": "Du får välja högst {{count}} pjäser att flytta som grupp.",
+      "TOO_MANY_MOVES": "Du får bara flytta två grupper under ett vanligt drag."
     },
     "archimedes": {
-      "PARTIAL": "Välj en destination."
+      "PARTIAL": "Välj en destination.",
+      "FLEET_FULL": "Du får inte ha fler än 12 pjäser.",
+      "INITIAL_INSTRUCTIONS": "Välj en pjäs att flytta eller klicka på din hemmahamn för att bygga ett förstört skepp på nytt.",
+      "MUST_MOVE": "Skepp måste flyttas minst en ruta.",
+      "SELF_OCCUPATION": "Du får inte lämna dina egna pjäser i hemmahamnen."
     },
     "arimaa": {
       "INITIAL_INSTRUCTIONS_place": "Välj en pjäs från handen att placera på brädet.",
       "LABEL_STASH": "{{player}}s förråd",
-      "PARTIAL_MOVE": "Välj destinationen."
+      "PARTIAL_MOVE": "Välj destinationen.",
+      "BACKWARDS": "Du får inte flytta dina egna kaniner bakåt.",
+      "FROZEN": "Pjäsen på {{where}} är frusen. Den kan inte flytta på egen hand.",
+      "HOME_ROW": "Du får bara placera pjäser på de två raderna närmast dig.",
+      "INITIAL_INSTRUCTIONS_play": "Klicka på en pjäs och sedan på rutan där den ska sluta. Du kan också peka på fiendens pjäser så räknas knuffar och drag ut åt dig.",
+      "INVALID_PUSH": "En knuff måste slutföras genast genom att den knuffande pjäsen flyttas till rutan som fiendepjäsen lämnade.",
+      "INVALID_PUSHPULL": "Du får bara flytta fiendepjäser när du slutför ett drag eller påbörjar en knuff. Ingetdera verkar gälla här.",
+      "NOPASS": "Du får inte göra ett drag som lämnar brädpositionen oförändrad (ingen passning).",
+      "NOPIECE": "Försöker placera en pjäs du inte har på handen: {{piece}}.",
+      "NOT_ADJ": "Pjäser får bara flyttas en ruta ortogonalt.",
+      "PARTIAL_one": "Du får göra {{count}} drag till eller klicka på Slutför draget för att avsluta.",
+      "PARTIAL_other": "Du får göra {{count}} drag till eller klicka på Slutför draget för att avsluta.",
+      "PARTIAL_PLACE": "Klicka på en tom cell för att placera pjäsen.",
+      "PARTIAL_PLAY": "Fortsätt placera dina pjäser.",
+      "PARTIAL_PUSH": "Slutför knuffen genom att klicka på pjäsen som knuffar.",
+      "PARTIAL_RABBITS": "Resten av ditt uppställningsområde fylls med kaniner.",
+      "PARTIAL_FREE": "Du får fortsätta placera pjäser eller klicka på Slutför draget för att avsluta.",
+      "PARTIAL_FREE_NO": "Du får fortsätta placera pjäser, men du måste placera minst en kanin och får inte placera kaniner på målraden.",
+      "REPEAT": "Du får inte upprepa en viss position en tredje gång.",
+      "TOO_MANY": "Du får göra högst {{num}} åtgärder detta drag.",
+      "WARN_BALANCE": "Fördela dina fyra starkaste pjäser jämnt från öster till väster.",
+      "WARN_FILE": "Placera inte din elefant i samma kolumn som motståndarens elefant.",
+      "WARN_HIDE": "Göm inte starkare pjäser bakom svagare (utom katter bakom kaniner).",
+      "WARNINGS": "Din uppställning är klar, men här är några saker för nya spelare att tänka på. Klicka på Slutför draget för att hoppa över eller läs följande råd:",
+      "PARSE": "Kunde inte läsa ”{{token}}”.",
+      "NO_MOVE": "Inget tillåtet drag motsvarar det du ritat.",
+      "NO_MOVE_CHAIN": "En pil per pjäs, från start till slut. {{first}} och {{second}} tillsammans blir {{combined}}.",
+      "NO_MOVE_ENEMY": "Pjäsen på {{from}} är motståndarens och ingen av dina pjäser kan knuffa eller dra den som ritat inom {{num}} steg.",
+      "NO_MOVE_FROZEN": "Pjäsen på {{from}} är frusen och inget kan frigöra den i tid.",
+      "NO_MOVE_REACH": "Pjäsen på {{from}} kan inte nå {{to}} inom {{num}} steg.",
+      "NO_MOVE_TOGETHER": "Var och en fungerar för sig, men inte alla inom {{num}} steg.",
+      "AMBIGUOUS": "Det stämmer med {{count}} olika drag. Ange var en annan pjäs hamnar för att avgöra vilket.",
+      "INFERRED": "Flyttas också: {{pieces}}.",
+      "INCOMPLETE": "En pjäs är vald. Klicka på en ruta för att flytta dit den eller klicka på pjäsen igen för att låta den stå kvar.",
+      "TOO_LONG": "Det du ritat kräver fler än {{num}} steg.",
+      "DIE_one": "Tärningen tillåter ett enda steg detta drag.",
+      "DIE_other": "Tärningen tillåter upp till {{count}} steg detta drag."
     },
     "armadas": {
       "place": {
-        "PARTIAL_THREE_ARGS": "Klicka på punkten som du vill att skeppet ska peka mot."
+        "PARTIAL_THREE_ARGS": "Klicka på punkten som du vill att skeppet ska peka mot.",
+        "OUT_OF_BOUNDS": "Det här skulle placera ditt skepp utanför ditt angivna startområde.",
+        "PARTIAL_FOUR_ARGS": "Ge skeppet ett namn. Det måste vara unikt bland alla befintliga skepp.",
+        "PARTIAL_NOARGS": "Välj storleken på skeppet att placera.",
+        "PARTIAL_ONETWO_ARGS": "Klicka på fältet för att välja x,y-koordinaterna eller ange båda manuellt med ett blanksteg emellan.",
+        "TOO_MANY": "I det här scenariot får du bara placera {{num}} skepp av varje storlek."
       },
-      "VALID_PARTIAL_MOVE": "Klicka på punkten som du vill att skeppet ska peka mot."
+      "VALID_PARTIAL_MOVE": "Klicka på punkten som du vill att skeppet ska peka mot.",
+      "BAD_PASS": "När du passar måste det vara det enda kommandot du anger.",
+      "CHOOSE_TARGET": "Välj skeppet du vill angripa.",
+      "CMD_PARAMETERS_TOOFEW": "För få parametrar angavs för ett {{type}}-kommando.",
+      "COLLISION": "Pjäser får inte kollidera med varandra.",
+      "DOUBLE_MOVE": "Du får inte ge mer än en flyttorder per skepp och drag.",
+      "DUPLICATE_NAME": "Namnet används redan.",
+      "INITIAL_INSTRUCTIONS_place": "Välj en pjäs i sidofältet att placera på fältet. Du kan också skriva ”pass” om du har placerat alla pjäser du kan eller vill detta drag. Du måste placera minst ett skepp om du kan.",
+      "INITIAL_INSTRUCTIONS_placefree": "Välj en pjäs i sidofältet att placera på fältet. Passa om du inte vill placera fler skepp. När båda spelarna passat börjar spelfasen.",
+      "INITIAL_INSTRUCTIONS_play": "Välj pjäsen du vill flytta eller angripa med.",
+      "INVALID_NAME": "Namnet måste vara 1–25 tecken långt, får inte innehålla blanktecken och får bara bestå av bokstäver, siffror, bindestreck och understreck. Det får inte börja med bindestreck eller understreck.",
+      "INVALID_SIZE": "Ogiltig skeppsstorlek. Måste vara 1, 2 eller 3.",
+      "JUST_SHIP_NAME": "Välj en punkt på fältet att flytta till eller välj ett fientligt skepp att angripa.",
+      "MOVE_UNRECOGNIZED": "Ett av kommandona du angav förstods inte: {{cmd}}.",
+      "NO_LOS": "Ingen siktlinje. Minst ett hörn på ditt skepp måste ha fri sikt till minst ett hörn på det andra skeppet.",
+      "NO_SHIP": "Kunde inte hitta ett skepp med namnet {{name}}.",
+      "OUT_OF_BOUNDS": "En av dina förflyttningar skulle föra skeppet utanför området.",
+      "OUT_OF_RANGE": "Skeppet {{mine}} kan inte nå {{theirs}} från det här avståndet.",
+      "PASS_IN_PLACE": "I ett spel med standardflottor får du inte passa medan du har skepp kvar att placera.",
+      "PLACE_IN_PLAY": "Du får inte placera pjäser när spelfasen har börjat.",
+      "PLAY_IN_PLACE": "Du får inte flytta och angripa förrän placeringsfasen är klar.",
+      "SELF_ATK": "Du får inte skjuta mot dina egna skepp.",
+      "TOO_FAR": "Stora skepp får bara flytta två rutor, medelstora tre och små fyra.",
+      "TOO_MANY_ACTIONS": "Du får bara göra tre åtgärder under ditt drag.",
+      "TOO_MANY_ATKS": "Skepp får angripa en gång per drag för varje storlekspunkt (ett medelstort skepp får till exempel angripa två gånger).",
+      "TOO_SHARP": "Skepp får inte svänga mer än 75 grader i ett steg."
     },
     "atarigo": {
       "INSTRUCTIONS": "Välj en skärningspunkt att placera en pjäs på.",
@@ -3865,6 +3944,9 @@
       "BAD_DISTANCE": "Staplar måste flyttas exakt lika långt som deras höjd.",
       "INITIAL_INSTRUCTIONS": "Klicka på en stapel du kontrollerar för att flytta eller så den.",
       "PARTIAL": "För att flytta stapeln klickar du direkt på målcellen. För att så stapeln klickar du på den angränsande cellen i den riktning du vill färdas."
+    },
+    "asli": {
+      "BAD_INCURSION": "Du får inte göra två minimala intrång i följd."
     }
   }
 }

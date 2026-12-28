@@ -3533,17 +3533,44 @@
       "INITIAL_INSTRUCTIONS": "Klicka på en pjäs att flytta.",
       "ADJACENT": "Pjäser får bara flytta till angränsande tomma platser.",
       "BAD_PAIKA": "Du har möjliga fångster. Du får inte göra ett drag utan fångst.",
-      "DISAMBIGUATE": "Du får inte göra fler drag förrän du har valt fångsttyp för det föregående draget."
+      "DISAMBIGUATE": "Du får inte göra fler drag förrän du har valt fångsttyp för det föregående draget.",
+      "EXPLICIT_CAPTURE": "Varje fångsttyp måste anges uttryckligen. Om du klickar väljer du den första motståndarpjäsen att fånga. Om du skriver anger du ”+” för ansats och ”-” för reträtt.",
+      "INVALID_CAPTURE": "Fångsten du angav ({{type}}) är ogiltig.",
+      "MUST_CAPTURE": "Varje steg i pjäsens förflyttning måste innebära en fångst.",
+      "PAIKA_STOP": "Du får inte flytta igen efter ett drag utan fångst.",
+      "PARTIAL": "Välj en angränsande tom plats.",
+      "REVISIT": "När du gör flera drag får pjäsen aldrig återvända till samma plats.",
+      "SAME_DIR": "När du gör flera drag får pjäsen aldrig flytta i samma riktning två gånger i följd."
     },
     "fightopia": {
-      "PARTIAL": "Välj destinationen."
+      "PARTIAL": "Välj destinationen.",
+      "BAD_CAPTURE_pawn": "Bönder kan bara fångas av motståndarens stridsvagnar om de ligger längs stridsvagnens långaxel och inget står i vägen.",
+      "BAD_CAPTURE_tank": "Stridsvagnar kan bara fångas om de är i direkt kontakt med motståndarens jätte.",
+      "INITIAL_INSTRUCTIONS": "Välj en av dina egna pjäser att flytta eller välj motståndarpjäsen att fånga. Om du flyttar eller vrider en stridsvagn spelar det roll vilken ände du klickar på.",
+      "INVALID_PARTIAL": "Det finns inga giltiga drag utifrån rutan du klickade på.",
+      "INVULNERABLE": "Jättar får inte fångas."
     },
     "flume": {
-      "INITIAL_INSTRUCTIONS": "Välj en tom cell."
+      "INITIAL_INSTRUCTIONS": "Välj en tom cell.",
+      "CENTRE_START": "På spelets första drag får du inte placera i mitten.",
+      "INVALID_CONTINUATION": "Du får bara fortsätta placera om din senaste pjäs förbands med minst tre andra pjäser.",
+      "KEEP_GOING": "Om du förbinder dig med minst tre pjäser måste du fortsätta placera pjäser."
     },
     "fnap": {
       "LABEL_STASH": "{{player}}s förråd",
-      "MUST_PASS": "Det enda drag du kan göra är att passa."
+      "MUST_PASS": "Det enda drag du kan göra är att passa.",
+      "BAD_PASS": "Du får inte passa.",
+      "BAD_SELECTED": "Den brickan valdes inte i föregående fas.",
+      "BAD_TILE": "Du har inte den brickan i ditt förråd ({{tile}}).",
+      "DUPLICATE_CELL": "Du kan inte placera två brickor på samma plats.",
+      "DUPLICATE_TILE": "Du kan inte placera samma bricka två gånger.",
+      "INITIAL_INSTRUCTIONS_passing": "Du behöver inte göra något. Motståndaren fattar sitt beslut och din tur hoppas över.",
+      "INITIAL_INSTRUCTIONS_place": "Klicka på en av de valda brickorna och sedan på en tom plats på brädet.",
+      "INITIAL_INSTRUCTIONS_playOrPass": "Placera de valda brickorna eller skriv ”pass” för att låta motståndaren placera dem.",
+      "INITIAL_INSTRUCTIONS_select": "Välj en bricka från ditt förråd att placera.",
+      "LABEL_SELECTED": "Valda brickor",
+      "VALID_PARTIAL_cell": "Välj en tom plats att placera brickan på.",
+      "VALID_PARTIAL_tile": "Välj en av de två brickorna att placera."
     },
     "frogger": {
       "LABEL_REMAINING": "Kort i leken",
@@ -4593,6 +4620,71 @@
       "INVALID_MOVE": "Klicka på en stapel du kontrollerar för att börja en förstörelsedans. Annars klickar du på en tom bricka för att placera en spelpjäs eller på en lämplig plats längs kanten för att utöka världen.",
       "VALID_PARTIAL_dod": "Välj rutan där du vill avsluta ditt drag. Du har flera alternativ.",
       "VALID_PARTIAL_enlargement": "Det finns flera möjliga fortsättningar från den här brickan. Välj nästa bricka att göra anspråk på."
+    },
+    "fendo": {
+      "DUPLICATE_FENCE": "Det finns redan ett staket mellan de här två rutorna.",
+      "INITIAL_INSTRUCTIONS": "Välj en pjäs att flytta eller en tom plats att placera en pjäs på.",
+      "INVALID_DESTINATION": "Du kan inte nå {{to}} från {{from}}. Kom ihåg att pjäser bara får svänga 90 grader en gång under förflyttningen.",
+      "INVALID_DIRECTION": "Riktningen {{dir}} är ogiltig. Den måste vara ”N”, ”E”, ”S” eller ”W”.",
+      "INVALID_FENCE": "Ett staket här skulle antingen skapa ett tomt slutet område eller flera öppna områden.",
+      "INVALID_PASS": "Du får inte passa om du har möjliga drag.",
+      "NO_EDGE_FENCES": "Du får inte placera staket längs brädets kant.",
+      "ONLY_MOVE_OPEN": "Du får bara flytta pjäser i öppna områden.",
+      "PARTIAL_FENCE": "Ange riktningen där du vill placera ett staket. Om du klickar väljer du den angränsande ruta du vill blockera.",
+      "PLACE_IN_OPEN": "Du får bara placera pjäser i det öppna området.",
+      "PLACE_IN_RANGE": "Du får bara placera pjäser inom ett vanligt drag från en befintlig pjäs."
+    },
+    "focus": {
+      "CAN_PLACE": "Om du flyttar anger du målet. Om du vill placera en pjäs du har på handen klickar du på rutan igen.",
+      "INITIAL_INSTRUCTIONS": "Klicka på en stapel du kontrollerar.",
+      "NONE_INHAND": "Du har inga pjäser på handen att placera.",
+      "ORTHOGONAL": "Staplar får bara flytta vågrätt eller lodrätt, aldrig diagonalt.",
+      "TOOFAR": "Du får inte flytta stapeln fler rutor än antalet pjäser i den.",
+      "UNCONTROLLED": "Du kan bara flytta staplar där din pjäs ligger överst."
+    },
+    "forms": {
+      "INITIAL_INSTRUCTIONS": "Klicka på en egen pjäs.",
+      "INSTRUCTIONS": "Klicka på en motståndarpjäs direkt intill vågrätt eller lodrätt för att fånga genom att ersätta den, eller flytta längs en sådan väg till en tom ruta som delar upp pjäserna i flera grupper. Grupper kan innehålla båda färgerna.",
+      "INSTRUCTIONS_ORIGINAL": "Klicka på valfri motståndarpjäs för att fånga den.",
+      "INVALID_SELECTION": "Klicka på en egen pjäs!",
+      "NO_MOVES": "Den här pjäsen har inga giltiga drag!",
+      "INVALID_MOVE": "Pjäsen måste antingen fånga en motståndarpjäs direkt intill vågrätt eller lodrätt, eller flytta längs en vågrät eller lodrät väg genom tomma rutor till en tom ruta som delar upp pjäserna i flera grupper. Grupper kan innehålla båda färgerna.",
+      "INVALID_MOVE_ORIGINAL": "Pjäsen måste fånga en motståndarpjäs genom att ersätta den!"
+    },
+    "four": {
+      "DIFFERENT_MOVE": "Du får inte spela en pjäs av samma storlek eller färg som motståndaren spelade på sitt senaste drag.",
+      "INITIAL_INSTRUCTIONS": "Välj en pjäs från ditt förråd för att ladda och hantera den.",
+      "LABEL_SELECTED": "Vald pjäs",
+      "MUST_CONNECT": "Varje pjäs som placeras efter den första måste ansluta vågrätt eller lodrätt till minst en annan pjäs.",
+      "NO_OVERLAP": "En placering av {{piece}} vid {{coord}} skulle överlappa en befintlig pjäs.",
+      "NO_PIECE": "Det gick inte att hitta pjäsen {{piece}} i ditt förråd.",
+      "NOT_ADJACENT": "Den placerade pjäsen får inte ligga intill en pjäs av samma storlek eller färg.",
+      "PARTIAL": "Klicka på rutan på brädet som motsvarar det övre vänstra hörnet av pjäsen du vill placera.",
+      "TOO_BIG": "Rutnätet får aldrig vara bredare eller högre än 9 rutor, eller 7 i det förenklade spelet."
+    },
+    "fourinarow": {
+      "EXCESS": "Du har placerat för många pjäser. Du får bara placera 1 pjäs.",
+      "INITIAL_INSTRUCTIONS": "Välj en plats med stöd för att placera en pjäs.",
+      "INITIAL_INSTRUCTIONS_SWAP1ST1": "Välj en plats med stöd för att placera en pjäs. Motståndaren kan byta färg nästa omgång.",
+      "INITIAL_INSTRUCTIONS_SWAP1ST2": "Du kan placera en pjäs för att fortsätta som spelare 2 eller passa för att byta färg och spela som spelare 1.",
+      "INITIAL_INSTRUCTIONS_SWAP5": "Välj en plats för att placera en pjäs eller passa för att byta färg.",
+      "INITIAL_INSTRUCTIONS_SWAP21": "Placera tre pjäser på brädet.",
+      "INITIAL_INSTRUCTIONS_SWAP22": "Du kan placera en pjäs och fortsätta som spelare 2, passa och byta färg för att spela som spelare 1, eller placera två pjäser till och låta motståndaren välja att spela som spelare 1 eller 2.",
+      "INITIAL_INSTRUCTIONS_SWAP23": "Du kan placera en pjäs för att fortsätta som spelare 1 eller passa för att byta färg och spela som spelare 2.",
+      "NOT_PLACEABLE": "Du får inte placera vid {{where}}. Pjäsen måste ha stöd.",
+      "SWAP21_EXCESS": "Du har placerat för många pjäser. Du får bara placera 3 pjäser.",
+      "SWAP21_one": "Placera 1 pjäs till på brädet.",
+      "SWAP21_other": "Placera {{count}} pjäser till på brädet.",
+      "SWAP22_EXCESS": "Du har placerat för många pjäser. Du får bara placera 2 pjäser.",
+      "SWAP22_PARTIAL": "Slutför draget för att fortsätta som spelare 2, eller placera en pjäs till och låt motståndaren välja att spela som spelare 1 eller 2."
+    },
+    "fractured": {
+      "BAD_MOVE": "Draget är inte tillåtet.",
+      "BAD_PLACE": "Du får inte placera en sten där.",
+      "CLOSED": "Det området är inte öppet för placering.",
+      "INITIAL_INSTRUCTIONS": "Placera en sten i ett öppet område eller välj en av dina stenar att flytta.",
+      "NO_RESERVE": "Du har inga stenar kvar i förrådet.",
+      "PARTIAL_MOVE": "Välj ett mål som är en storlek större."
     }
   }
 }

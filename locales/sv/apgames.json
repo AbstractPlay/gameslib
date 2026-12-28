@@ -3503,21 +3503,37 @@
     "emergo": {
       "INITIAL_INSTRUCTIONS_play": "Välj en stapel med din pjäs överst att flytta.",
       "INVALID_MOVE_play": "Draget verkar inte vara tillåtet. Det är obligatoriskt att slå och du måste slå så många pjäser som möjligt.",
-      "VALID_PARTIAL": "Välj en destination. Det är obligatoriskt att slå och du måste slå så många pjäser som möjligt."
+      "VALID_PARTIAL": "Välj en destination. Det är obligatoriskt att slå och du måste slå så många pjäser som möjligt.",
+      "INITIAL_INSTRUCTIONS_enter": "Välj en tom mörk ruta för att placera en pjäs.",
+      "INVALID_MOVE_enter": "Draget verkar inte vara tillåtet. Du får inte placera en pjäs där den tvingar fram en fångst om motståndaren inte redan måste fånga.",
+      "FIRST_MOVE": "Spelets första drag får inte vara i mitten",
+      "WHITE_SQUARE": "Pjäser får bara placeras på de mörka rutorna."
     },
     "emu": {
       "INITIAL_INSTRUCTIONS": "Välj ett kort från handen att placera på brädet.",
-      "LABEL_DISCARD": "Korthög"
+      "LABEL_DISCARD": "Korthög",
+      "SELECT_DEST": "Välj plustecknet för att lägga kortet till en befintlig fågel eller kläcka en ny, eller klicka på slänghögen för att slänga kortet.",
+      "SELECT_SRC": "Klicka på draghögen för att dra ett nedåtvänt kort eller på det uppåtvända kortet i slänghögen för att dra det i stället."
     },
     "enso": {
       "INITIAL_INSTRUCTIONS": "Välj en pjäs att flytta.",
-      "PARTIAL": "Välj en destination."
+      "PARTIAL": "Välj en destination.",
+      "NO_MOVES": "Pjäsen vid {{cell}} har inga tillåtna drag."
     },
     "entropy": {
-      "PARTIAL": "Välj en destination."
+      "PARTIAL": "Välj en destination.",
+      "INITIAL_INSTRUCTIONS_chaos": "Välj en tom ruta på motståndarens bräde för att placera nästa pjäs.",
+      "INITIAL_INSTRUCTIONS_order": "Välj en pjäs på ditt bräde att flytta eller passa.",
+      "INVALID_MOVEMENT": "Du kan inte flytta pjäser under KAOS-fasen.",
+      "STRAIGHT_LINES": "Pjäser får bara flyttas i raka vågräta eller lodräta linjer.",
+      "BOARD_ORDER": "{{player}}: Ordning",
+      "BOARD_CHAOS": "{{player}}: Kaos"
     },
     "fanorona": {
-      "INITIAL_INSTRUCTIONS": "Klicka på en pjäs att flytta."
+      "INITIAL_INSTRUCTIONS": "Klicka på en pjäs att flytta.",
+      "ADJACENT": "Pjäser får bara flytta till angränsande tomma platser.",
+      "BAD_PAIKA": "Du har möjliga fångster. Du får inte göra ett drag utan fångst.",
+      "DISAMBIGUATE": "Du får inte göra fler drag förrän du har valt fångsttyp för det föregående draget."
     },
     "fightopia": {
       "PARTIAL": "Välj destinationen."
@@ -4009,12 +4025,39 @@
     },
     "entrapment": {
       "INITIAL_INSTRUCTIONS_FIRST": "Välj en vandrare att flytta eller en kant att placera en barriär på.",
-      "SECOND_ACTION": "Välj en vandrare att flytta eller en kant att placera en barriär på."
+      "SECOND_ACTION": "Välj en vandrare att flytta eller en kant att placera en barriär på.",
+      "BARRIER_EXISTS": "Det finns redan en barriär vid {{wall}}.",
+      "CHOOSE_SPARE": "Flera vandrare har tvingade positioner vid {{where}}. Välj vilken som ska behållas.",
+      "ENDED": "Spelet har redan avslutats eftersom en spelare har slut på vandrare.",
+      "FORCED_FREE": "Du måste frigöra vandraren vid {{where}} om du flyttar en pjäs.",
+      "INITIAL_INSTRUCTIONS": "Välj en vandrare att flytta.",
+      "INITIAL_INSTRUCTIONS_FORCED": "Vandraren vid {{where}} har en tvingad position. Din första åtgärd måste vara att frigöra den.",
+      "INITIAL_INSTRUCTIONS_SETUP": "Välj en plats för en vandrare",
+      "INVALID_BARRIER": "Kanten vid {{wall}} är ogiltig.",
+      "INVALID_SPARE": "Du måste välja vilken av vandrarna vid {{where}} som ska behållas.",
+      "INVALID_TO": "Du får inte flytta vandraren från {{from}} till {{to}}.",
+      "MISSING_DASH": "Ange en förflyttning med ”-” följt av platsen du vill flytta till.",
+      "MOVE_FIRST": "Du måste flytta en vandrare först.",
+      "NO_SPARE": "Du behöver inte välja någon vandrare att behålla.",
+      "NONEXISTENT_BARRIER": "Det finns ingen barriär vid {{where}} att flytta.",
+      "OCCUPIED": "Platsen vid {{cell}} är redan upptagen.",
+      "SECOND_ACTION_MOVE_WALL": "Välj en vandrare att flytta eller en barriär att flytta till en annan kant.",
+      "SELECT_TO_BARRIER": "Välj en kant att flytta barriären till.",
+      "SELECT_TO_PIECE": "Välj en plats att flytta vandraren till.",
+      "STILL_HAVE_BARRIERS": "Du anger en barriärflytt med ”-”, men du har fortfarande barriärer i ditt förråd.",
+      "TOO_MANY_ACTIONS": "Du får bara utföra två åtgärder per omgång.",
+      "TOO_MANY_ACTIONS_FIRST": "Du får bara utföra en åtgärd på första draget efter uppställningen.",
+      "UNCONTROLLED_BARRIER": "Du får bara flytta barriärer som du kontrollerar."
     },
     "fabrik": {
       "MUST_PASS_PLAY": "Det första draget efter att den andra arbetaren placerats måste vara en passning eller placering.",
       "NOPLACEMENTS": "Du kan inte flytta arbetarna så att du saknar giltiga placeringar.",
-      "PARTIAL_PLACE": "Välj en cell att placera en pjäs i."
+      "PARTIAL_PLACE": "Välj en cell att placera en pjäs i.",
+      "INITIAL_INSTRUCTIONS_first": "Välj en synlig ruta för att placera en pjäs, eller passa om motståndaren just placerade den andra arbetaren.",
+      "INITIAL_INSTRUCTIONS_fresh": "Placera en arbetare på en tom ruta.",
+      "INITIAL_INSTRUCTIONS_inprogress": "Välj en arbetare att flytta eller en tom synlig ruta för att placera en pjäs.",
+      "INVALID_PASS": "Du får bara passa direkt efter att den andra arbetaren har placerats.",
+      "INVALID_PLACEMENT": "Rutan {{where}} är inte synlig för båda arbetarna."
     },
     "garden": {
       "INITIAL_INSTRUCTIONS_normal": "Välj vilket frö du vill plantera.",
@@ -4502,7 +4545,54 @@
       "INVALID_LINTEL": "{{move}} är ingen giltig placering av en överliggare.",
       "INVALID_SARSEN": "Du kan inte placera en sarsensten vid {{where}}.",
       "SARSEN_OR_LINTEL": "Placera sarsenstenen här eller klicka på en ruta två steg bort för att lägga en överliggare.",
-      "SELECT_DRUID_DEST": "Välj vart din druid ska flytta."
+      "SELECT_DRUID_DEST": "Välj vart din druid ska flytta.",
+      "SELECT_LINTEL_END": "Välj överliggarens andra ände.",
+      "SELECT_MOVE": "Placera en sarsensten, lägg en överliggare, flytta din druid eller passa."
+    },
+    "elOso": {
+      "INITIAL_INSTRUCTIONS": "Välj en av dina staplar att flytta. Klicka två gånger på en stapel för att passa.",
+      "VALID_PARTIAL": "Välj ett mål. Klicka på samma stapel igen för att passa.",
+      "VALID_PARTIAL_TOP": "Välj ett mål eller klicka på fältet Sky ovanför. Klicka på samma stapel igen för att passa.",
+      "SELECT_STACK_FOR_PASS": "Välj först en stapel och klicka sedan på den igen för att passa.",
+      "INVALID_DIRECTION": "Staplar får flytta diagonalt eller åt sidan, men inte rakt fram eller bakåt.",
+      "TOO_FAR": "Den här stapeln får flytta högst {{dist}} rutor.",
+      "SKY_FROM_TOP": "Bara staplar på den översta raden får flytta till Sky."
+    },
+    "epam": {
+      "INITIAL_INSTRUCTIONS_move": "Välj slutet på falangen du vill flytta.",
+      "INITIAL_INSTRUCTIONS_stones": "Placera en sten på en tom plats i de mittersta sex raderna.",
+      "INSUFFICIENT_FORCES": "Vid fångst måste din falang ha fler pjäser än falangen du fångar.",
+      "NOPLACEMENT": "Du får bara placera pjäser i varianten ”Stumbling Blocks” när färre än tre stenar redan har placerats.",
+      "PARTIAL": "Välj var du vill att falangens *huvud* ska sluta röra sig.",
+      "STONES": "Stenar får bara placeras i de mittersta sex raderna.",
+      "STRAIGHTLINE": "Du kan bara flytta i raka linjer.",
+      "TOOFAR": "Falangen {{tail}}-{{head}} kan inte flytta {{distance}} rutor."
+    },
+    "estate": {
+      "EXCEEDS": "Du får inte använda mer än {{budget}} poäng på ditt drag. Du försökte använda {{cost}} poäng.",
+      "INITIAL_INSTRUCTIONS_one": "Klicka på en tom ruta för att placera en av dina pjäser eller på en placerad pjäs för att ta bort den. Du kan placera pjäser värda ytterligare {{count}} poäng.",
+      "INITIAL_INSTRUCTIONS_other": "Klicka på en tom ruta för att placera en av dina pjäser eller på en placerad pjäs för att ta bort den. Du kan placera pjäser värda ytterligare {{count}} poäng.",
+      "INITIAL_INSTRUCTIONS_zero": "Du har inga poäng kvar att använda. Slutför draget eller klicka på en av dina placerade pjäser för att placera den någon annanstans."
+    },
+    "evenatodds": {
+      "INITIAL_INSTRUCTIONS": "Välj en domino från din hand att spela.",
+      "INITIAL_INSTRUCTIONS_choose": "Välj jämnt eller udda.",
+      "LABEL_HAND": "{{player}}s hand ({{side}})",
+      "LABEL_HAND_NO_SIDE": "{{player}}s hand",
+      "LABEL_REMAINING": "Brickor utanför brädet",
+      "MUST_CHOOSE_SIDE": "Du måste välja jämnt eller udda innan du spelar.",
+      "NOT_IN_HAND": "Den dominon finns inte på din hand.",
+      "NEEDS_ANCHOR_PIP": "Placeringen är tvetydig. Markera ankarhalvan med en asterisk (till exempel 1*-2@-3,1N eller 1-2*@-3,1N).",
+      "MUST_COVER_TWO_DOMINOES": "När du placerar en domino ovanpå andra måste du täcka två olika dominobrickor.",
+      "PARTIAL": "Klicka på en förankrad halvruta och sedan på dominobrickans andra ände."
+    },
+    "exxit": {
+      "INITIAL_INSTRUCTIONS_build": "Klicka på en ledig bricka för att placera en spelpjäs eller på en giltig plats längs kanten för att börja utöka världen.",
+      "INITIAL_INSTRUCTIONS_destroy": "Ett förstöringsdrag är möjligt och måste göras. Klicka på en av dina staplar för att börja.",
+      "INITIAL_INSTRUCTIONS_setup": "Välj en plats längs kanten för att placera en av dina brickor.",
+      "INVALID_MOVE": "Klicka på en stapel du kontrollerar för att börja en förstörelsedans. Annars klickar du på en tom bricka för att placera en spelpjäs eller på en lämplig plats längs kanten för att utöka världen.",
+      "VALID_PARTIAL_dod": "Välj rutan där du vill avsluta ditt drag. Du har flera alternativ.",
+      "VALID_PARTIAL_enlargement": "Det finns flera möjliga fortsättningar från den här brickan. Välj nästa bricka att göra anspråk på."
     }
   }
 }

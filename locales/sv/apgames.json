@@ -1411,7 +1411,8 @@
     },
     "board>connect": {
       "description": "Beskriver hur brädets celler är förbundna med varandra",
-      "full": "Bräde > Anslutning"
+      "full": "Bräde > Anslutning",
+      "tag": "Brädets förbindelser"
     },
     "board>connect>hex": {
       "description": "Cellerna är förbundna hexagonalt",
@@ -1450,11 +1451,13 @@
     },
     "board>mancala": {
       "full": "Bräde > Mancala",
-      "tag": "Bräde: Mancala"
+      "tag": "Bräde: Mancala",
+      "description": "Spelas på ett traditionellt bräde av mancalatyp"
     },
     "board>none": {
       "full": "Bräde > Ingen",
-      "tag": "Bräde: Ingen"
+      "tag": "Bräde: Ingen",
+      "description": "Spelas på valfri plan yta"
     },
     "board>other": {
       "description": "Brädet är unikt",
@@ -1463,7 +1466,8 @@
     },
     "board>shape": {
       "description": "Beskriver brädets form",
-      "full": "Bräde > Form"
+      "full": "Bräde > Form",
+      "tag": "Brädets form"
     },
     "board>shape>circle": {
       "description": "Brädet är cirkelformat",
@@ -1502,164 +1506,208 @@
     },
     "components>chess": {
       "full": "Komponenter > Schack",
-      "tag": "C: Schack"
+      "tag": "C: Schack",
+      "description": "Spelas med en schackuppsättning"
     },
     "components>dice": {
       "full": "Komponenter > Tärningar",
-      "tag": "C: Tärningar"
+      "tag": "C: Tärningar",
+      "description": "Spelas med tärningar"
     },
     "components>decktet": {
       "full": "Komponenter > Decktet",
-      "tag": "C: Decktet"
+      "tag": "C: Decktet",
+      "description": "Spelas med en Decktet-kortlek"
     },
     "components>dominoes": {
       "full": "Komponenter > Dominobrickor",
-      "tag": "C: Dominobrickor"
+      "tag": "C: Dominobrickor",
+      "description": "Spelas med dominobrickor"
     },
     "components>piecepack": {
       "full": "Komponenter > Piecepack",
-      "tag": "C: Piecepack"
+      "tag": "C: Piecepack",
+      "description": "Spelas med Piecepack"
     },
     "components>poly": {
       "full": "Komponenter > Polyominoer",
-      "tag": "C: Polyominoer"
+      "tag": "C: Polyominoer",
+      "description": "Spelas med polyominoer"
     },
     "components>pyramids": {
       "full": "Komponenter > Looney Pyramids",
-      "tag": "C: Looney Pyramids"
+      "tag": "C: Looney Pyramids",
+      "description": "Spelas med Looney-pyramider"
     },
     "components>shibumi": {
       "full": "Komponenter > Shibumi",
-      "tag": "C: Shibumi"
+      "tag": "C: Shibumi",
+      "description": "Spelas med en Shibumi-uppsättning"
     },
     "components>simple": {
       "full": "Komponenter > Enkel",
-      "tag": "C: Enkel"
+      "tag": "C: Enkel",
+      "description": "Spelas med enkla pjäser av enhetlig storlek, ofta stapelbara och ibland i många färger"
     },
     "components>simple>1per": {
-      "tag": "C: Enkel, 1 per"
+      "tag": "C: Enkel, 1 per",
+      "description": "En färg per spelare",
+      "full": "Komponenter > Enkla > 1 per"
     },
     "components>simple>2per": {
-      "tag": "C: Enkel, 2 per"
+      "tag": "C: Enkel, 2 per",
+      "description": "Två färger per spelare",
+      "full": "Komponenter > Enkla > 2 per"
     },
     "components>simple>1c": {
       "full": "Komponenter > Enkel > 1 färg",
-      "tag": "C: Enkel, 1 färg"
+      "tag": "C: Enkel, 1 färg",
+      "description": "En pjäsfärg"
     },
     "components>simple>2c": {
       "full": "Komponenter > Enkel > 2 färger",
-      "tag": "C: Enkel, 2 färger"
+      "tag": "C: Enkel, 2 färger",
+      "description": "Två pjäsfärger"
     },
     "components>simple>3c": {
       "full": "Komponenter > Enkel > 3 färger",
-      "tag": "C: Enkel, 3 färger"
+      "tag": "C: Enkel, 3 färger",
+      "description": "Tre pjäsfärger"
     },
     "components>simple>4c": {
       "full": "Komponenter > Enkel > 4 färger",
-      "tag": "C: Enkel, 4 färger"
+      "tag": "C: Enkel, 4 färger",
+      "description": "Fyra pjäsfärger"
     },
     "components>simple>5c": {
       "full": "Komponenter > Enkel > 5 färger",
-      "tag": "C: Enkel, 5 färger"
+      "tag": "C: Enkel, 5 färger",
+      "description": "Fem pjäsfärger"
     },
     "components>simple>7c": {
       "full": "Komponenter > Enkel > 7 färger",
-      "tag": "C: Enkel, 7 färger"
+      "tag": "C: Enkel, 7 färger",
+      "description": "Sju pjäsfärger"
     },
     "components>simple>pnp": {
       "full": "Komponenter > Enkel > Papper och penna",
-      "tag": "C: Enkel, papper och penna"
+      "tag": "C: Enkel, papper och penna",
+      "description": "Kan spelas med papper och penna"
     },
     "components>special": {
       "full": "Komponenter > Specialiserad",
-      "tag": "C: Special"
+      "tag": "C: Special",
+      "description": "Spelas med särskilda, vanligen åtskilda pjästyper"
     },
     "family": {
       "full": "Spelfamilj",
-      "tag": "Spelfamilj"
+      "tag": "Spelfamilj",
+      "description": "Historisk eller regelmässig släktskap, skild från mål och spelmekanik"
     },
     "family>draughts": {
       "full": "Spelfamilj > Dam",
-      "tag": "F: Dam"
+      "tag": "F: Dam",
+      "description": "Damfamiljen med hoppfångst, befordran och närbesläktade varianter"
     },
     "family>gomoku": {
       "full": "Spelfamilj > Gomoku",
-      "tag": "F: Gomoku"
+      "tag": "F: Gomoku",
+      "description": "Spel där man bildar rader genom placering, som Gomoku, Renju och Connect6 samt närbesläktade spel"
     },
     "family>mancala": {
       "full": "Spelfamilj > Mancala",
-      "tag": "F: Mancala"
+      "tag": "F: Mancala",
+      "description": "Traditionella spel med gropar och sådd samt moderna släktingar"
     },
     "family>tafl": {
       "full": "Spelfamilj > Tafl",
-      "tag": "F: Tafl"
+      "tag": "F: Tafl",
+      "description": "Vikingatidens taflfamilj med kung mot anfallare, flykt mot fångst och fångst mellan pjäser på särskilda bräden"
     },
     "goal>annihilate": {
       "full": "Mål > Utplåna",
-      "tag": "G: Utplåna"
+      "tag": "G: Utplåna",
+      "description": "Slå ut alla motståndarens pjäser"
     },
     "goal>area": {
       "full": "Mål > Områdeskontroll",
-      "tag": "G: Områdeskontroll"
+      "tag": "G: Områdeskontroll",
+      "description": "Kontrollera större yta eller vissa områden med viss styrka än motståndaren"
     },
     "goal>arrange": {
       "full": "Mål > Ordna",
-      "tag": "G: Ordna"
+      "tag": "G: Ordna",
+      "description": "Ordna pjäser i särskilda former eller längder, till exempel ett visst antal i rad"
     },
     "goal>breakthrough": {
       "full": "Mål > Genombrott",
-      "tag": "G: Genombrott"
+      "tag": "G: Genombrott",
+      "description": "Nå motståndarens hemrad eller hemområde med tillräcklig styrka"
     },
     "goal>connect": {
       "full": "Mål > Förbind",
-      "tag": "G: Förbind"
+      "tag": "G: Förbind",
+      "description": "Förbind angivna kanter eller områden på brädet"
     },
     "goal>cripple": {
       "full": "Mål > Försvaga",
-      "tag": "G: Försvaga"
+      "tag": "G: Försvaga",
+      "description": "Slå ut en avgörande majoritet eller en viss del av motståndarens pjäser"
     },
     "goal>evacuate": {
       "full": "Mål > Evakuera",
-      "tag": "G: Evakuera"
+      "tag": "G: Evakuera",
+      "description": "För ut dina pjäser från brädet"
     },
     "goal>isolate": {
       "full": "Mål > Isolera",
-      "tag": "G: Isolera"
+      "tag": "G: Isolera",
+      "description": "Isolera en pjäs eller en viss del av pjäserna"
     },
     "goal>majority": {
       "full": "Mål > Majoritet",
-      "tag": "G: Majoritet"
+      "tag": "G: Majoritet",
+      "description": "Ha fler pjäser än motståndaren"
     },
     "goal>royal-capture": {
       "full": "Mål > Slå kunglig pjäs",
-      "tag": "G: Slå kunglig pjäs"
+      "tag": "G: Slå kunglig pjäs",
+      "description": "Fånga en viss motståndarpjäs"
     },
     "goal>royal-escape": {
       "full": "Mål > Kunglig flykt",
-      "tag": "G: Kunglig flykt"
+      "tag": "G: Kunglig flykt",
+      "description": "För ut en viss pjäs från brädet"
     },
     "goal>score": {
       "full": "Mål > Poäng",
-      "tag": "G: Poäng"
+      "tag": "G: Poäng",
+      "description": "Resultatet avgörs på något sätt av poängen"
     },
     "goal>score>eog": {
-      "tag": "G: Poäng (spelslut)"
+      "tag": "G: Poäng (spelslut)",
+      "description": "Ha högst poäng när spelet slutar",
+      "full": "Mål > Poäng > Spelets slut"
     },
     "goal>score>race": {
       "full": "Mål > Poäng > Kapplöpning",
-      "tag": "G: Poäng (kapplöpning)"
+      "tag": "G: Poäng (kapplöpning)",
+      "description": "Nå först ett visst poängtal"
     },
     "goal>set": {
       "full": "Mål > Samla uppsättningar",
-      "tag": "G: Samla uppsättningar"
+      "tag": "G: Samla uppsättningar",
+      "description": "Samla uppsättningar av pjäser"
     },
     "goal>unify": {
       "full": "Mål > Förena",
-      "tag": "G: Förena"
+      "tag": "G: Förena",
+      "description": "Samla alla dina pjäser"
     },
     "goal>vigil": {
       "full": "Mål > Vigil",
-      "tag": "G: Vigil"
+      "tag": "G: Vigil",
+      "description": "Alla pjäser, eller en viss del av dem, måste ha fri sikt till något på brädet"
     },
     "mechanic": {
       "description": "Beskriver spelets allmänna mekanik",
@@ -1668,90 +1716,113 @@
     },
     "mechanic>asymmetry": {
       "full": "Spelmekanik > Asymmetri",
-      "tag": "M: Asymmetri"
+      "tag": "M: Asymmetri",
+      "description": "Spelet är asymmetriskt"
     },
     "mechanic>bearoff": {
       "full": "Spelmekanik > Spela ut",
-      "tag": "M: Spela ut"
+      "tag": "M: Spela ut",
+      "description": "Spelarna för ut pjäser från brädet"
     },
     "mechanic>block": {
       "full": "Spelmekanik > Blockera",
-      "tag": "M: Blockera"
+      "tag": "M: Blockera",
+      "description": "Spelarna blockerar varandra"
     },
     "mechanic>capture": {
       "full": "Spelmekanik > Slag",
-      "tag": "M: Slag"
+      "tag": "M: Slag",
+      "description": "Pjäser fångas"
     },
     "mechanic>convert": {
       "full": "Spelmekanik > Konvertera",
-      "tag": "M: Konvertera"
+      "tag": "M: Konvertera",
+      "description": "Spelarna kan omvandla motståndarens pjäser till sina egna"
     },
     "mechanic>coopt": {
       "full": "Spelmekanik > Ta över",
-      "tag": "M: Ta över"
+      "tag": "M: Ta över",
+      "description": "Spelarna kan påverka motståndarens pjäser"
     },
     "mechanic>differentiate": {
       "full": "Spelmekanik > Särskilj",
-      "tag": "M: Särskilj"
+      "tag": "M: Särskilj",
+      "description": "Pjäserna skiljer sig åt på något väsentligt sätt"
     },
     "mechanic>displace": {
       "full": "Spelmekanik > Förskjut",
-      "tag": "M: Förskjut"
+      "tag": "M: Förskjut",
+      "description": "Drag kan få ytterligare pjäser att flytta"
     },
     "mechanic>enclose": {
       "full": "Spelmekanik > Omringa",
-      "tag": "M: Omringa"
+      "tag": "M: Omringa",
+      "description": "Spelarna innesluter aktivt områden eller pjäser"
     },
     "mechanic>hidden": {
-      "full": "Spelmekanik > Dold information"
+      "full": "Spelmekanik > Dold information",
+      "description": "Spelet innehåller dold information",
+      "tag": "M: Dold information"
     },
     "mechanic>merge": {
       "full": "Spelmekanik > Slå ihop/dela",
-      "tag": "M: Slå ihop/dela"
+      "tag": "M: Slå ihop/dela",
+      "description": "Pjäser slås samman eller delas"
     },
     "mechanic>move": {
       "full": "Spelmekanik > Förflyttning",
-      "tag": "M: Förflyttning"
+      "tag": "M: Förflyttning",
+      "description": "Pjäser kan flyttas"
     },
     "mechanic>move>group": {
       "full": "Spelmekanik > Förflyttning > Grupp",
-      "tag": "M: Flytta (grupp)"
+      "tag": "M: Flytta (grupp)",
+      "description": "Pjäser kan flyttas som grupp"
     },
     "mechanic>move>sow": {
       "full": "Spelmekanik > Förflyttning > Så",
-      "tag": "M: Flytta (så)"
+      "tag": "M: Flytta (så)",
+      "description": "Pjäser flyttas genom sådd"
     },
     "mechanic>network": {
       "full": "Spelmekanik > Nätverk",
-      "tag": "M: Nätverk"
+      "tag": "M: Nätverk",
+      "description": "Spelarna bygger nätverk"
     },
     "mechanic>place": {
       "full": "Spelmekanik > Placera",
-      "tag": "M: Placera"
+      "tag": "M: Placera",
+      "description": "Pjäser placeras"
     },
     "mechanic>program": {
       "full": "Spelmekanik > Program",
-      "tag": "M: Program"
+      "tag": "M: Program",
+      "description": "Följder av drag programmeras"
     },
     "mechanic>random": {
       "full": "Spelmekanik > Slumpmoment",
-      "tag": "M: Slumpmoment"
+      "tag": "M: Slumpmoment",
+      "description": "Spelet innehåller ett slumpmoment"
     },
     "mechanic>random>play": {
       "full": "Spelmekanik > Slump > Spela",
-      "tag": "M: Slump (spel)"
+      "tag": "M: Slump (spel)",
+      "description": "Enskilda drag innehåller ett slumpmoment"
     },
     "mechanic>random>setup": {
       "full": "Spelmekanik > Slump > Uppställning",
-      "tag": "M: Slump (uppställning)"
+      "tag": "M: Slump (uppställning)",
+      "description": "Uppställningen har något slumpmoment"
     },
     "mechanic>set": {
       "full": "Spelmekanik > Samla uppsättningar",
-      "tag": "M: Samla uppsättningar"
+      "tag": "M: Samla uppsättningar",
+      "description": "Spelarna samlar uppsättningar"
     },
     "mechanic>share": {
       "full": "Spelmekanik > Dela",
-      "tag": "M: Dela"
+      "tag": "M: Dela",
+      "description": "Åtminstone vissa pjäser är gemensamma för båda spelarna"
     },
     "mechanic>simultaneous": {
       "description": "Spelet innehåller samtidig handlingselecering",
@@ -1760,19 +1831,33 @@
     },
     "mechanic>stack": {
       "full": "Spelmekanik > Stapla",
-      "tag": "M: Stapla"
+      "tag": "M: Stapla",
+      "description": "Spelarna hanterar staplar av pjäser"
     },
     "mechanic>vigil": {
       "full": "Spelmekanik > Vigil",
-      "tag": "M: Vigil"
+      "tag": "M: Vigil",
+      "description": "Minst en pjäs måste ha fri sikt till något på brädet"
     },
     "other>traditional": {
       "full": "Övrigt > Traditionell",
-      "tag": "O: Traditionell"
+      "tag": "O: Traditionell",
+      "description": "Spelet är traditionellt"
     },
     "other>2+players": {
       "full": "Övrigt > 2+ spelare",
-      "tag": "O: 2+ spelare"
+      "tag": "O: 2+ spelare",
+      "description": "Stöder fler än 2 spelare"
+    },
+    "goal>immobilize": {
+      "description": "Gör så att motståndaren inte kan flytta",
+      "full": "Mål > Gör orörlig",
+      "tag": "M: Gör orörlig"
+    },
+    "mechanic>economy": {
+      "description": "Spelarna måste hantera en gemensam ekonomi",
+      "full": "Spelmekanik > Hantera ekonomi",
+      "tag": "M: Hantera ekonomi"
     }
   },
   "inputModes": {
@@ -4535,16 +4620,42 @@
     },
     "tbt": {
       "PARTIAL": "Välj en destination.",
-      "LABEL_PREVIOUS": "Föregående tärningsslag"
+      "LABEL_PREVIOUS": "Föregående tärningsslag",
+      "BAD_PASS": "Du måste flytta en stapel om det går.",
+      "INITIAL_INSTRUCTIONS": "Välj en stapel att flytta.",
+      "NO_REVERSE": "Du får inte bara upphäva motståndarens senaste drag.",
+      "TOO_SHORT": "Stapeln vid {{where}} är för låg. Den behöver minst {{roll}} pjäser."
     },
     "terrace": {
-      "INITIAL_INSTRUCTIONS": "Välj en av dina pjäser att flytta."
+      "INITIAL_INSTRUCTIONS": "Välj en av dina pjäser att flytta.",
+      "BAD_CAPTURE_ranked": "Alla fångster måste ske intill. Vid fångst rakt upp måste du vara större, men den minsta pjäsen får slå ut den största. På samma nivå måste du vara minst lika stor. Vid diagonal fångst nedåt får du vara ett steg mindre.",
+      "BAD_CAPTURE_standard": "Vid diagonal fångst nedåt får du bara fånga en pjäs som är lika stor som eller mindre än din.",
+      "MOVE_DOWN": "Du får bara flytta rakt ner och en nivå i taget.",
+      "MOVE_SAME_LEVEL": "Du får inte hoppa över motståndarpjäser när du flyttar på samma nivå.",
+      "MOVE_UP": "Du får bara flytta en nivå i taget till en angränsande ruta.",
+      "NO_MOVES": "Pjäsen vid {{cell}} har inga giltiga drag."
     },
     "tessella": {
-      "INITIAL_INSTRUCTIONS": "Välj en pjäs att flytta."
+      "INITIAL_INSTRUCTIONS": "Välj en pjäs att flytta.",
+      "PARTIAL_cancap": "Välj ett mål. Pjäsen kan fånga.",
+      "PARTIAL_move": "Välj ett mål. Pjäsen kan bara flytta."
     },
     "thricewise": {
-      "LABEL_DECK": "Kort i leken"
+      "LABEL_DECK": "Kort i leken",
+      "BAD_CARD": "Kortet ({{card}}) är inte tillgängligt att spela.",
+      "BAD_PASS": "Bara inaktiva spelarplatser får skicka in en passbricka under placeringen.",
+      "DUPLICATE_CARD": "Varje kort får bara placeras en gång under den här turen.",
+      "GRID_CAP": "Rutnätet får inte bli bredare eller högre än sex kort.",
+      "INITIAL_INSTRUCTIONS_place": "Placera ditt eller dina kort i rutnätet. Alla uppskjutna kort och kortet för den här turen måste placeras.",
+      "INITIAL_INSTRUCTIONS_select": "Välj ett kort från handen.",
+      "LABEL_HAND": "{{player}}s hand och uppskjutna kort",
+      "NOT_ADJACENT": "Kort måste placeras intill ett befintligt kort.",
+      "NOT_YOUR_TURN": "Vänta på din tur i placeringsordningen.",
+      "SELECT_HAND": "Välj ett kort från din hand.",
+      "STATUS_place": "Stick {{round}} – placering",
+      "STATUS_select": "Stick {{round}} – välj ett kort",
+      "VALID_PARTIAL_CELL": "Välj en ruta för det här kortet.",
+      "VALID_PARTIAL_MORE": "Placera dina återstående kort."
     },
     "thuemorsego": {
       "DECLARE_RANGE": "Handikappet måste vara mellan 1 och {{max}} stenar.",
@@ -4566,34 +4677,164 @@
       "STONES_LEFT_one": "Placera en angriparsten till.",
       "STONES_LEFT_other": "Placera ytterligare {{count}} angriparstenar.",
       "DUPLICATE_CELL": "Cellen {{where}} anges två gånger.",
-      "INVALID_PASS": "Du kan inte passa nu."
+      "INVALID_PASS": "Du kan inte passa nu.",
+      "INSTRUCTIONS_PLAY_one": "Placera en sten eller passa. Det här draget omfattar en placering.",
+      "INSTRUCTIONS_PLAY_other": "Det här draget omfattar {{count}} placeringar. Placera högst {{count}} stenar eller skicka in tidigare för att passa på resten.",
+      "INSTRUCTIONS_PLAY_BUTTON_one": "Placera en sten, passa eller ta knappen värd {{points}}. Det här draget omfattar en placering.",
+      "INSTRUCTIONS_PLAY_BUTTON_other": "Det här draget omfattar {{count}} placeringar. Placera högst {{count}} stenar, ta knappen värd {{points}} i stället för en av dem eller skicka in tidigare för att passa på resten.",
+      "INSTRUCTIONS_PLAY_FORCED": "Den första placeringen i draget ges bort som en handicapsten. Placera en sten åt den andra spelaren eller passa.",
+      "INSTRUCTIONS_PLAY_FORCED_BUTTON": "Den första placeringen i draget ges bort som en handicapsten. Placera en sten åt den andra spelaren, ta knappen värd {{points}} eller passa.",
+      "INSTRUCTIONS_PLAY_DEFENDER_other": "Placera {{count}} stenar. Du vinner genom att bilda en ovillkorligt levande kedja.",
+      "INSTRUCTIONS_PLAY_ATTACKER_other": "Placera {{count}} stenar. Du vinner genom att hindra försvararen från att bilda en ovillkorligt levande kedja.",
+      "INSTRUCTIONS_DECLARE": "Du ger handicap. Klicka på en numrerad sten för att ange hur många handicapstenar du ger, från 1 till {{max}}. Du passar på så många placeringar medan motståndaren placerar fritt, och den här deklarationen är den första av dem.",
+      "INSTRUCTIONS_BOTH": "Börja draget med omvänd komi och handicap, i valfri ordning. Klicka på en numrerad sten i det nedre blocket eller ange ett heltal från 1 till {{max}} i dragfältet för att bestämma hur många poäng du ger motståndaren. Klicka på en sten i det övre blocket för att ange antalet handicapstenar, från 1 till {{stones}}. Komi kostar ingen placering. Handicapstenarna är de placeringar du passar på, med början i den här deklarationen.",
+      "HANDICAP_THEN_KOMI_one": "Handicap på {{count}} sten. Välj nu omvänd komi genom att klicka på en numrerad sten i det nedre blocket eller ange ett heltal i dragfältet.",
+      "HANDICAP_THEN_KOMI_other": "Handicap på {{count}} stenar. Välj nu omvänd komi genom att klicka på en numrerad sten i det nedre blocket eller ange ett heltal i dragfältet.",
+      "KOMI_MISSING": "Välj omvänd komi innan du placerar en sten. Klicka först på en numrerad sten i det nedre blocket eller ange ett heltal.",
+      "DECLARE_MISSING": "Välj handicap innan du placerar en sten. Klicka först på en av dess numrerade stenar.",
+      "CHOOSE_FIRST": "Välj först omvänd komi och handicap. Klicka på en numrerad sten från varje block. {{where}} är ingen av dem.",
+      "BAD_DECLARATION": "Omvänd komi och handicap anges en gång vardera före placeringarna, i valfri ordning. Ange poäng som 14p och stenar som 3s eller bara heltal i den ordningen.",
+      "DECLARE_NO_PLACEMENT": "Med ett handicap på {{count}} stenar ges alla placeringar i det här draget bort.",
+      "DECLARE_ONE": "Handicap på en sten, given genom den här deklarationen. Placera en sten som andra placering eller skicka in för att passa på den.",
+      "DECLARE_ONE_BUTTON": "Handicap på en sten, given genom den här deklarationen. Placera en sten eller ta knappen som andra placering, eller skicka in för att passa på den.",
+      "DECLARE_FIRST": "Välj först handicap genom att klicka på en av dess numrerade stenar. {{where}} är ingen av dem.",
+      "NO_PLACEMENT_LEFT": "Det finns ingen placering kvar i det här draget. Skicka in eller klicka på en numrerad sten för att ändra ditt val.",
+      "TOO_MANY_one": "Bara en placering återstår i det här draget.",
+      "TOO_MANY_other": "Bara {{count}} placeringar återstår i det här draget.",
+      "FORCED_MOVE": "Alla placeringar i det här draget ges automatiskt bort som handicapstenar.",
+      "NO_PASS": "Det är inte tillåtet att passa i Kill-All-spel.",
+      "NO_BUTTON": "Det finns ingen knapp i det här spelet.",
+      "BUTTON_BEFORE_KOMI": "Knappen kan inte tas förrän omvänd komi har valts.",
+      "BUTTON_TAKEN": "Knappen har redan tagits.",
+      "KO_PSK_DDPSK": "Placeringen skulle återskapa en tidigare brädställning för fjärde gången, vilket dubbel fördröjd superko förbjuder.",
+      "SUICIDE_REPEAT": "Stenen saknar friheter och fångar inget. Den tas därför bort som självmord och brädet blir som förut, vilket positionell superko förbjuder.",
+      "SUICIDE_REPEAT_DDPSK": "Stenen saknar friheter och fångar inget. Den tas därför bort som självmord och brädet blir som förut. Den ställningen har redan uppstått tre gånger, vilket dubbel fördröjd superko förbjuder.",
+      "SUICIDE_REPEAT_MOVE": "Stenarna som placerats under draget saknar friheter och fångar inget. När de rensas bort efter sista placeringen blir brädet som före draget, vilket positionell superko förbjuder.",
+      "SUICIDE_REPEAT_MOVE_DDPSK": "Stenarna som placerats under draget saknar friheter och fångar inget. När de rensas bort efter sista placeringen blir brädet som före draget. Den ställningen har redan uppstått tre gånger, vilket dubbel fördröjd superko förbjuder.",
+      "OVER_MID_MOVE": "Spelet avslutades vid föregående placering.",
+      "PLACE_MORE_one": "Placera en sten till.",
+      "PLACE_MORE_other": "Placera {{count}} stenar till.",
+      "DEAD_END": "Ingen tillåten placering kan följa den där. Välj en annan placering.",
+      "MUST_CONTINUE": "Om du avslutar här återskapas en tidigare brädställning. Placera en sten till eller välj en annan placering.",
+      "MUST_CONTINUE_SUICIDE": "Om du avslutar här skulle stenen sakna friheter och inget ha fångats. Den skulle tas bort som självmord och brädet bli som förut. Placera en sten till eller välj en annan placering.",
+      "INSTRUCTIONS_HANDICAP": "Du ger handicap. Klicka på en numrerad sten för att ange hur många extra anfallarstenar, från 1 till {{max}}, motståndaren placerar om de väljer anfallarsidan.",
+      "BATCH_TOO_MANY_one": "Du måste placera exakt en extra anfallarsten.",
+      "BATCH_TOO_MANY_other": "Du måste placera exakt {{count}} extra anfallarstenar.",
+      "INSTRUCTIONS_KOMI": "Börja draget med omvänd komi. Klicka på en numrerad sten eller ange ett heltal från 1 till {{max}} i dragfältet för att bestämma hur många poäng du ger motståndaren. Det kostar ingen placering. Placera sedan dina stenar.",
+      "KOMI_INVALID": "Draget måste börja med omvänd komi, ett heltal från 1 till {{max}}. De numrerade stenarna visar multiplar av 7.",
+      "KOMI_THEN_PLACE_one": "Omvänd komi på {{count}} poäng till motståndaren. Placera nu dina stenar eller skicka in för att passa.",
+      "KOMI_THEN_PLACE_other": "Omvänd komi på {{count}} poäng till motståndaren. Placera nu dina stenar eller skicka in för att passa.",
+      "KOMI_THEN_PLACE_BUTTON_one": "Omvänd komi på {{count}} poäng till motståndaren. Placera nu dina stenar, ta knappen värd {{points}} i stället för en sten eller skicka in för att passa på draget.",
+      "KOMI_THEN_PLACE_BUTTON_other": "Omvänd komi på {{count}} poäng till motståndaren. Placera nu dina stenar, ta knappen värd {{points}} i stället för en sten eller skicka in för att passa på draget.",
+      "KOMI_DECIDES_BUTTON": "Komi avgör också om det finns en knapp. Den är värd en poäng och finns bara om summan av brädets {{points}} poäng och komi är udda.",
+      "KOMI_THEN_DECLARE_one": "Omvänd komi på {{count}} poäng till motståndaren. Klicka nu på en numrerad sten i det övre blocket för att ange handicap.",
+      "KOMI_THEN_DECLARE_other": "Omvänd komi på {{count}} poäng till motståndaren. Klicka nu på en numrerad sten i det övre blocket för att ange handicap.",
+      "KOMI_FIRST": "Välj först omvänd komi. Klicka på en av dess numrerade stenar eller ange ett heltal i dragfältet. {{where}} är ingen av de numrerade stenarna.",
+      "OCCUPIED_MARK": "{{where}} är upptagen. För att markera kedjan som död trycker du först på ”Pass” och klickar sedan på kedjan. Vid ett drag med två placeringar kan du fortfarande placera en sten vid den ena.",
+      "MARKS_NEED_PASS": "Kedjor kan bara markeras som döda i ett drag där du passar på minst en placering. Passa först och klicka sedan på eller ange kedjorna.",
+      "MARK_EMPTY": "Det finns ingen sten vid {{where}} att markera som död.",
+      "MARKS_LOCKED": "Kedjor kan inte längre markeras som döda. Markeringen avslutades när ett drag utan passning eller en passning utan döda markeringar följde efter en markering. Fånga alla döda stenar på brädet och avsluta sedan spelet genom att båda passa på hela drag i följd. Alla stenar som då är kvar räknas som levande.",
+      "PASS_OPEN_zero": "Skicka in för att passa på draget, klicka på kedjor för att markera dem som döda först eller placera en sten i stället. Om motståndaren sedan passar med markeringen kvar avslutas spelet och de markerade kedjorna tas bort.",
+      "PASS_OPEN_one": "Skicka in för att passa med en sten markerad som död eller klicka på kedjor för att ändra markeringen. Om motståndaren sedan passar med markeringen kvar avslutas spelet och de markerade kedjorna tas bort.",
+      "PASS_OPEN_other": "Skicka in för att passa med {{count}} stenar markerade som döda eller klicka på kedjor för att ändra markeringen. Om motståndaren sedan passar med markeringen kvar avslutas spelet och de markerade kedjorna tas bort.",
+      "PASS_AGREE_zero": "Motståndaren passade utan att markera några kedjor som döda. Skicka in för att passa och avsluta spelet eller klicka på kedjor för att markera dem som döda. Motståndaren kan sedan passa för att godta markeringen eller spela vidare.",
+      "PASS_AGREE_one": "Motståndaren passade med en sten markerad som död. Skicka in för att passa och avsluta spelet med stenen borttagen, eller klicka på kedjor för att ändra markeringen. Motståndaren kan sedan godta den genom att passa eller spela vidare.",
+      "PASS_AGREE_other": "Motståndaren passade med {{count}} stenar markerade som döda. Skicka in för att passa och avsluta spelet med dem borttagna, eller klicka på kedjor för att ändra markeringen. Motståndaren kan sedan godta den genom att passa eller spela vidare.",
+      "PASS_DISPUTE_one": "Det här ändrar motståndarens markering till en sten markerad som död, så spelet fortsätter. Motståndaren kan passa för att godta den, ändra den igen eller spela vidare. Skicka in eller klicka på kedjor för att ändra markeringen.",
+      "PASS_DISPUTE_other": "Det här ändrar motståndarens markering till {{count}} stenar markerade som döda, så spelet fortsätter. Motståndaren kan passa för att godta den, ändra den igen eller spela vidare. Skicka in eller klicka på kedjor för att ändra markeringen.",
+      "PASS_PLACE_zero": "Skicka in för att passa på resten av draget eller placera en sten till. Att passa på en del av draget avslutar inte spelet, men motståndaren kan sedan passa på hela sitt drag för att avsluta det.",
+      "PASS_PLACE_one": "Skicka in för att passa på resten av draget med en sten markerad som död eller placera en sten till. En delvis passning avslutar inte spelet, men motståndaren kan passa på hela sitt drag med markeringen kvar för att avsluta det och ta bort den markerade kedjan.",
+      "PASS_PLACE_other": "Skicka in för att passa på resten av draget med {{count}} stenar markerade som döda eller placera en sten till. En delvis passning avslutar inte spelet, men motståndaren kan passa på hela sitt drag med markeringen kvar för att avsluta det och ta bort de markerade kedjorna.",
+      "PASS_LOCKED_PLACE": "Markeringen av döda stenar har upphört för det här spelet, så passningar har inga markeringar. Skicka in för att passa på resten av draget eller placera en sten till. Motståndaren kan sedan passa på hela sitt drag för att avsluta spelet med alla stenar levande.",
+      "PASS_CLEARS": "Att passa utan dödmarkerade kedjor efter en markering avslutar möjligheten att markera döda stenar under resten av spelet. Spelet fortsätter och döda stenar måste fångas. Spelet slutar när båda spelarna passar på hela sina drag i följd, och alla stenar på brädet räknas då som levande. Skicka in eller klicka på kedjor för att markera dem som döda i stället.",
+      "PASS_CLEARS_PLACE": "Om du passar på resten av draget utan dödmarkerade kedjor efter en markering, eller placerar en sten till, upphör möjligheten att markera döda stenar under resten av spelet. Spelet fortsätter och döda stenar måste fångas. Spelet slutar när båda spelarna passar på hela sina drag i följd, och alla stenar på brädet räknas då som levande. Skicka in eller placera en sten till.",
+      "MARK_CLICK": "Klicka på kedjor för att markera dem som döda eller ändra markeringen.",
+      "MARK_HINT": "För att också markera kedjor som döda trycker du först på ”Pass”, placerar sedan stenen igen och klickar på kedjorna.",
+      "PLACING_ENDS_MARKING": "Du passar inte på någon del av det här draget, så möjligheten att markera döda stenar upphör för resten av spelet. Döda stenar måste sedan fångas, och spelet slutar när båda spelarna passar på hela sina drag i följd. Alla stenar på brädet räknas då som levande.",
+      "MARKING_PENDING_one": "En sten är markerad som död. Passa på minst en placering för att svara på markeringen. Ett drag utan passning avslutar möjligheten att markera döda stenar för resten av spelet.",
+      "MARKING_PENDING_other": "{{count}} stenar är markerade som döda. Passa på minst en placering för att svara på markeringen. Ett drag utan passning avslutar möjligheten att markera döda stenar för resten av spelet.",
+      "PASS_LOCKED": "Markeringen av döda stenar har upphört för det här spelet, så passningar har inga markeringar. Skicka in för att passa på draget eller placera en sten. Om motståndaren sedan passar på hela sitt drag avslutas spelet med alla stenar levande.",
+      "PASS_LOCKED_ENDS": "Markeringen av döda stenar har upphört för det här spelet, så passningar har inga markeringar. Motståndarens senaste drag var en passning. Skicka in för att passa och avsluta spelet med alla stenar levande eller placera en sten för att spela vidare."
     },
     "tricouleur": {
-      "INITIAL_INSTRUCTIONS_PASS": "Du har inga drag och måste därför passa."
+      "INITIAL_INSTRUCTIONS_PASS": "Du har inga drag och måste därför passa.",
+      "INITIAL_INSTRUCTIONS": "Välj en pjäs att kopiera eller hoppa med. Sten visas som cirklar, påse som kvadrater och sax som kryss.",
+      "SECOND_MOVE": "Gör ditt andra drag.",
+      "INVALID_TO": "Pjäsen vid {{from}} kan inte kopieras eller hoppa till {{to}}.",
+      "ILLEGAL_PASS": "Du får bara passa på ett helt drag.",
+      "SAME_PIECE": "Det andra draget måste göras med en annan pjäs än den som flyttades eller ändrades i det första.",
+      "NO_TOS": "Den valda pjäsen vid {{from}} har inga möjliga mål för kopiering eller hopp.",
+      "SELECT_TO": "Välj ett mål för kopieringen eller hoppet.",
+      "SPLIT4JUMP": "Du angav en kopiering när det ska vara ett hopp. Prova {{move}}.",
+      "JUMP4SPLIT": "Du angav ett hopp när det ska vara en kopiering. Prova {{move}}."
     },
     "tumbleweed": {
       "INITIAL_INSTRUCTIONS_PASS": "Använd antingen pie-regeln för att spela först eller passa för att spela som tvåa. Om pie-regeln redan har använts kan du bara passa.",
       "PASS_2ND": "Använd antingen pie-regeln för att spela först eller passa för att spela som tvåa. Om pie-regeln redan har använts kan du bara passa.",
-      "INITIAL_INSTRUCTIONS": "Placera en pjäs på brädet."
+      "INITIAL_INSTRUCTIONS": "Placera en pjäs på brädet.",
+      "INITIAL_INSTRUCTIONS_SETUP": "Uppställning. Placera en pjäs av din färg och sedan en av motståndarens färg.",
+      "INITIAL_INSTRUCTIONS_SETUP_FREENEUTRAL": "Uppställning. Placera en neutral pjäs av höjd 2, sedan en pjäs av din färg och därefter en av motståndarens färg.",
+      "PASS_1ST": "Du får inte passa på första halvdraget.",
+      "PASS_3RD": "Du får inte passa på tredje halvdraget.",
+      "INSUFFICIENT_LOS": "Sikten räcker inte för att placera en pjäs på {{cell}}.",
+      "FREENEUTRAL1": "Välj en ruta för en pjäs av din färg.",
+      "FREENEUTRAL2": "Välj en ruta för en pjäs av motståndarens färg.",
+      "ONE_MORE": "Placera en pjäs av motståndarens färg.",
+      "TOO_MANY": "Efter uppställningen får du bara placera en pjäs per tur.",
+      "TOO_MANY_OPENING": "Du får bara placera två pjäser under uppställningen.",
+      "TOO_MANY_OPENING_FREENEUTRAL": "Du får bara placera tre pjäser under uppställningen.",
+      "NO_REPLACE": "I den här varianten får du inte placera på en ruta där motståndaren just placerade.",
+      "REINFORCE_NOTATION": "Förstärkningsdrag måste sluta med ”+”. Prova ”{{move}}”",
+      "CAPTURE_NOTATION": "Fångstdrag måste sluta med ”x”. Prova ”{{move}}”",
+      "NO_MOVELIST": "Draglistan är inte tillgänglig under placeringsfasen i fristilsvarianten. Klicka på brädet för att placera pjäserna."
     },
     "twinflames": {
       "TOO_MANY_MOVES_START": "I början är bara en placering tillåten.",
       "INCOMPLETE_TURN": "Du behöver två placeringar för att slutföra draget.",
-      "TOO_MANY_MOVES": "Endast två placeringar är tillåtna."
+      "TOO_MANY_MOVES": "Endast två placeringar är tillåtna.",
+      "INITIAL_INSTRUCTIONS": "Placera en egen sten på en tom hexagon.",
+      "INSTRUCTIONS": "Spelarna placerar två stenar av valfri färg på tomma hexagoner. Klicka flera gånger på rutan för att växla mellan alternativen."
     },
     "twixt": {
-      "INVALID_MOVE_SEGMENT": "Draget {{move}} är ogiltigt."
+      "INVALID_MOVE_SEGMENT": "Draget {{move}} är ogiltigt.",
+      "CORNER": "Du får inte placera en plugg i brädets hörn.",
+      "CROSSING": "Länken vid {{link}} bildar en otillåten korsning.",
+      "INITIAL_INSTRUCTIONS": "Välj en plats för en plugg. Du får ordna om dina länkar innan du placerar pluggen.",
+      "INITIAL_INSTRUCTIONS_PP": "Välj en plats för en plugg",
+      "INVALID_PARTIAL": "Det ofullständiga draget {{move}} är ogiltigt.",
+      "LINK_ABSENT": "Det finns ingen länk mellan {{link}} att ta bort.",
+      "LINK_ON_WRONG_PLAYER": "Du får bara placera en länk på en plugg av din egen färg.",
+      "LINK_PRESENT": "Det finns redan en länk vid {{link}}.",
+      "NO_PEG": "När du placerar en länk vid {{link}} finns ingen plugg vid {{peg}}.",
+      "OCCUPIED": "Platsen {{move}} är redan upptagen av en plugg.",
+      "OPPONENTS_AREA": "Du får inte placera en plugg i motståndarens område.",
+      "PARTIAL_EMPTY": "Försöker påbörja ett deldrag på en tom plats {{move}}.",
+      "PARTIAL_LINK": "Välj en annan plugg för att lägga till eller ta bort en länk.",
+      "PARTIAL_OPPONENT": "Du får inte ordna om motståndarens länkar.",
+      "TOO_MANY_PEGS": "Du får bara placera en plugg per tur."
     },
     "unane": {
       "INITIAL_INSTRUCTIONS": "Välj en av dina egna pjäser.",
-      "INVALID_SELECTION": "Klicka på en av dina egna pjäser."
+      "INVALID_SELECTION": "Klicka på en av dina egna pjäser.",
+      "INSTRUCTIONS": "Klicka på en motståndarpjäs direkt intill vågrätt eller lodrätt för att fånga genom att ersätta den. Om ingen fångst är möjlig klickar du på din egen pjäs igen för att ta bort den.",
+      "INVALID_MOVE": "Klicka på en motståndarpjäs direkt intill vågrätt eller lodrätt för att fånga genom att ersätta den, eller klicka på din egen pjäs igen för att ta bort den om ingen fångst är möjlig."
     },
     "unlur": {
-      "INITIAL_INSTRUCTIONS_PASSED": "Välj en cell att placera en pjäs på."
+      "INITIAL_INSTRUCTIONS_PASSED": "Välj en cell att placera en pjäs på.",
+      "BAD_PASS": "Kontraktfasen är över. Du får inte längre passa.",
+      "CONTRACT_EDGE": "Du får inte placera en pjäs längs brädets kanter under kontraktfasen.",
+      "INITIAL_INSTRUCTIONS": "Välj en ruta för att placera en pjäs eller passa för att spela som Y."
     },
     "unstack": {
       "SOW_TOO_LARGE": "Den aktuella sådden kräver fler pjäser än vad som finns i såddstapeln.",
-      "NOT_FRIENDLY_STACK": "Välj en egen stapel med minst två pjäser att så från."
+      "NOT_FRIENDLY_STACK": "Välj en egen stapel med minst två pjäser att så från.",
+      "INSTRUCTIONS": "Välj en egen stapel och klicka på den lika många gånger som antalet pjäser du vill flytta. Klicka sedan på en vågrät eller lodrät väg som börjar intill stapeln. Lägg en eller flera pjäser per ruta. Du får svänga 90 grader.",
+      "CAN_SOW": "Du får bara passa när ingen tillåten sådd är möjlig!",
+      "PASS_ONLY": "Ingen sådd återstår. Spelaren måste passa!",
+      "CAPTURES_MANDATORY": "Fångster är möjliga och obligatoriska. Till exempel kan {{from}} fånga {{to}}.",
+      "MULTIPLE_CAPTURES": "Bara en fångst per sådd är tillåten!",
+      "INVALID_SOW_PATH": "Den valda vägen följer inte reglerna för Unstack. Välj en eller flera pjäser från en stapel och lämna en eller flera per vågrätt eller lodrätt angränsande skärningspunkt. Du får svänga vänster eller höger efter varje pjäs. Du måste kunna placera alla valda pjäser. Du får bara fånga motståndarstaplar om du har minst lika många pjäser i handen som stapeln innehåller.",
+      "SOW_INSTRUCTIONS": "Välj fler pjäser att så eller börja så med dem du redan valt. Nästa skärningspunkt måste ligga intill den föregående. Du får svänga åt vänster eller höger. Du får inte så över och fånga motståndarstaplar som är större än antalet pjäser som återstår att så."
     },
     "upperhand": {
       "INITIAL_INSTRUCTIONS": "Välj en plats att lägga ett klot på.",
@@ -4601,23 +4842,49 @@
     },
     "valley": {
       "INITIAL_INSTRUCTIONS": "Välj en pjäs att flytta.",
-      "PARTIAL": "Välj destinationen."
+      "PARTIAL": "Välj destinationen.",
+      "BAD_VARIANT": "Du får bara flytta torn i varianten ”Moon Labyrinth”.",
+      "KING_ONLY": "Bara kungen får avsluta sin tur i mitten.",
+      "NO_STOPPING": "Pjäser måste flytta i vald riktning tills brädets kant eller en annan pjäs stoppar dem.",
+      "NO_TOKENS": "Du får bara flytta torn när du har månbrickor.",
+      "PAWN_FIRST": "Spelets första drag får inte göras med kungen.",
+      "TOWER_NO_TAKEBACKS": "Du får inte omedelbart upphäva motståndarens torndrag.",
+      "TOWER_ORTH": "Torn får bara flytta vågrätt eller lodrätt.",
+      "TOWER_SINGLE_STEP": "Torn får bara flytta en ruta."
     },
     "volcano": {
       "PARTIAL_MOVE": "Välj destinationen.",
-      "CAPTURED_LABEL": "{{player}}: Tagna pjäser"
+      "CAPTURED_LABEL": "{{player}}: Tagna pjäser",
+      "BAD_FROM": "{{from}} verkar varken vara en position på brädet eller en pjäs i ditt förråd.",
+      "INITIAL_INSTRUCTIONS": "Välj en toppbricka att flytta eller en fångad pjäs att placera på brädet.",
+      "MOVES_AFTER_ERUPTION": "Du får inte fortsätta flytta efter ett utbrott.",
+      "MOVES_CAPS_ONLY": "Du får bara flytta toppbrickor.",
+      "MOVES_DOUBLE_CAP": "Ingenting får placeras ovanpå en toppbricka.",
+      "MOVES_MUST_ERUPT": "Du måste fortsätta flytta tills du orsakar ett utbrott.",
+      "MOVES_NOPIECE": "Du har ingen pjäs av typen {{piece}} i ditt förråd att placera.",
+      "MOVES_ONE_POWERPLAY": "Du får bara göra ett kraftdrag per tur.",
+      "MOVES_ONE_SPACE": "Toppbrickor får bara flytta en plats i taget.",
+      "PARTIAL_ERUPTION": "Fortsätt flytta toppbrickor tills du orsakar ett utbrott."
     },
     "waldmeister": {
       "LABEL_STASH": "{{player}}s förråd",
       "PARTIAL_MOVE": "Välj destinationen.",
-      "PARTIAL_MOVE_PLACE": "Välj en pjäs från handen att placera på brädet."
+      "PARTIAL_MOVE_PLACE": "Välj en pjäs från handen att placera på brädet.",
+      "INITIAL_INSTRUCTIONS_move": "Välj en pjäs på brädet att flytta.",
+      "INITIAL_INSTRUCTIONS_place": "Välj en av dina pjäser att placera på brädet.",
+      "PARTIAL_PLACE": "Välj en plats på brädet för din pjäs av typen {{piece}}."
     },
     "yonmoque": {
-      "PARTIAL": "Välj en destination."
+      "PARTIAL": "Välj en destination.",
+      "INITIAL_INSTRUCTIONS": "Välj en tom ruta för att placera en pjäs eller en befintlig pjäs för att börja flytta den."
     },
     "zola": {
       "INITIAL_INSTRUCTIONS": "Välj en av dina egna pjäser.",
-      "PARTIAL": "Välj en destination."
+      "PARTIAL": "Välj en destination.",
+      "DISTANCE_CAPTURES": "Fångstdrag får inte öka ditt avstånd till mitten.",
+      "DISTANCE_NONCAPTURES": "Drag utan fångst måste öka ditt avstånd till mitten.",
+      "MUST_MOVE": "Om du har ett drag tillgängligt får du inte passa.",
+      "NONCAPTURES_KINGS": "Drag utan fångst får bara gå en ruta i taget."
     },
     "entrapment": {
       "INITIAL_INSTRUCTIONS_FIRST": "Välj en vandrare att flytta eller en kant att placera en barriär på.",
@@ -4868,22 +5135,66 @@
       "NO_MOVELIST": "Draglistan är inte tillgänglig under det här öppningsdraget. Klicka på brädet för att placera pjäser.",
       "NO_NEIGHBOUR": "Den platsen har ingen giltig tom granne.",
       "PARTIAL": "Placera den mörka pjäsen på en angränsande tom plats.",
-      "SWAP21_one": "Placera ett par pjäser till."
+      "SWAP21_one": "Placera ett par pjäser till.",
+      "SWAP21_other": "Placera {{count}} par pjäser till.",
+      "SWAP21_EXCESS": "Du har placerat för många pjäser. Du får bara placera tre par.",
+      "SWAP22_EXCESS": "Du har placerat för många pjäser. Du får bara placera två par.",
+      "SWAP22_PARTIAL": "Slutför draget för att fortsätta med din färg eller placera ett par till så att motståndaren får välja sida.",
+      "TOO_MANY": "Du har placerat för många pjäser. Du får bara placera ett par."
     },
     "trax": {
-      "INVALID_NOTATION": "Dragnotationen ”{{move}}” är ogiltig."
+      "INVALID_NOTATION": "Dragnotationen ”{{move}}” är ogiltig.",
+      "INITIAL_INSTRUCTIONS": "Välj en bricka och sedan en plats att placera den på.",
+      "INITIAL_INSTRUCTIONS_FIRST": "Välj den första brickan.",
+      "FIRST_PIECE_POSITION": "Det första draget måste vara antingen ”@0+” eller ”@0/”.",
+      "SELECT_CELL": "Välj en ruta för att placera brickan.",
+      "NO_NEIGHBOURS": "Den valda rutan vid {{where}} har inga grannar.",
+      "CANNOT_PLACE_PIECE": "{{piece}} kan inte placeras vid {{where}}.",
+      "INVALID_FOLLOWUP": "En placering av {{piece}} vid {{where}} leder till ett ogiltigt följddrag.",
+      "NO_EXPAND_X": "Du får inte utöka brädet till mer än {{size}} i bredd.",
+      "NO_EXPAND_Y": "Du får inte utöka brädet till mer än {{size}} i höjd."
     },
     "urbino": {
       "MUST_PASS_PLAY": "Det första draget efter att den andra arbetaren placerats måste vara en passning eller placering.",
       "NOPLACEMENTS": "Du kan inte flytta arbetarna så att du saknar giltiga placeringar.",
-      "PARTIAL_PLACE": "Välj en cell att placera en pjäs i."
+      "PARTIAL_PLACE": "Välj en cell att placera en pjäs i.",
+      "INITIAL_INSTRUCTIONS_first": "Välj en ruta i sikte för att placera en pjäs eller passa om motståndaren just placerade den andra arkitekten.",
+      "INITIAL_INSTRUCTIONS_fresh": "Placera en arkitekt på en tom ruta.",
+      "INITIAL_INSTRUCTIONS_inprogress": "Välj en arkitekt att flytta eller välj storleken på en pjäs att placera.",
+      "INVALID_PIECE": "Du har ingen {{piece}} i ditt förråd att placera.",
+      "INVALID_PLACE_CELL": "Rutan {{where}} är inte synlig för båda arkitekterna.",
+      "INVALID_PLACE_PIECE": {
+        "house": "Du får inte placera ett hus här eftersom det skulle skapa flera kvarter av en färg.",
+        "palace": "Du får inte placera ett palats här eftersom ett palats ligger intill eller placeringen skulle skapa flera kvarter av en färg.",
+        "tower": "Du får inte placera ett torn här eftersom ett torn ligger intill eller placeringen skulle skapa flera kvarter av en färg."
+      },
+      "PARTIAL_PLACE_SIZE": "Välj storleken på en pjäs att placera.",
+      "VALID_MOVE": "Draget verkar giltigt. Du kan också klicka på rutan igen för att välja nästa tillgängliga pjässtorlek."
     },
     "y": {
       "INSTRUCTIONS_134*": "Klicka på tomma celler för att placera upp till {{count}} egna pjäser. Inga två stenar får tillhöra samma grupp av egna pjäser.",
-      "INSTRUCTIONS_PROGRESSIVE": "Klicka på tomma celler för att placera upp till {{count}} egna pjäser. Inga två stenar får tillhöra samma grupp av egna pjäser."
+      "INSTRUCTIONS_PROGRESSIVE": "Klicka på tomma celler för att placera upp till {{count}} egna pjäser. Inga två stenar får tillhöra samma grupp av egna pjäser.",
+      "INSTRUCTIONS": "Klicka på en tom ruta för att placera en egen pjäs.",
+      "INITIAL_INSTRUCTIONS_12*": "Klicka på en tom ruta för att placera en egen pjäs. Därefter placerar spelarna alltid två stenar per tur.",
+      "INSTRUCTIONS_12*": "Klicka på två tomma rutor för att placera egna pjäser.",
+      "INITIAL_INSTRUCTIONS_134*": "Spelet använder den progressiva regeln 134*. Under första turen placerar spelarna en respektive tre stenar. Därefter placerar alla fyra stenar. Varje par stenar från samma placering får dock inte tillhöra samma grupp.",
+      "VALID_MOVE_PROGRESSIVE": "Spelaren kan fortfarande placera {{remaining}} pjäser.",
+      "GROUP_INFRACTION": "Placeringarna vid {{cell1}} och {{cell2}} tillhör samma grupp."
     },
     "yodd": {
-      "TOO_MANY_MOVES": "Endast en eller två placeringar är tillåtna."
+      "TOO_MANY_MOVES": "Endast en eller två placeringar är tillåtna.",
+      "INITIAL_INSTRUCTIONS": "Klicka på en tom punkt för att placera en sten i din färg. Klicka igen för att byta till den andra färgen och en gång till för att ta bort stenen. Välj ”Slutför drag” när du är klar. Under första turen får du bara placera en sten.",
+      "INITIAL_INSTRUCTIONS_yopp": "Klicka på en tom punkt för att placera din sten. Klicka igen för att ta bort den. Välj ”Slutför drag” när du är klar. Under första turen får du bara placera en sten.",
+      "INSTRUCTIONS": "Passa eller placera en eller två stenar på tomma punkter, som standard i din färg. Klicka på en sten igen för att byta färg och en tredje gång för att ta bort den. Det totala antalet grupper måste vara udda när du avslutar turen.",
+      "INSTRUCTIONS_yopp": "Passa bara om du saknar giltiga placeringar eller placera en eller två egna stenar på tomma punkter. Klicka på en sten igen för att ta bort den. Det totala antalet grupper måste vara udda när du avslutar turen.",
+      "INSTRUCTIONS_ODD": "Justera placeringarna eller lägg till en sten så att det totala antalet grupper blir udda och välj sedan ”Slutför drag”.",
+      "INVALID_PASS": "Du får bara passa om du saknar giltiga placeringar.",
+      "NO_PASS_OPENING": "Du får inte passa under öppningsdraget.",
+      "ODD_GROUPS_REQUIRED": "Det totala antalet grupper på brädet måste vara udda efter din tur.",
+      "OWN_COLOUR_ONLY": "Du får bara placera stenar av din egen färg.",
+      "INVALID_PASS_PARTIAL": "Slutför eller rensa din placering innan du passar.",
+      "TOO_MANY_MOVES_START": "Under första turen är bara en placering tillåten.",
+      "VALID_MOVE": "Välj ”Slutför drag” för att avsluta turen eller fortsätt klicka för att ändra eller ta bort stenar."
     },
     "abande": {
       "DISCONNECTEDMOVE": "Ett drag från {{from}} till {{to}} skulle bryta bandet.",
@@ -6007,6 +6318,157 @@
       "INSTRUCTIONS": "Placera en egen pjäs på den markerade rutan.",
       "INVALID_MOVE": "Draget {{move}} är ogiltigt. Spelaren måste placera en pjäs på den markerade rutan och nästa markerade ruta måste vara tom!",
       "PLACE_INSTRUCTIONS": "Klicka på pjäsen tills den har rätt storlek och klicka sedan på en ruta direkt intill vågrätt eller lodrätt för att ange riktningen."
+    },
+    "take": {
+      "INITIAL_INSTRUCTIONS": "Plantera ett nytt frö i jord eller låt en planta växa genom att placera intill exakt en egen pjäs, med eller utan jord."
+    },
+    "tanbo": {
+      "INITIAL_INSTRUCTIONS": "Placera en pjäs på en tom ruta intill exakt en egen pjäs. Om den pjäsens rot blir instängd och inte kan växa fångas den. Annars fångas eventuell annan instängd rot.",
+      "INVALID_MOVE": "Den valda rutan måste ligga direkt intill exakt en egen pjäs vågrätt eller lodrätt."
+    },
+    "tintas": {
+      "CAPTURED_LABEL": "{{player}}s fångade pjäser",
+      "INITIAL_INSTRUCTIONS_movepawn": "Välj rutan dit du vill flytta bonden.",
+      "INITIAL_INSTRUCTIONS_needpawn": "Välj var du vill placera bonden.",
+      "OCCUPIED_MOVE": "Bonden måste flytta till en upptagen plats.",
+      "SAME_COLOUR": "När du fångar flera pjäser måste de alla ha samma färg.",
+      "STRAIGHT_LINE": "Det finns ingen rak förbindelse mellan {{from}} och {{to}}.",
+      "PAWN_START": "Draget måste börja där bonden står."
+    },
+    "toguz": {
+      "INITIAL_INSTRUCTIONS": "Välj gropen du vill så från. Den måste ligga på din sida av brädet och får inte vara en tuz, alltså en fyrkantig grop.",
+      "NO_TUZ": "Du får inte så fröna i din tuz."
+    },
+    "trike": {
+      "INITIAL_INSTRUCTIONS": "Välj rutan för den neutrala pjäsen."
+    },
+    "tritium": {
+      "INITIAL_INSTRUCTIONS": "Välj en bricka eller din egen flagga.",
+      "INITIAL_INSTRUCTIONS2": "Välj en målplats.",
+      "NON_EMPTY": "Rutan {{cell}} är inte tom.",
+      "EMPTY": "Rutan {{cell}} är tom. Flaggor måste placeras ovanpå befintliga områden.",
+      "NON_FREE_REGION": "Området vid {{cell}} är inte ledigt.",
+      "NO_PREPARED_FLAG": "Du har ingen förberedd flagga."
+    },
+    "veletas": {
+      "ALREADY_SHOT": "Du har redan skjutit mot {{where}}.",
+      "DUPLICATE": "Du har redan placerat en skytt vid {{where}}.",
+      "INITIAL_INSTRUCTIONS": "Välj en skytt att flytta eller en ruta att placera din pjäs på.",
+      "INITIAL_INSTRUCTIONS_PLACE_one": "Placera {{count}} skytt till på en tom plats på brädet och placera sedan en pjäs av din färg på brädet.",
+      "INITIAL_INSTRUCTIONS_PLACE_other": "Placera {{count}} skyttar till på tomma platser på brädet och placera sedan en pjäs av din färg på brädet.",
+      "MOVE_NON_SHOOTER": "Du får bara flytta fria skyttar.",
+      "NO_MOVELIST": "Draglistan är inte tillgänglig under placeringsfasen. Klicka på brädet för att placera skyttarna.",
+      "PLACE_PIECE": "Placera en pjäs av din färg på brädet.",
+      "PLACE_SHOOTER_one": "Placera {{count}} skytt till på brädet och placera sedan en pjäs av din färg.",
+      "PLACE_SHOOTER_other": "Placera {{count}} skyttar till på brädet och placera sedan en pjäs av din färg.",
+      "POTENTIAL_BLOCK": "Det ser bra ut hittills. Ange platsen där du vill placera din pjäs.",
+      "POTENTIAL_MOVE": "Det ser bra ut hittills. Ange platsen dit du vill flytta skytten.",
+      "SHOOTER_PERIMETER": "Skyttar får inte placeras längs brädets kant.",
+      "SORTED": "Draglistan behöver sorteras. Prova {{normalised}}.",
+      "STATIONARY_LOS": "Det finns ingen fri sikt för placering vid {{where}}.",
+      "STRAIGHTLINE": "Du får bara flytta och placera i raka linjer.",
+      "TOO_MANY_SHOOTERS_one": "Du får bara placera {{count}} skytt.",
+      "TOO_MANY_SHOOTERS_other": "Du får bara placera {{count}} skyttar."
+    },
+    "verge": {
+      "FROZEN_NEIGHBOUR": "Du får inte placera intill någon av dina frusna grupper.",
+      "INITIAL_INSTRUCTIONS": "Välj en tom ruta som inte ligger intill någon av dina frusna grupper."
+    },
+    "viruswar": {
+      "INITIAL_INSTRUCTIONS_one": "Placera en pjäs intill gruppen av egna pjäser som omfattar din hemmabas. Pjäsen kan vara ett aktivt virus (cirkel) eller en försvarsmur (kvadrat). Placera ett virus på en tom ruta eller ersätt ett motståndarvirus med en egen försvarsmur.",
+      "INITIAL_INSTRUCTIONS_other": "Placera {{count}} pjäser, var och en intill gruppen av egna pjäser som omfattar din hemmabas. Pjäserna kan vara aktiva virus (cirklar) eller försvarsmurar (kvadrater). Placera ett virus på en tom ruta eller ersätt ett motståndarvirus med en egen försvarsmur.",
+      "CANNOT_GROW": "Rutan {{where}} kan inte ta emot ett nytt virus eller en mur! Pjäsen måste placeras på en tom ruta eller ett aktivt virus och ligga intill gruppen vid hemmabasen."
+    },
+    "volo": {
+      "BEARING": "Intervallet {{range}} ger ingen giltig bäring.",
+      "CHOOSE_REGION": "Du har skapat nya områden som innehåller motståndarens fåglar. Välj ett av de {{count}} områdena att behålla.",
+      "CONTROLLED_REGION": "Du får inte placera en fågel vid {{where}} eftersom den då hamnar i ett område som motståndaren kontrollerar.",
+      "END_OR_MOVE_DIRECTION": "Välj en annan fågel för att bilda en flock eller välj ett mål för att flytta den ensamma fågeln.",
+      "INITIAL_INSTRUCTIONS": "Välj en skärningspunkt för att lägga till en fågel eller välj en flock fåglar att flytta.",
+      "INITIAL_INSTRUCTIONS_PASS": "Välj en skärningspunkt för att lägga till en fågel, välj en flock fåglar att flytta eller passa.",
+      "INITIAL_INSTRUCTIONS_PASS_ONLY": "Du har inga drag kvar. Du får bara passa.",
+      "INVALID_DIRDIST": "Riktningen och sträckan {{dirDist}} är ogiltiga.",
+      "INVALID_PASS": "Du får bara passa om din enda placering är i egna områden eller om du har slut på drag.",
+      "INVALID_REGION": "Området {{choice}} är ogiltigt. Välj ett av områdena ({{choices}}) att behålla.",
+      "INVALID_REGION_NORMALISE": "Området som innehåller {{choice}} representeras av {{represent}}. Prova ”{{normalised}}”",
+      "MOVE_DIRECTION": "Välj ett mål att flytta flocken till.",
+      "NO_REGIONS_TO_SELECT": "Du angav ett område, men det finns inga områden att välja mellan.",
+      "PLACE_FRIENDLY_NEIGHBOUR": "Du får inte placera en fågel vid {{where}} eftersom den då skulle ligga intill en egen fågel.",
+      "SAME_START_END": "Start- och slutpunkterna är desamma.",
+      "SINGLE_LINE": "{{range}} är inte en rak, obruten linje av dina fåglar."
+    },
+    "witch": {
+      "2P_PRIVILEGE": "Bara den andra spelaren får välja vilka pjäser de vill spela med.",
+      "AFFILIATE": "Välj vilken pjäs du vill spela med genom att klicka på en sol- eller månpjäs.",
+      "ALREADY_AFFILIATED": "Pjäserna har redan valts.",
+      "BOTH_EMPTY": "När du väljer en linje av pjäser måste både start- och slutrutan vara tomma.",
+      "EMPTY_CAPTURE": "Fångster måste omfatta minst en pjäs.",
+      "INCOMPLETE_AFFILIATION": "För att välja tillhörighet måste draget börja med ”(S)” eller ”(M)”.",
+      "INITIAL_INSTRUCTIONS": "Klicka på en pjäs att ta bort eller på en tom plats för att börja ta bort en rad pjäser.",
+      "NO_CROWNS": "Du får inte plocka upp kronor direkt.",
+      "NO_ENEMY": "Du får inte plocka upp motståndarens pjäser.",
+      "ORTHOGONAL": "Rader av pjäser måste vara vågräta eller lodräta, aldrig diagonala.",
+      "PARTIAL": "Välj en annan tom plats för att ta bort pjäserna däremellan.",
+      "UNBROKEN": "Rader av pjäser får inte brytas av tomma rutor."
+    },
+    "wunchunk": {
+      "BALANCE": "Spelare 1 får inte skapa två egna sammanhängande grupper med sin andra placering.",
+      "BOARD_FULL": "Brädet är fullt.",
+      "INITIAL_INSTRUCTIONS_choose": "Använd knapparna för att välja om du vill spela först eller som andra spelare.",
+      "INITIAL_INSTRUCTIONS_play_one": "Du får placera högst {{count}} pjäs den här turen. Klicka på pjäsen vid sidan av brädet och sedan på en tom ruta, eller klicka direkt på en tom ruta för att placera en egen pjäs.",
+      "INITIAL_INSTRUCTIONS_play_other": "Du får placera högst {{count}} pjäser den här turen. Klicka på pjäsen vid sidan av brädet och sedan på en tom ruta, eller klicka direkt på en tom ruta för att placera en egen pjäs.",
+      "INITIAL_INSTRUCTIONS_setup_one": "Skapa en grupp med två angränsande pjäser för varje färg, var som helst på brädet ({{count}} pjäs kvar).",
+      "INITIAL_INSTRUCTIONS_setup_other": "Skapa en grupp med två angränsande pjäser för varje färg, var som helst på brädet ({{count}} pjäser kvar).",
+      "INVALID_COLOUR": "Den begärda färgen ({{colour}}) är ogiltig.",
+      "MUST_CHOOSE": "Du måste välja vilken sida du vill spela. Klicka på rätt knapp eller skriv ”swap” för att spela först eller ”pass” för att spela som andra spelare.",
+      "PARTIAL": "Välj var du vill placera den pjäsen.",
+      "SETUP_CHUNKS": "Pjäserna du placerar måste ligga intill varandra, en grupp per spelare.",
+      "SETUP_TOOMANY": "Du får bara placera en grupp med två pjäser per spelare.",
+      "TOO_MANY_one": "Du får placera högst {{count}} pjäs den här turen.",
+      "TOO_MANY_other": "Du får placera högst {{count}} pjäser den här turen.",
+      "VALID_BUT_one": "Det ser giltigt ut hittills. Du kan stanna eller placera {{count}} pjäs till.",
+      "VALID_BUT_other": "Det ser giltigt ut hittills. Du kan stanna eller placera {{count}} pjäser till."
+    },
+    "wyke": {
+      "CELL_CLAIMED": "Rutan {{cell}} har redan tagits och kan inte användas mer.",
+      "DUPLICATE_CELLS": "Du kan inte välja samma ruta flera gånger.",
+      "INITIAL_INSTRUCTIONS": "Välj ett tillgängligt drag i knappraden.",
+      "INVALID_FORMAT": "Ditt drag har ogiltigt format: ”{{move}}”. Det ska börja med dragtypen följd av en lista med rutor inom parentes, till exempel ”3-1 (a1,b2)”.",
+      "INVALID_MOVETYPE": "Draget ”{{move}}” är inte en av de fem tillåtna dragtyperna.",
+      "MOVETYPE_UNAVAILABLE": "Den dragtypen är inte tillgänglig. Välj bara drag som inte är överstrukna.",
+      "PARTIAL": "Fortsätt välja rutor tills draget är klart.",
+      "TOO_FEW_PIECES": "Det finns för få pjäser vid {{where}} för att ta bort {{num}} av dem.",
+      "TOO_MANY_CELLS": "Du har valt fler rutor än dragtypen tillåter.",
+      "TOO_MANY_PIECES": "Det finns för många pjäser vid {{where}} för att lägga till {{num}} till."
+    },
+    "xana": {
+      "INITIAL_INSTRUCTIONS": "Placera pjäser från förrådet på tomma rutor eller egna staplar. Du kan också flytta en stapel genom att klicka på den och sedan på en tom ruta inom räckvidd. Därefter får du om du vill placera en eller två murar på tomma nåbara rutor. Stängda motståndarområden är inte nåbara.",
+      "DROP_MOVE_INSTRUCTIONS": "Klicka på stapeln igen för att placera en ny sten från förrådet. Klicka annars N gånger på en tom ruta inom räckvidd för att flytta N pjäser.",
+      "ENEMY_PIECE": "Du kan inte ändra en motståndarpjäs.",
+      "INVALID_PLAYSECOND": "Du kan inte välja att byta plats från den här ställningen.",
+      "MOVE_NOT_INSIDE_CIRCLE": "Stapeln kan inte flyttas utanför sin cirkel, alltså sin räckvidd.",
+      "MOVE_TO_OCCUPIED_CELL": "Pjäser från en stapel måste flyttas till en tom ruta.",
+      "NOT_ENOUGH_PIECES_TO_MOVE": "Stapeln har inte så många pjäser att flytta.",
+      "NOT_PLACED_ON_FRIEND": "Pjäser får inte flyttas från motståndarens staplar.",
+      "OCCUPIED_WALL": "Murar måste placeras på tomma rutor, inte på rutor där pjäser just fångats.",
+      "PIE_CHOICE": "Spela som andra spelare eller klicka på knappen ”Pie” för att byta färg och spela först. Motståndaren får 0,5 poäng för erbjudandet.",
+      "RESERVE_EMPTY": "Förrådet är tomt. Inga fler placeringar är möjliga.",
+      "SAME_WALL": "Du kan inte placera samma mur två gånger.",
+      "UNACCESSIBLE_PIECE": "Du kan inte placera eller flytta pjäser på onåbara rutor.",
+      "UNACCESSIBLE_WALL": "Du kan inte placera murar på onåbara rutor."
+    },
+    "yavalath": {
+      "BAD_PASS": "Du får bara passa om du har slagits ut.",
+      "INITIAL_INSTRUCTIONS": "Klicka på en tom ruta för att placera en pjäs.",
+      "MUST_BLOCK": "I ett trepersonersspel måste du om möjligt blockera nästa motståndares vinst."
+    },
+    "yonkoma": {
+      "INITIAL_INSTRUCTIONS": "Välj en av dina brickor. Rutorna den får flytta till markeras då med grönt.",
+      "PARTIAL": "Välj rutan att flytta brickan till eller välj din andra bricka i stället.",
+      "NOT_DIAGONAL": "Brickan på {{from}} kan inte nå {{to}}. Den flyttar valfritt antal rutor diagonalt som en löpare i schack och kan inte passera en annan bricka.",
+      "DISTANCE": "Brickan på {{from}} får inte flytta till {{to}}. Draget måste föra den närmare de två motståndarbrickorna så att summan av avstånden till dem minskar, eller behålla summan och föra den längre från din andra bricka.",
+      "NO_PASS": "Du får inte passa när du har ett tillåtet drag.",
+      "MUST_PASS": "Du har inget tillåtet drag. Din tur hoppas över."
     }
   }
 }

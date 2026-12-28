@@ -2911,5 +2911,607 @@
         "name": "Isometrisk: svag höjdskillnad"
       }
     }
+  },
+  "validation": {
+    "_general": {
+      "SELECT_OWN": "Välj en av dina egna pjäser.",
+      "VALID_MOVE": "Det ser ut som ett tillåtet drag."
+    },
+    "_inarow": {
+      "INITIAL_INSTRUCTIONS_CENTRE1": "Placera din första sten i mitten av brädet.",
+      "INITIAL_INSTRUCTIONS_LONGPRO1": "Placera din första sten i mitten av brädet.",
+      "INITIAL_INSTRUCTIONS_PRO1": "Placera din första sten i mitten av brädet.",
+      "INITIAL_INSTRUCTIONS_SWAP5": "Välj en skärningspunkt att placera en sten på, eller passa för att byta färg."
+    },
+    "accasta": {
+      "PARTIAL_FULLSTACK": "Det ser ut som att du vill flytta en hel stapel. Ange destinationen.",
+      "PARTIAL_SUBSTACK_one": "Det ser ut som att du vill flytta den översta pjäsen från stapeln. Ange destinationen.",
+      "PARTIAL_SUBSTACK_other": "Det ser ut som att du vill flytta de översta {{count}} pjäserna från stapeln. Ange destinationen."
+    },
+    "acity": {
+      "LABEL_STASH": "{{player}}s förråd"
+    },
+    "agere": {
+      "FRIENDLY_CAPTURE": "Du får inte täcka dina egna staplar.",
+      "SAME_HEIGHT": "Pjäser får bara flyttas mellan staplar av samma höjd."
+    },
+    "akron": {
+      "CANNOT_MOVE": "Det valda klotet på {{where}} kan inte flyttas.",
+      "CANNOT_PLACE": "{{where}} är ingen giltig plats att lägga ett klot på.",
+      "INVALID_TO": "Det valda klotet på {{from}} kan inte flyttas till {{to}}",
+      "MOVE_TO": "Välj en destination för klotet.",
+      "NO_TOS": "Det valda klotet på {{where}} har inga möjliga destinationer."
+    },
+    "almatafl": {
+      "INITIAL_INSTRUCTIONS": "Välj en pjäs att flytta.",
+      "PARTIAL": "Välj destinationen."
+    },
+    "alta": {
+      "INVALID_VERTEX": "Hörnpunkten {{vertex}} finns inte på brädet."
+    },
+    "anache": {
+      "SUPERKO": "Superko: du får inte upprepa en tidigare brädposition."
+    },
+    "archimedes": {
+      "PARTIAL": "Välj en destination."
+    },
+    "arimaa": {
+      "INITIAL_INSTRUCTIONS_place": "Välj en pjäs från handen att placera på brädet.",
+      "LABEL_STASH": "{{player}}s förråd",
+      "PARTIAL_MOVE": "Välj destinationen."
+    },
+    "armadas": {
+      "place": {
+        "PARTIAL_THREE_ARGS": "Klicka på punkten som du vill att skeppet ska peka mot."
+      },
+      "VALID_PARTIAL_MOVE": "Klicka på punkten som du vill att skeppet ska peka mot."
+    },
+    "atarigo": {
+      "INSTRUCTIONS": "Välj en skärningspunkt att placera en pjäs på.",
+      "SELF_CAPTURE": "Du får inte placera dina stenar så att de slår sig själva."
+    },
+    "ataxx": {
+      "HOLE": "Cellen på {{where}} är blockerad.",
+      "INITIAL_INSTRUCTIONS_PASS": "Du har inga drag och måste därför passa.",
+      "MUST_PASS": "Det enda drag du kan göra är att passa.",
+      "ILLEGAL_PASS": "Du får bara passa om du saknar tillåtna drag."
+    },
+    "atoll": {
+      "INITIAL_INSTRUCTIONS": "Välj en cell att placera en pjäs på."
+    },
+    "ayu": {
+      "INITIAL_INSTRUCTIONS": "Välj en pjäs att flytta.",
+      "INVALID_TO": "Pjäsen på {{from}} kan inte flyttas till {{to}}."
+    },
+    "azacru": {
+      "BAD_PASS": "Du får inte passa när det finns tillåtna drag.",
+      "INITIAL_INSTRUCTIONS": "Välj en sparre att flytta."
+    },
+    "bamboo": {
+      "INITIAL_INSTRUCTIONS": "Välj en tom cell att placera en sten på."
+    },
+    "basalt": {
+      "BAD_PASS": "Du får inte passa så länge du har tillåtna drag."
+    },
+    "bashni": {
+      "INITIAL_INSTRUCTIONS": "Välj en stapel med din pjäs överst att flytta.",
+      "INVALID_MOVE": "Draget verkar inte vara tillåtet. Det är obligatoriskt att slå, och du måste fortsätta så länge fler slag är möjliga.",
+      "VALID_PARTIAL": "Välj en destination. Det är obligatoriskt att slå, och du måste fortsätta så länge fler slag är möjliga."
+    },
+    "biscuit": {
+      "BAD_PASS": "Du får inte passa när det finns tillåtna drag.",
+      "INITIAL_INSTRUCTIONS": "Välj ett kort från handen att placera på brädet."
+    },
+    "blastradius": {
+      "INITIAL_INSTRUCTIONS": "Klicka på en cell för att lägga till en pjäs på brädet."
+    },
+    "blockade": {
+      "INVALID_WALL": "Väggen {{wall}} är inte giltig."
+    },
+    "blooms": {
+      "DESTINATION": "Välj en cell att placera pjäsen på."
+    },
+    "bloqueo": {
+      "PARTIAL_dest": "Välj destinationen."
+    },
+    "boom": {
+      "TOOFAR": "Du kan inte spela ut härifrån."
+    },
+    "boxes": {
+      "INVALID_WALL": "Väggen {{wall}} är inte giltig."
+    },
+    "breakthrough": {
+      "ONLY_FORWARD": "Pjäser får bara flyttas framåt."
+    },
+    "bricka": {
+      "INITIAL_INSTRUCTIONS": "Välj en skärningspunkt att placera en pjäs på."
+    },
+    "buku": {
+      "INVALID_MOVE": "Draget {{move}} är ogiltigt."
+    },
+    "c1": {
+      "INITIAL_INSTRUCTIONS_TWO_MOVE_NO_TILE": "Välj en pjäs att flytta."
+    },
+    "camelot": {
+      "INITIAL_INSTRUCTIONS": "Välj en pjäs att flytta.",
+      "INVALID_TO": "Pjäsen på {{from}} kan inte flyttas till {{to}}."
+    },
+    "catapult": {
+      "BAD_PASS": "Du får inte passa så länge du har tillåtna drag.",
+      "INITIAL_INSTRUCTIONS": "Välj en pjäs att flytta."
+    },
+    "ceph": {
+      "INITIAL_INSTRUCTIONS": "Välj en tom cell."
+    },
+    "chameleon": {
+      "INITIAL_INSTRUCTIONS": "Välj en pjäs att flytta.",
+      "PARTIAL": "Välj en destination."
+    },
+    "cifra": {
+      "INITIAL_INSTRUCTIONS_play": "Välj en pjäs att flytta.",
+      "PARTIAL": "Välj en destination.",
+      "LABEL_STASH": "{{player}}s förråd"
+    },
+    "clearcut": {
+      "INITIAL_INSTRUCTIONS": "Välj en punkt att placera en pjäs på."
+    },
+    "clusterfuss": {
+      "ADJ_ONLY": "Pjäser får bara flyttas till ortogonalt angränsande rutor.",
+      "BAD_PASS": "Du får inte passa när det finns tillåtna drag."
+    },
+    "conect": {
+      "INITIAL_INSTRUCTIONS": "Välj en cell att placera en pjäs på."
+    },
+    "conhex": {
+      "INVALID_VERTEX": "Hörnpunkten {{vertex}} finns inte på brädet."
+    },
+    "conspirateurs": {
+      "BAD_PASS": "Du får inte passa så länge du har tillåtna drag."
+    },
+    "courtesan": {
+      "INITIAL_INSTRUCTIONS": "Välj en av dina pjäser att flytta."
+    },
+    "croda": {
+      "INITIAL_INSTRUCTIONS": "Välj en pjäs att flytta.",
+      "VALID_PARTIAL": "Det ser bra ut hittills. Välj nästa tomma cell att flytta till."
+    },
+    "crosscontrol": {
+      "INITIAL_SETUP": "Ange ett tal för andraspelarens bonuspoäng. Motståndaren väljer att spela först eller som tvåa.",
+      "INSUFFICIENT_LOS": "Du kan inte ersätta en pjäs på {{cell}}. Du kontrollerar inte rutan.",
+      "INVALIDKOMI": "Du måste välja hur många poäng andraspelaren börjar med. Du får inte erbjuda en komi som överstiger antalet celler på brädet plus ett.",
+      "INVALIDPASS": "Du får inte passa medan det finns okontrollerade rutor eller knappen fortfarande går att ta.",
+      "INVALIDPLAYSECOND": "Du kan inte välja att spela som tvåa från den här brädpositionen.",
+      "KOMI_CHOICE": "Du kan antingen göra det första draget på brädet och låta motståndaren behålla bonuspoängen, eller välja ”Spela som tvåa” och ta bonuspoängen själv.",
+      "OPPONENT_CONTROL": "Du får inte placera på den tomma rutan {{cell}}. Motståndaren kontrollerar den."
+    },
+    "crossway": {
+      "INITIAL_INSTRUCTIONS": "Välj en punkt att placera en pjäs på."
+    },
+    "dama": {
+      "INITIAL_INSTRUCTIONS": "Välj en pjäs att flytta.",
+      "VALID_PARTIAL": "Det ser bra ut hittills. Välj nästa tomma cell att flytta till."
+    },
+    "dameo": {
+      "INITIAL_INSTRUCTIONS": "Välj en pjäs att flytta.",
+      "VALID_PARTIAL": "Det ser bra ut hittills. Välj nästa tomma cell att flytta till."
+    },
+    "deckfish": {
+      "BAD_PASS": "Du får inte passa när det finns tillåtna drag.",
+      "INITIAL_MOVE_INSTRUCTIONS": "Klicka på en pjäs att flytta.",
+      "MUST_PASS": "Du måste passa som spelare 1 så att spelare 2 kan börja.",
+      "VALID_PLACEMENT": "Det ser ut som en bra placering."
+    },
+    "dipole": {
+      "PARTIAL": "Välj en destination."
+    },
+    "emergo": {
+      "INITIAL_INSTRUCTIONS_play": "Välj en stapel med din pjäs överst att flytta.",
+      "INVALID_MOVE_play": "Draget verkar inte vara tillåtet. Det är obligatoriskt att slå och du måste slå så många pjäser som möjligt.",
+      "VALID_PARTIAL": "Välj en destination. Det är obligatoriskt att slå och du måste slå så många pjäser som möjligt."
+    },
+    "emu": {
+      "INITIAL_INSTRUCTIONS": "Välj ett kort från handen att placera på brädet.",
+      "LABEL_DISCARD": "Korthög"
+    },
+    "enso": {
+      "INITIAL_INSTRUCTIONS": "Välj en pjäs att flytta.",
+      "PARTIAL": "Välj en destination."
+    },
+    "entropy": {
+      "PARTIAL": "Välj en destination."
+    },
+    "fanorona": {
+      "INITIAL_INSTRUCTIONS": "Klicka på en pjäs att flytta."
+    },
+    "fightopia": {
+      "PARTIAL": "Välj destinationen."
+    },
+    "flume": {
+      "INITIAL_INSTRUCTIONS": "Välj en tom cell."
+    },
+    "fnap": {
+      "LABEL_STASH": "{{player}}s förråd",
+      "MUST_PASS": "Det enda drag du kan göra är att passa."
+    },
+    "frogger": {
+      "LABEL_REMAINING": "Kort i leken",
+      "LABEL_DISCARDS": "Korthög",
+      "LABEL_STASH": "{{player}}s hand"
+    },
+    "go": {
+      "INSTRUCTIONS": "Välj en skärningspunkt att placera en pjäs på.",
+      "INVALID_PLAYSECOND": "Du kan inte välja att spela som tvåa från den här brädpositionen.",
+      "INVALID_PASS": "Du kan inte passa just nu.",
+      "KOMI_CHOICE": "Du kan antingen göra det första draget på brädet och låta motståndaren behålla bonuspoängen (ett heltal), eller välja ”Spela som tvåa” och ta bonuspoängen själv.",
+      "KO": "Ko-regeln: du får inte genast slå tillbaka motståndarens ensamma sten om den just användes för att slå en av dina.",
+      "SELF_CAPTURE": "Du får inte placera dina stenar så att de slår sig själva."
+    },
+    "gonnect": {
+      "INITIAL_INSTRUCTIONS": "Välj en skärningspunkt att placera en pjäs på.",
+      "INVALID_PASS": "Du kan inte passa just nu.",
+      "KO": "Ko-regeln: du får inte genast slå tillbaka motståndarens ensamma sten om den just användes för att slå en av dina.",
+      "SELF_CAPTURE": "Du får inte placera dina stenar så att de slår sig själva."
+    },
+    "guerrilla": {
+      "INITIAL_INSTRUCTIONS_p2": "Välj en pjäs att flytta.",
+      "PARTIAL_p2move": "Välj en destination."
+    },
+    "gyges": {
+      "INITIAL_INSTRUCTIONS_play": "Välj en pjäs att flytta.",
+      "NOT_INHAND": "Du har ingen pjäs av storlek {{size}} att placera.",
+      "LABEL_STASH": "{{player}}s förråd"
+    },
+    "gyve": {
+      "BAD_PASS": "Du får inte passa när det finns tillåtna drag.",
+      "INITIAL_INSTRUCTIONS": "Välj en tom cell att placera en sten på."
+    },
+    "havannah": {
+      "INITIAL_INSTRUCTIONS": "Välj en punkt att placera en pjäs på."
+    },
+    "hens": {
+      "INITIAL_INSTRUCTIONS": "Välj en av dina egna pjäser att flytta.",
+      "ONLY_FORWARD": "Pjäser får bara flyttas framåt.",
+      "VALID_PARTIAL": "Välj en destination."
+    },
+    "hex": {
+      "INITIAL_INSTRUCTIONS": "Välj en punkt att placera en pjäs på."
+    },
+    "hexentafl": {
+      "INITIAL_INSTRUCTIONS": "Välj en pjäs att flytta.",
+      "INVALID_TO": "Pjäsen på {{from}} kan inte flyttas till {{to}}."
+    },
+    "homeworlds": {
+      "attack": {
+        "PARTIAL_ONEARG": "Välj systemet där skeppet finns."
+      },
+      "discover": {
+        "PARTIAL_ONEARG": "Välj systemet där skeppet finns."
+      },
+      "sacrifice": {
+        "PARTIAL_ONEARG": "Välj systemet där skeppet finns."
+      }
+    },
+    "intermedium": {
+      "SOW_TOO_LARGE": "Den aktuella sådden kräver fler pjäser än vad som finns i såddstapeln."
+    },
+    "invector": {
+      "INITIAL_INSTRUCTIONS": "Välj en av dina egna pjäser.",
+      "INVALID_SELECTION": "Klicka på en av dina egna pjäser."
+    },
+    "irensei": {
+      "KO": "Ko-regeln: du får inte genast slå tillbaka motståndarens ensamma sten om den just användes för att slå en av dina."
+    },
+    "jacynth": {
+      "LABEL_REMAINING": "Kort i leken",
+      "LABEL_STASH": "{{player}}s hand"
+    },
+    "kachit": {
+      "INITIAL_INSTRUCTIONS_placed": "Välj en pjäs att flytta.",
+      "PARTIAL_destination": "Välj en destination."
+    },
+    "killallgo": {
+      "HANDICAP_RANGE": "Handikappet måste vara mellan 1 och {{max}} stenar."
+    },
+    "knightline": {
+      "BAD_PASS": "Du får inte passa när det finns tillåtna drag.",
+      "MUST_PASS": "Det enda drag du kan göra är att passa."
+    },
+    "lasca": {
+      "INITIAL_INSTRUCTIONS": "Välj en stapel med din pjäs överst att flytta.",
+      "INVALID_MOVE": "Draget verkar inte vara tillåtet. Det är obligatoriskt att slå, och du måste fortsätta så länge fler slag är möjliga.",
+      "VALID_PARTIAL": "Välj en destination. Det är obligatoriskt att slå, och du måste fortsätta så länge fler slag är möjliga."
+    },
+    "lielow": {
+      "INITIAL_INSTRUCTIONS": "Välj en pjäs att flytta.",
+      "PARTIAL": "Välj en destination.",
+      "TOOFAR": "Du kan inte spela ut härifrån."
+    },
+    "lifeline": {
+      "INITIAL_INSTRUCTIONS": "Välj en cell att placera en pjäs på."
+    },
+    "linage": {
+      "INVALID_PASS": "Du kan inte passa just nu.",
+      "INVALID_PLAYSECOND": "Du kan inte välja att spela som tvåa från den här brädpositionen.",
+      "KOMI_CHOICE": "Du kan antingen göra det första draget på brädet och låta motståndaren behålla bonuspoängen (ett heltal), eller välja ”Spela som tvåa” och ta bonuspoängen själv."
+    },
+    "loa": {
+      "BAD_PASS": "Du får inte passa när det finns tillåtna drag.",
+      "INITIAL_INSTRUCTIONS": "Välj en av dina pjäser att flytta."
+    },
+    "lox": {
+      "INITIAL_INSTRUCTIONS": "Välj en cell att placera en pjäs på."
+    },
+    "magnate": {
+      "LABEL_DECK": "Kort i leken"
+    },
+    "majorities": {
+      "HOLE": "Cellen på {{where}} är blockerad."
+    },
+    "manalath": {
+      "BAD_PASS": "Du får inte passa när det finns tillåtna drag."
+    },
+    "margo": {
+      "CANNOT_PLACE": "{{where}} är ingen giltig plats att lägga ett klot på."
+    },
+    "mattock": {
+      "INITIAL_INSTRUCTIONS_PASS": "Du måste passa som spelare 1 så att spelare 2 kan börja.",
+      "MUST_PASS": "Du måste passa som spelare 1 så att spelare 2 kan börja."
+    },
+    "mchess": {
+      "PARTIAL": "Välj en destination.",
+      "VALID_MOVE_counter": "Det ser ut som ett tillåtet drag."
+    },
+    "meridians": {
+      "SECOND_PLAYER_PASS": "Använd antingen pie-regeln för att spela först eller passa för att spela som tvåa. Om pie-regeln redan har använts kan du bara passa."
+    },
+    "mimic": {
+      "INITIAL_INSTRUCTIONS": "Välj en av dina pjäser att flytta."
+    },
+    "minefield": {
+      "INITIAL_INSTRUCTIONS": "Välj en punkt att placera en pjäs på."
+    },
+    "minimize": {
+      "TOO_MANY_MOVES_START": "I början är bara en placering tillåten."
+    },
+    "mixtour": {
+      "PARTIAL_FULLSTACK": "Det ser ut som att du vill flytta en hel stapel. Ange destinationen.",
+      "PARTIAL_SUBSTACK_one": "Det ser ut som att du vill flytta den översta pjäsen från stapeln. Ange destinationen.",
+      "PARTIAL_SUBSTACK_other": "Det ser ut som att du vill flytta de översta {{count}} pjäserna från stapeln. Ange destinationen."
+    },
+    "monkey": {
+      "PARTIAL": "Välj en destination."
+    },
+    "morphos": {
+      "BAD_PASS": "Du får inte passa när det finns tillåtna drag."
+    },
+    "murus": {
+      "INITIAL_INSTRUCTIONS": "Välj en av dina egna pjäser att flytta."
+    },
+    "nakatta": {
+      "INITIAL_INSTRUCTIONS": "Välj en punkt att placera en pjäs på."
+    },
+    "narrows": {
+      "INITIAL_INSTRUCTIONS": "Välj en av dina egna pjäser.",
+      "INVALID_SELECTION": "Klicka på en av dina egna pjäser."
+    },
+    "necklace": {
+      "INITIAL_INSTRUCTIONS": "Välj en punkt att placera en pjäs på."
+    },
+    "omny": {
+      "FRIENDLY_CAPTURE": "Du får inte täcka dina egna staplar.",
+      "PARTIAL_MOVE": "Välj destinationen.",
+      "SAME_HEIGHT": "Pjäser får bara flyttas mellan staplar av samma höjd."
+    },
+    "onager": {
+      "SUPERKO": "Superko: du får inte upprepa en tidigare brädposition."
+    },
+    "oonpia": {
+      "DESTINATION": "Välj en cell att placera pjäsen på."
+    },
+    "orb": {
+      "INITIAL_INSTRUCTIONS": "Välj en av dina egna pjäser att flytta.",
+      "SEED_PARTIAL": "Välj en destination."
+    },
+    "oust": {
+      "ILLEGAL_PASS": "Du får bara passa om du saknar tillåtna drag.",
+      "INITIAL_INSTRUCTIONS": "Välj en cell att placera en pjäs på."
+    },
+    "owlman": {
+      "INITIAL_INSTRUCTIONS": "Välj en pjäs att flytta.",
+      "PARTIAL": "Välj en destination."
+    },
+    "pacru": {
+      "INITIAL_INSTRUCTIONS": "Välj en sparre att flytta."
+    },
+    "pahtum": {
+      "INITIAL_INSTRUCTIONS_rest": "Välj en tom cell att placera en sten på."
+    },
+    "penguin": {
+      "LABEL_STASH": "{{player}}s förråd"
+    },
+    "pikemen": {
+      "INITIAL_INSTRUCTIONS": "Välj en av dina pjäser att flytta."
+    },
+    "plurality": {
+      "INVALID_PASS": "Du kan inte passa just nu.",
+      "INVALID_PLAYSECOND": "Du kan inte välja att spela som tvåa från den här brädpositionen.",
+      "KOMI_CHOICE": "Du kan antingen göra det första draget på brädet och låta motståndaren behålla bonuspoängen (ett heltal), eller välja ”Spela som tvåa” och ta bonuspoängen själv."
+    },
+    "product": {
+      "TOO_MANY_MOVES_START": "I början är bara en placering tillåten."
+    },
+    "prudh": {
+      "PARTIAL": "Välj en destination."
+    },
+    "pylon": {
+      "ADJ_ONLY": "Pjäser får bara flyttas till ortogonalt angränsande rutor.",
+      "BAD_PASS": "Du får inte passa när det finns tillåtna drag.",
+      "NO_PIECE": "Du har ingen pjäs av storlek {{size}} att placera."
+    },
+    "queensland": {
+      "PARTIAL_MOVE": "Välj destinationen."
+    },
+    "quincunx": {
+      "INITIAL_INSTRUCTIONS": "Välj ett kort från handen att placera på brädet."
+    },
+    "renju": {
+      "INITIAL_INSTRUCTIONS_TARAGUCHI6": "Välj en skärningspunkt att placera en sten på, eller passa för att byta färg.",
+      "RIF4_EXCESS": "Ditt drag innehåller för många objekt.",
+      "RIF42": "Välj en skärningspunkt att placera den sjätte stenen på.",
+      "SOOSYRV3_MORE_other": "Placera ytterligare {{count}} preliminära femtedrag.",
+      "SOOSYRV4_EXCESS": "Ditt drag innehåller för många objekt.",
+      "SOOSYRV42": "Välj en skärningspunkt att placera den sjätte stenen på.",
+      "TARAGUCHI_RESTRICTION5_MORE_other": "Placera ytterligare {{count}} preliminära femtedrag.",
+      "TARAGUCHI6_EXCESS": "Ditt drag innehåller för många objekt.",
+      "TARAGUCHI62": "Välj en skärningspunkt att placera den sjätte stenen på.",
+      "YAMAGUCHI3_MORE_other": "Placera ytterligare {{count}} preliminära femtedrag.",
+      "YAMAGUCHI4_EXCESS": "Ditt drag innehåller för många objekt.",
+      "YAMAGUCHI42": "Välj en skärningspunkt att placera den sjätte stenen på."
+    },
+    "resolve": {
+      "INITIAL_INSTRUCTIONS": "Välj en skärningspunkt att placera en pjäs på."
+    },
+    "reversi": {
+      "ILLEGAL_PASS": "Du får bara passa om du saknar tillåtna drag.",
+      "INITIAL_INSTRUCTIONS": "Välj en cell att placera en pjäs på."
+    },
+    "scaffold": {
+      "INITIAL_INSTRUCTIONS": "Välj en punkt att placera en pjäs på."
+    },
+    "shifty": {
+      "INITIAL_INSTRUCTIONS_PASS": "Du har inga drag och måste därför passa."
+    },
+    "siegeofj": {
+      "INITIAL_INSTRUCTIONS": "Välj ett kort från handen att placera på brädet.",
+      "LABEL_STASH": "{{player}}s hand"
+    },
+    "slither": {
+      "INITIAL_INSTRUCTIONS": "Välj en punkt att placera en pjäs på."
+    },
+    "spire": {
+      "CANNOT_PLACE": "{{where}} är ingen giltig plats att lägga ett klot på."
+    },
+    "spline": {
+      "CANNOT_MOVE": "Det valda klotet på {{where}} kan inte flyttas.",
+      "CANNOT_PLACE": "{{where}} är ingen giltig plats att lägga ett klot på.",
+      "INVALID_TO": "Det valda klotet på {{from}} kan inte flyttas till {{to}}",
+      "MOVE_TO": "Välj en destination för klotet.",
+      "NO_TOS": "Det valda klotet på {{where}} har inga möjliga destinationer."
+    },
+    "sploof": {
+      "CANNOT_PLACE": "{{where}} är ingen giltig plats att lägga ett klot på."
+    },
+    "sponnect": {
+      "INITIAL_INSTRUCTIONS": "Välj en plats att lägga ett klot på."
+    },
+    "spook": {
+      "INITIAL_INSTRUCTIONS_PLACEMENT": "Välj en plats att lägga ett klot på."
+    },
+    "spora": {
+      "INVALID_PLAYSECOND": "Du kan inte välja att spela som tvåa från den här brädpositionen.",
+      "KOMI_CHOICE": "Du kan antingen göra det första draget på brädet och låta motståndaren behålla bonuspoängen (ett heltal), eller välja ”Spela som tvåa” och ta bonuspoängen själv.",
+      "SELF_CAPTURE": "Du får inte placera dina stenar så att de slår sig själva.",
+      "SOW_TOO_LARGE": "Den aktuella sådden kräver fler pjäser än vad som finns i såddstapeln."
+    },
+    "spree": {
+      "CANNOT_PLACE": "{{where}} är ingen giltig plats att lägga ett klot på."
+    },
+    "stairs": {
+      "MUST_PASS": "Det enda drag du kan göra är att passa."
+    },
+    "stapeldammen": {
+      "INITIAL_INSTRUCTIONS": "Välj en stapel med din pjäs överst att flytta.",
+      "INVALID_MOVE": "Draget verkar inte vara tillåtet. Det är obligatoriskt att slå och du måste slå så många pjäser som möjligt.",
+      "VALID_PARTIAL": "Välj en destination. Det är obligatoriskt att slå och du måste slå så många pjäser som möjligt."
+    },
+    "stawvs": {
+      "INITIAL_MOVE_INSTRUCTIONS": "Klicka på en pjäs att flytta.",
+      "VALID_PLACEMENT": "Det ser ut som en bra placering."
+    },
+    "stigmergy": {
+      "INITIAL_SETUP": "Ange ett tal för andraspelarens bonuspoäng. Motståndaren väljer att spela först eller som tvåa.",
+      "INSUFFICIENT_LOS": "Du kan inte ersätta en pjäs på {{cell}}. Du kontrollerar inte rutan.",
+      "INVALIDKOMI": "Du måste välja hur många poäng andraspelaren börjar med. Du får inte erbjuda en komi som överstiger antalet celler på brädet plus ett.",
+      "INVALIDPASS": "Du får inte passa medan det finns okontrollerade rutor eller knappen fortfarande går att ta.",
+      "INVALIDPLAYSECOND": "Du kan inte välja att spela som tvåa från den här brädpositionen.",
+      "KOMI_CHOICE": "Du kan antingen göra det första draget på brädet och låta motståndaren behålla bonuspoängen, eller välja ”Spela som tvåa” och ta bonuspoängen själv.",
+      "OPPONENT_CONTROL": "Du får inte placera på den tomma rutan {{cell}}. Motståndaren kontrollerar den."
+    },
+    "subdivision": {
+      "BAD_PASS": "Du får inte passa när det finns tillåtna drag.",
+      "LABEL_STASH": "{{player}}s förråd",
+      "NO_PIECE": "Du har ingen pjäs av storlek {{size}} att placera."
+    },
+    "surmount": {
+      "BAD_PASS": "Du får inte passa när det finns tillåtna drag."
+    },
+    "symple": {
+      "INITIAL_INSTRUCTIONS": "Klicka på en cell för att lägga till en pjäs på brädet."
+    },
+    "tafl": {
+      "INITIAL_INSTRUCTIONS": "Välj en pjäs att flytta.",
+      "INVALID_DESTINATION": "Pjäsen på {{from}} kan inte flyttas till {{to}}."
+    },
+    "tbt": {
+      "PARTIAL": "Välj en destination."
+    },
+    "terrace": {
+      "INITIAL_INSTRUCTIONS": "Välj en av dina pjäser att flytta."
+    },
+    "tessella": {
+      "INITIAL_INSTRUCTIONS": "Välj en pjäs att flytta."
+    },
+    "thricewise": {
+      "LABEL_DECK": "Kort i leken"
+    },
+    "thuemorsego": {
+      "DECLARE_RANGE": "Handikappet måste vara mellan 1 och {{max}} stenar.",
+      "HANDICAP_RANGE": "Handikappet måste vara mellan 1 och {{max}} stenar."
+    },
+    "tricouleur": {
+      "INITIAL_INSTRUCTIONS_PASS": "Du har inga drag och måste därför passa."
+    },
+    "tumbleweed": {
+      "INITIAL_INSTRUCTIONS_PASS": "Använd antingen pie-regeln för att spela först eller passa för att spela som tvåa. Om pie-regeln redan har använts kan du bara passa.",
+      "PASS_2ND": "Använd antingen pie-regeln för att spela först eller passa för att spela som tvåa. Om pie-regeln redan har använts kan du bara passa."
+    },
+    "twinflames": {
+      "TOO_MANY_MOVES_START": "I början är bara en placering tillåten."
+    },
+    "twixt": {
+      "INVALID_MOVE_SEGMENT": "Draget {{move}} är ogiltigt."
+    },
+    "unane": {
+      "INITIAL_INSTRUCTIONS": "Välj en av dina egna pjäser.",
+      "INVALID_SELECTION": "Klicka på en av dina egna pjäser."
+    },
+    "unlur": {
+      "INITIAL_INSTRUCTIONS_PASSED": "Välj en cell att placera en pjäs på."
+    },
+    "unstack": {
+      "SOW_TOO_LARGE": "Den aktuella sådden kräver fler pjäser än vad som finns i såddstapeln."
+    },
+    "upperhand": {
+      "INITIAL_INSTRUCTIONS": "Välj en plats att lägga ett klot på."
+    },
+    "valley": {
+      "INITIAL_INSTRUCTIONS": "Välj en pjäs att flytta.",
+      "PARTIAL": "Välj destinationen."
+    },
+    "volcano": {
+      "PARTIAL_MOVE": "Välj destinationen."
+    },
+    "waldmeister": {
+      "LABEL_STASH": "{{player}}s förråd",
+      "PARTIAL_MOVE": "Välj destinationen.",
+      "PARTIAL_MOVE_PLACE": "Välj en pjäs från handen att placera på brädet."
+    },
+    "yonmoque": {
+      "PARTIAL": "Välj en destination."
+    },
+    "zola": {
+      "INITIAL_INSTRUCTIONS": "Välj en av dina egna pjäser.",
+      "PARTIAL": "Välj en destination."
+    }
   }
 }

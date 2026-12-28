@@ -2932,25 +2932,93 @@
       "UNOCCUPIED": "Cellen {{where}} är inte upptagen.",
       "MOVE_EMPTY": "Du måste flytta till en tom cell.",
       "MOVE_OCCUPIED": "Du måste flytta till en upptagen cell.",
-      "MOVE_OPP": "Du kan inte flytta till en motståndares pjäs."
+      "MOVE_OPP": "Du kan inte flytta till en motståndares pjäs.",
+      "OCCUPIED_MOVE": "Pjäsen måste flyttas till en upptagen ruta.",
+      "INVALID_DRAGON_TO": "Den draken kan inte flyttas till {{to}}.",
+      "MOVE4CAPTURE": "Du angav ett vanligt drag, men {{where}} är upptagen.",
+      "NEED_DESTINATION": "Ange destinationen.",
+      "NO_MOVES": "Pjäsen på {{where}} har inga tillåtna drag.",
+      "NOLOS": "Det finns ingen siktlinje mellan {{from}} och {{to}}.",
+      "NORMALISE": "Draget behöver normaliseras. Försök med {{normalised}}.",
+      "NONEXISTENT": "Försöker använda en pjäs eller stapel som inte finns på {{where}}.",
+      "NOPIECES": "Du har inga pjäser att placera.",
+      "NOT_ORTH": "Rutorna {{from}} och {{to}} är inte ortogonalt angränsande.",
+      "NOT_ORTH_OR_DIAG": "Rutorna {{from}} och {{to}} är varken ortogonalt eller diagonalt angränsande.",
+      "OBSTRUCTED": "Det finns ett hinder på {{obstruction}} mellan {{from}} och {{to}}.",
+      "OCCUPIED": "Cellen {{where}} är redan upptagen.",
+      "SAME_FROM_TO": "Cellerna ”från” och ”till” måste vara olika.",
+      "SELFCAPTURE": "Du kan inte slå dina egna pjäser.",
+      "UNCONTROLLED": "Du kan inte flytta pjäser som du inte kontrollerar.",
+      "UNKNOWN_CLICK": "Jag vet inte hur det klicket ska tolkas.",
+      "INITIAL_UNDO": "Du kan inte ångra spelets startposition.",
+      "MOVES_GAMEOVER": "Du kan inte göra drag i avslutade spel.",
+      "MOVES_INVALID": "Draget ”{{move}}” är ogiltigt. Kontrollera reglerna och försök igen.",
+      "MOVES_SIMULTANEOUS_PARTIAL": "I samtidiga spel måste båda spelarnas drag skickas in samtidigt."
     },
     "_inarow": {
       "INITIAL_INSTRUCTIONS_CENTRE1": "Placera din första sten i mitten av brädet.",
       "INITIAL_INSTRUCTIONS_LONGPRO1": "Placera din första sten i mitten av brädet.",
       "INITIAL_INSTRUCTIONS_PRO1": "Placera din första sten i mitten av brädet.",
-      "INITIAL_INSTRUCTIONS_SWAP5": "Välj en skärningspunkt att placera en sten på, eller passa för att byta färg."
+      "INITIAL_INSTRUCTIONS_SWAP5": "Välj en skärningspunkt att placera en sten på, eller passa för att byta färg.",
+      "CANNOT_PASS": "Du får inte passa under de två första dragen efter öppningsfasen.",
+      "CANNOT_SWAP": "Du får inte byta färg just nu.",
+      "CENTRE_OFFCENTRE": "Du måste placera din första sten i mitten av brädet i den vanliga öppningen.",
+      "EXCESS": "Du har placerat för många stenar. Du får bara placera 1 sten.",
+      "INITIAL_INSTRUCTIONS": "Välj en skärningspunkt att placera en sten på.",
+      "INITIAL_INSTRUCTIONS_LONGPRO3": "Välj en skärningspunkt att placera en sten på. Draget måste vara minst fyra skärningspunkter från brädets mitt.",
+      "INITIAL_INSTRUCTIONS_PRO3": "Välj en skärningspunkt att placera en sten på. Draget måste vara minst tre skärningspunkter från brädets mitt.",
+      "INITIAL_INSTRUCTIONS_SWAP1ST1": "Välj en skärningspunkt att placera en sten på. Motståndaren kan byta färg nästa drag.",
+      "INITIAL_INSTRUCTIONS_SWAP1ST2": "Du kan placera en sten för att fortsätta som spelare 2 eller passa och byta färg för att spela som spelare 1.",
+      "INITIAL_INSTRUCTIONS_SWAP21": "Placera tre stenar på brädet",
+      "INITIAL_INSTRUCTIONS_SWAP22": "Du kan antingen (1) placera en sten och fortsätta som spelare 2, (2) passa och byta färg för att spela som spelare 1 eller (3) placera två stenar till och låta motståndaren välja spelare 1 eller 2.",
+      "INITIAL_INSTRUCTIONS_SWAP23": "Du kan placera en sten för att fortsätta som spelare 1 eller passa och byta färg för att spela som spelare 2.",
+      "LONGPRO_RESTRICTION_FIRST": "Du måste placera din första sten i mitten av brädet i den långa proöppningen.",
+      "LONGPRO_RESTRICTION_THIRD": "Din tredje sten måste vara minst fyra skärningspunkter från brädets mitt i den långa proöppningen.",
+      "NO_MOVELIST": "Draglistan är inte tillgänglig under det här öppningsdraget. Klicka på brädet för att placera stenar.",
+      "PRO_RESTRICTION_FIRST": "Du måste placera din första sten i mitten av brädet i proöppningen.",
+      "PRO_RESTRICTION_THIRD": "Din tredje sten måste vara minst tre skärningspunkter från brädets mitt i proöppningen.",
+      "SELF_CAPTURE_FORBIDDEN": "I den här varianten får du inte placera så att du slår dig själv.",
+      "SWAP2_CAPTURE": "Den här placeringen leder till ett slag.",
+      "SWAP21_EXCESS": "Du har placerat för många stenar. Du får bara placera 3 stenar.",
+      "SWAP21_one": "Placera 1 sten till på brädet.",
+      "SWAP21_other": "Placera ytterligare {{count}} stenar på brädet.",
+      "SWAP22_EXCESS": "Du har placerat för många stenar. Du får bara placera 2 stenar.",
+      "SWAP22_PARTIAL": "Slutför draget för att fortsätta som spelare 2 eller placera en sten till och låt motståndaren välja spelare 1 eller 2."
     },
     "accasta": {
       "PARTIAL_FULLSTACK": "Det ser ut som att du vill flytta en hel stapel. Ange destinationen.",
       "PARTIAL_SUBSTACK_one": "Det ser ut som att du vill flytta den översta pjäsen från stapeln. Ange destinationen.",
-      "PARTIAL_SUBSTACK_other": "Det ser ut som att du vill flytta de översta {{count}} pjäserna från stapeln. Ange destinationen."
+      "PARTIAL_SUBSTACK_other": "Det ser ut som att du vill flytta de översta {{count}} pjäserna från stapeln. Ange destinationen.",
+      "INITIAL_INSTRUCTIONS": "Välj den nedersta pjäsen i delstapeln du vill flytta.",
+      "INVALID_SIZE": "I draget ”{{move}}” innehåller steget ”{{step}}” ett ogiltigt antal pjäser att flytta. Om du flyttar hela stapeln ska du utelämna antalet.",
+      "MORE_THAN_THREE": "I draget ”{{move}}” skulle steget ”{{step}}” skapa en stapel med fler än 3 pjäser av samma färg.",
+      "SOURCE_EMPTY": "I draget ”{{move}}” har du inga pjäser kvar att flytta när du kommer till steget ”{{step}}”.",
+      "TOOFAR": "I draget ”{{move}}” försöker steget ”{{step}}” flytta längre än tillåtet.",
+      "TOOHIGH": "I draget ”{{move}}” skulle steget ”{{step}}” skapa en stapel med fler än sex pjäser.",
+      "USEMINUS": "Använd ett minustecken i steget {{step}} när du flyttar till en tom cell.",
+      "USEPLUS": "Använd ett plustecken i steget {{step}} när du flyttar till en befintlig stapel."
     },
     "acity": {
-      "LABEL_STASH": "{{player}}s förråd"
+      "LABEL_STASH": "{{player}}s förråd",
+      "BAD_DOME": "Kupoler får bara placeras på brickor av samma färg om inte alla sådana placeringar bryter vägnätet.",
+      "BAD_TOWER": "Torn får bara placeras på brickor av sin egen färg, på svarta brickor eller på brickor som redan har två tillåtna byggnader.",
+      "BROKEN_ROAD": "Att placera en pjäs på {{where}} skulle bryta vägnätet.",
+      "CLAIM_TOWERS": "Du får bara ta torn.",
+      "CLAIM_ENDS_GAME": "Du får inte ta ett torn vid spelets sista placering.",
+      "DOUBLE_CLAIM": "Tornet på {{where}} har redan tagits.",
+      "INITIAL_INSTRUCTIONS": "Välj en pjäs från ditt förråd eller skriv ”pass” om du saknar tillåtna drag.",
+      "INVALID_PIECE": "Du har ingen {{piece}} i förrådet att placera.",
+      "ISOLATED": "Att placera en pjäs på {{where}} skulle skära av en annan pjäs från vägnätet.",
+      "MARKER": "Du får inte bygga på tomten med färgsymbolen förrän alla andra byggbara tomter på brickan är upptagna.",
+      "NO_MORE_CLAIMS": "Du har redan tagit tre torn. Du får inte ta fler.",
+      "PARTIAL_MOVE": "Välj tomten där du vill bygga.",
+      "VALID_W_CLAIMS": "Det ser ut som ett tillåtet drag. Du kan också välja att ta ett torn."
     },
     "agere": {
       "FRIENDLY_CAPTURE": "Du får inte täcka dina egna staplar.",
-      "SAME_HEIGHT": "Pjäser får bara flyttas mellan staplar av samma höjd."
+      "SAME_HEIGHT": "Pjäser får bara flyttas mellan staplar av samma höjd.",
+      "ADJACENCY": "Du kan bara slå angränsande staplar.",
+      "EMPTY_MOVE": "Du får inte flytta till en tom ruta."
     },
     "akron": {
       "CANNOT_MOVE": "Det valda klotet på {{where}} kan inte flyttas.",
@@ -3695,6 +3763,20 @@
     },
     "yodd": {
       "TOO_MANY_MOVES": "Endast en eller två placeringar är tillåtna."
+    },
+    "abande": {
+      "DISCONNECTEDMOVE": "Ett drag från {{from}} till {{to}} skulle bryta bandet.",
+      "DISCONNECTEDPLACE": "Att placera en pjäs på {{where}} skulle bryta bandet.",
+      "INITIAL_INSTRUCTIONS": "Placera en pjäs på en tom ruta som är förbunden med de andra pjäserna.",
+      "INVALIDPASS": "Du kan inte passa medan du har pjäser på handen.",
+      "MOVE2CONTROLLED": "Du kan inte slå dina egna staplar.",
+      "MOVE2EMPTY": "Du kan inte flytta till tomma rutor.",
+      "PARTIAL": "Det är möjligt att du försöker flytta en stapel. Ange destinationen.",
+      "TOOEARLY": "Du kan inte flytta förrän den första spelaren har placerat två pjäser.",
+      "TOOEARLY_libre": "Du kan inte flytta förrän fyra stenar har placerats på brädet.",
+      "TOOFAR": "Du kan bara flytta till en angränsande cell. {{to}} ligger inte intill {{from}}.",
+      "TOOHIGH": "En flytt från {{from}} till {{to}} skulle skapa en stapel med fler än tre pjäser.",
+      "TRIPLESTACK": "Du kan inte flytta staplar med tre pjäser."
     }
   }
 }

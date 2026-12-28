@@ -3576,7 +3576,42 @@
       "LABEL_REMAINING": "Kort i leken",
       "LABEL_DISCARDS": "Korthög",
       "LABEL_STASH": "{{player}}s hand",
-      "NO_SUCH_HAND_CARD": "Kortet ”{{card}}” verkar inte finnas på din hand."
+      "NO_SUCH_HAND_CARD": "Kortet ”{{card}}” verkar inte finnas på din hand.",
+      "CARD_FIRST": "Välj ett kort från handen innan du flyttar en groda framåt.",
+      "CARD_NEXT": "Du kan klicka på ett kort i draghögen för att lägga det på handen eller skicka in ditt drag.",
+      "CARD_NEXT_OR": "Du kan klicka på ett kort i draghögen för att lägga det på handen eller påbörja ett nytt drag.",
+      "INITIAL_INSTRUCTIONS": "Klicka på ett kort på handen för att flytta en groda framåt.",
+      "LATER_INSTRUCTIONS": "Klicka på ett kort på handen för att flytta en groda framåt, eller klicka på en groda för att flytta den bakåt och eventuellt dra ett kort från draghögen.",
+      "INVALID_MARKET_CARD": "Kortet du väljer från högen får inte innehålla den färg som din groda landade på.",
+      "INVALID_FROG": "Du får bara flytta dina egna grodor.",
+      "INVALID_HOP_FORWARD": "När du flyttar framåt måste din groda landa på den första lediga platsen med den aktuella kortfärgen.",
+      "INVALID_HOP_FORWARD_ADVANCED": "Enligt de avancerade reglerna måste din groda, när du spelar ett kort med två färger från handen, landa på den första lediga platsen med någon av färgerna. Du väljer inte färg. Om båda färgerna finns på samma kort på brädet, alltså i samma kolumn, får du välja endera platsen.",
+      "INVALID_HOP_BACKWARD": "När din groda hoppar bakåt måste den landa på närmaste lediga kort. Om det finns flera lediga platser i den kolumnen får du välja vilken som helst.",
+      "INVALID_HOP_BACKWARD_EXCUSE": "Din groda kan inte hoppa bakåt från Excuse.",
+      "INVALID_MOVE": "Det gick inte att tolka draget ”{{move}}”.",
+      "LABEL_MARKET": "Draghög",
+      "MISPLACED_REFILL": "Begär påfyllning innan du flyttar en groda bakåt.",
+      "MUST_HOP_FORWARD": "När du använder ett kort från handen måste din groda hoppa framåt.",
+      "MUST_MOVE": "Din groda måste flytta till ett annat kort eller en annan kolumn.",
+      "MUST_PASS": "Du måste passa så att en annan spelare kan avsluta sin tur.",
+      "NO_CARDS_FOR_REFILL": "Det finns inga kort kvar att fylla på draghögen med.",
+      "NO_CARDS_BLOCKED": "Om du vid början av din tur inte har några kort på handen, ingen av dina grodor kan flytta bakåt och draghögen är tom måste du passa.",
+      "NO_CHOICE_BLOCKED": "Om du vid början av din tur inte har några kort på handen och ingen av dina grodor kan flytta bakåt måste du dra ett kort från draghögen och avsluta din tur.",
+      "NO_MOVE_BLOCKED": "Du kan inte flytta efter att ha tagit ett kort för att du var blockerad.",
+      "NO_PASSING": "I Frogger finns det egentligen ingen möjlighet att passa. Om du är blockerad måste du dra ett kort från draghögen.",
+      "NO_REFILLS": "Drag­högen får inte fyllas på i den här varianten.",
+      "NO_RETURN": "Grodor får inte lämna mål när de väl har nått dit.",
+      "NO_SUCH_MARKET_CARD": "Kortet ”{{card}}” verkar inte finnas i draghögen.",
+      "OFF_BOARD": "Grodor måste placeras i mål, på Excuse eller på platser med kortfärger.",
+      "OFFSIDES": "Klicka på platsen med önskad kortfärg, inte på informationsikonerna på den översta raden.",
+      "PIECE_NEXT": "Klicka på en groda för att flytta den.",
+      "PLACE_NEXT": "Klicka på en ny plats för din groda.",
+      "TOO_HOPPY": "Du får inte göra fler än {{count}} drag under din tur.",
+      "TOO_EARLY_FOR_REFILL": "Skicka in din begäran om påfyllning innan du gör dina återstående drag.",
+      "TOO_LATE_FOR_BLOCKED": "Du räknas inte som blockerad om du redan har flyttat under den här turen.",
+      "TOO_LATE_FOR_REFILL": "Du behöver inte begära påfyllning av draghögen efter ditt tredje drag. Den fylls på automatiskt när du skickar in draget.",
+      "VALID_REFILL_one": "Skicka in ditt drag för att fylla på högen. Du får automatiskt en ny tur med ett drag kvar i din påbörjade tur och kan också passa.",
+      "VALID_REFILL_other": "Skicka in ditt drag för att fylla på högen. Du får automatiskt en ny tur med {{count}} drag kvar i din påbörjade tur och kan också passa."
     },
     "go": {
       "INSTRUCTIONS": "Välj en skärningspunkt att placera en pjäs på.",
@@ -3585,7 +3620,9 @@
       "KOMI_CHOICE": "Du kan antingen göra det första draget på brädet och låta motståndaren behålla bonuspoängen (ett heltal), eller välja ”Spela som tvåa” och ta bonuspoängen själv.",
       "KO": "Ko-regeln: du får inte genast slå tillbaka motståndarens ensamma sten om den just användes för att slå en av dina.",
       "SELF_CAPTURE": "Du får inte placera dina stenar så att de slår sig själva.",
-      "INVALID_KOMI": "Du måste välja ett tal i steg om 0,5 (till exempel 4 eller 4,5) att lägga till andraspelarens poäng."
+      "INVALID_KOMI": "Du måste välja ett tal i steg om 0,5 (till exempel 4 eller 4,5) att lägga till andraspelarens poäng.",
+      "INITIAL_SETUP": "Välj hur många poäng som ska läggas till den andra spelarens poäng, så väljer nästa spelare sida. Här används kinesiska områdesregler. Poängen baseras på vem som för närvarande äger områdena. Superko förhindrar upprepningar. Spelarna måste fånga alla döda stenar innan spelet avslutas med två passningar i följd.",
+      "CYCLE": "En tidigare ställning får inte upprepas. Superko gäller."
     },
     "gonnect": {
       "INITIAL_INSTRUCTIONS": "Välj en skärningspunkt att placera en pjäs på.",
@@ -3595,7 +3632,10 @@
     },
     "guerrilla": {
       "INITIAL_INSTRUCTIONS_p2": "Välj en pjäs att flytta.",
-      "PARTIAL_p2move": "Välj en destination."
+      "PARTIAL_p2move": "Välj en destination.",
+      "INITIAL_INSTRUCTIONS_p1": "Välj var du vill placera din första upprorsman.",
+      "PARTIAL_p1second": "Välj var du vill placera din andra upprorsman.",
+      "PARTIAL_p2cap": "Välj ett mål. Du måste fortsätta fånga."
     },
     "gyges": {
       "INITIAL_INSTRUCTIONS_play": "Välj en pjäs att flytta.",
@@ -4089,7 +4129,13 @@
     "garden": {
       "INITIAL_INSTRUCTIONS_normal": "Välj vilket frö du vill plantera.",
       "INITIAL_INSTRUCTIONS_start": "Välj vilket frö du vill plantera.",
-      "INVALID_COLOUR": "De enda giltiga färgerna är ”w” och ”b”. Du angav ”{{colour}}”."
+      "INVALID_COLOUR": "De enda giltiga färgerna är ”w” och ”b”. Du angav ”{{colour}}”.",
+      "BAD_PLACE_normal": "Du måste plantera frön direkt intill befintliga växter i vågrät eller lodrät riktning.",
+      "BAD_PLACE_start": "Under spelets fyra första drag får du INTE plantera ett frö direkt intill en befintlig växt i vågrät eller lodrät riktning.",
+      "SELECT_CELL_normal": "Välj en odlingsruta direkt intill en befintlig växt i vågrät eller lodrät riktning på brädet längst ner till höger.",
+      "SELECT_CELL_start": "Välj en odlingsruta som INTE ligger direkt intill en befintlig växt i vågrät eller lodrät riktning på brädet längst ner till höger.",
+      "SELECT_COLOUR": "Välj fröet du vill plantera.",
+      "WRONG_BOARD": "Du får bara välja odlingsrutor på brädet längst ner till höger. De andra tre visar vad som hände under föregående tur."
     },
     "halma": {
       "BAD_MOVE": "Den här förflyttningen är otillåten!"
@@ -4685,6 +4731,50 @@
       "INITIAL_INSTRUCTIONS": "Placera en sten i ett öppet område eller välj en av dina stenar att flytta.",
       "NO_RESERVE": "Du har inga stenar kvar i förrådet.",
       "PARTIAL_MOVE": "Välj ett mål som är en storlek större."
+    },
+    "frames": {
+      "INITIAL_INSTRUCTIONS": "Klicka på en tom ruta för att lägga till en pjäs på brädet."
+    },
+    "furl": {
+      "CAPTURE4UNFURL": "Du angav en utfällning med fångst, men {{to}} är inte upptagen av motståndaren. Använd ”>” för utfällning utan fångst.",
+      "FURL4UNFURL": "Du angav ett hopfällningsdrag med ”<”, men den valda stapeln är {{size}} hög, vilket är mer än 1.",
+      "INITIAL_INSTRUCTIONS": "Välj en pjäs att fälla ihop eller en stapel att fälla ut.",
+      "INVALID_FURL": "Det går inte att fälla ihop från {{from}} till {{to}}. Du får bara fälla ihop mot en ruta där du har minst två enskilda pjäser i en obruten linje.",
+      "INVALID_UNFURL": "Det går inte att fälla ut från {{from}} till {{to}}. Du får bara fälla ut mot en tom ruta eller en av motståndarens staplar exakt {{size}} rutor bort. Mellanliggande rutor måste vara tomma.",
+      "NO_FURLS": "Det finns inga möjliga hopfällningsdrag från pjäsen vid {{from}}.",
+      "NO_UNFURLS": "Det finns inga möjliga utfällningsdrag från stapeln vid {{from}}.",
+      "PARTIAL_FURL": "Välj ett mål för hopfällningen.",
+      "PARTIAL_UNFURL": "Välj ett mål för utfällningen.",
+      "UNFURL4CAPTURE": "Du angav en utfällning utan fångst, men en fångst är möjlig vid {{to}}. Använd ”x” för att ange fångst.",
+      "UNFURL4FURL": "Du angav en utfällning med ”>”, men den valda stapeln är bara 1 hög."
+    },
+    "gess": {
+      "CAPTURE4MOVE": "Du angav en fångst, men målet med centrum vid {{to}} leder inte till någon fångst. Använd ”-” för en förflyttning utan fångst.",
+      "FROM_CENTRE_ONLY": "Den valda 3x3-pjäsen med centrum vid {{cell}} innehåller bara en sten i mitten och kan därför inte flytta.",
+      "FROM_EMPTY": "Den valda 3x3-pjäsen med centrum vid {{cell}} innehåller inga stenar.",
+      "FROM_ENEMY": "Den valda 3x3-pjäsen med centrum vid {{cell}} innehåller motståndarens stenar.",
+      "INITIAL_INSTRUCTIONS": "Välj mitten av en 3x3-pjäs att flytta.",
+      "INVALID_MOVE": "Den valda 3x3-pjäsen med centrum vid {{from}} kan inte flytta till {{to}}.",
+      "MOVE4CAPTURE": "Du angav en förflyttning, men målet med centrum vid {{to}} leder till fångster. Använd ”x” för att ange fångst.",
+      "POTENTIAL_MOVE": "Det ser bra ut hittills. Ange platsen du vill flytta 3x3-pjäsen till.",
+      "TOO_MANY_MOVES": "Du har redan valt en pjäs att flytta."
+    },
+    "gliss": {
+      "BAD_BASE": "Du får inte placera en bas vid {{where}}. Baser får inte ligga direkt intill egna pjäser i vågrät eller lodrät riktning.",
+      "BAD_DEST": "Seglaren vid {{from}} kan inte nå {{to}}.",
+      "INITIAL_INSTRUCTIONS": "Välj en tom ruta för att placera en bas, där rutan blir basens övre vänstra hörn, eller välj kärnan i en seglare att flytta.",
+      "NO_GLIDER": "Det gick inte att hitta någon seglarkärna som du kontrollerar vid {{where}}.",
+      "NO_MOVES": "Seglaren vid {{where}} har inga tillåtna drag.",
+      "PARTIAL": "Välj en av de markerade rutorna för att flytta seglaren. Om ett fält visas vid brädets kant kan du klicka på det för att flytta seglaren ut från brädet."
+    },
+    "gorogo": {
+      "INITIAL_INSTRUCTIONS_play": "Välj en ruta för att placera en vanlig pjäs eller klicka på en av dina henge-pjäser för att placera den i stället.",
+      "INITIAL_INSTRUCTIONS_setup": "Välj en ruta för att placera en henge-pjäs.",
+      "INVALID_MOVE": "Draget {{move}} är ogiltigt. Du får inte placera en vanlig pjäs på en plats utan friheter, om inte placeringen fångar en pjäs och skapar en frihet.",
+      "NO_PIECES_neutral": "Du har inga henge-pjäser på handen.",
+      "NO_PIECES_normal": "Du har inga vanliga pjäser kvar.",
+      "PARTIAL": "Välj rutan där du vill placera henge-pjäsen.",
+      "LABEL_NEUTRAL": "{{player}}s neutrala pjäser"
     }
   }
 }

@@ -3366,10 +3366,20 @@
     },
     "catapult": {
       "BAD_PASS": "Du får inte passa så länge du har tillåtna drag.",
-      "INITIAL_INSTRUCTIONS": "Välj en pjäs att flytta."
+      "INITIAL_INSTRUCTIONS": "Välj en pjäs att flytta.",
+      "BAD_CAPTURE": "Ett fångande drag måste landa på eller passera över minst en motståndarpjäs, får inte passera över egna pjäser och får inte överskrida räckvidden.",
+      "BAD_MOVE": "Ett drag utan fångst måste gå mot motståndarens hörn, får inte landa på eller passera över andra pjäser och får inte överskrida räckvidden.",
+      "NO_DAGGER": "Du får inte göra flera drag om du inte har dolken.",
+      "PARTIAL_DAGGER": "Draget verkar giltigt. Eftersom du har dolken kan du göra ett andra drag nu och lämna dolken till motståndaren, eller klicka på ”Slutför drag” för att passa och behålla dolken till senare."
     },
     "ceph": {
-      "INITIAL_INSTRUCTIONS": "Välj en tom cell."
+      "INITIAL_INSTRUCTIONS": "Välj en tom cell.",
+      "DUPLICATECAP": "Du kan inte fånga samma pjäs mer än en gång.",
+      "NOTADJACENT": "Du kan bara fånga pjäser direkt intill din placerade pjäs i vågrät eller lodrät riktning.",
+      "PARTIAL_ONECAP": "Välj minst en angränsande pjäs till att fånga.",
+      "PARTIAL_PRECAP": "Välj en pjäs att fånga.",
+      "TOOHIGH_six": "De pjäser du fångar får tillsammans ha högst värdet sex.",
+      "TOOHIGH_twelve": "De pjäser du fångar får tillsammans ha högst värdet tolv."
     },
     "chameleon": {
       "INITIAL_INSTRUCTIONS": "Välj en pjäs att flytta.",
@@ -4216,7 +4226,91 @@
       "BAD_RETREAT": "Pjäser får bara retirera om de står intill minst en motståndarpjäs.",
       "FIXED_TOWNS": "Städer kan inte flyttas.",
       "FORWARD_ONLY": "Pjäser får bara flytta framåt, utom vid sidledes fångst eller reträtt.",
-      "HOMECELL": "Du får bara placera din stad på din hemrad och inte i hörnen."
+      "HOMECELL": "Du får bara placera din stad på din hemrad och inte i hörnen.",
+      "INITIAL_INSTRUCTIONS_placed": "Välj en av dina soldater att flytta eller en motståndarpjäs att fånga med kanoneld.",
+      "INITIAL_INSTRUCTIONS_towns": "Välj en ruta på den bakre raden för att placera din stad.",
+      "LATERAL_MOVEMENT": "Pjäser får bara flytta i sidled när de fångar.",
+      "NOCANNON_CAPTURE": "Pjäsen är inte inom räckhåll för någon av dina kanoner.",
+      "NOCANNON_MOVE": "Det finns ingen kanon som kan flytta den pjäsen på det sättet.",
+      "PARTIAL": "Ange ett mål.",
+      "RETREAT_DISTANCE": "Du måste retirera två hela rutor.",
+      "RETREAT_EMPTY": "Du måste retirera till en tom ruta.",
+      "TOOFAR": "Du får bara flytta en ruta i taget, utom vid reträtt.",
+      "UNCONTROLLED": "Du kan inte styra motståndarens pjäser. Klicka på pjäsen igen om du försöker fånga den med en kanon."
+    },
+    "canoe": {
+      "SETUP_INSTRUCTIONS": "Placera dina sex kuber på banken och skicka sedan in.",
+      "STYMIE_ROLL": "Stymie! Välj om du vill slå en eller två tärningar.",
+      "INITIAL_INSTRUCTIONS": "Välj en tärning, sedan en kub eller uppsättning och därefter ett mål.",
+      "NO_PASS": "Du får bara passa om du ännu inte har påbörjat ett drag och inga tillåtna drag finns.",
+      "BAD_ROLL": "Du får bara slå när Stymie gäller och inga tärningar visas.",
+      "BAD_SETUP": "Ogiltig placering vid uppställningen: {{part}}.",
+      "BAD_FACE": "{{face}} är ingen giltig kubsida.",
+      "BAD_SETUP_CELL": "{{cell}} är ingen giltig bankruta för uppställningen.",
+      "DUP_CELL": "Du har redan placerat en kub vid {{cell}}.",
+      "BAD_FACE_COUNT": "Du har ingen ytterligare kub med sidan {{face}} att placera.",
+      "SETUP_PARTIAL": "Fortsätt placera kuber på din bank.",
+      "SETUP_COMPLETE": "Alla sex kuber är placerade. Granska uppställningen och skicka sedan in.",
+      "TOO_MANY_SETUP": "Du får bara placera sex kuber under uppställningen.",
+      "SETUP_INCOMPLETE": "Du måste placera alla sex kuber innan du skickar in.",
+      "VALID_PARTIAL": "Fortsätt ditt drag.",
+      "INVALID_MOVE": "{{move}} är inget tillåtet drag.",
+      "MUST_USE_BOTH_DICE": "Du måste använda båda tärningarna eller ingen av dem.",
+      "NO_COMBINED_MOVES": "Du har inga uppsättningar som kan flytta med tärningarnas sammanlagda värde ({{die}}).",
+      "SETUP_HAND": "Ställ upp tärningarna"
+    },
+    "carnac": {
+      "INVALID_ORIENTATION": "{{orient}} är ingen giltig placering. Använd siffrorna för ovansidan och framsidan tillsammans, 11, 12, 21 eller 22.",
+      "INVALID_PASS": "Du får inte passa nu.",
+      "INVALID_TIP": "{{move}} är ingen giltig tippning och placering.",
+      "NO_RESERVE": "Det finns inga megaliter kvar i förrådet.",
+      "NOT_PLACE_PHASE": "Du måste tippa och placera eller passa. Du kan inte placera en megalit nu.",
+      "SELECT_CELL": "Välj en tom ruta för megaliten.",
+      "SELECT_ORIENTATION": "Välj en placering genom att ange färgerna på ovansidan och sydsidan, och välj sedan en tom ruta.",
+      "TIP_OR_PASS": "Tippa den markerade megaliten och placera sedan en egen, eller passa. Ange tippriktningen med en knapp eller genom att klicka på en ruta längs riktningen.",
+      "TIP_THEN_PLACE": "Välj nu en placering för din megalit."
+    },
+    "catchup": {
+      "INITIAL_INSTRUCTIONS_one": "Placera {{count}} pjäs på brädet.",
+      "INITIAL_INSTRUCTIONS_other": "Placera upp till {{count}} pjäser på brädet.",
+      "MAKE_MORE_MOVES_one": "Placera {{count}} pjäs till eller avsluta din omgång.",
+      "MAKE_MORE_MOVES_other": "Placera upp till {{count}} pjäser till eller avsluta din omgång.",
+      "TOO_MANY_MOVES_one": "Du får bara placera {{count}} pjäs på brädet.",
+      "TOO_MANY_MOVES_other": "Du får bara placera upp till {{count}} pjäser på brädet."
+    },
+    "catsdogs": {
+      "INITIAL_INSTRUCTIONS": "Placera en egen pjäs som inte ligger direkt intill en motståndarpjäs i vågrät eller lodrät riktning.",
+      "INVALID_MOVE": "Den valda rutan får inte ligga direkt intill en motståndarpjäs i vågrät eller lodrät riktning.",
+      "INIT_NO_CENTER": "Det första draget får inte vara i mitten av brädet",
+      "INIT_CENTER": "Det första draget måste vara i mitten av brädet",
+      "PLY_2_NO_CENTER": "Det andra draget får inte vara i mitten av brädet"
+    },
+    "ccorridor": {
+      "DEAD_ZONE": "En bricka vid {{where}} kan omöjligen ge poäng.",
+      "ILLEGAL_PLACEMENT": "En bricka vid {{where}} blockerar korridoren.",
+      "INITIAL_INSTRUCTIONS": "Välj en plats för en bricka."
+    },
+    "chase": {
+      "BALANCE_LOWEST": "När du balanserar måste du välja en pjäs med lägst hastighet. Pjäsen vid {{where}} är inte en av dem.",
+      "CHAMBER_BUMP": "Du får inte knuffa in pjäser i kammaren.",
+      "DISTANT_EXCHANGE": "Rutorna {{left}} och {{right}} ligger inte intill varandra.",
+      "INITIAL_INSTRUCTIONS_balanced": "Välj en pjäs att flytta. För att inleda ett byte klickar du två gånger på den pjäs vars hastighet du vill minska.",
+      "INITIAL_INSTRUCTIONS_imbalanced": "Din hastighet är obalanserad med {{delta}}. Välj en av dina pjäser med lägst hastighet för att rätta till det.",
+      "INVALID_SPEED": "Hastigheten {{speed}} är ogiltig för {{cell}}. Den måste vara mellan 1 och 6.",
+      "MULTIPLE_PATHS": "Det finns mer än en väg från {{from}} till {{to}}. Lägg till en väderstrecksriktning i dragfältet eller välj det exakta draget i rullgardinsmenyn.",
+      "MUST_BALANCE": "Din hastighet är obalanserad. Draget måste börja med ”{”.",
+      "NO_BALANCE": "Din hastighet är i balans, så draget får inte börja med ”{”.",
+      "NO_BALANCE_LEFT": "Du har ingen balans kvar att fördela till {{where}}.",
+      "NOCHANGE_EXCHANGE": "Byten måste ändra brädets tillstånd.",
+      "NOPATH": "Det finns ingen väg från {{from}} till {{to}}.",
+      "PARTIAL_BALANCE": "Din hastighet är fortfarande obalanserad med {{delta}}. Välj en annan av dina pjäser med lägst hastighet för att rätta till det.",
+      "PARTIAL_BALANCE_PARENTHESIS": "Balansdraget verkar giltigt. Stäng parentesen för att fortsätta.",
+      "PARTIAL_EXCHANGE": "Välj en annan angränsande pjäs för att göra bytet. Du kan också klicka igen för att minska hastigheten ytterligare.",
+      "PARTIAL_MOVE": "Välj ett mål eller välj samma pjäs igen för att inleda ett byte.",
+      "UNEQUAL_EXCHANGE": "Byten måste ge samma sammanlagda hastighet. Den ursprungliga sammanlagda hastigheten var {{original}}. Ditt drag skulle ändra den till {{proposed}}."
+    },
+    "churn": {
+      "BAD_PLACE": "Om du kan placera en pjäs avskilt måste du göra det. Annars måste du bilda minsta möjliga grupp."
     }
   }
 }

@@ -1340,7 +1340,9 @@
       "swap": "Byt på brädet"
     },
     "arimaa": {
-      "gold99": "Snabb uppställning"
+      "gold99": "Snabb uppställning",
+      "silver99e7": "Snabb uppställning, elefant e7",
+      "silver99d7": "Snabb uppställning, elefant d7"
     },
     "carnac": {
       "tip_n": "Tippa norrut",

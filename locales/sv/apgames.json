@@ -3306,14 +3306,63 @@
       "BLOCKED": "Du får inte placera en sten på en skärningspunkt som delar ruta med den senast placerade stenen."
     },
     "buku": {
-      "INVALID_MOVE": "Draget {{move}} är ogiltigt."
+      "INVALID_MOVE": "Draget {{move}} är ogiltigt.",
+      "INITIAL_INSTRUCTIONS_ROW": "Välj en rad att samla från.",
+      "INITIAL_INSTRUCTIONS_COL": "Välj en kolumn att samla från.",
+      "INVALID_COLLECT": "Samlingsnotationen ”{{move}}” är ogiltig. Börja med raden eller kolumnen och ange sedan antalet insamlade pjäser inom parentes.",
+      "INVALID_COLLECT_ROW": "Raden ”{{row}}” är ogiltig",
+      "WRONG_COLLECT_COUNT_ROW_FIRST": "Antalet insamlade pjäser på raden ”{{row}}” är fel. Det ska vara {{count}}, alltså antalet pjäser på raden plus ett för det första draget.",
+      "WRONG_COLLECT_COUNT_ROW": "Antalet insamlade pjäser på raden ”{{row}}” är fel. Det ska vara {{count}}.",
+      "INVALID_COLLECT_COL": "Kolumnen ”{{col}}” är ogiltig",
+      "WRONG_COLLECT_COUNT_COL": "Antalet insamlade pjäser i kolumnen ”{{col}}” är fel. Det ska vara {{count}}.",
+      "TOO_MANY_SOWS_one": "Du får bara så 1 pjäs.",
+      "TOO_MANY_SOWS_other": "Du får bara så {{count}} pjäser.",
+      "DUPLICATE_SOW": "Du har redan sått en pjäs vid {{where}}.",
+      "NOT_NEIGHBOURS": "Rutorna {{curr}} och {{prev}} är inte grannar.",
+      "START_SOWING_one": "Du har samlat in 1 pjäs. Välj en ruta för att börja så.",
+      "START_SOWING_other": "Du har samlat in {{count}} pjäser. Välj en ruta för att börja så.",
+      "GO_BACK_one": "Du har 1 pjäs kvar att så. Klicka på en pjäs längs såvägen för att återgå till den punkten och försöka igen.",
+      "GO_BACK_other": "Du har {{count}} pjäser kvar att så. Klicka på en pjäs längs såvägen för att återgå och försöka igen.",
+      "CONTINUE_one": "Du har 1 pjäs till att så.",
+      "CONTINUE_other": "Du har {{count}} pjäser till att så."
     },
     "c1": {
-      "INITIAL_INSTRUCTIONS_TWO_MOVE_NO_TILE": "Välj en pjäs att flytta."
+      "INITIAL_INSTRUCTIONS_TWO_MOVE_NO_TILE": "Välj en pjäs att flytta.",
+      "INITIAL_INSTRUCTIONS": "Välj en pjäs eller bricka att flytta.",
+      "INITIAL_INSTRUCTIONS_TWO_MOVE": "Välj en bricka och sedan en pjäs att flytta, eller välj en pjäs direkt.",
+      "NOT_SLIDABLE": "Brickan vid {{where}} går inte att skjuta.",
+      "MISSING_PREFIX": "Prefixet ”{{prefix}}” saknas. Prova ”{{move}}”.",
+      "WRONG_PREFIX": "Rätt prefix ska vara ”{{prefix}}”. Prova ”{{move}}”.",
+      "INVALID_TO": "{{what}} vid {{from}} kan inte flytta till {{to}}.",
+      "USE_ELIMINATE_NOTATION": "Använd ett ”x” för att ange att en bricka tas bort. Prova ”{{move}}”.",
+      "USE_MOVE_NOTATION": "Du använde ett ”x” men ingen bricka togs bort. Prova ”{{move}}”.",
+      "MOVE_TILE_FIRST": "Om du gör två drag måste det första vara ett brickdrag.",
+      "MOVE_PIECE_SECOND": "Om du gör två drag måste det andra vara ett pjäsdrag.",
+      "NEED_SECOND_MOVE": "Välj en pyramid eller kon att flytta."
     },
     "camelot": {
       "INITIAL_INSTRUCTIONS": "Välj en pjäs att flytta.",
-      "INVALID_TO": "Pjäsen på {{from}} kan inte flyttas till {{to}}."
+      "INVALID_TO": "Pjäsen på {{from}} kan inte flyttas till {{to}}.",
+      "INITIAL_INSTRUCTIONS_JUMP": "Du måste hoppa. Välj en pjäs för att hoppa eller göra en springarcharge.",
+      "INITIAL_INSTRUCTIONS_OWN_CASTLE": "Du har en pjäs i ditt eget slott. Du måste flytta ut den därifrån.",
+      "INITIAL_INSTRUCTIONS_TREE": "Välj tre markerade rutor att placera träd på.",
+      "TREE_LIMIT": "Du får bara placera 3 träd.",
+      "NOT_TREE_PLACEABLE": "Du får inte placera ett träd vid {{where}}.",
+      "DUPLICATE_TREE": "Du har redan placerat ett träd vid {{where}}.",
+      "TREE_CONTINUE_one": "Välj ytterligare 1 markerad ruta att placera ett träd på.",
+      "TREE_CONTINUE_other": "Välj ytterligare {{count}} markerade rutor att placera träd på.",
+      "CANNOT_CLAIM_DRAW": "Du får bara begära remi om samma spelare har upprepat samma ställning minst tre gånger på motsvarande drag, eller om inga fångster eller förflyttningar till motståndarens slottsruta har skett under de senaste 50 dragen.",
+      "MUST_JUMP": "Du måste välja en av dina pjäser för att hoppa eller göra en springarcharge.",
+      "MUST_EVENTUALLY_JUMP": "Följden av drag måste till slut leda till en springarcharge.",
+      "MUST_CONTINUE_CANTER": "Du måste fortsätta med galoppdrag för att till slut göra en springarcharge.",
+      "CASTLE_LIMIT": "Du får bara göra ett slottsdrag två gånger per spel.",
+      "IN_CASTLE": "Du har en pjäs i ditt eget slott vid {{where}}. Du måste flytta ut den därifrån.",
+      "MUST_JUMP_SELECTED": "Din valda pjäs vid {{where}} måste fånga.",
+      "JUMP_NOTATION": "Draget från {{from}} till {{to}} är ett hopp. Använd beteckningen ”x” för ett hopp.",
+      "PLAIN_NOTATION": "Draget från {{from}} till {{to}} är ett vanligt drag. Använd beteckningen ”-” för ett vanligt drag.",
+      "CANTER_NOTATION": "Draget från {{from}} till {{to}} är ett galoppdrag. Använd beteckningen ”^” för galopp.",
+      "NEED_TO_JUMP": "Du måste fortsätta fånga.",
+      "CAN_CANTER": "Du får fortsätta med ett galoppdrag eller avsluta omgången här."
     },
     "catapult": {
       "BAD_PASS": "Du får inte passa så länge du har tillåtna drag.",
@@ -4128,7 +4177,46 @@
       "NO_DIAGONALS": "Pyramiden kan inte peka på rutan ”{{cell}}” eftersom den inte ligger direkt intill vågrätt eller lodrätt.",
       "NO_STASH": "Den begärda pyramiden finns inte i ditt förråd.",
       "NO_TARGET": "Pyramiden pekar på en tom ruta.",
-      "NULL_TARGET": "Pyramiden pekar på en nollruta."
+      "NULL_TARGET": "Pyramiden pekar på en nollruta.",
+      "OCCUPIED": "Rutan ”{{cell}}” är redan upptagen.",
+      "OUT_OF_BOUNDS": "Pyramiden pekar utanför brädet.",
+      "PARTIAL_MOVE": "Klicka igen för att ändra pyramidens storlek eller välj en angränsande ruta att peka på."
+    },
+    "bug": {
+      "BAD_GROW": "Placeringen vid {{where}} leder inte till någon giltig bonusväxt.",
+      "GROW": "Du har kryp som måste äta och växa som bonus. Välj en plats intill ett kryp som äter för att låta det växa.",
+      "INITIAL_INSTRUCTIONS": "Välj en ruta för att sätta ut ett nytt kryp eller låt ett befintligt kryp växa.",
+      "MERGE": "Placeringen vid {{where}} leder till att {{count}} kryp slås samman.",
+      "TOO_BIG": "Du får inte låta ett kryp bli större än {{size}}, storleken på det största nuvarande krypet."
+    },
+    "byte": {
+      "ADJ_ONLY": "Staplar får bara flytta till angränsande rutor.",
+      "DIAG_ONLY": "Staplar får bara flytta diagonalt.",
+      "INITIAL_INSTRUCTIONS": "Välj en stapel att flytta. Om du slår samman staplar väljer du den nedersta brickan du vill flytta.",
+      "INVALID_INDEX": "Det finns ingen bricka på position {{index}} i stapeln vid {{where}}.",
+      "INVALID_MVMT": "När du flyttar hela staplar måste målplatsen vara tom.",
+      "INVALID_PASS": "Du får inte passa om du har något tillåtet drag, även om dragen skulle gynna motståndaren.",
+      "MUST_APPROACH": "När du flyttar en stapel till en tom plats måste du komma närmare de närmaste staplarna.",
+      "MUST_CLIMB": "Vid sammanslagning måste den nedersta brickan hamna högre upp än där den började.",
+      "TOO_HIGH_one": "Om du flyttar {{count}} bricka från {{from}} till {{to}} blir stapeln för hög.",
+      "TOO_HIGH_other": "Om du flyttar {{count}} brickor från {{from}} till {{to}} blir stapeln för hög.",
+      "UNOWNED_INDEX": "Du kontrollerar inte brickan på position {{index}} i stapeln vid {{where}}."
+    },
+    "calculus": {
+      "BAD_MOVE": "Du får inte flytta pjäser som bildar gränser runt tillåtna områden.",
+      "BAD_PERIMETER": "Placeringen skulle skapa ett otillåtet område med lika många stenar längs båda sidors gränser.",
+      "COLLIDES": "Den nya positionen skulle kollidera med en pjäs vid {{with}}.",
+      "INITIAL_INSTRUCTIONS": "Välj en befintlig pjäs för att flytta den eller klicka på den öppna platsen för att skjuta dit en ny pjäs. Om positionen skulle leda till en kollision försöker systemet fästa pjäsen vid en giltig position i närheten.",
+      "INVALID_POINT": "Det gick inte att hitta en giltig placering nära där du klickade. Försök igen.",
+      "NO_PATH": "Det verkar inte finnas någon tillräckligt bred väg för en pjäs mellan {{from}} och {{to}}.",
+      "NOT_CONTAINED": "Pjäser får inte hänga över brädets kant.",
+      "VALID_PARTIAL": "Välj ett mål. Om positionen skulle leda till en kollision försöker systemet fästa pjäsen vid en giltig position i närheten."
+    },
+    "cannon": {
+      "BAD_RETREAT": "Pjäser får bara retirera om de står intill minst en motståndarpjäs.",
+      "FIXED_TOWNS": "Städer kan inte flyttas.",
+      "FORWARD_ONLY": "Pjäser får bara flytta framåt, utom vid sidledes fångst eller reträtt.",
+      "HOMECELL": "Du får bara placera din stad på din hemrad och inte i hörnen."
     }
   }
 }

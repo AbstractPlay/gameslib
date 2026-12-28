@@ -57,7 +57,6 @@ export class PodsGame extends GameBase {
         dateAdded: "2024-09-05",
         description: "Natal Seas - Pods is a territorial game where the players take on the metaphorical role of competing whales vying for space to protect their young. Played on a hexagonal board, it uses an innovative mechanism of placements and movements.",
         urls: [
-            "https://cjffield.com/rules/pods.pdf",
             "https://boardgamegeek.com/boardgame/402621/natal-seas",
         ],
         bggid: "402621",

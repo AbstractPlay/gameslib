@@ -3640,11 +3640,25 @@
     "gyges": {
       "INITIAL_INSTRUCTIONS_play": "Välj en pjäs att flytta.",
       "NOT_INHAND": "Du har ingen pjäs av storlek {{size}} att placera.",
-      "LABEL_STASH": "{{player}}s förråd"
+      "LABEL_STASH": "{{player}}s förråd",
+      "BAD_DISPLACE": "Du får inte flytta en pjäs till {{cell}}. Målrutan måste vara ledig och får inte ligga bortom motståndarens spelbara rad.",
+      "HOMEROW": "Du får bara placera pjäser på raden närmast dig.",
+      "INITIAL_INSTRUCTIONS_setup": "Välj en pjäs från ditt förråd att placera på brädet.",
+      "INVALID_PATH": "Det finns ingen giltig väg för draget {{move}}. Du får bara korsa en rutkant en gång per drag, oavsett riktning.",
+      "NO_DUPES": "Du får inte placera flera pjäser på samma plats.",
+      "NO_MOVES": "Pjäsen vid {{cell}} har inga tillåtna drag. Du får bara spela med pjäser från raden närmast dig.",
+      "PARTIAL_displace": "Välj en av de markerade tomma rutorna för att flytta den nuvarande pjäsen vidare.",
+      "PARTIAL_move": "Välj nästa mål eller klicka på samma ruta igen för att flytta pjäsen vidare.",
+      "PARTIAL_setup": "Välj en tom ruta på din hemrad för att placera pjäsen.",
+      "PARTIAL_setup2": "Välj ytterligare en pjäs från ditt förråd att placera på brädet."
     },
     "gyve": {
       "BAD_PASS": "Du får inte passa när det finns tillåtna drag.",
-      "INITIAL_INSTRUCTIONS": "Välj en tom cell att placera en sten på."
+      "INITIAL_INSTRUCTIONS": "Välj en tom cell att placera en sten på.",
+      "BAD_FIRST": "Du får inte placera en andra sten under spelets första omgång.",
+      "BAD_N": "Varje sten du placerar måste ansluta till lika många egna grupper ({{n1}} <> {{n2}}).",
+      "NO_DUPES": "Du måste placera stenarna på olika rutor.",
+      "PARTIAL": "Välj en tom ruta för att placera en andra sten. Den måste ligga intill lika många grupper som den första stenen."
     },
     "havannah": {
       "INITIAL_INSTRUCTIONS": "Välj en punkt att placera en pjäs på."
@@ -3653,29 +3667,91 @@
       "INITIAL_INSTRUCTIONS": "Välj en av dina egna pjäser att flytta.",
       "ONLY_FORWARD": "Pjäser får bara flyttas framåt.",
       "VALID_PARTIAL": "Välj en destination.",
-      "STRAIGHT_LINES": "Pjäser får bara flyttas i räta linjer."
+      "STRAIGHT_LINES": "Pjäser får bara flyttas i räta linjer.",
+      "ONLY_DIAG": "Kycklingar får bara flytta diagonalt.",
+      "ONLY_HENS": "Bara hönor kan göra flera hopp.",
+      "ONLY_TWO": "Hönor får bara flytta upp till två rutor."
     },
     "hex": {
       "INITIAL_INSTRUCTIONS": "Välj en punkt att placera en pjäs på."
     },
     "hexentafl": {
       "INITIAL_INSTRUCTIONS": "Välj en pjäs att flytta.",
-      "INVALID_TO": "Pjäsen på {{from}} kan inte flyttas till {{to}}."
+      "INVALID_TO": "Pjäsen på {{from}} kan inte flyttas till {{to}}.",
+      "KING_PREFIX": "Kungens förflyttning ska inledas med ”K”"
     },
     "homeworlds": {
       "attack": {
-        "PARTIAL_ONEARG": "Välj systemet där skeppet finns."
+        "PARTIAL_ONEARG": "Välj systemet där skeppet finns.",
+        "PARTIAL_NOARGS": "Välj ett skepp att anfalla med."
       },
       "discover": {
         "PARTIAL_ONEARG": "Välj systemet där skeppet finns.",
-        "PARTIAL_NOARGS": "Välj ett skepp att flytta."
+        "PARTIAL_NOARGS": "Välj ett skepp att flytta.",
+        "PARTIAL_THREEARGS": "Ge det nya systemet ett namn.",
+        "PARTIAL_TWOARGS": "Välj en stjärna från det gemensamma förrådet."
       },
       "sacrifice": {
-        "PARTIAL_ONEARG": "Välj systemet där skeppet finns."
+        "PARTIAL_ONEARG": "Välj systemet där skeppet finns.",
+        "PARTIAL_NOARGS": "Välj skeppet du vill offra."
       },
       "move": {
-        "PARTIAL_NOARGS": "Välj ett skepp att flytta."
-      }
+        "PARTIAL_NOARGS": "Välj ett skepp att flytta.",
+        "PARTIAL_ONEARG": "Välj systemet där skeppet finns.",
+        "PARTIAL_TWOARGS": "Välj systemet du vill flytta till eller välj en pjäs från det gemensamma förrådet för att upptäcka ett nytt system."
+      },
+      "build": {
+        "PARTIAL_NOARGS": "Välj skeppet du vill kopiera eller en skeppsfärg från det gemensamma förrådet. Storleken spelar ingen roll.",
+        "PARTIAL_ONEARG": "Välj systemet där du vill placera det nya skeppet."
+      },
+      "catastrophe": {
+        "PARTIAL_NOARGS": "Välj en stjärna eller ett skepp av den överbefolkade färgen i det berörda systemet."
+      },
+      "homeworld": {
+        "PARTIAL_NOARGS": "Välj din första stjärna från det gemensamma förrådet.",
+        "PARTIAL_ONEARG": "Välj en andra stjärna från det gemensamma förrådet.",
+        "PARTIAL_TWOARGS": "Välj ett koloniskepp från det gemensamma förrådet."
+      },
+      "INITIAL_INSTRUCTIONS_fresh": "Du måste upprätta en hemvärld. Välj en pjäs från det gemensamma förrådet som din första stjärna.",
+      "INITIAL_INSTRUCTIONS_inprogress": "Klicka på skeppet du vill flytta, bygga eller byta, eller välj ett fiendeskepp att anfalla. Klicka på ”Offra” för att offra ett skepp.",
+      "NEW_FRIENDLY_PARTIAL": "För att flytta klickar du på målsystemet eller tomrummet mellan systemen. För att bygga klickar du på samma skepp igen. För att byta klickar du på en pjäs av den nya färgen i förrådet.",
+      "NEW_MOVE_PARTIAL": "Välj en pjäs från det gemensamma förrådet som ska bli den nya stjärnan.",
+      "trade": {
+        "PARTIAL_NOARGS": "Välj ett skepp att omvandla.",
+        "PARTIAL_ONEARG": "Välj skeppet du vill omvandla.",
+        "PARTIAL_TWOARGS": "Välj den nya färgen."
+      },
+      "VALID_W_ACTIONS": "Draget verkar giltigt, men du har fortfarande åtgärder kvar.",
+      "CMD_ATK_OWNER": "I spel med fler än två spelare måste du alltid ange vem som äger skeppet du anfaller.",
+      "CMD_ATK_SELF": "Du får inte anfalla dig själv.",
+      "CMD_ATK_SIZE": "Du har inget skepp som är stort nog att anfalla skeppet {{target}}.",
+      "CMD_BUILD_TEMPLATE": "Du har ingen förebild att bygga det nya skeppet efter.",
+      "CMD_CATA_INVALID": "Det finns ingen överbefolkning av {{colour}} i systemet {{system}}.",
+      "CMD_DISC_DOUBLE": "Ett system med namnet {{name}} har redan kartlagts.",
+      "CMD_HOME_COLOURS": "Du begär en hemvärld med färre än tre tillgängliga tekniker. Det är nästan aldrig klokt. Skicka in kommandot igen med en asterisk (*) sist om du är säker på att du vill göra det.",
+      "CMD_HOME_DOUBLE": "Du har redan en hemvärld.",
+      "CMD_HOME_RHO_DIRECT": "Din hemvärld är direkt förbunden med motståndaren till höger. Ingen av dina stjärnor har samma storlek som deras. Det skapar ett så kallat mikroversum, vilket inte rekommenderas för nya spelare. Skicka in kommandot igen med en asterisk (*) sist om du är säker på att du vill göra det.",
+      "CMD_HOME_RHO_SMALL": "Du väljer att hamna bara två hopp från motståndaren till höger, ett så kallat litet universum. Du kan skapa ett stort universum med högst tre hopp till motståndaren genom att välja en av deras stjärnstorlekar och den storlek som deras hemvärld saknar. För nya spelare rekommenderas ett stort universum. Skicka in kommandot igen med en asterisk (*) sist om du vill ha ett litet universum.",
+      "CMD_HOME_SINGLE": "Du begär en hemvärld med bara en stjärna. Det ger dig ett stort underläge. Skicka in kommandot igen med en asterisk (*) sist om du är säker på att du vill göra det.",
+      "CMD_HOME_SMALLSHIP": "Du begär en hemvärld utan ett stort skepp. Det ger dig ett underläge. Skicka in kommandot igen med en asterisk (*) sist om du är säker på att du vill göra det.",
+      "CMD_HOME_TECHS": "Du begär en hemvärld utan grön eller blå teknik. Det är nästan aldrig klokt. Skicka in kommandot igen med en asterisk (*) sist om du är säker på att du vill göra det.",
+      "CMD_MOVE_CONNECTION": "Systemen {{from}} och {{to}} är inte förbundna. Du kan bara färdas mellan system som inte har någon stjärnstorlek gemensam.",
+      "CMD_NOACTIONS": "Du har inga åtgärder kvar.",
+      "CMD_NOACTIONS_B": "Du har inga bytesåtgärder kvar.",
+      "CMD_NOACTIONS_G": "Du har inga byggåtgärder kvar.",
+      "CMD_NOACTIONS_R": "Du har inga anfallsåtgärder kvar.",
+      "CMD_NOACTIONS_Y": "Du har inga förflyttningsåtgärder kvar.",
+      "CMD_NOSYSTEM": "Det gick inte att hitta ett system med namnet {{system}}.",
+      "CMD_NOTECH_B": "Du har inte tillgång till renoverare (BLÅ) i det här systemet.",
+      "CMD_NOTECH_G": "Du har inte tillgång till skeppsvarv (GRÖN) i det här systemet.",
+      "CMD_NOTECH_R": "Du har inte tillgång till vapenteknik (RÖD) i det här systemet.",
+      "CMD_NOTECH_Y": "Du har inte tillgång till framdrivningsteknik (GUL) i det här systemet.",
+      "CMD_PARAMETERS": "Fel antal parametrar angavs.",
+      "CMD_PASS_FREE": "Du får inte passa på din fria åtgärd.",
+      "CMD_PASS_TOOMANY": "Du försökte passa på fler åtgärder än du har kvar.",
+      "CMD_STARSHIP_NAME": "Följande skepps- eller stjärnbeteckning kunde inte tolkas: {{arg}}.",
+      "CMD_TRADE_DOUBLE": "Du kan inte byta ett skepp mot ett av samma färg.",
+      "CMD_TRADE_NOSIZE": "Det finns ingen pjäs av storleken {{size}} i färgen {{colour}}."
     },
     "intermedium": {
       "SOW_TOO_LARGE": "Den aktuella sådden kräver fler pjäser än vad som finns i såddstapeln.",
@@ -4138,10 +4214,21 @@
       "WRONG_BOARD": "Du får bara välja odlingsrutor på brädet längst ner till höger. De andra tre visar vad som hände under föregående tur."
     },
     "halma": {
-      "BAD_MOVE": "Den här förflyttningen är otillåten!"
+      "BAD_MOVE": "Den här förflyttningen är otillåten!",
+      "INITIAL_INSTRUCTIONS": "Flytta till en angränsande tom ruta eller gör en följd av korta hopp med en egen pjäs. Pjäser får inte återvända till det egna hemmat och får inte lämna motståndarens hem när de väl kommit in. Framhopp över motståndarens stenar i det egna hemmet har företräde.",
+      "NONEXISTENT": "Försöker använda en egen pjäs som inte finns vid {{where}}.",
+      "ILLEGAL_MOVE": "Ingen pjäs får återvända till sitt hem, och pjäser i motståndarens hem får inte lämna det igen.",
+      "FORCED_MOVES": "Pjäser som är kvar hemma måste hoppa framåt över angränsande motståndare. Välj {{forced}}."
     },
     "halmaclimbers": {
-      "BAD_MOVE": "Den här förflyttningen är otillåten!"
+      "BAD_MOVE": "Den här förflyttningen är otillåten!",
+      "INITIAL_INSTRUCTIONS": "Välj en egen pjäs och hoppa med den över en annan pjäs, eller passa.",
+      "INSTRUCTIONS": "En åtgärd är antingen en förflyttning bakåt till en angränsande tom ruta eller en följd av korta hopp över pjäser av valfri färg. Hoppen måste börja i spelarens hem. Varje spelare gör två åtgärder eller passar.",
+      "NEXT_ACTION": "När du har flyttat den första pjäsen klickar du på den andra stenen för att börja flytta eller hoppa.",
+      "INCOMPLETE_ACTION": "Den första pjäsen har inte flyttat. Du kan inte börja flytta den andra ännu!",
+      "NONEXISTENT": "Försöker använda en egen pjäs som inte finns vid {{where}}!",
+      "ILLEGAL_JUMP": "Hoppen måste börja i spelarens hem!",
+      "TOO_MANY_ACTIONS": "Det antalet åtgärder är inte tillåtet. Först får du göra en åtgärd, därefter två."
     },
     "mirador": {
       "CANNOT_PASS": "Du får bara passa under öppningen när du får välja färger."
@@ -4775,6 +4862,9 @@
       "NO_PIECES_normal": "Du har inga vanliga pjäser kvar.",
       "PARTIAL": "Välj rutan där du vill placera henge-pjäsen.",
       "LABEL_NEUTRAL": "{{player}}s neutrala pjäser"
+    },
+    "hexy": {
+      "INITIAL_INSTRUCTIONS": "Välj en tom ruta. Om du väljer en ruta längs kanten placeras spegelpjäsen automatiskt."
     }
   }
 }

@@ -3388,30 +3388,58 @@
     "cifra": {
       "INITIAL_INSTRUCTIONS_play": "Välj en pjäs att flytta.",
       "PARTIAL": "Välj en destination.",
-      "LABEL_STASH": "{{player}}s förråd"
+      "LABEL_STASH": "{{player}}s förråd",
+      "INITIAL_INSTRUCTIONS_choose": "Använd knapparna för att välja färg och sida av brädet. Motståndaren gör sedan första draget. ”Ljus” avser rutor med bakgrundsfärgen. ”Nederst” avser rad 1.",
+      "INITIAL_INSTRUCTIONS_setup": "Välj en pjäs från ditt förråd att placera på brädet. I läget ”King” blir 5 (eller 9) den faktiska kungen.",
+      "INVALID_MOVE": "Draget {{move}} verkar inte vara giltigt. Kom ihåg att du inte får flytta eller fånga pjäser som har nått den bortre raden.",
+      "NO_DUPES_cell": "Du får bara placera en pjäs per ruta.",
+      "NO_DUPES_pc": "Du får bara placera en pjäs av varje typ på brädet.",
+      "ONLY_HOME": "Du får bara placera pjäser på din hemrad.",
+      "PARTIAL_PLACE": "Välj rutan på din hemrad där du vill placera din pjäs av typen {{piece}}.",
+      "PARTIAL_SETUP_one": "Placera din sista pjäs.",
+      "PARTIAL_SETUP_other": "Du har {{count}} pjäser till att placera."
     },
     "clearcut": {
-      "INITIAL_INSTRUCTIONS": "Välj en punkt att placera en pjäs på."
+      "INITIAL_INSTRUCTIONS": "Välj en punkt att placera en pjäs på.",
+      "BAD_CROSSING": "Linjer får bara korsa varandra om gruppen som bildas av den placerade pjäsen är större än minst en av motståndarens grupper i korsningen.",
+      "BAD_CROSSING_CLEARCUT": "Linjer får bara korsa varandra om gruppen som bildas av den placerade pjäsen är större än var och en av motståndarens grupper i korsningen."
     },
     "clusterfuss": {
       "ADJ_ONLY": "Pjäser får bara flyttas till ortogonalt angränsande rutor.",
-      "BAD_PASS": "Du får inte passa när det finns tillåtna drag."
+      "BAD_PASS": "Du får inte passa när det finns tillåtna drag.",
+      "INITIAL_INSTRUCTIONS": "Välj en av dina pjäser att fånga med.",
+      "MUST_CAPTURE": "Varje drag måste innebära en fångst, men det finns ingen pjäs vid {{where}} att fånga.",
+      "PARTIAL": "Välj en pjäs direkt intill i vågrät eller lodrät riktning att fånga, antingen din egen eller motståndarens.",
+      "SINGLE_GROUP": "Efter fångsten måste det finnas exakt en vågrätt eller lodrätt sammanhängande grupp som innehåller dina egna brickor."
     },
     "conect": {
-      "INITIAL_INSTRUCTIONS": "Välj en cell att placera en pjäs på."
+      "INITIAL_INSTRUCTIONS": "Välj en cell att placera en pjäs på.",
+      "NO_CENTRE": "På en smal kon finns inte rutan {{cell}}.",
+      "WRONG_CELL": "Rutan {{cell}} motsvarar {{other}}. Vi använder den senare, som ligger vid den södra kanten."
     },
     "conhex": {
-      "INVALID_VERTEX": "Hörnpunkten {{vertex}} finns inte på brädet."
+      "INVALID_VERTEX": "Hörnpunkten {{vertex}} finns inte på brädet.",
+      "INITIAL_INSTRUCTIONS": "Välj ett hörn för att placera en pjäs.",
+      "OCCUPIED": "Hörnet {{where}} är redan upptaget."
     },
     "conspirateurs": {
-      "BAD_PASS": "Du får inte passa så länge du har tillåtna drag."
+      "BAD_PASS": "Du får inte passa så länge du har tillåtna drag.",
+      "BAD_MOVE": "Du får inte flytta från {{from}} till {{to}}.",
+      "BAD_PLACE": "Under uppställningen måste pjäser placeras på lediga platser i släppzonen (det markerade området i mitten av brädet).",
+      "INITIAL_INSTRUCTIONS_drop": "Välj en tom plats i släppzonen för att placera en av dina pjäser.",
+      "INITIAL_INSTRUCTIONS_move": "Välj en av dina pjäser som ännu inte nått en fristad för att börja flytta den.",
+      "SAFE": "Du får inte flytta pjäser som har nått en fristad."
     },
     "courtesan": {
-      "INITIAL_INSTRUCTIONS": "Välj en av dina pjäser att flytta."
+      "INITIAL_INSTRUCTIONS": "Välj en av dina pjäser att flytta.",
+      "DISTANCE_ONE": "Pjäser får bara flytta en plats i taget.",
+      "INVALID_DIR": "Drag utan fångst och byten får bara ske framåt.",
+      "INVALID_EXCHANGE": "Bara kungar får byta, och de måste övergå till en kurtisan."
     },
     "croda": {
       "INITIAL_INSTRUCTIONS": "Välj en pjäs att flytta.",
-      "VALID_PARTIAL": "Det ser bra ut hittills. Välj nästa tomma cell att flytta till."
+      "VALID_PARTIAL": "Det ser bra ut hittills. Välj nästa tomma cell att flytta till.",
+      "INVALID_MOVE": "Du måste fånga, och välja den längsta möjliga följden av fångster. Vanliga pjäser går en ruta framåt rakt eller diagonalt, fångar rakt i valfri riktning och kungar glider valfritt antal rutor längs en rad eller kolumn."
     },
     "crosscontrol": {
       "INITIAL_SETUP": "Ange ett tal för andraspelarens bonuspoäng. Motståndaren väljer att spela först eller som tvåa.",
@@ -3420,7 +3448,9 @@
       "INVALIDPASS": "Du får inte passa medan det finns okontrollerade rutor eller knappen fortfarande går att ta.",
       "INVALIDPLAYSECOND": "Du kan inte välja att spela som tvåa från den här brädpositionen.",
       "KOMI_CHOICE": "Du kan antingen göra det första draget på brädet och låta motståndaren behålla bonuspoängen, eller välja ”Spela som tvåa” och ta bonuspoängen själv.",
-      "OPPONENT_CONTROL": "Du får inte placera på den tomma rutan {{cell}}. Motståndaren kontrollerar den."
+      "OPPONENT_CONTROL": "Du får inte placera på den tomma rutan {{cell}}. Motståndaren kontrollerar den.",
+      "INITIAL_INSTRUCTIONS": "Placera en pjäs på en tom plats som motståndaren inte kontrollerar, ersätt en motståndarpjäs på en plats du kontrollerar eller passa om alla platser är upptagna eller kontrollerade. Spelet slutar när båda spelarna passar i följd.",
+      "INITIAL_INSTRUCTIONS_BUTTON": "Placera en pjäs på en tom plats som motståndaren inte kontrollerar, ersätt en motståndarpjäs på en plats du kontrollerar eller välj ”Ta”-knappen (värd 0,5 poäng)."
     },
     "crossway": {
       "INITIAL_INSTRUCTIONS": "Välj en punkt att placera en pjäs på."
@@ -4310,7 +4340,77 @@
       "UNEQUAL_EXCHANGE": "Byten måste ge samma sammanlagda hastighet. Den ursprungliga sammanlagda hastigheten var {{original}}. Ditt drag skulle ändra den till {{proposed}}."
     },
     "churn": {
-      "BAD_PLACE": "Om du kan placera en pjäs avskilt måste du göra det. Annars måste du bilda minsta möjliga grupp."
+      "BAD_PLACE": "Om du kan placera en pjäs avskilt måste du göra det. Annars måste du bilda minsta möjliga grupp.",
+      "INITIAL_INSTRUCTIONS": "Välj en tom ruta för att placera en pjäs."
+    },
+    "circleOfLife": {
+      "INSTRUCTIONS": "Placera en egen pjäs på en tom hexagon. En art får inte bestå av fler än fyra pjäser.",
+      "GROUP_TOO_LARGE": "Placeringen skulle göra att arten består av fler än fyra pjäser!"
+    },
+    "clearpath": {
+      "INITIAL_INSTRUCTIONS": "Placera en sten på en tom punkt. En punkt som är avgörande för motståndaren får bara användas om den också är avgörande för dig eller om placeringen slutför din förbindelse.",
+      "INVALIDCELL": "Punkten {{cell}} finns inte.",
+      "OCCUPIED": "Punkten {{where}} är redan upptagen.",
+      "VITAL": "Du får inte placera en sten på {{where}}. Punkten är avgörande för motståndaren men inte för dig, och en sten där skulle inte slutföra din förbindelse.",
+      "NO_PASS": "Du får inte passa när du har en tillåten placering.",
+      "MUST_PASS": "Du har ingen tillåten placering. Din tur hoppas över."
+    },
+    "compart": {
+      "INSTRUCTIONS_one": "Placera en pjäs i det sista livskraftiga området.",
+      "INSTRUCTIONS_other": "Placera {{count}} pjäser, en i varje eget livskraftigt område (sammanhängande grupper av egna pjäser och tomma rutor).",
+      "OCCUPIED": "Pjäser får bara placeras på tomma rutor!",
+      "VIABLE_AREA_REPEATED": "Du får bara placera en enda pjäs i varje livskraftigt område.",
+      "INSTRUCTIONS_ANY": "Placera en pjäs på valfri tom ruta."
+    },
+    "complica": {
+      "INITIAL_INSTRUCTIONS": "Välj kolumnen där du vill släppa ner din sten."
+    },
+    "connect6": {
+      "COLLINEAR_FIRST": "Din första sten måste ligga på samma linje som en sten som placerades under förra omgången.",
+      "COLLINEAR_SECOND": "Din andra sten måste ligga på samma linje som din första.",
+      "EXCESS": "Du har placerat för många stenar. Du får bara placera 2 stenar.",
+      "EXCESS_FIRST": "Du har placerat för många stenar. Som första spelare får du bara placera 1 sten i den vanliga öppningen.",
+      "INITIAL_INSTRUCTIONS": "Välj 2 skärningspunkter för dina stenar.",
+      "INITIAL_INSTRUCTIONS_SWAP3RD2": "Placera 2 stenar i den mittersta kvadraten på 5x5.",
+      "INITIAL_INSTRUCTIONS_SWAP3RD4": "Välj 2 skärningspunkter för dina stenar eller passa för att byta färg.",
+      "NO_MOVELIST": "Draglistan är inte tillgänglig för det här spelet. Klicka på brädet för att placera stenar.",
+      "NONCOLLINEAR_SECOND": "Din andra sten får inte ligga på samma linje som din första.",
+      "SWAP3RD2_INVALID": "Vid det andra draget i öppningen swap-3rd får du bara placera dina stenar i det mittersta området på 5x5.",
+      "SWAP3RD2_ONE_MORE": "Placera 1 sten till i den mittersta kvadraten på 5x5."
+    },
+    "connecticut": {
+      "FIRST_TRIOMINO": "Du får inte placera en triomino på första draget.",
+      "INITIAL_INSTRUCTIONS": "Välj ett hörn för att placera en pjäs eller markera början på triominon på 1x3.",
+      "INITIAL_INSTRUCTIONS_FIRST": "Välj ett hörn för att placera en pjäs. Du får inte placera en triomino på första draget.",
+      "INVALID_TO": "Du får inte placera en triomino vid {{from}}-{{to}}.",
+      "PARTIAL": "Du kan välja ett annat hörn för att slutföra en triomino på 1x3 eller slutföra draget med den enda pjäsen."
+    },
+    "connections": {
+      "INITIAL_INSTRUCTIONS": "Välj en plats mellan dina punkter för att rita en linje.",
+      "INVALID_LINE": "Linjen {{move}} är ogiltig.",
+      "OCCUPIED": "Platsen vid {{where}} är redan upptagen.",
+      "WRONG_ORIENT_H": "Linjen vid {{cell}} ska vara vågrät (med suffixet ”h”).",
+      "WRONG_ORIENT_V": "Linjen vid {{cell}} ska vara lodrät (med suffixet ”v”)."
+    },
+    "control": {
+      "FIRST_TURN_INSTRUCTIONS": "Placera en pjäs på en plats längs brädets ytterkant.",
+      "INITIAL_INSTRUCTIONS": "Placera en pjäs på en plats som motståndaren inte kontrollerar eller ta bort en motståndarpjäs från en plats du kontrollerar.",
+      "INSUFFICIENT_CONTROL": "Du kontrollerar inte {{cell}}.",
+      "OPPONENT_CONTROL": "Motståndaren kontrollerar {{cell}}."
+    },
+    "court": {
+      "INITIAL_INSTRUCTIONS": "Välj en av dina pjäser att flytta eller klicka flera gånger på en bonde för att befordra den om det finns befäl kvar. Bönder, springare, löpare och torn flyttar som i schack. Bönder får inte göra ett inledande dubbelsteg och behöver inte nå sista raden för att befordras.",
+      "NOT_FRIENDLY_PIECE": "Välj en egen pjäs att flytta eller befordra.",
+      "PIECE_INSTRUCTIONS": "Flytta en pjäs enligt dess förmågor. Pjäser fångar genom att ersätta motståndarens pjäs. Bönder kan också befordras till ett tillgängligt befäl genom att du klickar på dem flera gånger."
+    },
+    "crosshairs": {
+      "PLACE_CLOUD": "Klicka på en tom ruta för att placera ett moln. Moln får inte vara större än 2 hexagoner.",
+      "PLACE_CLOUD_UNBOUNDED": "Klicka på en tom ruta för att placera ett moln.",
+      "CLOUD_OCCUPIED": "Det finns redan ett moln vid {{cell}}.",
+      "CLOUD_TOO_BIG": "Du kan inte placera ett moln vid {{cell}}. Bara moln av storlek 2 är tillåtna. Det här molnet skulle bli för stort.",
+      "MUST_PASS_BEFORE_ENTRY": "Du måste passa så att spelare 1 kan sätta ut det första planet.",
+      "INITIAL_INSTRUCTIONS_one": "Välj ett plan att flytta eller sätt ut ett nytt plan vid din startkant. Du måste flytta eller sätta ut {{count}} plan den här omgången.",
+      "INITIAL_INSTRUCTIONS_other": "Välj ett plan att flytta eller sätt ut ett nytt plan vid din startkant. Du måste flytta eller sätta ut {{count}} plan den här omgången."
     }
   }
 }

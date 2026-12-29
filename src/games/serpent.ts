@@ -135,7 +135,7 @@ export class SerpentGame extends GameBase {
             "board>connect>hex",
             "components>simple>1per",
         ],
-        flags: ["experimental"],
+        flags: ["experimental", "automove"],
     };
 
     public numplayers = 2;
@@ -335,6 +335,24 @@ export class SerpentGame extends GameBase {
         );
     }
 
+    /** Complete `tail-` to the sole legal committed slide for that group (egg or chain), if any. */
+    private autocompleteSlideSelection(partial: string): string {
+        const m = partial.toLowerCase().replace(/\s+/g, "");
+        const fromPartial = /^([a-z]+\d+)-$/.exec(m);
+        if (fromPartial === null) {
+            return partial;
+        }
+        const tail = fromPartial[1]!;
+        const prefix = `${tail}-`;
+        const matches = this.moves().filter(
+            wire => wire.startsWith(prefix) && wire.length > prefix.length,
+        );
+        if (matches.length === 1) {
+            return matches[0]!;
+        }
+        return partial;
+    }
+
     public handleClick(move: string, row: number, col: number): IClickResult {
         try {
             const cell = this.graph.coords2algebraic(col, row);
@@ -367,6 +385,10 @@ export class SerpentGame extends GameBase {
                 } else if (!this.board.has(cell)) {
                     newmove = `${parsed.tail}-${cell}`;
                 }
+            }
+
+            if (/^[a-z]+\d+-$/.test(newmove)) {
+                newmove = this.autocompleteSlideSelection(newmove);
             }
 
             const result = this.validateMove(newmove) as IClickResult;
@@ -472,6 +494,9 @@ export class SerpentGame extends GameBase {
             result.complete = -1;
             result.canrender = true;
             result.message = i18next.t("apgames:validation.serpent.PARTIAL_MOVE");
+            if (dests.length === 1) {
+                result.autocomplete = `${parsed.tail}-${dests[0]!}`;
+            }
             this.syncUiFromWire(m);
             return result;
         }

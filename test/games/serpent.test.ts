@@ -118,6 +118,10 @@ describe("Serpent", () => {
         addResource("en");
     });
 
+    it("exposes automove for single-option serpent slides", () => {
+        expect(SerpentGame.gameinfo.flags).to.include("automove");
+    });
+
     it("starts with legal placements and no stones", () => {
         const g = new SerpentGame(undefined, []);
         expect(g.board.size).to.equal(0);
@@ -440,6 +444,42 @@ describe("Serpent", () => {
         g.move("d4-e4");
         expect(g.board.has("d4")).to.equal(false);
         expect(g.board.get("e4")).to.equal(1);
+    });
+
+    it("handleClick autocompletes when a merged serpent has only one legal slide", () => {
+        const board = serpentBoard([
+            ["g5", 2],
+            ["f5", 2],
+            ["e5", 2],
+            ["d5", 2],
+            ["b5", 2],
+            ["b6", 2],
+            ["i3", 2],
+        ]);
+        const g = gameFrom(board, 2, { splitSeat: [true, true] });
+        expect(g.moves().filter(w => w.startsWith("g5-"))).to.deep.equal(["g5-c5"]);
+        const v = g.validateMove("g5-");
+        expect(v.autocomplete).to.equal("g5-c5");
+        const [cx, cy] = SERPENT_GRAPH.algebraic2coords("g5");
+        const click = g.handleClick("", cy, cx);
+        expect(click.valid).to.equal(true);
+        expect(click.complete).to.equal(1);
+        expect(click.move).to.equal("g5-c5");
+    });
+
+    it("handleClick keeps partial selection when the serpent has multiple legal slides", () => {
+        const board = serpentBoard([
+            ["c4", 1],
+            ["d4", 1],
+        ]);
+        const g = gameFrom(board, 1, { splitSeat: [false, false] });
+        const tail = groupsWithHeadPreference(g.board, g.graph, 1, g.splitSeat)[0]!.tail;
+        expect(g.moves().filter(w => w.startsWith(`${tail}-`)).length).to.be.greaterThan(1);
+        const [cx, cy] = SERPENT_GRAPH.algebraic2coords(tail);
+        const click = g.handleClick("", cy, cx);
+        expect(click.valid).to.equal(true);
+        expect(click.complete).to.equal(-1);
+        expect(click.move).to.equal(`${tail}-`);
     });
 
     it("rejects suicide placement when only the new stone would be removed", () => {

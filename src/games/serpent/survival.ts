@@ -1,7 +1,7 @@
 import type { HexTriGraph } from "../../common/graphs/hextri.js";
 import { enumerateGroups, isValidSerpentCells } from "./groups.js";
 import type { playerid } from "./layout.js";
-import type { Board } from "./types.js";
+import type { Board, SerpentGroup } from "./types.js";
 
 function mergedValidIfFilled(
     board: Board,
@@ -125,11 +125,12 @@ export function shortestHeadPathLength(
     splitSeat: boolean,
     groupCells: Set<string>,
     head: string,
+    playerGroups?: ReturnType<typeof enumerateGroups>,
 ): number {
     if (!splitSeat) {
         return 0;
     }
-    const groups = enumerateGroups(board, graph, player);
+    const groups = playerGroups ?? enumerateGroups(board, graph, player);
     const mine = groups.find(g => g.cells.size === groupCells.size && [...g.cells].every(c => groupCells.has(c)));
     if (mine === undefined) {
         return Infinity;
@@ -163,11 +164,12 @@ export function groupIsAlive(
     player: playerid,
     splitSeat: boolean,
     group: { cells: Set<string>; head: string; tail: string },
+    playerGroups?: ReturnType<typeof enumerateGroups>,
 ): boolean {
     if (!splitSeat) {
         return true;
     }
-    const groups = enumerateGroups(board, graph, player);
+    const groups = playerGroups ?? enumerateGroups(board, graph, player);
     for (const other of groups) {
         if ([...group.cells].every(c => other.cells.has(c)) && other.cells.size === group.cells.size) {
             continue;
@@ -189,10 +191,14 @@ export function survivalPathMarkersForGroup(
     player: playerid,
     sourceHead: string,
     groupCells: Set<string>,
+    playerGroups?: SerpentGroup[],
 ): string[][] {
-    const groups = enumerateGroups(board, graph, player);
+    if (!groupCells.has(sourceHead)) {
+        return [];
+    }
+    const groups = playerGroups ?? enumerateGroups(board, graph, player);
     const source = groups.find(
-        g => g.head === sourceHead && g.cells.size === groupCells.size && [...g.cells].every(c => groupCells.has(c)),
+        g => g.cells.size === groupCells.size && [...groupCells].every(c => g.cells.has(c)),
     );
     if (source === undefined) {
         return [];

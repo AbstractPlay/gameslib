@@ -15,7 +15,7 @@ import {
     simulatePlace,
     violatesSuperko,
 } from "../../src/games/serpent/moves.js";
-import { isValidSerpentCells } from "../../src/games/serpent/groups.js";
+import { enumerateGroups, isValidSerpentCells } from "../../src/games/serpent/groups.js";
 import { resolveRemovals } from "../../src/games/serpent/resolve.js";
 import {
     groupIsAlive,
@@ -124,6 +124,19 @@ describe("Serpent", () => {
         expect(g.currplayer).to.equal(1);
         expect(g.moves().length).to.be.greaterThan(0);
         expect(g.moves().every(m => !m.includes("-"))).to.equal(true);
+    });
+
+    it("randomMove returns a wire in moves()", () => {
+        const board = serpentBoard([
+            ["d3", 1],
+            ["f4", 1],
+            ["d5", 2],
+            ["e9", 2],
+        ]);
+        const g = gameFrom(board, 1, { splitSeat: [true, false] });
+        const mv = g.randomMove();
+        expect(g.moves()).to.include(mv);
+        expect(g.validateMove(mv).valid).to.equal(true);
     });
 
     it("does not end after the opening placement while the opponent has never played", () => {
@@ -543,6 +556,55 @@ describe("Serpent", () => {
         const lines =
             ((rep.board as { markers?: { type: string }[] }).markers ?? []).filter(m => m.type === "line");
         expect(lines.length).to.be.greaterThan(1);
+    });
+
+    it("partial d6- draws survival lines when head preference differs from default orientation", () => {
+        const board = serpentBoard([
+            ["b2", 1],
+            ["d6", 2],
+            ["e2", 2],
+            ["c3", 1],
+            ["f8", 2],
+            ["f7", 1],
+            ["b6", 2],
+            ["c1", 1],
+            ["e7", 1],
+            ["d4", 1],
+            ["a3", 2],
+            ["i2", 1],
+            ["e4", 1],
+            ["c5", 2],
+            ["g5", 2],
+            ["f5", 2],
+            ["f4", 2],
+            ["f3", 2],
+            ["e3", 2],
+            ["g3", 1],
+            ["h1", 2],
+            ["g6", 1],
+        ]);
+        const g = gameFrom(board, 2, { splitSeat: [true, true] });
+        const groups = groupsWithHeadPreference(g.board, g.graph, 2, g.splitSeat);
+        const d6 = groups.find(grp => grp.tail === "d6")!;
+        const naive = enumerateGroups(g.board, g.graph, 2).find(grp => grp.cells.has("d6"))!;
+        expect(d6.head).to.not.equal(naive.head);
+        g.validateMove("d6-");
+        const lines =
+            ((g.render().board as { markers?: { type: string }[] }).markers ?? []).filter(m => m.type === "line");
+        expect(lines.length).to.be.greaterThan(0);
+    });
+
+    it("partial survival lines for player 2 match head preference on the selected group", () => {
+        const board = serpentBoard([
+            ["d4", 2],
+            ["f4", 2],
+        ]);
+        const g = gameFrom(board, 2, { splitSeat: [false, false] });
+        g.validateMove("d4-");
+        const rep = g.render();
+        const lines =
+            ((rep.board as { markers?: { type: string }[] }).markers ?? []).filter(m => m.type === "line");
+        expect(lines.length).to.be.greaterThan(0);
     });
 
     it("capture revokes placement right for the capturer only", () => {

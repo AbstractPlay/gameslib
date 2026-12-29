@@ -19,7 +19,7 @@ function removeDeadGroups(
 ): void {
     const groups = enumerateGroups(trial, graph, player);
     for (const g of groups) {
-        if (!groupIsAlive(trial, graph, player, splitSeat, g)) {
+        if (!groupIsAlive(trial, graph, player, splitSeat, g, groups)) {
             for (const c of g.cells) {
                 if (trial.has(c)) {
                     trial.delete(c);

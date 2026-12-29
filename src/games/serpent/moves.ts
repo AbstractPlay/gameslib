@@ -56,6 +56,24 @@ function isLegalSlideDest(
     return isValidSerpentCells(graph, newCells);
 }
 
+export function legalNewHeadsForGroup(
+    board: Board,
+    graph: HexTriGraph,
+    g: SerpentGroup,
+): string[] {
+    if (g.length === 1) {
+        const dests = eggStepDestinations(board, graph, g.player, g.head);
+        return dests.sort((a, b) => a.localeCompare(b));
+    }
+    const dests: string[] = [];
+    for (const n of graph.neighbours(g.head)) {
+        if (isLegalSlideDest(board, graph, g, n)) {
+            dests.push(n);
+        }
+    }
+    return dests.sort((a, b) => a.localeCompare(b));
+}
+
 export function legalNewHeads(
     board: Board,
     graph: HexTriGraph,
@@ -71,16 +89,7 @@ export function legalNewHeads(
     if (g === undefined || g.player !== player) {
         return [];
     }
-    const dests: string[] = [];
-    if (g.length === 1) {
-        return eggStepDestinations(board, graph, player, g.head);
-    }
-    for (const n of graph.neighbours(g.head)) {
-        if (isLegalSlideDest(board, graph, g, n)) {
-            dests.push(n);
-        }
-    }
-    return dests.sort((a, b) => a.localeCompare(b));
+    return legalNewHeadsForGroup(board, graph, g);
 }
 
 export function headPathDecreases(
@@ -90,12 +99,23 @@ export function headPathDecreases(
     splitSeat: [boolean, boolean],
     group: SerpentGroup,
     newHead: string,
+    slideCtx?: { beforeLen?: number; playerGroups?: SerpentGroup[] },
 ): boolean {
     const playerSplit = splitSeat[player - 1] ?? false;
     if (!playerSplit) {
         return true;
     }
-    const before = shortestHeadPathLength(board, graph, player, playerSplit, group.cells, group.head);
+    const before =
+        slideCtx?.beforeLen ??
+        shortestHeadPathLength(
+            board,
+            graph,
+            player,
+            playerSplit,
+            group.cells,
+            group.head,
+            slideCtx?.playerGroups,
+        );
     const afterBoard = applyTailDrag(board, group, newHead, player);
     const afterGroups = groupsWithHeadPreference(afterBoard, graph, player, splitSeat);
     const merged = afterGroups.find(ag => ag.cells.has(newHead));
@@ -105,7 +125,15 @@ export function headPathDecreases(
     if (merged.cells.size > group.cells.size) {
         return true;
     }
-    const after = shortestHeadPathLength(afterBoard, graph, player, playerSplit, merged.cells, newHead);
+    const after = shortestHeadPathLength(
+        afterBoard,
+        graph,
+        player,
+        playerSplit,
+        merged.cells,
+        newHead,
+        afterGroups,
+    );
     return after < before;
 }
 
@@ -132,19 +160,29 @@ export function isLegalPlacement(board: Board, graph: HexTriGraph, player: playe
     return isValidSerpentCells(graph, comp);
 }
 
-function boardKey(board: Board): string {
+export function boardSuperkoKey(board: Board): string {
     return [...board.entries()].sort((a, b) => a[0].localeCompare(b[0])).map(([c, p]) => `${c}:${p}`).join(",");
 }
 
+function boardKey(board: Board): string {
+    return boardSuperkoKey(board);
+}
+
+export type SerpentStackSnap = ReadonlyArray<{
+    readonly board: Board;
+    readonly currplayer: playerid;
+    readonly _superkoKey?: string;
+}>;
+
 export function opponentBoardKeysAfterTheirTurn(
     currplayer: playerid,
-    stackBoards: Array<{ board: Board; currplayer: playerid }>,
+    stackBoards: SerpentStackSnap,
 ): Set<string> {
     const opponent: playerid = currplayer === 1 ? 2 : 1;
     const keys = new Set<string>();
     for (const s of stackBoards) {
         if (s.currplayer === opponent) {
-            keys.add(boardKey(s.board));
+            keys.add(s._superkoKey ?? boardKey(s.board));
         }
     }
     return keys;
@@ -153,9 +191,128 @@ export function opponentBoardKeysAfterTheirTurn(
 export function violatesSuperko(
     boardAfter: Board,
     currplayer: playerid,
-    stackBoards: Array<{ board: Board; currplayer: playerid }>,
+    stackBoards: SerpentStackSnap,
 ): boolean {
     return opponentBoardKeysAfterTheirTurn(currplayer, stackBoards).has(boardKey(boardAfter));
+}
+
+function tryLegalPlacementWire(
+    board: Board,
+    graph: HexTriGraph,
+    player: playerid,
+    splitSeat: [boolean, boolean],
+    forbidden: Set<string>,
+    cell: string,
+): string | undefined {
+    if (!isLegalPlacement(board, graph, player, cell)) {
+        return undefined;
+    }
+    const sim = simulatePlace(board, graph, player, cell, splitSeat);
+    if (onlyPlacedStoneRemoved(board, sim.board, cell)) {
+        return undefined;
+    }
+    if (forbidden.has(boardKey(sim.board))) {
+        return undefined;
+    }
+    return cell;
+}
+
+function tryLegalSlideWire(
+    board: Board,
+    graph: HexTriGraph,
+    player: playerid,
+    splitSeat: [boolean, boolean],
+    forbidden: Set<string>,
+    g: SerpentGroup,
+    newHead: string,
+    slideCtx?: { beforeLen?: number; playerGroups?: SerpentGroup[] },
+): string | undefined {
+    if (
+        splitSeat[player - 1] &&
+        !headPathDecreases(board, graph, player, splitSeat, g, newHead, slideCtx)
+    ) {
+        return undefined;
+    }
+    const trial = applyTailDrag(board, g, newHead, player);
+    const { board: after } = resolveRemovals(trial, graph, player, splitSeat);
+    if (forbidden.has(boardKey(after))) {
+        return undefined;
+    }
+    return `${g.tail}-${newHead}`;
+}
+
+export type ForEachLegalMoveOptions = {
+    forbidden?: Set<string>;
+};
+
+export function forEachLegalMove(
+    board: Board,
+    graph: HexTriGraph,
+    player: playerid,
+    canPlace: [boolean, boolean],
+    splitSeat: [boolean, boolean],
+    stackBoards: SerpentStackSnap,
+    sink: (move: string) => void,
+    options: ForEachLegalMoveOptions = {},
+): void {
+    const forbidden = options.forbidden ?? opponentBoardKeysAfterTheirTurn(player, stackBoards);
+    if (canPlace[player - 1]) {
+        for (const cell of graph.listCells() as string[]) {
+            if (board.has(cell)) {
+                continue;
+            }
+            const wire = tryLegalPlacementWire(board, graph, player, splitSeat, forbidden, cell);
+            if (wire !== undefined) {
+                sink(wire);
+            }
+        }
+    }
+    const groups = groupsWithHeadPreference(board, graph, player, splitSeat);
+    const playerSplit = splitSeat[player - 1] ?? false;
+    const slideCtxBase = playerSplit ? { playerGroups: groups } : undefined;
+    const beforeLenByTail = new Map<string, number>();
+    if (playerSplit) {
+        for (const g of groups) {
+            beforeLenByTail.set(
+                g.tail,
+                shortestHeadPathLength(board, graph, player, true, g.cells, g.head, groups),
+            );
+        }
+    }
+    for (const g of groups) {
+        const slideCtx =
+            playerSplit && slideCtxBase !== undefined
+                ? { ...slideCtxBase, beforeLen: beforeLenByTail.get(g.tail) }
+                : undefined;
+        for (const nh of legalNewHeadsForGroup(board, graph, g)) {
+            const wire = tryLegalSlideWire(board, graph, player, splitSeat, forbidden, g, nh, slideCtx);
+            if (wire !== undefined) {
+                sink(wire);
+            }
+        }
+    }
+}
+
+export function pickRandomLegalMove(
+    board: Board,
+    graph: HexTriGraph,
+    player: playerid,
+    canPlace: [boolean, boolean],
+    splitSeat: [boolean, boolean],
+    stackBoards: SerpentStackSnap,
+): string {
+    let chosen: string | undefined;
+    let seen = 0;
+    forEachLegalMove(board, graph, player, canPlace, splitSeat, stackBoards, move => {
+        seen += 1;
+        if (Math.random() < 1 / seen) {
+            chosen = move;
+        }
+    });
+    if (chosen === undefined) {
+        throw new Error("Serpent: no legal moves.");
+    }
+    return chosen;
 }
 
 export function simulatePlace(
@@ -202,16 +359,19 @@ export function legalCommittedNewHeads(
     player: playerid,
     tail: string,
     splitSeat: [boolean, boolean],
-    stackBoards: Array<{ board: Board; currplayer: playerid }>,
+    stackBoards: SerpentStackSnap,
 ): string[] {
     const forbidden = opponentBoardKeysAfterTheirTurn(player, stackBoards);
+    const groups = groupsWithHeadPreference(board, graph, player, splitSeat);
+    const g = groups.find(x => x.tail === tail);
+    if (g === undefined) {
+        return [];
+    }
     const dests: string[] = [];
-    for (const nh of legalNewHeads(board, graph, player, tail, splitSeat)) {
-        const sim = simulateSlide(board, graph, player, tail, nh, splitSeat);
-        if (sim === undefined || forbidden.has(boardKey(sim.board))) {
-            continue;
+    for (const nh of legalNewHeadsForGroup(board, graph, g)) {
+        if (tryLegalSlideWire(board, graph, player, splitSeat, forbidden, g, nh) !== undefined) {
+            dests.push(nh);
         }
-        dests.push(nh);
     }
     return dests;
 }
@@ -235,37 +395,22 @@ export function allLegalMoves(
     player: playerid,
     canPlace: [boolean, boolean],
     splitSeat: [boolean, boolean],
-    stackBoards: Array<{ board: Board; currplayer: playerid }>,
-    options: { sorted?: boolean } = {},
+    stackBoards: SerpentStackSnap,
+    options: { sorted?: boolean; forbidden?: Set<string> } = {},
 ): string[] {
-    const forbidden = opponentBoardKeysAfterTheirTurn(player, stackBoards);
     const moves: string[] = [];
-    if (canPlace[player - 1]) {
-        for (const cell of graph.listCells() as string[]) {
-            if (!isLegalPlacement(board, graph, player, cell)) {
-                continue;
-            }
-            const sim = simulatePlace(board, graph, player, cell, splitSeat);
-            if (onlyPlacedStoneRemoved(board, sim.board, cell)) {
-                continue;
-            }
-            if (forbidden.has(boardKey(sim.board))) {
-                continue;
-            }
-            moves.push(cell);
-        }
-    }
-    const superkoSlides = (after: Board): boolean => forbidden.has(boardKey(after));
-    const groups = groupsWithHeadPreference(board, graph, player, splitSeat);
-    for (const g of groups) {
-        for (const nh of legalNewHeads(board, graph, player, g.tail, splitSeat)) {
-            const sim = simulateSlide(board, graph, player, g.tail, nh, splitSeat);
-            if (sim === undefined || superkoSlides(sim.board)) {
-                continue;
-            }
-            moves.push(`${g.tail}-${nh}`);
-        }
-    }
+    forEachLegalMove(
+        board,
+        graph,
+        player,
+        canPlace,
+        splitSeat,
+        stackBoards,
+        m => {
+            moves.push(m);
+        },
+        { forbidden: options.forbidden },
+    );
     if (options.sorted === false) {
         return moves;
     }

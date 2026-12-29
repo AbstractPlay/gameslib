@@ -17,11 +17,14 @@ import { parseWire } from "./serpent/notation.js";
 import {
     allLegalMoves,
     applyTailDrag,
+    boardSuperkoKey,
     canonicalTail,
     groupsWithHeadPreference,
     isLegalPlacement,
     legalCommittedNewHeads,
     onlyPlacedStoneRemoved,
+    opponentBoardKeysAfterTheirTurn,
+    pickRandomLegalMove,
     simulatePlace,
     simulateSlide,
     violatesSuperko,
@@ -76,6 +79,8 @@ interface IMoveState extends IIndividualState {
     canPlace: [boolean, boolean];
     splitSeat: [boolean, boolean];
     lastmove?: string;
+    /** Cached for superko; optional on older saves. */
+    _superkoKey?: string;
 }
 
 export interface ISerpentState extends IAPGameState {
@@ -144,6 +149,7 @@ export class SerpentGame extends GameBase {
     private side = 5;
     private newHeadDots: string[] = [];
     private survivalMarkerLines: string[][] = [];
+    private superkoForbiddenCache?: { stackLen: number; player: playerid; forbidden: Set<string> };
 
     constructor(state?: ISerpentState | string, variants?: string[]) {
         super();
@@ -183,8 +189,19 @@ export class SerpentGame extends GameBase {
         this.survivalMarkerLines = [];
     }
 
-    private stackSnapshots(): Array<{ board: Board; currplayer: playerid }> {
-        return this.stack.map(s => ({ board: s.board, currplayer: s.currplayer }));
+    private superkoForbiddenFor(player: playerid): Set<string> {
+        const cached = this.superkoForbiddenCache;
+        if (cached !== undefined && cached.stackLen === this.stack.length && cached.player === player) {
+            return cached.forbidden;
+        }
+        const forbidden = opponentBoardKeysAfterTheirTurn(player, this.stack);
+        this.superkoForbiddenCache = { stackLen: this.stack.length, player, forbidden };
+        return forbidden;
+    }
+
+    protected override saveState(): void {
+        this.superkoForbiddenCache = undefined;
+        super.saveState();
     }
 
     private updateSplitFlags(): void {
@@ -209,7 +226,7 @@ export class SerpentGame extends GameBase {
             this.currplayer,
             tail,
             this.splitSeat,
-            this.stackSnapshots(),
+            this.stack,
         );
         if (dests.length === 0) {
             return false;
@@ -236,7 +253,7 @@ export class SerpentGame extends GameBase {
             player,
             p.tail,
             this.splitSeat,
-            this.stackSnapshots(),
+            this.stack,
         );
         this.survivalMarkerLines = survivalPathMarkersForGroup(
             this.board,
@@ -244,6 +261,7 @@ export class SerpentGame extends GameBase {
             player,
             g.head,
             g.cells,
+            groups,
         );
     }
 
@@ -261,6 +279,7 @@ export class SerpentGame extends GameBase {
         this.splitSeat = [...state.splitSeat] as [boolean, boolean];
         this.results = [...state._results];
         this.lastmove = state.lastmove;
+        this.superkoForbiddenCache = undefined;
         this.clearUi();
         return this;
     }
@@ -270,25 +289,21 @@ export class SerpentGame extends GameBase {
             return [];
         }
         const p = player ?? this.currplayer;
-        return allLegalMoves(this.board, this.graph, p, this.canPlace, this.splitSeat, this.stackSnapshots(), {
+        return allLegalMoves(this.board, this.graph, p, this.canPlace, this.splitSeat, this.stack, {
             sorted: true,
+            forbidden: this.superkoForbiddenFor(p),
         });
     }
 
     public randomMove(): string {
-        const list = allLegalMoves(
+        return pickRandomLegalMove(
             this.board,
             this.graph,
             this.currplayer,
             this.canPlace,
             this.splitSeat,
-            this.stackSnapshots(),
-            { sorted: false },
+            this.stack,
         );
-        if (list.length === 0) {
-            throw new Error("Serpent: no legal moves.");
-        }
-        return list[Math.floor(Math.random() * list.length)]!;
     }
 
     public handleClick(move: string, row: number, col: number): IClickResult {
@@ -417,7 +432,7 @@ export class SerpentGame extends GameBase {
                 this.currplayer,
                 parsed.tail,
                 this.splitSeat,
-                this.stackSnapshots(),
+                this.stack,
             );
             if (dests.length === 0) {
                 this.clearUi();
@@ -447,7 +462,7 @@ export class SerpentGame extends GameBase {
                         result.message = i18next.t("apgames:validation.serpent.SUICIDE_PLACE");
                         return result;
                     }
-                    if (violatesSuperko(sim.board, player, this.stackSnapshots())) {
+                    if (violatesSuperko(sim.board, player, this.stack)) {
                         result.message = i18next.t("apgames:validation.serpent.SUPERKO");
                         return result;
                     }
@@ -473,7 +488,7 @@ export class SerpentGame extends GameBase {
                     parsed.newHead,
                     this.splitSeat,
                 );
-                if (sim !== undefined && violatesSuperko(sim.board, this.currplayer, this.stackSnapshots())) {
+                if (sim !== undefined && violatesSuperko(sim.board, this.currplayer, this.stack)) {
                     result.message = i18next.t("apgames:validation.serpent.SUPERKO");
                     return result;
                 }
@@ -623,15 +638,17 @@ export class SerpentGame extends GameBase {
     }
 
     public moveState(): IMoveState {
+        const board = cloneState(this.board) as Board;
         return {
             _version: SerpentGame.gameinfo.version,
             _results: [...this.results],
             _timestamp: new Date(),
             currplayer: this.currplayer,
-            board: cloneState(this.board) as Board,
+            board,
             canPlace: [...this.canPlace] as [boolean, boolean],
             splitSeat: [...this.splitSeat] as [boolean, boolean],
             lastmove: this.lastmove,
+            _superkoKey: boardSuperkoKey(board),
         };
     }
 

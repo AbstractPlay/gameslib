@@ -158,25 +158,48 @@ export function shortestHeadPathLength(
     return best;
 }
 
+function survivalPathExists(
+    board: Board,
+    graph: HexTriGraph,
+    player: playerid,
+    from: string,
+    to: string,
+    cache: Map<string, boolean>,
+): boolean {
+    const key = `${from}\0${to}`;
+    const hit = cache.get(key);
+    if (hit !== undefined) {
+        return hit;
+    }
+    const ok = survivalPathsBetweenEnds(board, graph, player, from, to, 1).length > 0;
+    cache.set(key, ok);
+    return ok;
+}
+
 export function groupIsAlive(
     board: Board,
     graph: HexTriGraph,
     player: playerid,
     splitSeat: boolean,
-    group: { cells: Set<string>; head: string; tail: string },
+    group: { cells: Set<string>; head: string; tail: string; id?: string },
     playerGroups?: ReturnType<typeof enumerateGroups>,
+    pathCache?: Map<string, boolean>,
 ): boolean {
     if (!splitSeat) {
         return true;
     }
+    const cache = pathCache ?? new Map<string, boolean>();
     const groups = playerGroups ?? enumerateGroups(board, graph, player);
     for (const other of groups) {
+        if (group.id !== undefined && other.id === group.id) {
+            continue;
+        }
         if ([...group.cells].every(c => other.cells.has(c)) && other.cells.size === group.cells.size) {
             continue;
         }
         for (const from of [group.head, group.tail]) {
             for (const end of [other.head, other.tail]) {
-                if (survivalPathsBetweenEnds(board, graph, player, from, end, 1).length > 0) {
+                if (survivalPathExists(board, graph, player, from, end, cache)) {
                     return true;
                 }
             }

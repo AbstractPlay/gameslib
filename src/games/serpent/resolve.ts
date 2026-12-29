@@ -19,7 +19,8 @@ function removeDeadGroups(
 ): void {
     const groups = enumerateGroups(trial, graph, player);
     for (const g of groups) {
-        if (!groupIsAlive(trial, graph, player, splitSeat, g, groups)) {
+        const pathCache = new Map<string, boolean>();
+        if (!groupIsAlive(trial, graph, player, splitSeat, g, groups, pathCache)) {
             for (const c of g.cells) {
                 if (trial.has(c)) {
                     trial.delete(c);
@@ -42,8 +43,12 @@ export function resolveRemovals(
     const removedEnemy: string[] = [];
     const removedFriendly: string[] = [];
 
-    removeDeadGroups(trial, graph, enemy, splitSeat[enemy - 1]!, removedEnemy);
-    removeDeadGroups(trial, graph, mover, splitSeat[mover - 1]!, removedFriendly);
+    if (splitSeat[enemy - 1]) {
+        removeDeadGroups(trial, graph, enemy, true, removedEnemy);
+    }
+    if (splitSeat[mover - 1]) {
+        removeDeadGroups(trial, graph, mover, true, removedFriendly);
+    }
 
     return { board: trial, removedEnemy, removedFriendly };
 }

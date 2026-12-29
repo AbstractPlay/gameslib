@@ -19,6 +19,8 @@ import {
     applyTailDrag,
     boardSuperkoKey,
     canonicalTail,
+    committedPlacementAt,
+    committedSlideWire,
     groupsWithHeadPreference,
     isLegalPlacement,
     legalCommittedNewHeads,
@@ -27,7 +29,6 @@ import {
     pickRandomLegalMove,
     simulatePlace,
     simulateSlide,
-    violatesSuperko,
 } from "./serpent/moves.js";
 import { resolveRemovals } from "./serpent/resolve.js";
 import { survivalPathMarkersForGroup } from "./serpent/survival.js";
@@ -153,6 +154,7 @@ export class SerpentGame extends GameBase {
     private newHeadDots: string[] = [];
     private survivalMarkerLines: string[][] = [];
     private superkoForbiddenCache?: { stackLen: number; player: playerid; forbidden: Set<string> };
+    private legalMovesCache?: { key: string; moves: string[] };
 
     constructor(state?: ISerpentState | string, variants?: string[]) {
         super();
@@ -202,8 +204,25 @@ export class SerpentGame extends GameBase {
         return forbidden;
     }
 
-    protected override saveState(): void {
+    private legalMovesCacheKey(player: playerid): string {
+        return [
+            this.stack.length,
+            player,
+            boardSuperkoKey(this.board),
+            this.canPlace[0],
+            this.canPlace[1],
+            this.splitSeat[0],
+            this.splitSeat[1],
+        ].join("\0");
+    }
+
+    private invalidateMoveGenCaches(): void {
         this.superkoForbiddenCache = undefined;
+        this.legalMovesCache = undefined;
+    }
+
+    protected override saveState(): void {
+        this.invalidateMoveGenCaches();
         super.saveState();
     }
 
@@ -282,7 +301,7 @@ export class SerpentGame extends GameBase {
         this.splitSeat = [...state.splitSeat] as [boolean, boolean];
         this.results = [...state._results];
         this.lastmove = state.lastmove;
-        this.superkoForbiddenCache = undefined;
+        this.invalidateMoveGenCaches();
         this.clearUi();
         return this;
     }
@@ -292,10 +311,17 @@ export class SerpentGame extends GameBase {
             return [];
         }
         const p = player ?? this.currplayer;
-        return allLegalMoves(this.board, this.graph, p, this.canPlace, this.splitSeat, this.stack, {
+        const key = this.legalMovesCacheKey(p);
+        const cached = this.legalMovesCache;
+        if (cached !== undefined && cached.key === key) {
+            return cached.moves;
+        }
+        const list = allLegalMoves(this.board, this.graph, p, this.canPlace, this.splitSeat, this.stack, {
             sorted: true,
             forbidden: this.superkoForbiddenFor(p),
         });
+        this.legalMovesCache = { key, moves: list };
+        return list;
     }
 
     public randomMove(): string {
@@ -450,23 +476,36 @@ export class SerpentGame extends GameBase {
             return result;
         }
 
-        const legal = this.moves();
+        const player = this.currplayer;
+        const forbidden = this.superkoForbiddenFor(player);
+        const moveOpts = { forbidden };
         if (parsed.kind === "placement") {
-            if (!legal.includes(parsed.cell)) {
+            const cell = parsed.cell;
+            if (!this.canPlace[player - 1]) {
                 this.clearUi();
-                const cell = parsed.cell;
-                const player = this.currplayer;
-                if (!this.canPlace[player - 1]) {
-                    result.message = i18next.t("apgames:validation.serpent.NO_PLACE_AFTER_CAPTURE");
-                    return result;
-                }
+                result.message = i18next.t("apgames:validation.serpent.NO_PLACE_AFTER_CAPTURE");
+                return result;
+            }
+            if (
+                committedPlacementAt(
+                    this.board,
+                    this.graph,
+                    player,
+                    this.canPlace,
+                    this.splitSeat,
+                    this.stack,
+                    cell,
+                    moveOpts,
+                ) === undefined
+            ) {
+                this.clearUi();
                 if (isLegalPlacement(this.board, this.graph, player, cell)) {
                     const sim = simulatePlace(this.board, this.graph, player, cell, this.splitSeat);
                     if (onlyPlacedStoneRemoved(this.board, sim.board, cell)) {
                         result.message = i18next.t("apgames:validation.serpent.SUICIDE_PLACE");
                         return result;
                     }
-                    if (violatesSuperko(sim.board, player, this.stack)) {
+                    if (forbidden.has(boardSuperkoKey(sim.board))) {
                         result.message = i18next.t("apgames:validation.serpent.SUPERKO");
                         return result;
                     }
@@ -475,8 +514,18 @@ export class SerpentGame extends GameBase {
                 return result;
             }
         } else if (parsed.kind === "slide") {
-            const wire = `${parsed.tail}-${parsed.newHead}`;
-            if (!legal.includes(wire)) {
+            if (
+                committedSlideWire(
+                    this.board,
+                    this.graph,
+                    player,
+                    this.splitSeat,
+                    this.stack,
+                    parsed.tail,
+                    parsed.newHead,
+                    moveOpts,
+                ) === undefined
+            ) {
                 const keptPartial = this.trySyncPartialSlideUi(parsed.tail);
                 if (!keptPartial) {
                     this.clearUi();
@@ -492,13 +541,17 @@ export class SerpentGame extends GameBase {
                     parsed.newHead,
                     this.splitSeat,
                 );
-                if (sim !== undefined && violatesSuperko(sim.board, this.currplayer, this.stack)) {
+                if (sim !== undefined && forbidden.has(boardSuperkoKey(sim.board))) {
                     result.message = i18next.t("apgames:validation.serpent.SUPERKO");
                     return result;
                 }
                 result.message = i18next.t("apgames:validation.serpent.ILLEGAL_MOVE");
                 return result;
             }
+        } else {
+            this.clearUi();
+            result.message = i18next.t("apgames:validation._general.INVALID_MOVE", { move: m });
+            return result;
         }
 
         this.clearUi();
@@ -540,12 +593,14 @@ export class SerpentGame extends GameBase {
         let removedEnemy: string[] = [];
 
         if (parsed.kind === "placement") {
-            const sim = simulatePlace(this.board, this.graph, player, parsed.cell, this.splitSeat);
-            if (onlyPlacedStoneRemoved(this.board, sim.board, parsed.cell)) {
-                throw new UserFacingError(
-                    "VALIDATION_GENERAL",
-                    i18next.t("apgames:validation.serpent.SUICIDE_PLACE"),
-                );
+            if (trusted) {
+                const sim = simulatePlace(this.board, this.graph, player, parsed.cell, this.splitSeat);
+                if (onlyPlacedStoneRemoved(this.board, sim.board, parsed.cell)) {
+                    throw new UserFacingError(
+                        "VALIDATION_GENERAL",
+                        i18next.t("apgames:validation.serpent.SUICIDE_PLACE"),
+                    );
+                }
             }
             trial = new Map(this.board);
             trial.set(parsed.cell, player);

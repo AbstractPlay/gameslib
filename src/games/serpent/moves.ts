@@ -161,7 +161,16 @@ export function isLegalPlacement(board: Board, graph: HexTriGraph, player: playe
 }
 
 export function boardSuperkoKey(board: Board): string {
-    return [...board.entries()].sort((a, b) => a[0].localeCompare(b[0])).map(([c, p]) => `${c}:${p}`).join(",");
+    if (board.size === 0) {
+        return "";
+    }
+    const parts = new Array<string>(board.size);
+    let i = 0;
+    for (const [c, p] of board) {
+        parts[i++] = `${c}:${p}`;
+    }
+    parts.sort();
+    return parts.join(",");
 }
 
 function boardKey(board: Board): string {
@@ -245,6 +254,49 @@ export type ForEachLegalMoveOptions = {
     forbidden?: Set<string>;
 };
 
+export function committedPlacementAt(
+    board: Board,
+    graph: HexTriGraph,
+    player: playerid,
+    canPlace: [boolean, boolean],
+    splitSeat: [boolean, boolean],
+    stackBoards: SerpentStackSnap,
+    cell: string,
+    options: ForEachLegalMoveOptions = {},
+): string | undefined {
+    if (!canPlace[player - 1]) {
+        return undefined;
+    }
+    const forbidden = options.forbidden ?? opponentBoardKeysAfterTheirTurn(player, stackBoards);
+    return tryLegalPlacementWire(board, graph, player, splitSeat, forbidden, cell);
+}
+
+export function committedSlideWire(
+    board: Board,
+    graph: HexTriGraph,
+    player: playerid,
+    splitSeat: [boolean, boolean],
+    stackBoards: SerpentStackSnap,
+    tail: string,
+    newHead: string,
+    options: ForEachLegalMoveOptions = {},
+): string | undefined {
+    const forbidden = options.forbidden ?? opponentBoardKeysAfterTheirTurn(player, stackBoards);
+    const groups = groupsWithHeadPreference(board, graph, player, splitSeat);
+    const g = groups.find(x => x.tail === tail);
+    if (g === undefined) {
+        return undefined;
+    }
+    const playerSplit = splitSeat[player - 1] ?? false;
+    const slideCtx = playerSplit
+        ? {
+              playerGroups: groups,
+              beforeLen: shortestHeadPathLength(board, graph, player, true, g.cells, g.head, groups),
+          }
+        : undefined;
+    return tryLegalSlideWire(board, graph, player, splitSeat, forbidden, g, newHead, slideCtx);
+}
+
 export function forEachLegalMove(
     board: Board,
     graph: HexTriGraph,
@@ -258,7 +310,7 @@ export function forEachLegalMove(
     const forbidden = options.forbidden ?? opponentBoardKeysAfterTheirTurn(player, stackBoards);
     if (canPlace[player - 1]) {
         for (const cell of graph.listCells() as string[]) {
-            if (board.has(cell)) {
+            if (board.has(cell) || adjacentOwn(board, graph, cell, player)) {
                 continue;
             }
             const wire = tryLegalPlacementWire(board, graph, player, splitSeat, forbidden, cell);

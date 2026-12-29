@@ -684,11 +684,11 @@
       },
       "#ruleset": {
         "name": "Avancerade former",
-        "description": "Pjäser fångar eller glider längs en väg."
+        "description": "Pjäser slår ut andra pjäser eller glider längs en väg."
       },
       "original": {
         "name": "Former (ursprungliga regler)",
-        "description": "Pjäser kan bara fånga."
+        "description": "Pjäser kan bara slå ut andra pjäser."
       }
     },
     "gliss": {
@@ -2851,7 +2851,7 @@
     "homeworlds": {
       "#rules": {
         "name": "Fullständig passning förbjuden",
-        "description": "Du får inte passa på din fria åtgärd men får avstå från oönskade offeråtgärder."
+        "description": "Du får inte avstå från din fria handling, men du får avstå från oönskade offerhandlingar."
       },
       "passFree": {
         "name": "Fullständig passning tillåten"
@@ -6893,7 +6893,7 @@
       "INVALID_PLAYSECOND": "Du kan inte välja att spela som tvåa från den här brädpositionen.",
       "KOMI_CHOICE": "Du kan antingen göra det första draget på brädet och låta motståndaren behålla bonuspoängen (ett heltal), eller välja ”Spela som tvåa” och ta bonuspoängen själv.",
       "INVALID_KOMI": "Du måste välja ett heltal poäng att lägga till den andra spelarens poäng.",
-      "INITIAL_SETUP": "Välj hur många poäng som ska läggas till den andra spelarens poäng, så väljer nästa spelare sida. Ett halvt poäng läggs till komi för att undvika remi.",
+      "INITIAL_SETUP": "Välj hur många poäng som ska läggas till den andra spelarens poäng, så väljer nästa spelare sida. 0,5 poäng läggs till komi för att undvika remi.",
       "INSTRUCTIONS": "Placera en grupp om tre stenar i vågrät eller lodrät anslutning på tomma rutor. Du får inte bilda en kvadrat på 2x2 med stenar i någon färgkombination. Placera först två egna pjäser och sedan en motståndarpjäs.",
       "TABOO": "Placera en tromino, tre stenar som sitter ihop vågrätt eller lodrätt, utan att fylla ett område på 2x2. Nästa klick börjar en ny tromino.",
       "INCOMPLETE_TURN": "För att avsluta turen behöver du placera två egna pjäser och sedan en motståndarpjäs."
@@ -8176,7 +8176,7 @@
       "OPPONENT_CONTROL": "Motståndaren kontrollerar {{cell}}."
     },
     "court": {
-      "INITIAL_INSTRUCTIONS": "Välj en av dina pjäser att flytta eller klicka flera gånger på en bonde för att befordra den om det finns befäl kvar. Bönder, springare, löpare och torn flyttar som i schack. Bönder får inte göra ett inledande dubbelsteg och behöver inte nå sista raden för att befordras.",
+      "INITIAL_INSTRUCTIONS": "Välj en av dina pjäser att flytta, eller klicka flera gånger på en bonde för att befordra den om det finns officerare kvar. Bönder, springare, löpare och torn flyttar som i schack. Bönder får inte göra ett inledande dubbelsteg och behöver inte nå sista raden för att befordras.",
       "NOT_FRIENDLY_PIECE": "Välj en egen pjäs att flytta eller befordra.",
       "PIECE_INSTRUCTIONS": "Flytta en pjäs enligt dess förmågor. Pjäser fångar genom att ersätta motståndarens pjäs. Bönder kan också befordras till ett tillgängligt befäl genom att du klickar på dem flera gånger."
     },
@@ -8861,8 +8861,8 @@
     "soccolot": {
       "INITIAL_INSTRUCTIONS": "Välj en spelare att springa eller dribbla med, eller välj bollen för att sparka den.",
       "ERROR_SELECT": "Välj en egen pjäs eller bollen!",
-      "MAN_INSTRUCTIONS": "Den valda spelaren kan springa till en tom angränsande ruta. Välj bollen om den ligger intill för att dribbla med den.",
-      "BALL_INSTRUCTIONS": "Välj nu en angränsande egen spelare för att sparka bollen åt motsatt håll.",
+      "MAN_INSTRUCTIONS": "Den valda pjäsen kan springa till en tom angränsande ruta. Om bollen ligger intill kan du välja den för att dribbla med den.",
+      "BALL_INSTRUCTIONS": "Välj nu en egen pjäs på en angränsande ruta för att sparka bollen åt motsatt håll.",
       "ERROR_KICK_DRIBBLE": "Välj en spelare att springa med, välj en spelare och sedan den angränsande bollen, eller välj bollen och sedan en angränsande spelare!",
       "DRIBBLE_INSTRUCTIONS": "Klicka på en tom ruta intill spelaren för att flytta både spelaren och bollen åt det hållet. Båda målrutorna måste vara tomma. Bollen eller spelaren kan också flytta till den andras nuvarande ruta om den andra flyttar till en tom ruta.",
       "DRIBBLE_SWAP_INSTRUCTIONS": "Klicka på en tom ruta intill spelaren för att flytta både spelaren och bollen åt det hållet. Båda målrutorna måste vara tomma. Bollen eller spelaren kan också flytta till den andras nuvarande ruta om den andra flyttar till en tom ruta. Du kan också välja spelaren igen för att byta plats med bollen.",
@@ -9469,7 +9469,7 @@
     "pletore": "En spelare kontrollerar en skärningspunkt om spelaren ”klämmer” den men motståndaren inte gör det. Du klämmer en skärningspunkt om dina pjäser har sikt till den längs två olika axlar. Din poäng är summan av dina stenar på brädet och de tomma punkter du kontrollerar, plus komi och en knappbonus. Knappen används när komivärdet plus antalet skärningspunkter är jämnt. Vem som helst får avstå från en tur för att ta knappen om den ännu inte tagits. Spelet slutar när båda passar i följd, men att ta knappen räknas inte som passning. Spelarna får inte passa förrän hela brädet är upptaget eller kontrollerat.",
     "plurality": "Plurality är ett ändligt territoriumspel. Territorium definieras oberoende av begrepp som grupper och friheter. Ägandet av territorier avgörs av vilken färg som är vanligast längs deras gränser. Under sin tur lägger spelarna två egna stenar och en motståndarsten som en enda vågrätt eller lodrätt sammanhängande grupp, en tromino. Det är förbjudet att bilda en 2×2-form av stenar oavsett färgfördelning.",
     "posit": "Posit utformades av Shinichi Tobita 1991. Yonezawa corp. gav ut spelet som ett videospel med namnet **Posit: 3-D board**.\n\nPosit spelas på ett kvadratiskt bräde på 6×6. Varje spelare har en bonde. Från början står bönderna på c6 och d1. Varje tur flyttar spelarna sin bonde till en intilliggande ruta, vågrätt, lodrätt eller diagonalt, och placerar sedan en neutral pjäs på valfri ruta utan bonde. Neutrala pjäser kan staplas i högst tre nivåer. Bönder kan klättra en nivå upp men får inte gå nedåt, klättra två nivåer på en gång eller klättra ovanpå tre nivåer. En spelare vinner genom att försätta motståndaren i patt.",
-    "qbf": "QBF, som står för Quantified Boolean Formula, utformades av Mark Steere i november 2026 i samarbete med Claude, en AI-modell från Anthropic.\n\nRöd börjar med att placera roten, en stapel med två röda brickor, på valfri ruta. QBF använder pieregeln. Under sin första tur kan Blå välja att byta färg med Röd i stället för att placera en bricka. Om så sker förblir roten röd, men spelaren som placerade roten är nu Blå och placerar en blå bricka. Därefter turas spelarna om att placera en bricka per tur.\n\nEfter roten måste varje bricka placeras på en ledig ruta som ligger vågrätt eller lodrätt intill exakt en bricka av valfri färg. Diagonal närhet saknar betydelse. Brickan den placeras intill är dess förälder och den placerade brickan är dess barn. Rutorna där en bricka får placeras markeras grönt. Spelet slutar när inga sådana rutor finns kvar.\n\nNär spelet slutar gör spelarna anspråk på brickorna. En spelare kan äga brickor i endera eller båda färgerna. Börja med brickorna utan barn och arbeta inåt mot roten. En bricka tillhör sin egen färg om alla dess barn tillhör den färgen. Annars tillhör den den andra färgen. Brickor utan barn tillhör sin egen färg. Du vinner om du äger roten.\n\nVarje brickas ägare visas under hela spelet med en markering på brickan, en svart ring med en skiva i ägarens färg. Ringen är silverfärgad på brickor som är för mörka för att svart ska synas. Markeringarna på brädet visar vem som skulle äga varje bricka om spelet slutade omedelbart. Den sist placerade brickan har en vit ring. Spelet slutar så snart ingen placering längre kan ändra rotens ägare, vilket kan ske innan de lediga rutorna tar slut.",
+    "qbf": "QBF, som står för Quantified Boolean Formula, utformades av Mark Steere i november 2026 i samarbete med Claude, en AI-modell från Anthropic.\n\nRöd börjar med att placera roten, en stapel med två röda brickor, på valfri ruta. QBF använder bytesregeln (pie rule). Under sin första tur kan Blå välja att byta färg med Röd i stället för att placera en bricka. Om så sker förblir roten röd, men spelaren som placerade roten är nu Blå och placerar en blå bricka. Därefter turas spelarna om att placera en bricka per tur.\n\nEfter roten måste varje bricka placeras på en ledig ruta som ligger vågrätt eller lodrätt intill exakt en bricka av valfri färg. Diagonal närhet saknar betydelse. Brickan den placeras intill är dess förälder och den placerade brickan är dess barn. Rutorna där en bricka får placeras markeras grönt. Spelet slutar när inga sådana rutor finns kvar.\n\nNär spelet slutar gör spelarna anspråk på brickorna. En spelare kan äga brickor i endera eller båda färgerna. Börja med brickorna utan barn och arbeta inåt mot roten. En bricka tillhör sin egen färg om alla dess barn tillhör den färgen. Annars tillhör den den andra färgen. Brickor utan barn tillhör sin egen färg. Du vinner om du äger roten.\n\nVarje brickas ägare visas under hela spelet med en markering på brickan, en svart ring med en skiva i ägarens färg. Ringen är silverfärgad på brickor som är för mörka för att svart ska synas. Markeringarna på brädet visar vem som skulle äga varje bricka om spelet slutade omedelbart. Den sist placerade brickan har en vit ring. Spelet slutar så snart ingen placering längre kan ändra rotens ägare, vilket kan ske innan de lediga rutorna tar slut.",
     "queensland": "När det första spelet är klart återställs brädet och ni spelar ett andra spel med Blå som förste spelare. Högst sammanlagd poäng vinner.",
     "quincunx": "Ett spel består av lika många omgångar som det finns spelare. Högst sammanlagd poäng vinner.\n\nGrundpoäng. För varje vågrätt eller lodrätt intilliggande kort läggs valörerna ihop.\n* 2–9 med matchande ess: få poäng, annars förlora poäng\n* 10: ingen effekt\n* 11: dra ett kort\n* 12–19: få summan minus 10\n* 20: dra ett kort\n\nPar: För varje vågrätt eller lodrätt intilliggande kort med samma valör får du 5 poäng. (**Undantag:** Om paret också ingår i en uppsättning räknas det *inte* även som par.)\n\nUppsättningar: Om det placerade kortet bildar en linje med tre *eller fler* kort av samma valör, även diagonalt, får du 30 poäng per linje.\n\nStegar: Om det placerade kortet bildar eller förlänger en följd av minst tre kort i valörordning längs en linje, även diagonalt, får du 20 poäng per linje.\n\nKraftdrag: Om du spelade ett ess eller en krona vågrätt eller lodrätt intill ett matchande ess eller en krona får du poäng motsvarande summan av valörerna för alla *andra* kort i tablån med samma färg.\n\nMer information om Decktet finns på [Decktets officiella webbplats](https://www.decktet.com). Kort på spelarnas händer är dolda för åskådare och motståndare.",
     "rincala": "Av olika skäl har färgerna i stället följande värden. Röd ger 4 poäng, blå 3, grön 2 och gul 1. Spelet slutar också så snart en spelare får mer än hälften av poängen (>=26 poäng).",

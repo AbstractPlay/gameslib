@@ -15231,6 +15231,10 @@
     "src": "That serpent has no legal move.",
     "out": "Esa serpiente no tiene ningún movimiento legal."
   },
+  "validation.serpent.NO_PLACE_AFTER_CAPTURE": {
+    "src": "You may no longer place after making the first capture. Move one of your serpents instead.",
+    "out": "Ya no puedes colocar después de hacer la primera captura. En su lugar, mueve una de tus serpientes."
+  },
   "validation.serpent.PARTIAL_MOVE": {
     "src": "Select a highlighted destination, or click a different serpent to move instead.",
     "out": "Selecciona un destino destacado o haz clic en una serpiente diferente para moverte."

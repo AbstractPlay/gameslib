@@ -3598,6 +3598,7 @@
       "NOT_YOURS": "{{where}} no es una de tus piezas.",
       "NO_DESTINATIONS": "Esa serpiente no tiene ningún movimiento legal.",
       "ILLEGAL_PLACE": "No puedes colocar en {{where}}.",
+      "NO_PLACE_AFTER_CAPTURE": "Ya no puedes colocar después de hacer la primera captura. En su lugar, mueve una de tus serpientes.",
       "ILLEGAL_MOVE": "Ese movimiento no es legal.",
       "MUST_PLACE_OR_MOVE": "Debes colocar o mover cuando sea posible.",
       "SUPERKO": "No puedes repetir una posición del tablero de uno de tus turnos anteriores.",

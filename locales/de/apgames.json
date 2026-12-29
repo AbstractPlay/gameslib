@@ -3598,6 +3598,7 @@
       "NOT_YOURS": "{{where}} ist keiner deiner Steine.",
       "NO_DESTINATIONS": "Diese Schlange hat keinen legalen Zug.",
       "ILLEGAL_PLACE": "Du darfst nicht bei {{where}} platzieren.",
+      "NO_PLACE_AFTER_CAPTURE": "Du darfst nach dem ersten Schlagen nicht mehr einsetzen. Ziehe stattdessen eine deiner Schlangen.",
       "ILLEGAL_MOVE": "Dieser Zug ist nicht erlaubt.",
       "MUST_PLACE_OR_MOVE": "Du musst einsetzen oder ziehen, wenn möglich.",
       "SUPERKO": "Du darfst keine Brettstellung aus einem deiner früheren Züge wiederholen.",

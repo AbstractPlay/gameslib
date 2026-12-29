@@ -3598,6 +3598,7 @@
       "NOT_YOURS": "{{where}} n'est pas l'une de vos pièces.",
       "NO_DESTINATIONS": "Ce serpent n'a aucun coup légal.",
       "ILLEGAL_PLACE": "Vous ne pouvez pas placer en {{where}}.",
+      "NO_PLACE_AFTER_CAPTURE": "Vous ne pouvez plus placer après avoir effectué la première capture. Déplacez plutôt l'un de vos serpents.",
       "ILLEGAL_MOVE": "Ce coup n'est pas légal.",
       "MUST_PLACE_OR_MOVE": "Vous devez placer ou vous déplacer si vous le pouvez.",
       "SUPERKO": "Vous ne pouvez pas répéter une position du plateau déjà obtenue lors d'un de vos tours précédents.",

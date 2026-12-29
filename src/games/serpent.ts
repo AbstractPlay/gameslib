@@ -45,6 +45,8 @@ export const gameApgamesEn = {
         NOT_YOURS: "{{where}} is not one of your pieces.",
         NO_DESTINATIONS: "That serpent has no legal move.",
         ILLEGAL_PLACE: "You may not place at {{where}}.",
+        NO_PLACE_AFTER_CAPTURE:
+            "You may no longer place after making the first capture. Move one of your serpents instead.",
         ILLEGAL_MOVE: "That move is not legal.",
         MUST_PLACE_OR_MOVE: "You must place or move when able.",
         SUPERKO: "You may not repeat a board position from one of your earlier turns.",
@@ -129,6 +131,7 @@ export class SerpentGame extends GameBase {
             "mechanic>move",
             "mechanic>capture",
             "board>shape>hex",
+            "board>connect>hex",
             "components>simple>1per",
         ],
         flags: ["experimental"],
@@ -453,10 +456,11 @@ export class SerpentGame extends GameBase {
                 this.clearUi();
                 const cell = parsed.cell;
                 const player = this.currplayer;
-                if (
-                    this.canPlace[player - 1] &&
-                    isLegalPlacement(this.board, this.graph, player, cell)
-                ) {
+                if (!this.canPlace[player - 1]) {
+                    result.message = i18next.t("apgames:validation.serpent.NO_PLACE_AFTER_CAPTURE");
+                    return result;
+                }
+                if (isLegalPlacement(this.board, this.graph, player, cell)) {
                     const sim = simulatePlace(this.board, this.graph, player, cell, this.splitSeat);
                     if (onlyPlacedStoneRemoved(this.board, sim.board, cell)) {
                         result.message = i18next.t("apgames:validation.serpent.SUICIDE_PLACE");

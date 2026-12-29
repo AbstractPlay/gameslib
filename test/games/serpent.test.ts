@@ -614,4 +614,18 @@ describe("Serpent", () => {
         expect(g.canPlace[0]).to.equal(false);
         expect(g.canPlace[1]).to.equal(true);
     });
+
+    it("validateMove explains placement is forbidden after capture", () => {
+        const board = serpentBoard([
+            ["e5", 1],
+            ["g5", 2],
+            ["a1", 2],
+        ]);
+        const g = gameFrom(board, 1, { splitSeat: [false, false], canPlace: [false, true] });
+        const v = g.validateMove("c1");
+        expect(v.valid).to.equal(false);
+        expect(v.message).to.equal(
+            i18next.t("apgames:validation.serpent.NO_PLACE_AFTER_CAPTURE"),
+        );
+    });
 });

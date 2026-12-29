@@ -3598,6 +3598,7 @@
       "NOT_YOURS": "{{where}} non è uno dei tuoi pezzi.",
       "NO_DESTINATIONS": "Quel serpente non ha mosse legali.",
       "ILLEGAL_PLACE": "Non puoi piazzare in {{where}}.",
+      "NO_PLACE_AFTER_CAPTURE": "Non puoi più posizionare dopo aver effettuato la prima cattura. Muovi invece uno dei tuoi serpenti.",
       "ILLEGAL_MOVE": "Questa mossa non è valida.",
       "MUST_PLACE_OR_MOVE": "Devi piazzare o muovere se ne hai la possibilità.",
       "SUPERKO": "Non puoi ripetere una posizione del tavoliere già apparsa in uno dei tuoi turni precedenti.",

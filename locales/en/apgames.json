@@ -3598,6 +3598,7 @@
       "NOT_YOURS": "{{where}} is not one of your pieces.",
       "NO_DESTINATIONS": "That serpent has no legal move.",
       "ILLEGAL_PLACE": "You may not place at {{where}}.",
+      "NO_PLACE_AFTER_CAPTURE": "You may no longer place after making the first capture. Move one of your serpents instead.",
       "ILLEGAL_MOVE": "That move is not legal.",
       "MUST_PLACE_OR_MOVE": "You must place or move when able.",
       "SUPERKO": "You may not repeat a board position from one of your earlier turns.",

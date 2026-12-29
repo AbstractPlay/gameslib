@@ -1689,6 +1689,14 @@
       "mutual_enclosure": "La partida ha terminado en empate porque ambos jugadores tienen piezas encerradas y ninguno podrá conectar jamás."
     }
   },
+  "serpent": {
+    "PLACE": {
+      "default": "{{player}} colocó en {{where}}."
+    },
+    "EOG": {
+      "annihilate": "Todas las serpientes rivales fueron eliminadas."
+    }
+  },
   "siegeofj": {
     "PLACE": {
       "default": "{{player}} colocó \"{{what}}\" junto a {{where}}."

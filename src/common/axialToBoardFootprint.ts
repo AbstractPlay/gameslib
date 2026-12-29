@@ -3,7 +3,7 @@ import type { PolymatrixHex } from "./polymatrixHexTypes.js";
 import { hexCellRole, punctAxialCoord } from "./hexPolymatrix.js";
 
 /** Pointy axial step → PÜNCT / HexTriGraph direction. */
-const AXIAL_STEP_TO_DIR: Array<{ dq: number; dr: number; dir: HexDir }> = [
+export const AXIAL_STEP_TO_DIR: Array<{ dq: number; dr: number; dir: HexDir }> = [
     { dq: 1, dr: -1, dir: "NE" },
     { dq: 1, dr: 0, dir: "E" },
     { dq: 0, dr: 1, dir: "SE" },
@@ -19,15 +19,57 @@ export interface BoardDot {
     matrixY: number;
 }
 
-interface GraphWalker {
+export interface AxialGraphWalker {
     algebraic2coords(cell: string): [number, number];
     coords2algebraic(col: number, row: number): string;
     move(x: number, y: number, dir: HexDir): [number, number] | undefined;
-    isPlayable(cell: string): boolean;
+    isPlayable?(cell: string): boolean;
+}
+
+/** Lattice-consistent axial coords for a connected cell set, with `anchorCell` at `(0,0)`. */
+export function axialCoordsForCellsFromAnchor(
+    graph: AxialGraphWalker,
+    cells: Set<string>,
+    anchorCell: string,
+): Map<string, [number, number]> {
+    if (!cells.has(anchorCell)) {
+        throw new Error(`Anchor ${anchorCell} is not in the cell set.`);
+    }
+    const axial = new Map<string, [number, number]>();
+    axial.set(anchorCell, [0, 0]);
+    const [pc, pr] = graph.algebraic2coords(anchorCell);
+    type Node = { aq: number; ar: number; col: number; row: number };
+    const key = (aq: number, ar: number) => `${aq},${ar}`;
+    const queue: Node[] = [{ aq: 0, ar: 0, col: pc, row: pr }];
+    const seen = new Set<string>([key(0, 0)]);
+
+    while (queue.length > 0) {
+        const cur = queue.shift()!;
+        for (const step of AXIAL_STEP_TO_DIR) {
+            const naq = cur.aq + step.dq;
+            const nar = cur.ar + step.dr;
+            const sk = key(naq, nar);
+            if (seen.has(sk)) {
+                continue;
+            }
+            const moved = graph.move(cur.col, cur.row, step.dir);
+            if (moved === undefined) {
+                continue;
+            }
+            const nc = graph.coords2algebraic(moved[0], moved[1]);
+            if (!cells.has(nc)) {
+                continue;
+            }
+            seen.add(sk);
+            axial.set(nc, [naq, nar]);
+            queue.push({ aq: naq, ar: nar, col: moved[0], row: moved[1] });
+        }
+    }
+    return axial;
 }
 
 function coordsAtAxialOffset(
-    graph: GraphWalker,
+    graph: AxialGraphWalker,
     punctCell: string,
     dq: number,
     dr: number,
@@ -64,7 +106,7 @@ function coordsAtAxialOffset(
 
 /** Board cells and matrix footprint for a rotated axial template with PÜNCT on `punctCell`. */
 export function axialTemplateToBoardDots(
-    graph: GraphWalker,
+    graph: AxialGraphWalker,
     cells: PolymatrixHex,
     punctCell: string,
 ): BoardDot[] {
@@ -88,7 +130,7 @@ export function axialTemplateToBoardDots(
         } catch {
             continue;
         }
-        if (!graph.isPlayable(cell)) {
+        if (graph.isPlayable !== undefined && !graph.isPlayable(cell)) {
             continue;
         }
         dots.push({

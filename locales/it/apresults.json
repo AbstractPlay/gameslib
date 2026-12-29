@@ -1689,6 +1689,14 @@
       "mutual_enclosure": "La partita è terminata in pareggio perché entrambi i giocatori hanno pezzi racchiusi e nessuno dei due potrà mai connettersi."
     }
   },
+  "serpent": {
+    "PLACE": {
+      "default": "{{player}} ha piazzato in {{where}}."
+    },
+    "EOG": {
+      "annihilate": "Tutti i serpenti avversari sono stati rimossi."
+    }
+  },
   "siegeofj": {
     "PLACE": {
       "default": "{{player}} ha posizionato \"{{what}}\" accanto a {{where}}."

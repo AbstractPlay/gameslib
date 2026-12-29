@@ -3590,6 +3590,20 @@
       "NO_STACK_TURN_3": "Remarquez que le premier joueur ne peut pas former de pile lors de son second coup.",
       "MOVE_INSTRUCTIONS": "Cliquez d'abord sur une pièce alliée."
     },
+    "serpent": {
+      "INITIAL_INSTRUCTIONS": "Placez une pierre à l'écart de vos propres groupes, ou cliquez sur votre serpent puis sur une case en surbrillance pour vous déplacer.",
+      "INITIAL_PLACE": "Placez sur une case vide qui n'est adjacente à aucune de vos pierres.",
+      "INITIAL_MOVE": "Cliquez sur l'un de vos serpents ou œufs, puis choisissez une destination.",
+      "PARTIAL_MOVE": "Sélectionnez une destination en surbrillance, ou cliquez sur un autre serpent pour le déplacer.",
+      "NOT_YOURS": "{{where}} n'est pas l'une de vos pièces.",
+      "NO_DESTINATIONS": "Ce serpent n'a aucun coup légal.",
+      "ILLEGAL_PLACE": "Vous ne pouvez pas placer en {{where}}.",
+      "ILLEGAL_MOVE": "Ce coup n'est pas légal.",
+      "MUST_PLACE_OR_MOVE": "Vous devez placer ou vous déplacer si vous le pouvez.",
+      "SUPERKO": "Vous ne pouvez pas répéter une position du plateau déjà obtenue lors d'un de vos tours précédents.",
+      "SUICIDE_PLACE": "Ce placement entraînerait uniquement le retrait de votre nouvelle pierre.",
+      "GAMEOVER": "La partie est déjà terminée."
+    },
     "shapechess": {
       "INITIAL_INSTRUCTIONS": "Pendant ce tour, le joueur soit (a) place une pierre sur une case vide, soit (b) déplace une pierre alliée vers n'importe quelle case vide, soit (c) place une pierre par-dessus une pierre adverse qui est poussée sur une case vide adjacente (orthogonale ou diagonale).",
       "JUMP_INSTRUCTIONS": "Sélectionnez maintenant une case vide pour y placer la pierre sélectionnée.",
@@ -4871,6 +4885,7 @@
     "scribe": "Un jeu papier-crayon sur une super-grille 9×9 composée de neuf mini-grilles 3×3. Remportez le plus grand nombre de mini-grilles ou, dans la variante avancée, formez le super-glyphe de plus grande valeur grâce à vos victoires.",
     "selfo": "Un jeu de connexion sur un plateau hexagonal. Chaque joueur commence avec le même nombre de pièces dispersées au hasard, et à votre tour, vous glissez une pièce vers une case vide adjacente. Le premier joueur à rassembler toutes ses pièces en un seul groupe gagne.",
     "sentinel": "Un jeu de vigie utilisant un mécanisme de semailles avec des piles. Un jeu de vigie est un jeu dans lequel une position du plateau doit toujours avoir une ligne de vue sur une partie ou la totalité des pièces du joueur. Dans Sentinel, les joueurs doivent voir le centre du plateau à la fin de chacun de leurs tours.",
+    "serpent": "Annihilation sans nulle sur un plateau hexagonal : placez des pierres isolées ou faites glisser des serpents le long de chemins de survie pour capturer les groupes ennemis morts.",
     "shapechess": "Shape Chess est un jeu dans lequel les joueurs utilisent leurs pièces pour créer des formes à symétrie axiale. À l'aide de trois types d'actions (placements, sauts, poussées), les joueurs visent à créer des groupes symétriques d'au moins six pièces, marquant plus de points pour les groupes plus grands.",
     "shifty": "Un jeu de connexion où vous placez soit une pièce de manière orthogonale adjacente à une pièce amie, soit vous déplacez l'une de vos pièces de manière orthogonale adjacente à une pièce amie, par un déplacement de reine d'échecs, vers un emplacement qui n'est pas orthogonalement adjacent à d'autres pièces amies. Les coupes croisées sont interdites. Le joueur qui forme un chemin orthogonal ou diagonal reliant ses deux côtés gagne.",
     "siegeofj": "Placez des cartes, représentant des armées, pour exercer une pression sur des segments du mur autour de la cité de Jacynth. Exercez le plus de pression sur le plus de segments pour gagner.",
@@ -5198,6 +5213,7 @@
     "scribe": "Scribe",
     "selfo": "Selfo",
     "sentinel": "Sentinel",
+    "serpent": "Serpent",
     "shapechess": "Shape Chess",
     "shifty": "Shifty",
     "siegeofj": "Siege of Jacynth",
@@ -5364,6 +5380,7 @@
     "scribe": "Le tableau de référence des glyphes est affiché dans la marge de gauche. Un point indique le dernier coup de chaque joueur. Lorsqu'une mini-grille est remplie, les points de glyphe sont comptabilisés et le score le plus élevé remporte cette grille (en cas d'égalité, la victoire revient au joueur qui l'a complétée).",
     "selfo": "La position de départ est aléatoire : les pièces des deux joueurs sont dispersées sur le plateau, sans qu'aucune pièce ne soit déjà encerclée, qu'aucun joueur ne soit déjà connecté et sans victoire immédiate pour le premier joueur.\n\nÀ votre tour, déplacez l'une de vos pièces vers une case vide adjacente. Vous gagnez en vous déplaçant de sorte que toutes vos pièces forment un groupe unique de pièces mutuellement adjacentes ; seul le joueur qui vient de jouer peut gagner de cette façon. Un joueur qui n'a aucun coup légal perd.\n\nUne pièce est _encerclée_ lorsque vos pièces ne peuvent pas toutes s'atteindre via des cases non occupées par votre adversaire, car les pièces adverses et le bord du plateau en isolent certaines. Si, après un coup, les deux joueurs ont des pièces encerclées, aucun ne pourra jamais se connecter et la partie est nulle. Avec la variante **Sans encerclement**, un coup qui encerclerait une pièce adverse n'est pas autorisé, à moins que ce coup ne gagne immédiatement la partie.\n\nLe second joueur peut utiliser la règle du gâteau pour échanger les rôles après le premier coup.",
     "sentinel": "Les jeux de vigilance (Vigil Games) sont une catégorie de jeux de stratégie dans lesquels les joueurs doivent maintenir une ligne de vue ininterrompue entre leurs pièces et un point ou une région de référence désigné sur le plateau. Le premier jeu de vigilance répertorié est Kastellet en 1892.\n\nSentinel est un jeu de vigilance où les joueurs doivent toujours conserver au moins une ligne de vue vers le centre du plateau. Sentinel est le deuxième jeu abstrait de ce genre (après plus de 130 ans !), combinant des ludèmes classiques de déplacement et de capture avec un contrôle permanent par ligne de vue de la case centrale.\n\nLe jeu mêle déplacement vers l'avant et égrenage de piles, ce qui constitue le seul moyen pour les armées d'augmenter leur taille.",
+    "serpent": "Les groupes de serpents sont des chaînes linéaires (ou des œufs isolés). Après chaque coup, les groupes morts sont retirés. Une fois que vous avez capturé des pierres ennemies, vous ne pouvez plus placer ; votre adversaire peut toujours placer jusqu'à ce qu'il capture.",
     "shapechess": "Shape Chess, 形棋 (jeu de plateau de formes), a été conçu vers 2010 par 日出 (Richu) de Guangzhou, en Chine. Le jeu a évolué vers sa forme actuelle après des années de perfectionnement au sein de la communauté chinoise de création de jeux (citation de Kanare_Abstract). Il ne s'agit pas d'un jeu de type Échecs, mais d'un jeu utilisant un concept très original en obligeant les joueurs à construire des formes présentant une symétrie axiale. Cette implémentation comprend plusieurs tailles de plateau, ainsi que différents scores de victoire pour les joueurs qui préfèrent des parties plus courtes ou plus longues.",
     "siegeofj": "Plus d'informations sur le système Decktet sont disponibles sur le [site officiel de Decktet](https://www.decktet.com). Les cartes dans la main des joueurs sont cachées aux spectateurs, et elles sont cachées aux adversaires jusqu'à ce que la pioche soit vide, moment auquel les joueurs disposent d'une information parfaite et où les mains sont révélées.",
     "skisma": "Une pierre est encerclée lorsque, à cause d'un seul groupe adverse, elle peut atteindre moins de la moitié des cases du bord. Les chemins peuvent passer par n'importe quelle case sauf les pierres de ce groupe. Vous ne pouvez pas placer une pierre là où elle serait encerclée, sauf si ce coup vous fait gagner. Un joueur sans coup légal perd, y compris lorsque le plateau est plein : quiconque remplit la dernière case gagne, et il n'y a pas de partie nulle. Sur les plateaux carrés, les pierres se connectent en groupes aussi bien en diagonale qu'en orthogonale, mais les chemins ne vont qu'en orthogonale, une chaîne diagonale forme donc un mur.",
@@ -5907,6 +5924,12 @@
       "hide-highlights": {
         "description": "Ne pas mettre en surbrillance les régions revendiquées.",
         "name": "Masquer les surbrillances"
+      }
+    },
+    "serpent": {
+      "hide-survival-paths": {
+        "name": "Masquer les chemins de survie",
+        "description": "Afficher uniquement les destinations de déplacement, sans les marqueurs de lignes de chemin de survie."
       }
     },
     "skisma": {
@@ -9343,6 +9366,20 @@
     "sentinel": {
       "#board": {
         "name": "Plateau 9x9"
+      }
+    },
+    "serpent": {
+      "hex-4": {
+        "name": "Taille hex 4",
+        "group": "plateau"
+      },
+      "#board": {
+        "name": "Hex taille 5",
+        "group": "plateau"
+      },
+      "hex-6": {
+        "name": "Taille hex 6",
+        "group": "plateau"
       }
     },
     "shapechess": {

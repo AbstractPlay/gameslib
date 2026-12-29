@@ -1689,6 +1689,14 @@
       "mutual_enclosure": "La partie s'est terminée par un match nul car les deux joueurs ont des pièces encerclées et aucun d'eux ne pourra jamais se connecter."
     }
   },
+  "serpent": {
+    "PLACE": {
+      "default": "{{player}} a placé en {{where}}."
+    },
+    "EOG": {
+      "annihilate": "Tous les serpents adverses ont été éliminés."
+    }
+  },
   "siegeofj": {
     "PLACE": {
       "default": "{{player}} a placé \"{{what}}\" à côté de {{where}}."

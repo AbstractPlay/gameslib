@@ -2807,6 +2807,14 @@
     "src": "The game has ended in a draw because both players have enclosed pieces and neither can ever connect.",
     "out": "Das Spiel endet unentschieden, da beide Spieler eingeschlossene Steine haben und keiner mehr eine Verbindung herstellen kann."
   },
+  "serpent.EOG.annihilate": {
+    "src": "All opposing serpents were removed.",
+    "out": "Alle gegnerischen Schlangen wurden entfernt."
+  },
+  "serpent.PLACE.default": {
+    "src": "{{player}} placed at {{where}}.",
+    "out": "{{player}} setzte auf {{where}}."
+  },
   "siegeofj.PLACE.default": {
     "src": "{{player}} placed \"{{what}}\" next to {{where}}.",
     "out": "{{player}} hat \"{{what}}\" neben {{where}} platziert."

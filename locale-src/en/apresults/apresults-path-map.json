@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-26",
+  "generatedAt": "2026-12-29",
   "schemaVersion": 1,
   "entries": [
     {
@@ -7021,6 +7021,26 @@
       "newPath": "selfo.EOG.mutual_enclosure",
       "newFullKey": "apresults:selfo.EOG.mutual_enclosure",
       "english": "The game has ended in a draw because both players have enclosed pieces and neither can ever connect."
+    },
+    {
+      "oldPath": "EOG.serpent_annihilate",
+      "oldFullKey": "apresults:EOG.serpent_annihilate",
+      "uid": "serpent",
+      "resultType": "EOG",
+      "newLeaf": "annihilate",
+      "newPath": "serpent.EOG.annihilate",
+      "newFullKey": "apresults:serpent.EOG.annihilate",
+      "english": "All opposing serpents were removed."
+    },
+    {
+      "oldPath": "PLACE.serpent",
+      "oldFullKey": "apresults:PLACE.serpent",
+      "uid": "serpent",
+      "resultType": "PLACE",
+      "newLeaf": "default",
+      "newPath": "serpent.PLACE.default",
+      "newFullKey": "apresults:serpent.PLACE.default",
+      "english": "{{player}} placed at {{where}}."
     },
     {
       "oldPath": "PLACE.siegeofj",

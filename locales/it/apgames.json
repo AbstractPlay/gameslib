@@ -3590,6 +3590,20 @@
       "NO_STACK_TURN_3": "Nota che il primo giocatore non può creare una pila durante la sua seconda mossa.",
       "MOVE_INSTRUCTIONS": "Per prima cosa, fai clic su un tuo pezzo."
     },
+    "serpent": {
+      "INITIAL_INSTRUCTIONS": "Piazza una pedina lontano dai tuoi gruppi, oppure fai clic su un tuo serpente e poi su una casella evidenziata per muoverti.",
+      "INITIAL_PLACE": "Piazza su una casella vuota non adiacente a nessuna delle tue pedine.",
+      "INITIAL_MOVE": "Fai clic su uno dei tuoi serpenti o uova, poi scegli una destinazione.",
+      "PARTIAL_MOVE": "Seleziona una destinazione evidenziata, oppure fai clic su un serpente diverso per muovere quello.",
+      "NOT_YOURS": "{{where}} non è uno dei tuoi pezzi.",
+      "NO_DESTINATIONS": "Quel serpente non ha mosse legali.",
+      "ILLEGAL_PLACE": "Non puoi piazzare in {{where}}.",
+      "ILLEGAL_MOVE": "Questa mossa non è valida.",
+      "MUST_PLACE_OR_MOVE": "Devi piazzare o muovere se ne hai la possibilità.",
+      "SUPERKO": "Non puoi ripetere una posizione del tavoliere già apparsa in uno dei tuoi turni precedenti.",
+      "SUICIDE_PLACE": "Quel piazzamento comporterebbe la rimozione della sola tua nuova pedina.",
+      "GAMEOVER": "La partita è già terminata."
+    },
     "shapechess": {
       "INITIAL_INSTRUCTIONS": "In questo turno il giocatore (a) posiziona una pietra su una casella vuota, (b) sposta una propria pietra in qualsiasi casella vuota, oppure (c) posiziona una pietra sopra una pietra avversaria che viene spinta in una casella vuota adiacente (ortogonale o diagonale).",
       "JUMP_INSTRUCTIONS": "Ora seleziona una casella vuota per posizionare la pietra selezionata.",
@@ -4871,6 +4885,7 @@
     "scribe": "Un gioco con carta e penna su una super-griglia 9×9 composta da nove mini-griglie 3×3. Vinci il maggior numero di mini-griglie o, nella variante avanzata, crea il super-glifo di maggior valore con le tue vittorie.",
     "selfo": "Un gioco di connessione su un tabellone esagonale. Ogni giocatore inizia con lo stesso numero di pezzi sparsi casualmente e, nel proprio turno, fa scorrere un pezzo su una casella vuota adiacente. Il primo giocatore che unisce tutti i propri pezzi in un unico gruppo vince.",
     "sentinel": "Un gioco di vigilia che utilizza un meccanismo di semina con pile. Un gioco di vigilia è un gioco in cui una determinata posizione del tabellone deve sempre avere una linea di vista verso alcuni o tutti i pezzi del giocatore. In Sentinel, ai giocatori è richiesto di vedere il centro del tabellone alla fine di ciascuno dei propri turni.",
+    "serpent": "Annientamento senza patta su un tavoliere esagonale: piazza pedine isolate o fai scorrere i serpenti lungo i percorsi di sopravvivenza per catturare i gruppi nemici morti.",
     "shapechess": "Shape Chess è un gioco in cui i giocatori usano i propri pezzi per creare forme a simmetria lineare. Utilizzando tre tipi di azioni (posizionamenti, salti, spinte), i giocatori mirano a creare gruppi simmetrici di sei o più pezzi, ottenendo più punti per i gruppi più grandi.",
     "shifty": "Un gioco di connessione in cui posizioni un pezzo ortogonalmente adiacente a un pezzo alleato, oppure muovi uno dei tuoi pezzi ortogonalmente adiacente a un pezzo alleato, con la mossa della donna degli scacchi, in una posizione non adiacente ortogonalmente a nessun altro pezzo alleato. I crosscut sono illegali. Il giocatore che forma un percorso ortogonale o diagonale che collega i suoi due lati vince.",
     "siegeofj": "Posiziona carte, che rappresentano eserciti, per esercitare pressione sui segmenti delle mura attorno alla città di Jacynth. Esercita la pressione maggiore sul maggior numero di segmenti per vincere.",
@@ -5198,6 +5213,7 @@
     "scribe": "Scribe",
     "selfo": "Selfo",
     "sentinel": "Sentinel",
+    "serpent": "Serpent",
     "shapechess": "Shape Chess",
     "shifty": "Shifty",
     "siegeofj": "Siege of Jacynth",
@@ -5364,6 +5380,7 @@
     "scribe": "La tabella di riferimento dei glifi è mostrata nel margine sinistro. Un punto indica il posizionamento più recente di ciascun giocatore. Quando una mini-griglia si riempie, vengono calcolati i punti glifo e il punteggio più alto si aggiudica la griglia (in caso di parità, la griglia va al giocatore che l'ha completata).",
     "selfo": "La posizione iniziale è casuale: i pezzi di entrambi i giocatori sono sparsi sul tabellone, senza alcun pezzo già racchiuso, nessun giocatore già connesso e nessuna vittoria immediata per il primo giocatore.\n\nNel tuo turno, muovi uno dei tuoi pezzi in una casella vuota adiacente. Vinci muovendoti in modo che tutti i tuoi pezzi formino un unico gruppo di pezzi reciprocamente adiacenti; solo il giocatore che ha appena mosso può vincere in questo modo. Un giocatore che non ha mosse legali perde.\n\nUn pezzo è _racchiuso_ quando i tuoi pezzi non possono raggiungersi tutti attraverso caselle non occupate dal tuo avversario, poiché i pezzi avversari e il bordo del tabellone ne isolano alcuni. Se, dopo una mossa, entrambi i giocatori hanno pezzi racchiusi, nessuno dei due potrà mai connettersi e la partita termina in parità. Con la variante **Senza racchiudimento**, non è consentita una mossa che racchiuderebbe un pezzo avversario, a meno che quella mossa non vinca direttamente la partita.\n\nIl secondo giocatore può usare la regola della torta per scambiare i lati dopo la prima mossa.",
     "sentinel": "I giochi di sorveglianza (Vigil Games) sono una classe di giochi di strategia in cui i giocatori devono mantenere una linea di vista ininterrotta tra i propri pezzi e un punto di riferimento o una regione designata del tabellone. Il primo gioco di questo genere di cui si ha notizia è Kastellet del 1892.\n\nSentinel è un gioco di sorveglianza in cui i giocatori devono sempre avere almeno una linea di vista verso il centro del tabellone. Sentinel è il secondo gioco astratto di questo genere (dopo oltre 130 anni!), che unisce i ludemi tipici di movimento e cattura con il controllo permanente in linea di vista della casella centrale.\n\nIl gioco unisce il movimento in avanti con la semina di pile, che è l'unico modo per gli eserciti di aumentare le proprie dimensioni.",
+    "serpent": "I gruppi di serpenti sono catene lineari (o uova singole). Dopo ogni mossa, i gruppi morti vengono rimossi. Una volta catturate le pedine nemiche non potrai più piazzare; il tuo avversario potrà ancora piazzare finché non effettua una cattura.",
     "shapechess": "Shape Chess, 形棋 (forma - gioco da tavolo), è stato progettato c.2010 da 日出 (Richu) di Guangzhou, Cina. Il gioco si è evoluto nella sua forma attuale attraverso anni di perfezionamento all'interno della comunità cinese di game design (citato da Kanare_Abstract). Non è un gioco di tipo scacchistico, ma sfrutta un concetto molto originale facendo costruire ai giocatori forme a simmetria speculare. Questa implementazione include diverse dimensioni del tabellone e anche diversi punteggi di vittoria, per i giocatori che preferiscono partite più brevi o più lunghe.",
     "siegeofj": "Maggiori informazioni sul sistema Decktet sono disponibili sul [sito ufficiale del Decktet](https://www.decktet.com). Le carte nella mano dei giocatori sono nascoste agli osservatori e sono nascoste agli avversari finché il mazzo non è vuoto, momento in cui i giocatori dispongono di informazione perfetta e le mani vengono rivelate.",
     "skisma": "Una pedina è circondata quando, a causa di un singolo gruppo avversario, può raggiungere meno della metà delle caselle di bordo. I percorsi possono passare attraverso qualsiasi casella tranne le pedine di quel gruppo. Non puoi piazzare una pedina dove verrebbe circondata, a meno che tale piazzamento non porti alla vittoria. Un giocatore senza mosse legali perde, anche quando il tabellone è pieno: chi riempie l'ultima casella vince e non ci sono patte. Sui tabelloni quadrati, le pedine si collegano in gruppi sia in diagonale che in ortogonale, ma i percorsi vanno solo in ortogonale, quindi una catena diagonale costituisce un muro.",
@@ -5907,6 +5924,12 @@
       "hide-highlights": {
         "description": "Non evidenziare le Regioni Rivendicate.",
         "name": "Nascondi evidenziazioni"
+      }
+    },
+    "serpent": {
+      "hide-survival-paths": {
+        "name": "Nascondi i percorsi di sopravvivenza",
+        "description": "Mostra solo le destinazioni delle mosse, senza gli indicatori di linea dei percorsi di sopravvivenza."
       }
     },
     "skisma": {
@@ -9343,6 +9366,20 @@
     "sentinel": {
       "#board": {
         "name": "Tabellone 9x9"
+      }
+    },
+    "serpent": {
+      "hex-4": {
+        "name": "Dimensione esagonale 4",
+        "group": "tavoliere"
+      },
+      "#board": {
+        "name": "Esagonale dimensione 5",
+        "group": "tavoliere"
+      },
+      "hex-6": {
+        "name": "Dimensione esagonale 6",
+        "group": "tavoliere"
       }
     },
     "shapechess": {

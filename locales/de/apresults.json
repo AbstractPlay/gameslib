@@ -1689,6 +1689,14 @@
       "mutual_enclosure": "Das Spiel endet unentschieden, da beide Spieler eingeschlossene Steine haben und keiner mehr eine Verbindung herstellen kann."
     }
   },
+  "serpent": {
+    "PLACE": {
+      "default": "{{player}} setzte auf {{where}}."
+    },
+    "EOG": {
+      "annihilate": "Alle gegnerischen Schlangen wurden entfernt."
+    }
+  },
   "siegeofj": {
     "PLACE": {
       "default": "{{player}} hat \"{{what}}\" neben {{where}} platziert."

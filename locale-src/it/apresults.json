@@ -2807,6 +2807,14 @@
     "src": "The game has ended in a draw because both players have enclosed pieces and neither can ever connect.",
     "out": "La partita è terminata in pareggio perché entrambi i giocatori hanno pezzi racchiusi e nessuno dei due potrà mai connettersi."
   },
+  "serpent.EOG.annihilate": {
+    "src": "All opposing serpents were removed.",
+    "out": "Tutti i serpenti avversari sono stati rimossi."
+  },
+  "serpent.PLACE.default": {
+    "src": "{{player}} placed at {{where}}.",
+    "out": "{{player}} ha piazzato in {{where}}."
+  },
   "siegeofj.PLACE.default": {
     "src": "{{player}} placed \"{{what}}\" next to {{where}}.",
     "out": "{{player}} ha posizionato \"{{what}}\" accanto a {{where}}."

@@ -3590,6 +3590,20 @@
       "NO_STACK_TURN_3": "Beachten Sie, dass der erste Spieler in seinem zweiten Zug keinen Stapel bilden kann.",
       "MOVE_INSTRUCTIONS": "Klicken Sie zuerst auf einen eigenen Stein."
     },
+    "serpent": {
+      "INITIAL_INSTRUCTIONS": "Platziere einen Stein getrennt von deinen eigenen Gruppen oder klicke auf deine Schlange und dann auf ein hervorgehobenes Feld, um zu ziehen.",
+      "INITIAL_PLACE": "Setze auf ein leeres Feld, das an keinen deiner Steine angrenzt.",
+      "INITIAL_MOVE": "Klicke auf eine deiner Schlangen oder eines deiner Eier und wähle dann ein Ziel.",
+      "PARTIAL_MOVE": "Wähle ein hervorgehobenes Ziel oder klicke auf eine andere Schlange, um stattdessen mit dieser zu ziehen.",
+      "NOT_YOURS": "{{where}} ist keiner deiner Steine.",
+      "NO_DESTINATIONS": "Diese Schlange hat keinen legalen Zug.",
+      "ILLEGAL_PLACE": "Du darfst nicht bei {{where}} platzieren.",
+      "ILLEGAL_MOVE": "Dieser Zug ist nicht erlaubt.",
+      "MUST_PLACE_OR_MOVE": "Du musst einsetzen oder ziehen, wenn möglich.",
+      "SUPERKO": "Du darfst keine Brettstellung aus einem deiner früheren Züge wiederholen.",
+      "SUICIDE_PLACE": "Dieses Einsetzen würde dazu führen, dass nur dein neuer Stein entfernt wird.",
+      "GAMEOVER": "Das Spiel ist bereits beendet."
+    },
     "shapechess": {
       "INITIAL_INSTRUCTIONS": "In diesem Zug führt der Spieler entweder (a) das Platzieren eines Steins auf einem leeren Feld aus, (b) das Versetzen eines eigenen Steins auf ein beliebiges leeres Feld, oder (c) das Platzieren eines Steins über einem gegnerischen Stein, der auf ein benachbartes (orthogonales oder diagonales) leeres Feld geschoben wird.",
       "JUMP_INSTRUCTIONS": "Wählen Sie nun ein leeres Feld aus, um den ausgewählten Stein zu platzieren.",
@@ -4871,6 +4885,7 @@
     "scribe": "Ein Stift-und-Papier-Spiel auf einem 9×9-Supergitter aus neun 3×3-Minigittern. Gewinne die meisten Minigitter oder bilde in der fortgeschrittenen Variante die wertvollste Superglyphe aus deinen Siegen.",
     "selfo": "Ein Verbindungsspiel auf einem sechseckigen Spielbrett. Beide Spieler beginnen mit derselben Anzahl zufällig verstreuter Steine. Wenn Sie an der Reihe sind, schieben Sie einen Stein auf ein angrenzendes freies Feld. Der erste Spieler, der alle seine eigenen Steine zu einer einzigen Gruppe zusammenführt, gewinnt.",
     "sentinel": "Ein Wachsamkeitsspiel mit einem Sämechanismus mit Stapeln. Ein Wachsamkeitsspiel ist ein Spiel, bei dem eine bestimmte Brettposition immer eine Sichtlinie zu einigen oder allen Figuren des Spielers haben muss. In Sentinel müssen die Spieler am Ende jedes ihrer Züge die Brettmitte sehen können.",
+    "serpent": "Remislose Vernichtung auf einem hexagonalen Spielbrett: Platziere isolierte Steine oder ziehe Schlangen entlang von Überlebenspfaden, um tote gegnerische Gruppen zu schlagen.",
     "shapechess": "Shape Chess ist ein Spiel, bei dem die Spieler ihre Figuren verwenden, um achsensymmetrische Formen zu bilden. Unter Verwendung von drei Aktionsarten (Platzierungen, Sprünge, Schiebeaktionen) zielen die Spieler darauf ab, symmetrische Gruppen aus sechs oder mehr Figuren zu bilden, wobei größere Gruppen mehr Punkte bringen.",
     "shifty": "Ein Verbindungsspiel, bei dem Sie entweder einen Stein orthogonal angrenzend an einen eigenen Stein platzieren oder einen Ihrer Steine mit einem Schachdamenzug orthogonal angrenzend an einen eigenen Stein bewegen, und zwar an einen Ort, der an keinen anderen eigenen Stein orthogonal angrenzt. Kreuzschnitte sind unzulässig. Der Spieler, der einen orthogonalen oder diagonalen Pfad bildet, der seine zwei Seiten verbindet, gewinnt.",
     "siegeofj": "Platzieren Sie Karten, die Armeen darstellen, um Druck auf Abschnitte der Mauer um die Stadt Jacynth auszuüben. Üben Sie den größten Druck auf die meisten Abschnitte aus, um zu gewinnen.",
@@ -5198,6 +5213,7 @@
     "scribe": "Scribe",
     "selfo": "Selfo",
     "sentinel": "Sentinel",
+    "serpent": "Serpent",
     "shapechess": "Shape Chess",
     "shifty": "Shifty",
     "siegeofj": "Siege of Jacynth",
@@ -5364,6 +5380,7 @@
     "scribe": "Die Glyphen-Referenztabelle wird am linken Rand angezeigt. Ein Punkt markiert die jeweils letzte Platzierung jedes Spielers. Wenn sich ein Minigitter füllt, werden die Glyphenpunkte zusammengezählt und die höhere Punktzahl gewinnt dieses Gitter (bei Gleichstand gewinnt der Spieler, der es fertiggestellt hat).",
     "selfo": "Die Startaufstellung ist zufällig: Die Steine beider Spieler sind über das Spielbrett verstreut, wobei kein Stein bereits eingeschlossen ist, kein Spieler bereits verbunden ist und es keinen sofortigen Sieg für den ersten Spieler gibt.\n\nWenn Sie an der Reihe sind, bewegen Sie einen Ihrer Steine auf ein angrenzendes freies Feld. Sie gewinnen, indem Sie so ziehen, dass alle Ihre Steine eine einzige Gruppe aus untereinander angrenzenden Steinen bilden; nur der Spieler, der gerade gezogen hat, kann auf diese Weise gewinnen. Ein Spieler, der keinen legalen Zug hat, verliert.\n\nEin Stein ist _eingeschlossen_, wenn Ihre Steine sich nicht mehr alle über Felder erreichen können, die nicht vom Gegner besetzt sind, weil gegnerische Steine und der Brettrand sie begrenzen. Wenn nach einem Zug beide Spieler eingeschlossene Steine haben, kann keiner mehr alle Steine verbinden und das Spiel endet unentschieden. In der Variante **Kein Einschließen** ist ein Zug, der einen gegnerischen Stein einschließen würde, nicht erlaubt, es sei denn, dieser Zug gewinnt das Spiel direkt.\n\nDer zweite Spieler darf nach dem ersten Zug die Pie-Regel anwenden, um die Seiten zu tauschen.",
     "sentinel": "Vigil-Spiele sind eine Klasse von Strategiespielen, bei denen die Spieler eine ununterbrochene Sichtlinie zwischen ihren Steinen und einem bestimmten Referenzpunkt oder einer Region des Spielbretts aufrechterhalten müssen. Das erste dokumentierte Vigil-Spiel ist Kastellet aus dem Jahr 1892.\n\nSentinel ist ein Vigil-Spiel, bei dem die Spieler immer mindestens eine Sichtlinie zum Zentrum des Spielbretts haben müssen. Sentinel ist das zweite abstrakte Spiel dieses Genres (nach mehr als 130 Jahren!), das typische Bewegungs- und Schlagludeme mit permanenter Sichtlinienkontrolle des zentralen Feldes kombiniert.\n\nDas Spiel kombiniert Vorwärtsbewegung mit dem Säen von Stapeln, was die einzige Möglichkeit für Armeen ist, ihre Größe zu vergrößern.",
+    "serpent": "Schlangen-Gruppen sind lineare Ketten (oder einzelne Eier). Nach jedem Zug werden tote Gruppen entfernt. Sobald du gegnerische Steine schlägst, darfst du keine Steine mehr einsetzen; dein Gegner darf weiterhin einsetzen, bis er schlägt.",
     "shapechess": "Shape Chess, 形棋 (Form-Brettspiel), wurde um 2010 von 日出 (Richu) aus Guangzhou, China, entworfen. Das Spiel hat sich durch jahrelange Verfeinerung innerhalb der chinesischen Spieledesign-Community zu seiner heutigen Form entwickelt (zitiert nach Kanare_Abstract). Dies ist kein schachähnliches Spiel, sondern eines, das ein sehr originelles Konzept verwendet, indem es die Spieler achsensymmetrische Formen bauen lässt. Diese Implementierung enthält mehrere Brettgrößen und auch verschiedene Siegpunktzahlen für Spieler, die kürzere oder längere Partien bevorzugen.",
     "siegeofj": "Weitere Informationen zum Decktet-System finden Sie auf der [offiziellen Decktet-Website](https://www.decktet.com). Karten auf den Händen der Spieler sind vor Beobachtern verborgen, und sie sind vor Gegnern verborgen, bis das Deck leer ist. Ab diesem Zeitpunkt haben die Spieler perfekte Informationen, sodass die Hände aufgedeckt werden.",
     "skisma": "Ein Stein ist umringt, wenn er aufgrund einer einzelnen gegnerischen Gruppe weniger als die Hälfte der Randfelder erreichen kann. Pfade können über jedes Feld verlaufen, außer über die Steine dieser Gruppe. Du darfst keinen Stein dort platzieren, wo er umringt wäre, es sei denn, dieser Zug gewinnt das Spiel. Ein Spieler ohne legalen Zug verliert, auch wenn das Brett voll ist: Wer das letzte Feld besetzt, gewinnt, und es gibt keine Unentschieden. Auf quadratischen Brettern verbinden sich Steine sowohl diagonal als auch orthogonal zu Gruppen, aber Pfade verlaufen nur orthogonal, sodass eine diagonale Kette eine Wand darstellt.",
@@ -5907,6 +5924,12 @@
       "hide-highlights": {
         "description": "Beanspruchte Regionen nicht hervorheben.",
         "name": "Hervorhebungen ausblenden"
+      }
+    },
+    "serpent": {
+      "hide-survival-paths": {
+        "name": "Überlebenspfade ausblenden",
+        "description": "Nur Zugziele anzeigen, ohne Linienmarkierungen für Überlebenspfade."
       }
     },
     "skisma": {
@@ -9343,6 +9366,20 @@
     "sentinel": {
       "#board": {
         "name": "9x9-Brett"
+      }
+    },
+    "serpent": {
+      "hex-4": {
+        "name": "Hex-Größe 4",
+        "group": "Brett"
+      },
+      "#board": {
+        "name": "Hex-Größe 5",
+        "group": "Brett"
+      },
+      "hex-6": {
+        "name": "Hex-Größe 6",
+        "group": "Brett"
       }
     },
     "shapechess": {

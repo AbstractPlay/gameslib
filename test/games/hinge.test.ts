@@ -1,4 +1,5 @@
 import { expect } from "chai";
+import i18next from "i18next";
 import type { APRenderRep } from "@abstractplay/renderer/build/schemas/schema";
 import { addResource } from "../../src/index.js";
 import { HingeGame } from "../../src/games/hinge.js";
@@ -60,16 +61,18 @@ describe("Hinge", () => {
             const edge = (graph7.listCells() as string[]).find((c) => !isInteriorCell(graph7, c))!;
             const v = g.validateMove(edge);
             expect(v.valid).to.equal(false);
-            expect(v.message).to.include(edge);
-            expect(v.message.toLowerCase()).to.include("border");
+            expect(v.message).to.equal(
+                i18next.t("apgames:validation.hinge.EDGE_PLACEMENT", { where: edge }),
+            );
         });
 
         it("validateMove names a singleton placement touching an enemy", () => {
             const g = hingeWithBoard([["d4", 2]], 1);
             const v = g.validateMove("e4");
             expect(v.valid).to.equal(false);
-            expect(v.message).to.include("e4");
-            expect(v.message.toLowerCase()).to.match(/lone|enemy/);
+            expect(v.message).to.equal(
+                i18next.t("apgames:validation.hinge.SINGLETON_TOUCHES_ENEMY", { where: "e4" }),
+            );
         });
 
         it("handleClick on an illegal empty cell returns a placement reason", () => {
@@ -77,8 +80,9 @@ describe("Hinge", () => {
             const [x, y] = graph7.algebraic2coords("e4");
             const click = g.handleClick("", y, x);
             expect(click.valid).to.equal(false);
-            expect(click.message).to.include("e4");
-            expect(click.message!.toLowerCase()).to.match(/lone|enemy/);
+            expect(click.message).to.equal(
+                i18next.t("apgames:validation.hinge.SINGLETON_TOUCHES_ENEMY", { where: "e4" }),
+            );
         });
     });
 

@@ -1689,6 +1689,14 @@
       "mutual_enclosure": "The game has ended in a draw because both players have enclosed pieces and neither can ever connect."
     }
   },
+  "serpent": {
+    "PLACE": {
+      "default": "{{player}} placed at {{where}}."
+    },
+    "EOG": {
+      "annihilate": "All opposing serpents were removed."
+    }
+  },
   "siegeofj": {
     "PLACE": {
       "default": "{{player}} placed \"{{what}}\" next to {{where}}."

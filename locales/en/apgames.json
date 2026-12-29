@@ -3590,6 +3590,20 @@
       "NO_STACK_TURN_3": "Notice that the first player cannot make a stack in his second move.",
       "MOVE_INSTRUCTIONS": "First, click on a friendly piece."
     },
+    "serpent": {
+      "INITIAL_INSTRUCTIONS": "Place a stone away from your own groups, or click your serpent and then a highlighted cell to move.",
+      "INITIAL_PLACE": "Place on an empty cell that is not adjacent to any of your stones.",
+      "INITIAL_MOVE": "Click one of your serpents or eggs, then choose a destination.",
+      "PARTIAL_MOVE": "Select a highlighted destination, or click a different serpent to move instead.",
+      "NOT_YOURS": "{{where}} is not one of your pieces.",
+      "NO_DESTINATIONS": "That serpent has no legal move.",
+      "ILLEGAL_PLACE": "You may not place at {{where}}.",
+      "ILLEGAL_MOVE": "That move is not legal.",
+      "MUST_PLACE_OR_MOVE": "You must place or move when able.",
+      "SUPERKO": "You may not repeat a board position from one of your earlier turns.",
+      "SUICIDE_PLACE": "That placement would leave only your new stone removed.",
+      "GAMEOVER": "The game is already over."
+    },
     "shapechess": {
       "INITIAL_INSTRUCTIONS": "On this turn the player either (a) places a stone on an empty cell, (b) relocates a friendly stone to any empty cell, or (c) places a stone over an opponent stone that is pushed to an adjacent (orthogonal or diagonal) empty cell.",
       "JUMP_INSTRUCTIONS": "Now select an empty cell to place the selected stone.",
@@ -4871,6 +4885,7 @@
     "scribe": "A pen-and-paper game on a 9×9 super grid of nine 3×3 mini grids. Win the most mini grids, or in the advanced game, form the highest-value super glyph from your victories.",
     "selfo": "A connection game on a hexagonal board. Each player starts with the same number of pieces scattered at random, and on your turn you slide one piece to an adjacent empty cell. The first player to bring all of their own pieces together into a single group wins.",
     "sentinel": "A vigil game using a sowing mechanism with stacks. A vigil game is one where some board position must always have line-of-sight to some or all of the player's pieces. In Sentinel, players are required to see the board center at the end of each one of their turns.",
+    "serpent": "Drawless annihilation on a hexagonal board: place isolated stones or slide serpents along survival paths to capture dead enemy groups.",
     "shapechess": "Shape Chess is a game in which players use their pieces to create line-symmetric shapes. Using three types of actions (placements, jumps, pushes), players aim to create symmetrical groups of six or more pieces, scoring more points for larger groups.",
     "shifty": "A connection game where you either place a piece orthogonally adjacent to a friendly piece, or move one of your pieces orthogonally adjacent to a friendly piece, by a chess queen's move, to a location not orthogonally adjacent to any other friendly pieces. Crosscuts are illegal. The player that forms an orthogonal or diagonal path connecting their two sides wins.",
     "siegeofj": "Place cards, representing armies, to exert pressure on segments of the wall around the city of Jacynth. Exert the most pressure on the most segments to win.",
@@ -5198,6 +5213,7 @@
     "scribe": "Scribe",
     "selfo": "Selfo",
     "sentinel": "Sentinel",
+    "serpent": "Serpent",
     "shapechess": "Shape Chess",
     "shifty": "Shifty",
     "siegeofj": "Siege of Jacynth",
@@ -5364,6 +5380,7 @@
     "scribe": "The glyph reference chart is shown in the left margin. A dot marks each player's most recent placement. When a mini grid fills, glyph points are tallied and the higher score wins that grid (ties go to the player who completed it).",
     "selfo": "The starting position is random: both players' pieces are scattered over the board, with no piece already enclosed, no player already connected, and no immediate win for the first player.\n\nOn your turn, move one of your pieces to an adjacent empty cell. You win by moving so that all of your pieces form one group of mutually adjacent pieces; only the player who has just moved can win this way. A player who has no legal move loses.\n\nA piece is _enclosed_ when your pieces cannot all reach each other through cells not occupied by your opponent, because opposing pieces and the board edge wall some of them off. If, after a move, both players have enclosed pieces, neither can ever connect and the game is a draw. With the **No enclosure** variant, a move that would enclose an opposing piece is not allowed, unless that move wins the game outright.\n\nThe second player may use the pie rule to swap sides after the first move.",
     "sentinel": "Vigil Games are a class of strategy games in which players must maintain an uninterrupted line of sight between their pieces and a designated reference point or region of the board. The first vigil game on record is 1892's Kastellet.\n\nSentinel is a vigil game where players always need to have at least one line-of-sight to the board's center. Sentinel is the second abstract game of this genre (after more than 130 years!), mixing typical movement and capture ludemes with permanent line-of-sight control of the central square.\n\nThe game mixes forward movement with sowing stacks which are the only way for armies to increase their size.",
+    "serpent": "Serpent groups are linear chains (or single eggs). After each move, dead groups are removed. Once you capture enemy stones you may no longer place; your opponent may still place until they capture.",
     "shapechess": "Shape Chess, 形棋 (shape - board game), was designed c.2010 by 日出 (Richu) from Guangzhou, China. The game has evolved into its current form through years of refinement within the Chinese game design community (quoted from Kanare_Abstract). This is not a Chess-like game, but one that uses a very original concept by making players build reflectional symmetric shapes. This implementation includes several board sizes, and also different winning scores, for players who prefer shorter or longer matches.",
     "siegeofj": "More information on the Decktet system can be found on the [official Decktet website](https://www.decktet.com). Cards in players' hands are hidden from observers, and they are hidden from opponents until the deck is empty, at which point the players have perfect information, so the hands are revealed.",
     "skisma": "A stone is surrounded when, because of a single enemy group, it can reach fewer than half of the edge cells. Paths may go through any cell except that group's stones. You may not place a stone where it would be surrounded, unless that placement wins. A player with no legal move loses, also when the board is full: whoever fills the last cell wins, and there are no draws. On square boards, stones connect into groups diagonally as well as orthogonally, but paths only go orthogonally, so a diagonal chain is a wall.",
@@ -5907,6 +5924,12 @@
       "hide-highlights": {
         "description": "Don't highlight the Claimed Regions.",
         "name": "Hide highlights"
+      }
+    },
+    "serpent": {
+      "hide-survival-paths": {
+        "name": "Hide survival paths",
+        "description": "Show move destinations only, without survival-path line markers."
       }
     },
     "skisma": {
@@ -9343,6 +9366,20 @@
     "sentinel": {
       "#board": {
         "name": "9x9 board"
+      }
+    },
+    "serpent": {
+      "hex-4": {
+        "name": "Hex size 4",
+        "group": "board"
+      },
+      "#board": {
+        "name": "Hex size 5",
+        "group": "board"
+      },
+      "hex-6": {
+        "name": "Hex size 6",
+        "group": "board"
       }
     },
     "shapechess": {

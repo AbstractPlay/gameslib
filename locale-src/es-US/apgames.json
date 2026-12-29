@@ -2339,6 +2339,10 @@
     "src": "A vigil game using a sowing mechanism with stacks. A vigil game is one where some board position must always have line-of-sight to some or all of the player's pieces. In Sentinel, players are required to see the board center at the end of each one of their turns.",
     "out": "Un juego de vigilancia que utiliza una mecánica de siembra con pilas. Un juego de vigilancia es aquel en el que alguna posición del tablero siempre debe tener línea de visión hacia algunas o todas las piezas del jugador. En Sentinel, los jugadores deben poder ver el centro del tablero al final de cada uno de sus turnos."
   },
+  "descriptions.serpent": {
+    "src": "Drawless annihilation on a hexagonal board: place isolated stones or slide serpents along survival paths to capture dead enemy groups.",
+    "out": "Aniquilación sin empates en un tablero hexagonal: coloca piedras aisladas o desliza serpientes a lo largo de caminos de supervivencia para capturar grupos enemigos muertos."
+  },
   "descriptions.shapechess": {
     "src": "Shape Chess is a game in which players use their pieces to create line-symmetric shapes. Using three types of actions (placements, jumps, pushes), players aim to create symmetrical groups of six or more pieces, scoring more points for larger groups.",
     "out": "Shape Chess es un juego en el que los jugadores usan sus piezas para crear figuras con simetría axial. Mediante tres tipos de acciones (colocaciones, saltos, empujes), los jugadores buscan crear grupos simétricos de seis o más piezas, sumando más puntos cuanto más grandes sean los grupos."
@@ -3382,6 +3386,14 @@
   "displays.rootbound.hide-highlights.name": {
     "src": "Hide highlights",
     "out": "Ocultar resaltados"
+  },
+  "displays.serpent.hide-survival-paths.description": {
+    "src": "Show move destinations only, without survival-path line markers.",
+    "out": "Muestra solo los destinos de movimiento, sin marcadores de línea de caminos de supervivencia."
+  },
+  "displays.serpent.hide-survival-paths.name": {
+    "src": "Hide survival paths",
+    "out": "Ocultar caminos de supervivencia"
   },
   "displays.skisma.hide-enclosed.description": {
     "src": "Don't shade the zones enclosed by each player's groups, where the other player may only play a winning move.",
@@ -4679,6 +4691,10 @@
     "src": "Sentinel",
     "out": "Sentinel"
   },
+  "names.serpent": {
+    "src": "Serpent",
+    "out": "Serpent"
+  },
   "names.shapechess": {
     "src": "Shape Chess",
     "out": "Shape Chess"
@@ -5334,6 +5350,10 @@
   "notes.sentinel": {
     "src": "Vigil Games are a class of strategy games in which players must maintain an uninterrupted line of sight between their pieces and a designated reference point or region of the board. The first vigil game on record is 1892's Kastellet.\n\nSentinel is a vigil game where players always need to have at least one line-of-sight to the board's center. Sentinel is the second abstract game of this genre (after more than 130 years!), mixing typical movement and capture ludemes with permanent line-of-sight control of the central square.\n\nThe game mixes forward movement with sowing stacks which are the only way for armies to increase their size.",
     "out": "Los juegos de vigilia (Vigil Games) son una clase de juegos de estrategia en los que los jugadores deben mantener una línea de visión ininterrumpida entre sus piezas y un punto de referencia o región designada del tablero. El primer juego de vigilia registrado es Kastellet de 1892.\n\nSentinel es un juego de vigilia donde los jugadores siempre necesitan tener al menos una línea de visión hacia el centro del tablero. ¡Sentinel es el segundo juego abstracto de este género (después de más de 130 años!), mezclando ludemas típicos de movimiento y captura con un control permanente de la línea de visión de la casilla central.\n\nEl juego combina el movimiento hacia adelante con la siembra de pilas, que son la única forma en que los ejércitos aumentan su tamaño."
+  },
+  "notes.serpent": {
+    "src": "Serpent groups are linear chains (or single eggs). After each move, dead groups are removed. Once you capture enemy stones you may no longer place; your opponent may still place until they capture.",
+    "out": "Los grupos de serpientes son cadenas lineales (o huevos individuales). Después de cada movimiento, los grupos muertos se eliminan. Una vez que captures piedras enemigas, ya no podrás colocar; tu oponente aún podrá colocar hasta que capture."
   },
   "notes.shapechess": {
     "src": "Shape Chess, 形棋 (shape - board game), was designed c.2010 by 日出 (Richu) from Guangzhou, China. The game has evolved into its current form through years of refinement within the Chinese game design community (quoted from Kanare_Abstract). This is not a Chess-like game, but one that uses a very original concept by making players build reflectional symmetric shapes. This implementation includes several board sizes, and also different winning scores, for players who prefer shorter or longer matches.",
@@ -15175,6 +15195,54 @@
     "src": "Sow the stack in any direction provided there's space to place all of its pieces (plus one). It is illegal to create un-sowable stacks. Captures are by replacement.",
     "out": "Siembra la pila en cualquier dirección siempre que haya espacio para colocar todas sus piezas (más una). Es ilegal crear pilas no sembrables. Las capturas son por reemplazo."
   },
+  "validation.serpent.GAMEOVER": {
+    "src": "The game is already over.",
+    "out": "La partida ya terminó."
+  },
+  "validation.serpent.ILLEGAL_MOVE": {
+    "src": "That move is not legal.",
+    "out": "Ese movimiento no es legal."
+  },
+  "validation.serpent.ILLEGAL_PLACE": {
+    "src": "You may not place at {{where}}.",
+    "out": "No puedes colocar en {{where}}."
+  },
+  "validation.serpent.INITIAL_INSTRUCTIONS": {
+    "src": "Place a stone away from your own groups, or click your serpent and then a highlighted cell to move.",
+    "out": "Coloca una piedra lejos de tus propios grupos, o haz clic en tu serpiente y luego en una casilla destacada para moverte."
+  },
+  "validation.serpent.INITIAL_MOVE": {
+    "src": "Click one of your serpents or eggs, then choose a destination.",
+    "out": "Haz clic en una de tus serpientes o huevos y luego elige un destino."
+  },
+  "validation.serpent.INITIAL_PLACE": {
+    "src": "Place on an empty cell that is not adjacent to any of your stones.",
+    "out": "Coloca en una casilla vacía que no sea adyacente a ninguna de tus piedras."
+  },
+  "validation.serpent.MUST_PLACE_OR_MOVE": {
+    "src": "You must place or move when able.",
+    "out": "Debes colocar o mover cuando sea posible."
+  },
+  "validation.serpent.NOT_YOURS": {
+    "src": "{{where}} is not one of your pieces.",
+    "out": "{{where}} no es una de tus piezas."
+  },
+  "validation.serpent.NO_DESTINATIONS": {
+    "src": "That serpent has no legal move.",
+    "out": "Esa serpiente no tiene ningún movimiento legal."
+  },
+  "validation.serpent.PARTIAL_MOVE": {
+    "src": "Select a highlighted destination, or click a different serpent to move instead.",
+    "out": "Selecciona un destino destacado o haz clic en una serpiente diferente para moverte."
+  },
+  "validation.serpent.SUICIDE_PLACE": {
+    "src": "That placement would leave only your new stone removed.",
+    "out": "Esa colocación haría que solo se elimine tu nueva piedra."
+  },
+  "validation.serpent.SUPERKO": {
+    "src": "You may not repeat a board position from one of your earlier turns.",
+    "out": "No puedes repetir una posición del tablero de uno de tus turnos anteriores."
+  },
   "validation.shapechess.INITIAL_INSTRUCTIONS": {
     "src": "On this turn the player either (a) places a stone on an empty cell, (b) relocates a friendly stone to any empty cell, or (c) places a stone over an opponent stone that is pushed to an adjacent (orthogonal or diagonal) empty cell.",
     "out": "En este turno, el jugador (a) coloca una piedra en una casilla vacía, (b) traslada una piedra propia a cualquier casilla vacía, o (c) coloca una piedra sobre una piedra del oponente que es empujada a una casilla vacía adyacente (ortogonal o diagonal)."
@@ -23434,6 +23502,30 @@
   "variants.sentinel.#board.name": {
     "src": "9x9 board",
     "out": "Tablero de 9x9"
+  },
+  "variants.serpent.#board.group": {
+    "src": "board",
+    "out": "tablero"
+  },
+  "variants.serpent.#board.name": {
+    "src": "Hex size 5",
+    "out": "Hexagonal tamaño 5"
+  },
+  "variants.serpent.hex-4.group": {
+    "src": "board",
+    "out": "tablero"
+  },
+  "variants.serpent.hex-4.name": {
+    "src": "Hex size 4",
+    "out": "Tamaño hexagonal 4"
+  },
+  "variants.serpent.hex-6.group": {
+    "src": "board",
+    "out": "tablero"
+  },
+  "variants.serpent.hex-6.name": {
+    "src": "Hex size 6",
+    "out": "Tamaño hexagonal 6"
   },
   "variants.shapechess.#board.name": {
     "src": "12x12 board",

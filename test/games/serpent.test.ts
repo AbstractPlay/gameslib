@@ -267,6 +267,16 @@ describe("Serpent", () => {
         expect(v.complete).to.equal(1);
     });
 
+    it("rejects slide teleports that committed validation used to allow without listing in moves()", () => {
+        const g = gameFrom(serpentBoard([["b1", 2], ["d3", 2]]), 2, { splitSeat: [false, true] }, ["hex-6"]);
+        const legal = g.moves();
+        const eggSlides = legal.filter(wire => wire.startsWith("b1-"));
+        expect(eggSlides.length).to.be.greaterThan(0);
+        expect(legal).to.not.include("b1-h9");
+        expect(g.validateMove("b1-h9").valid).to.equal(false);
+        expect(() => g.move("b1-h9")).to.throw(UserFacingError);
+    });
+
     it("partial selection shows destination dots only, not enter highlights", () => {
         const board = serpentBoard([
             ["c4", 1],

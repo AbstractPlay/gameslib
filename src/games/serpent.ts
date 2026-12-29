@@ -575,7 +575,7 @@ export class SerpentGame extends GameBase {
         }
 
         const validation = this.validateMove(m);
-        if (!trusted && !validation.valid) {
+        if (!validation.valid) {
             throw new UserFacingError("VALIDATION_GENERAL", validation.message);
         }
         if (!partial && validation.complete !== 1) {

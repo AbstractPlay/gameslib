@@ -236,6 +236,9 @@ function tryLegalSlideWire(
     newHead: string,
     slideCtx?: { beforeLen?: number; playerGroups?: SerpentGroup[] },
 ): string | undefined {
+    if (!isLegalSlideDest(board, graph, g, newHead)) {
+        return undefined;
+    }
     if (
         splitSeat[player - 1] &&
         !headPathDecreases(board, graph, player, splitSeat, g, newHead, slideCtx)

@@ -1,17 +1,19 @@
-﻿import fs from "node:fs";
-import path from "node:path";
+﻿import path from "node:path";
 import { SyntaxKind } from "ts-morph";
 import { collectLeaves } from "../../locale-prune.mjs";
-import { collectGameFiles, DEFAULT_SKIP_FILES, getLiteralProperty } from "../../registry-discovery.mjs";
-import { sharedGamesProject, objectLiteralToPlain } from "../apgames-extract-ts.mjs";
+import { getLiteralProperty } from "../../registry-discovery.mjs";
+import { objectLiteralToPlain } from "../apgames-extract-ts.mjs";
 import { REPO_ROOT } from "../apgames-en-paths.mjs";
+import {
+    expandSourcePathsForUid,
+    getLocaleEnGamesContext,
+    resetLocaleEnGamesContext,
+} from "../locale-en-games-context.mjs";
 
-const GAMES_DIR = path.join(REPO_ROOT, "src", "games");
+export { buildUidToGameSourcePaths } from "../locale-en-games-context.mjs";
+
 const UID_SECTIONS = ["validation", "variants", "displays", "buttons", "status"];
 const META_LEAF_PREFIXES = ["names.", "descriptions.", "notes."];
-
-/** @type {{ project: import("ts-morph").Project, uidToPaths: Map<string, string[]> } | null} */
-let cachedGamesContext = null;
 
 /**
  * @param {import("ts-morph").Node} node
@@ -198,27 +200,6 @@ export function collectApgamesRefLeavesFromSourceFile(sourceFile, fileUid) {
     }
 
     return leaves;
-}
-
-/**
- * @param {import("ts-morph").SourceFile} sourceFile
- */
-function findUidForSourceFile(sourceFile) {
-    for (const cls of sourceFile.getClasses()) {
-        if (!cls.isExported() || !cls.getName()?.endsWith("Game")) {
-            continue;
-        }
-        const gameinfoProp = cls.getStaticProperty("gameinfo");
-        if (!gameinfoProp?.isKind(SyntaxKind.PropertyDeclaration)) {
-            continue;
-        }
-        const init = gameinfoProp.getInitializer();
-        if (!init?.isKind(SyntaxKind.ObjectLiteralExpression)) {
-            continue;
-        }
-        return getLiteralProperty(init, "uid");
-    }
-    return undefined;
 }
 
 /**
@@ -446,58 +427,9 @@ function mergeVariantDisplayMeta(a, b) {
     };
 }
 
-/**
- * @param {string} uid
- * @param {string[]} primaryPaths
- */
-function expandSourcePathsForUid(uid, primaryPaths) {
-    const out = [...primaryPaths];
-    const subDir = path.join(GAMES_DIR, uid);
-    if (fs.existsSync(subDir)) {
-        for (const filePath of collectGameFiles(subDir, DEFAULT_SKIP_FILES)) {
-            if (!out.includes(filePath)) {
-                out.push(filePath);
-            }
-        }
-    }
-    return out;
-}
-
-function getGamesContext() {
-    if (!cachedGamesContext) {
-        const project = sharedGamesProject();
-        const uidToPaths = new Map();
-        for (const filePath of collectGameFiles(GAMES_DIR, DEFAULT_SKIP_FILES)) {
-            const sourceFile = project.getSourceFile(filePath);
-            if (!sourceFile) {
-                continue;
-            }
-            const uid = findUidForSourceFile(sourceFile);
-            if (!uid) {
-                continue;
-            }
-            const list = uidToPaths.get(uid) ?? [];
-            list.push(filePath);
-            uidToPaths.set(uid, list);
-        }
-        cachedGamesContext = { project, uidToPaths };
-    }
-    return cachedGamesContext;
-}
-
 /** Clear cached ts-morph project (tests). */
 export function resetGamesContextCache() {
-    cachedGamesContext = null;
-}
-
-/** @returns {Map<string, string[]>} uid ΓåÆ source file paths */
-export function buildUidToGameSourcePaths() {
-    const { uidToPaths } = getGamesContext();
-    const expanded = new Map();
-    for (const [uid, paths] of uidToPaths) {
-        expanded.set(uid, expandSourcePathsForUid(uid, paths));
-    }
-    return expanded;
+    resetLocaleEnGamesContext();
 }
 
 /**
@@ -581,7 +513,7 @@ export function isCatalogLeafReferenced(leaf, refs, uid, meta) {
 export function findMissingApgamesReferences(merged, options = {}) {
     const { uidFilter } = options;
     const catalog = new Set(Object.keys(collectLeaves(merged)));
-    const { project, uidToPaths } = getGamesContext();
+    const { project, uidToPaths } = getLocaleEnGamesContext();
     const missing = new Set();
 
     const uids = uidFilter ? [uidFilter] : [...uidToPaths.keys()];
@@ -626,7 +558,7 @@ export function findMissingApgamesReferences(merged, options = {}) {
  */
 export function findOrphanApgamesLeaves(merged, options = {}) {
     const { uidFilter } = options;
-    const { project, uidToPaths } = getGamesContext();
+    const { project, uidToPaths } = getLocaleEnGamesContext();
     const orphans = new Set();
 
     const uids = uidFilter ? [uidFilter] : [...uidToPaths.keys()];

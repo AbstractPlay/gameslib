@@ -48,7 +48,7 @@
     "audit-apresults-catalog": "node scripts/audit-apresults-catalog.mjs",
     "audit-apresults-general-duplicate-en": "node scripts/audit-apresults-general-duplicate-en.mjs",
     "audit-apresults-general-game-specific-keys": "node scripts/audit-apresults-general-game-specific-keys.mjs",
-    "lint": "npm run check-weblate-keys && npm run check-game-names-locale && npm run locale-en && npm run locale-en -- keys --warn --strict --summary && npm run check-locale-json-format && npx eslint .",
+    "lint": "npm run check-weblate-keys && npm run check-game-names-locale && npm run locale-en -- check keys --warn --strict --summary && npm run check-locale-json-format && npx eslint .",
     "check-locale-json-format": "node scripts/check-locale-json-format.mjs",
     "dist-dev": "rimraf dist && vite build --config playground/vite.config.ts && shx cp -r locales dist/",
     "playground": "npm run dist-dev",

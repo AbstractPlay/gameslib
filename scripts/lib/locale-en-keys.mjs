@@ -99,7 +99,7 @@ export function runLocaleEnKeys(namespace, opts) {
             if (strict && uidFilter) {
                 parts.push(`strict uid ${uidFilter} OK`);
             }
-            const dupCount = findDuplicateEnWarnings(merged, { uidFilter }).length;
+            const dupCount = duplicateWarnings.length;
             if (dupCount > 0) {
                 parts.push(`${dupCount} duplicate-en warning(s)`);
             }

@@ -15,7 +15,7 @@ Since the `1.0.0-beta` release, the version in `package.json` has stayed at `1.0
 
 - **New games (dev / experimental only):** Bagh Chal, Colorfield, Golomb's Game, Ice Palace, Lag, Make Muster, Pallanguli, Rout, Serpent, Sleepers, Squares.
 
-## [1.0.0-ci] - 2026-12-24
+## [1.0.0-ci] - 2026-12-29
 
 ### Added
 
@@ -23,6 +23,7 @@ Since the `1.0.0-beta` release, the version in `package.json` has stayed at `1.0
 
 ### Changed
 
+- **Locale / lint:** share one parsed `ts-morph` project across locale-en read paths and the game-names locale check; `npm run locale-en -- check keys` runs both in one process during `npm run lint` (less memory and duplicate parsing on large game trees).
 - **Docs:** document that `validateMove` is authoritative and `handleClick` should return validation for the emitted move string ([game object](/gameslib/game-object/), [creating games](/gameslib/creating-games/)).
 
 ### Fixed

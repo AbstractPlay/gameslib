@@ -11,15 +11,18 @@ import { runRemapApresultsLocaleLeaves } from "./lib/locale-en-remap-apresults.m
 
 const parsed = parseLocaleEnArgv(process.argv.slice(2));
 
-if (parsed.subcommand === "help") {
+if (parsed.subcommands.length === 1 && parsed.subcommands[0] === "help") {
     printLocaleEnHelp();
     process.exit(0);
 }
 
 let exitCode = 0;
 
-try {
-    switch (parsed.subcommand) {
+/**
+ * @param {string} subcommand
+ */
+function runSubcommand(subcommand) {
+    switch (subcommand) {
         case "check":
             for (const ns of parsed.namespaces) {
                 assertEnLocaleMergeCurrent(ns);
@@ -75,9 +78,15 @@ try {
             }
             break;
         default:
-            console.error(`Unknown subcommand: ${parsed.subcommand}`);
+            console.error(`Unknown subcommand: ${subcommand}`);
             printLocaleEnHelp();
             process.exit(2);
+    }
+}
+
+try {
+    for (const subcommand of parsed.subcommands) {
+        runSubcommand(subcommand);
     }
 } catch (err) {
     console.error(err instanceof Error ? err.message : err);

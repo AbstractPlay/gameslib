@@ -30,6 +30,11 @@ export function sharedGamesProject() {
     return sharedProject ??= loadGamesProject();
 }
 
+/** Drop the shared AST (tests and locale-en cache resets). */
+export function resetSharedGamesProject() {
+    sharedProject = null;
+}
+
 /**
  * @param {import("ts-morph").Node} node
  * @returns {string | undefined}

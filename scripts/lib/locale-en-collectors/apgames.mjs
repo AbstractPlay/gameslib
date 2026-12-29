@@ -3,7 +3,7 @@ import path from "node:path";
 import { SyntaxKind } from "ts-morph";
 import { collectLeaves } from "../../locale-prune.mjs";
 import { collectGameFiles, DEFAULT_SKIP_FILES, getLiteralProperty } from "../../registry-discovery.mjs";
-import { loadGamesProject, objectLiteralToPlain } from "../apgames-extract-ts.mjs";
+import { sharedGamesProject, objectLiteralToPlain } from "../apgames-extract-ts.mjs";
 import { REPO_ROOT } from "../apgames-en-paths.mjs";
 
 const GAMES_DIR = path.join(REPO_ROOT, "src", "games");
@@ -465,7 +465,7 @@ function expandSourcePathsForUid(uid, primaryPaths) {
 
 function getGamesContext() {
     if (!cachedGamesContext) {
-        const project = loadGamesProject();
+        const project = sharedGamesProject();
         const uidToPaths = new Map();
         for (const filePath of collectGameFiles(GAMES_DIR, DEFAULT_SKIP_FILES)) {
             const sourceFile = project.getSourceFile(filePath);

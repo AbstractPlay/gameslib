@@ -6,7 +6,7 @@ import {
     getLiteralProperty,
 } from "../registry-discovery.mjs";
 import { REPO_ROOT } from "./apresults-en-paths.mjs";
-import { loadGamesProject, objectLiteralToPlain } from "./apgames-extract-ts.mjs";
+import { sharedGamesProject, objectLiteralToPlain } from "./apgames-extract-ts.mjs";
 
 const GAMES_DIR = path.join(REPO_ROOT, "src", "games");
 
@@ -15,7 +15,7 @@ const GAMES_DIR = path.join(REPO_ROOT, "src", "games");
  */
 export function discoverGameApresultsEnOverlay() {
     const overlay = {};
-    const project = loadGamesProject();
+    const project = sharedGamesProject();
 
     for (const filePath of collectGameFiles(GAMES_DIR, DEFAULT_SKIP_FILES)) {
         const sourceFile = project.getSourceFile(filePath);

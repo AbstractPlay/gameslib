@@ -1937,6 +1937,19 @@
       "park": "{{player}} colocó un parque en {{where}}."
     }
   },
+  "suffragetto": {
+    "EXCHANGE": {
+      "offer_one": "{{player}} ofreció intercambiar {{count}} par.",
+      "offer_other": "{{player}} ofreció intercambiar {{count}} pares.",
+      "accept_one": "{{player}} aceptó el intercambio de {{count}} par.",
+      "accept_other": "{{player}} aceptó el intercambio de {{count}} pares.",
+      "deny": "{{player}} rechazó el intercambio de prisioneros.",
+      "release": "{{player}} liberó un {{rank}} a {{where}}."
+    },
+    "EOG": {
+      "default": "{{player}} colocó seis piezas en el edificio del oponente."
+    }
+  },
   "susan": {
     "EOG": {
       "nonplacement": "La partida ha terminado porque ningún jugador ha colocado una pieza durante 6 jugadas."

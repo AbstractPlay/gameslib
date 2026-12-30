@@ -231,6 +231,18 @@
     "src": "Stay",
     "out": "Rimani"
   },
+  "buttons.suffragetto.EXCHANGE_ACCEPT": {
+    "src": "Accept exchange",
+    "out": "Accetta scambio"
+  },
+  "buttons.suffragetto.EXCHANGE_DENY": {
+    "src": "Deny exchange",
+    "out": "Rifiuta scambio"
+  },
+  "buttons.suffragetto.EXCHANGE_OFFER": {
+    "src": "Offer prisoner exchange",
+    "out": "Offri scambio di prigionieri"
+  },
   "buttons.swap": {
     "src": "Swap colours",
     "out": "Scambia colori"
@@ -2462,6 +2474,10 @@
   "descriptions.subdivision": {
     "src": "You are a real estate developer competing with others to develop a new subdivision. Where you build is somewhat restricted, and what gets built next to you affects your value. Bring down your competitors' values while maximizing your own.",
     "out": "Sei uno sviluppatore immobiliare in competizione con altri per sviluppare una nuova lottizzazione. Dove puoi costruire è parzialmente limitato, e ciò che viene costruito accanto a te influisce sul tuo valore. Riduci il valore dei tuoi concorrenti massimizzando al tempo stesso il tuo."
+  },
+  "descriptions.suffragetto": {
+    "src": "A 1907 contest between Suffragettes and Police: break into the House of Commons or Albert Hall while arresting the opposition.",
+    "out": "Una sfida del 1907 tra Suffragette e Polizia: fai irruzione nella Camera dei Comuni o nell'Albert Hall arrestando gli avversari."
   },
   "descriptions.sunspot": {
     "src": "Form a loop through placing stones and flipping subgroups.",
@@ -4815,6 +4831,10 @@
     "src": "Subdivision",
     "out": "Subdivision"
   },
+  "names.suffragetto": {
+    "src": "Suffragetto",
+    "out": "Suffragetto"
+  },
   "names.sunspot": {
     "src": "Sunspot",
     "out": "Sunspot"
@@ -5415,6 +5435,10 @@
     "src": "A dagger represents an option for a double move. Stiletto is a 2003 game from the family of Gomoku, where players try to make a five in-a-row. The main difference is that the second player (traditionally White) starts with a dagger. This allows to compensate for Black's strong initial advantage. When players use the dagger, they pass it to the adversary.\n\nIn terms of 'power' available to players, this variant lies between Gomoku and Connect6. The fact that the power to play two stones in not shared, adds tension to the gameplay.\n\nThe **Open-4** variant makes it illegal to create an open-4 with both dagger stones, which removes part of the dagger's power.\n\n_Stiletto_, from the Italian, is a small, slender dagger with a long, narrow blade designed primarily for thrusting.",
     "out": "Un pugnale rappresenta un'opzione per fare una doppia mossa. Stiletto è un gioco del 2003 appartenente alla famiglia del Gomoku, in cui i giocatori cercano di allineare cinque pedine. La differenza principale è che il secondo giocatore (tradizionalmente il Bianco) inizia con un pugnale. Questo permette di compensare il forte vantaggio iniziale del Nero. Quando i giocatori usano il pugnale, lo passano all'avversario.\n\nIn termini di 'potere' a disposizione dei giocatori, questa variante si colloca tra il Gomoku e il Connect6. Il fatto che il potere di giocare due pedine non sia condiviso aggiunge tensione al gioco.\n\nLa variante **Open-4** rende illegale creare un quattro aperto con entrambe le pedine del pugnale, il che rimuove parte del potere del pugnale.\n\n_Stiletto_, dall'italiano, è un piccolo e sottile pugnale con una lama lunga e stretta progettata principalmente per affondare i colpi."
   },
+  "notes.suffragetto": {
+    "src": "Prisoner exchange: when at least twelve captives sit in Prison and Hospital, either player may submit exchange N (1–6). The opponent accepts or denies; if denied, the proposer must play a normal board move. If accepted, the proposer moves N captives from custody into staging; for each rank, they cannot release more than the opponent still has in custody. The opponent moves N captives from custody with any rank-and-file mix, but cannot release a leader unless the proposer released at least one leader, and cannot release more leaders than the proposer released (releasing no leaders is allowed). The proposer plays a normal board move after both sides finish. No exchange while staging yards (outside custody slots) are occupied.",
+    "out": "Scambio di prigionieri: quando almeno dodici prigionieri si trovano in Prigione e in Ospedale, ciascun giocatore può proporre uno scambio N (1–6). L'avversario accetta o rifiuta; se rifiuta, il proponente deve effettuare una normale mossa sulla scacchiera. Se accetta, il proponente sposta N prigionieri dalla prigionia all'area di smistamento; per ciascun ruolo, non può liberarne più di quanti l'avversario ne abbia ancora in prigionia. L'avversario sposta N prigionieri dalla prigionia con qualsiasi combinazione di pedine semplici, ma non può liberare un leader a meno che il proponente non ne abbia liberato almeno uno, e non può liberare più leader di quanti ne abbia liberati il proponente (è consentito non liberare alcun leader). Il proponente effettua una normale mossa sulla scacchiera dopo che entrambe le parti hanno terminato. Nessuno scambio è consentito finché i cortili di smistamento (all'esterno degli spazi di prigionia) sono occupati."
+  },
   "notes.swarm": {
     "src": "Swarm is a game that uses forced stack-captures to create the largest possible group on a small board. This game is designed to provide a solid number of moves for small board sizes (a Base-3 game takes around 60 moves, and a Base-4 game takes around 120 moves). Swarm was designed by Kanare Kato in 2026.",
     "out": "Swarm è un gioco che utilizza catture di pile forzate per creare il gruppo più grande possibile su un tavoliere di piccole dimensioni. Questo gioco è progettato per offrire un numero consistente di mosse per tavolieri piccoli (una partita Base-3 richiede circa 60 mosse e una partita Base-4 ne richiede circa 120). Swarm è stato progettato da Kanare Kato nel 2026."
@@ -6002,6 +6026,10 @@
   "status.storisende.TOTALDISKS": {
     "src": "Total disks",
     "out": "Dischi totali"
+  },
+  "status.suffragetto.CAPTURED": {
+    "src": "Captured",
+    "out": "Catturato"
   },
   "status.thuemorsego.ATTACKER": {
     "src": "Attacker",
@@ -16706,6 +16734,122 @@
   "validation.subdivision.PARTIAL_PLACEMENT": {
     "src": "Click an empty space on the board to place your {{size}} piece.",
     "out": "Fai clic su uno spazio vuoto del tabellone per piazzare il tuo pezzo da {{size}}."
+  },
+  "validation.suffragetto.AFTER_EXCHANGE_BOARD": {
+    "src": "Exchange placements are done. Make your move on the board.",
+    "out": "I posizionamenti dello scambio sono completati. Effettua la tua mossa sulla scacchiera."
+  },
+  "validation.suffragetto.CONTINUE_HOP": {
+    "src": "Hop again over a piece from a highlighted square, or press Move to finish.",
+    "out": "Salta di nuovo oltre una pedina da una casella evidenziata, oppure premi Mossa per terminare."
+  },
+  "validation.suffragetto.DENIED_BOARD_ONLY": {
+    "src": "Make a move on the board.",
+    "out": "Effettua una mossa sulla scacchiera."
+  },
+  "validation.suffragetto.EXCHANGE_COUNT": {
+    "src": "Enter how many pairs to exchange (1–6), e.g. exchange 3.",
+    "out": "Inserisci quante coppie scambiare (1–6), ad es. scambia 3."
+  },
+  "validation.suffragetto.EXCHANGE_RESPONSE": {
+    "src": "Accept or deny the prisoner exchange.",
+    "out": "Accetta o rifiuta lo scambio di prigionieri."
+  },
+  "validation.suffragetto.INITIAL_INSTRUCTIONS": {
+    "src": "Select one of your pieces to move.",
+    "out": "Seleziona uno dei tuoi pezzi da muovere."
+  },
+  "validation.suffragetto.INVALID_MOVE": {
+    "src": "That move is not legal.",
+    "out": "Questa mossa non è valida."
+  },
+  "validation.suffragetto.LABEL_ALBERT": {
+    "src": "Albert",
+    "out": "Albert"
+  },
+  "validation.suffragetto.LABEL_ARENA": {
+    "src": "Arena",
+    "out": "Arena"
+  },
+  "validation.suffragetto.LABEL_COMMONS": {
+    "src": "Commons",
+    "out": "Comuni"
+  },
+  "validation.suffragetto.LABEL_HALL": {
+    "src": "Hall",
+    "out": "Hall"
+  },
+  "validation.suffragetto.LABEL_HOSPITAL": {
+    "src": "Hospital",
+    "out": "Ospedale"
+  },
+  "validation.suffragetto.LABEL_HOSPITAL_GROUNDS": {
+    "src": "Hospital Grounds",
+    "out": "Giardini dell'Ospedale"
+  },
+  "validation.suffragetto.LABEL_HOUSE_OF": {
+    "src": "House of",
+    "out": "Camera dei"
+  },
+  "validation.suffragetto.LABEL_PRISON": {
+    "src": "Prison",
+    "out": "Prigione"
+  },
+  "validation.suffragetto.LABEL_PRISON_YARD": {
+    "src": "Prison Yard",
+    "out": "Cortile della Prigione"
+  },
+  "validation.suffragetto.NOT_YOUR_PIECE": {
+    "src": "That is not your piece.",
+    "out": "Quella non è una tua pedina."
+  },
+  "validation.suffragetto.RELEASE_OPPONENT_STOCK_one": {
+    "src": "Your opponent has only one matching {{rank}} in custody; you cannot release more than that.",
+    "out": "Il tuo avversario ha solo un/a {{rank}} corrispondente in prigionia; non puoi liberarne di più."
+  },
+  "validation.suffragetto.RELEASE_OPPONENT_STOCK_other": {
+    "src": "Your opponent has only {{count}} matching {{rank}} in custody; you cannot release more than that many.",
+    "out": "Il tuo avversario ha solo {{count}} {{rank}} corrispondenti in prigionia; non puoi liberarne di più."
+  },
+  "validation.suffragetto.RELEASE_OPPONENT_STOCK_zero": {
+    "src": "Your opponent has no matching {{rank}} in custody; you cannot release another.",
+    "out": "Il tuo avversario non ha alcun/a {{rank}} corrispondente in prigionia; non puoi liberarne altri."
+  },
+  "validation.suffragetto.RELEASE_PARTIAL": {
+    "src": "Add more staging cells, or submit when every placement is listed.",
+    "out": "Aggiungi altre caselle di smistamento, oppure invia quando ogni posizionamento è elencato."
+  },
+  "validation.suffragetto.RELEASE_RANK_LEADER": {
+    "src": "leader",
+    "out": "leader"
+  },
+  "validation.suffragetto.RELEASE_RANK_RANK_AND_FILE": {
+    "src": "rank-and-file",
+    "out": "pedina semplice"
+  },
+  "validation.suffragetto.RELEASE_RESPONDER_NO_PROPOSER_RANK": {
+    "src": "The proposer did not release any {{rank}}; you cannot release one.",
+    "out": "Il proponente non ha liberato alcun/a {{rank}}; non puoi liberarne."
+  },
+  "validation.suffragetto.RELEASE_RESPONDER_OVER_PROPOSER_one": {
+    "src": "The proposer released only one {{rank}}; you cannot release more than that.",
+    "out": "Il proponente ha liberato solo un/a {{rank}}; non puoi liberarne di più."
+  },
+  "validation.suffragetto.RELEASE_RESPONDER_OVER_PROPOSER_other": {
+    "src": "The proposer released only {{count}} {{rank}}; you cannot release more than that many.",
+    "out": "Il proponente ha liberato solo {{count}} {{rank}}; non puoi liberarne di più."
+  },
+  "validation.suffragetto.RELEASE_STAGING": {
+    "src": "Place prisoners in your staging area in one submission, comma-separated (for example b6,b5). Click an empty staging cell for a rank-and-file piece, or click a leader in custody first, then the destination (notated *cell, for example *b1).",
+    "out": "Posiziona i prigionieri nella tua area di smistamento in un unico invio, separati da virgole (ad esempio b6,b5). Clicca su una casella di smistamento vuota per una pedina semplice, oppure clicca prima su un leader in prigionia, poi sulla destinazione (indicata con *casella, ad esempio *b1)."
+  },
+  "validation.suffragetto.SELECT_DESTINATION": {
+    "src": "Click a highlighted square to move there.",
+    "out": "Clicca su una casella evidenziata per spostarti lì."
+  },
+  "validation.suffragetto.WAIT_OPPONENT": {
+    "src": "Wait for your opponent.",
+    "out": "Attendi il tuo avversario."
   },
   "validation.sunspot.MANDATORY_COUNTERFLIP": {
     "src": "You must flip one of your own edge subgroups in the same group as the flipped stone.",

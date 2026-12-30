@@ -80,6 +80,11 @@
       "loseA": "Ceder artillería",
       "loseC": "Ceder caballería"
     },
+    "suffragetto": {
+      "EXCHANGE_OFFER": "Ofrecer intercambio de prisioneros",
+      "EXCHANGE_ACCEPT": "Aceptar intercambio",
+      "EXCHANGE_DENY": "Rechazar intercambio"
+    },
     "thuemorsego": {
       "attacker": "Jugar como el atacante"
     }
@@ -771,6 +776,9 @@
     },
     "storisende": {
       "TOTALDISKS": "Total de discos"
+    },
+    "suffragetto": {
+      "CAPTURED": "Capturado"
     },
     "thuemorsego": {
       "NEXT_PLACEMENT": "Próximas colocaciones (hex)",
@@ -4030,6 +4038,37 @@
       "NO_PIECE": "No tienes una pieza de tamaño {{size}} para colocar.",
       "PARTIAL_PLACEMENT": "Haz clic en un espacio vacío del tablero para colocar tu pieza de tamaño {{size}}."
     },
+    "suffragetto": {
+      "INITIAL_INSTRUCTIONS": "Selecciona una de tus piezas para moverla.",
+      "SELECT_DESTINATION": "Haz clic en una casilla resaltada para moverte allí.",
+      "CONTINUE_HOP": "Salta de nuevo sobre una pieza desde una casilla resaltada, o presiona Mover para terminar.",
+      "EXCHANGE_COUNT": "Ingresa cuántas parejas intercambiar (1–6); p. ej., intercambiar 3.",
+      "EXCHANGE_RESPONSE": "Acepta o rechaza el intercambio de prisioneros.",
+      "RELEASE_STAGING": "Coloca a los prisioneros en tu zona de preparación en un solo envío, separados por comas (por ejemplo b6,b5). Haz clic en una casilla de preparación vacía para una pieza de tropa, o haz clic primero en un líder bajo custodia y luego en el destino (anotado *casilla, por ejemplo *b1).",
+      "RELEASE_PARTIAL": "Agrega más casillas de preparación, o envía cuando todas las colocaciones estén listadas.",
+      "RELEASE_RANK_LEADER": "líder",
+      "RELEASE_RANK_RANK_AND_FILE": "tropa",
+      "RELEASE_OPPONENT_STOCK_zero": "Tu oponente no tiene ningún {{rank}} correspondiente bajo custodia; no puedes liberar otro.",
+      "RELEASE_OPPONENT_STOCK_one": "Tu oponente solo tiene un {{rank}} correspondiente bajo custodia; no puedes liberar más de eso.",
+      "RELEASE_OPPONENT_STOCK_other": "Tu oponente solo tiene {{count}} {{rank}} correspondientes bajo custodia; no puedes liberar más de esa cantidad.",
+      "RELEASE_RESPONDER_NO_PROPOSER_RANK": "El proponente no liberó ningún {{rank}}; no puedes liberar ninguno.",
+      "RELEASE_RESPONDER_OVER_PROPOSER_one": "El proponente liberó solo un {{rank}}; no puedes liberar más de eso.",
+      "RELEASE_RESPONDER_OVER_PROPOSER_other": "El proponente liberó solo {{count}} {{rank}}; no puedes liberar más de esa cantidad.",
+      "DENIED_BOARD_ONLY": "Haz un movimiento en el tablero.",
+      "AFTER_EXCHANGE_BOARD": "Se completaron las colocaciones del intercambio. Haz tu movimiento en el tablero.",
+      "INVALID_MOVE": "Ese movimiento no es legal.",
+      "NOT_YOUR_PIECE": "Esa no es tu pieza.",
+      "WAIT_OPPONENT": "Espera a tu oponente.",
+      "LABEL_PRISON_YARD": "Patio de la prisión",
+      "LABEL_HOSPITAL_GROUNDS": "Terrenos del hospital",
+      "LABEL_HOUSE_OF": "Cámara de los",
+      "LABEL_COMMONS": "Comunes",
+      "LABEL_ALBERT": "Albert",
+      "LABEL_HALL": "Hall",
+      "LABEL_ARENA": "Arena",
+      "LABEL_PRISON": "Prisión",
+      "LABEL_HOSPITAL": "Hospital"
+    },
     "sunspot": {
       "OPTIONAL_FLIP": "Puedes enviar el movimiento tal cual, o puedes voltear adicionalmente a tu color una piedra interior que forme parte de un grupo combinado.",
       "MANDATORY_COUNTERFLIP": "Debes voltear uno de tus propios subgrupos de borde en el mismo grupo que la piedra volteada."
@@ -4917,6 +4956,7 @@
     "streetcar": "Es ilegal construir viviendas o transporte público en este vecindario adinerado. Elimina los límites de viviendas unifamiliares para permitir que los ciudadanos construyan, haciendo que el vecindario sea más asequible y diverso. Luego, conecta los nuevos edificios con líneas de tranvía de tu propio color para sumar puntos.",
     "strings": "Los jugadores eligen simultáneamente un hilo del cual tirar, moviendo, dividiendo y uniendo pilas de monedas. El ganador es el primero que logre llevar cinco monedas a sus casillas iniciales. ¿Estás moviendo los hilos tú? ¿O los está moviendo tu oponente?",
     "subdivision": "Eres un desarrollador inmobiliario que compite con otros para desarrollar una nueva subdivisión. El lugar donde construyes tiene ciertas restricciones, y lo que se construye a tu lado afecta tu valor. Reduce el valor de tus competidores mientras maximizas el tuyo.",
+    "suffragetto": "Una contienda de 1907 entre sufragistas y la policía: irrumpir en la Cámara de los Comunes o en el Albert Hall mientras arrestas a la oposición.",
     "sunspot": "Forma un bucle colocando piedras y volteando subgrupos.",
     "surmount": "Un juego de aniquilación gradual en el que los grupos más grandes destruyen a los más pequeños.",
     "susan": "En Susan, el objetivo es rodear cualquier pieza del oponente con otras piezas. En tu turno, puedes colocar una pieza o deslizar una pieza a una casilla vacía adyacente. Si ambos jugadores tienen una piedra rodeada al mismo tiempo, el jugador que acaba de tomar su turno pierde. El juego termina en empate si ambos jugadores realizan tres deslizamientos cada uno de forma consecutiva.",
@@ -5245,6 +5285,7 @@
     "streetcar": "Streetcar Suburb",
     "strings": "Pulling Strings",
     "subdivision": "Subdivision",
+    "suffragetto": "Suffragetto",
     "sunspot": "Sunspot",
     "surmount": "Surmount",
     "susan": "Susan",
@@ -5397,6 +5438,7 @@
     "stapeldammen": "Stapeldammen II es un juego de la década de 1960 diseñado por Tim ter Kuile. Pertenece a la familia Bashni de las damas. [Bashni](https://boardgamegeek.com/boardgame/36550/bashni), de 1875, es el primer juego que utiliza pilas reales (las damas o reyes en las damas no son pilas). Este concepto se hizo muy conocido con el célebre juego de 1911 [Lasca](https://play.abstractplay.com/games/lasca). Stapeldammen es uno de los juegos de este linaje y es, posiblemente, uno de sus mejores diseños. También es uno de los juegos que inspiró a Christian Freeling y Ed van Zon al diseñar [Emergo](https://play.abstractplay.com/games/emergo).",
     "stigmergy": "Controlas un casillero si más de la mitad de las líneas de visión hacia él terminan en una pieza de tu color. Tu puntuación es la suma de la cantidad de piezas de tu color en el tablero y la cantidad de casilleros vacíos que controlas, más una bonificación de komi y una bonificación de botón. El botón se utiliza cuando el valor de komi más la cantidad de casilleros en el tablero es un número par, y cualquier jugador puede omitir un turno y reclamar el botón si aún no ha sido reclamado. El juego termina cuando ambos jugadores pasan de forma consecutiva, pero reclamar el botón no cuenta para esto. Los jugadores no pueden pasar hasta que todo el tablero esté ocupado o controlado.",
     "stiletto": "Una daga representa la opción de realizar un movimiento doble. Stiletto es un juego de 2003 de la familia del Gomoku, donde los jugadores intentan formar cinco en línea. La diferencia principal es que el segundo jugador (tradicionalmente Blanco) comienza con una daga. Esto permite compensar la fuerte ventaja inicial de las Negras. Cuando un jugador usa la daga, se la pasa a su adversario.\n\nEn términos de 'poder' disponible para los jugadores, esta variante se sitúa entre Gomoku y Connect6. El hecho de que el poder de jugar dos fichas no sea compartido añade tensión a la partida.\n\nLa variante **Open-4** hace que sea ilegal crear un 4-abierto con ambas fichas de la daga, lo cual reduce parte del poder de la daga.\n\n_Stiletto_, del italiano, es una daga pequeña y esbelta con una hoja larga y estrecha diseñada principalmente para estocar.",
+    "suffragetto": "Intercambio de prisioneros: cuando al menos doce cautivos estén en la prisión y el hospital, cualquiera de los jugadores puede enviar una propuesta de intercambio N (1–6). El oponente acepta o rechaza; si rechaza, el proponente debe realizar un movimiento normal en el tablero. Si acepta, el proponente mueve N cautivos desde custodia a la zona de preparación; por cada rango, no puede liberar más de los que el oponente aún tiene bajo custodia. El oponente mueve N cautivos desde custodia con cualquier combinación de piezas de tropa, pero no puede liberar a un líder a menos que el proponente haya liberado al menos a un líder, y no puede liberar más líderes de los que liberó el proponente (se permite no liberar líderes). El proponente realiza un movimiento normal en el tablero después de que ambas partes terminen. No hay intercambios mientras los patios de preparación (fuera de las casillas de custodia) estén ocupados.",
     "swarm": "Swarm es un juego que utiliza capturas de pilas obligatorias para crear el grupo más grande posible en un tablero pequeño. Este juego está diseñado para ofrecer un número sólido de movimientos en tableros de tamaño reducido (un juego Base-3 toma alrededor de 60 movimientos, y un juego Base-4 toma alrededor de 120 movimientos). Swarm fue diseñado por Kanare Kato en 2026.",
     "synapse": "Synapse fue propuesto por primera vez hacia 1970 por Pierre Berloquin. Este juego se juega en un tablero de 4x4 con 15 fichas de cada uno de dos colores. Cada jugador elige de una a tres cerillas del mismo color y las coloca en el siguiente casillero, donde el color define la dirección vertical u horizontal. El tablero no puede tener más de 25 fichas en total. Más tarde, en 1976, una variante del mismo autor utiliza cerillas homogéneas donde las cabezas de las cerillas definen la dirección. La versión implementada actualmente se basa en este principio, usando pirámides Looney (Looney Pyramids). Se trata de un tablero más grande con más piezas, propuesto en 2005 por Joseph Kisenwether.",
     "tablero": "Cuando sea tu turno, verás los dados con los que cuentas, pero una vez que completes tu movimiento, los dados se volverán a lanzar. Probar movimientos no sirve de nada porque la tirada de dados no se finaliza hasta después de enviar la jugada. Conforme te desplazas hacia atrás en el historial del juego, los dados que ves son los del *siguiente* turno. Los dados usados para hacer el movimiento que estás viendo se muestran debajo del tablero.\n\nAunque la mayoría de los movimientos se pueden hacer sin ambigüedad haciendo simples clics, a veces un botón es más útil. Los botones Colocar, Tomar y Chocar a la izquierda del tablero están ahí por si los necesitas.",

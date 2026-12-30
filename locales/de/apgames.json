@@ -80,6 +80,11 @@
       "loseA": "Artillerie aufgeben",
       "loseC": "Kavallerie aufgeben"
     },
+    "suffragetto": {
+      "EXCHANGE_OFFER": "Gefangenenaustausch anbieten",
+      "EXCHANGE_ACCEPT": "Tausch akzeptieren",
+      "EXCHANGE_DENY": "Tausch ablehnen"
+    },
     "thuemorsego": {
       "attacker": "Als Angreifer spielen"
     }
@@ -771,6 +776,9 @@
     },
     "storisende": {
       "TOTALDISKS": "Gesamtzahl Scheiben"
+    },
+    "suffragetto": {
+      "CAPTURED": "Gefangen"
     },
     "thuemorsego": {
       "NEXT_PLACEMENT": "Nächste Setzungen (Hex)",
@@ -4030,6 +4038,37 @@
       "NO_PIECE": "Sie haben keinen Stein der Größe {{size}} zum Platzieren.",
       "PARTIAL_PLACEMENT": "Klicken Sie auf ein leeres Feld auf dem Spielbrett, um Ihren {{size}}-Stein zu platzieren."
     },
+    "suffragetto": {
+      "INITIAL_INSTRUCTIONS": "Wähle einen deiner Steine zum Ziehen.",
+      "SELECT_DESTINATION": "Klicken Sie auf ein hervorgehobenes Feld, um dorthin zu ziehen.",
+      "CONTINUE_HOP": "Überspringen Sie erneut eine Figur von einem hervorgehobenen Feld aus oder drücken Sie Ziehen zum Beenden.",
+      "EXCHANGE_COUNT": "Geben Sie ein, wie viele Paare getauscht werden sollen (1–6), z. B. Austausch 3.",
+      "EXCHANGE_RESPONSE": "Nehmen Sie den Gefangenenaustausch an oder lehnen Sie ihn ab.",
+      "RELEASE_STAGING": "Platzieren Sie Gefangene in einer einzigen Bestätigung kommagetrennt in Ihrem Bereitstellungsbereich (zum Beispiel b6,b5). Klicken Sie für eine einfache Figur auf ein leeres Bereitstellungsfeld oder klicken Sie zuerst auf einen Anführer in Haft und dann auf das Ziel (notiert als *Feld, zum Beispiel *b1).",
+      "RELEASE_PARTIAL": "Fügen Sie weitere Bereitstellungsfelder hinzu oder bestätigen Sie, wenn jede Platzierung aufgeführt ist.",
+      "RELEASE_RANK_LEADER": "Anführer",
+      "RELEASE_RANK_RANK_AND_FILE": "einfache Figur",
+      "RELEASE_OPPONENT_STOCK_zero": "Ihr Gegner hat keinen passenden {{rank}} in Haft; Sie können keinen weiteren freilassen.",
+      "RELEASE_OPPONENT_STOCK_one": "Ihr Gegner hat nur einen passenden {{rank}} in Haft; Sie können nicht mehr freilassen.",
+      "RELEASE_OPPONENT_STOCK_other": "Ihr Gegner hat nur {{count}} passende {{rank}} in Haft; Sie können nicht mehr als diese freilassen.",
+      "RELEASE_RESPONDER_NO_PROPOSER_RANK": "Der Antragsteller hat keinen {{rank}} freigelassen; Sie können keinen freilassen.",
+      "RELEASE_RESPONDER_OVER_PROPOSER_one": "Der Antragsteller hat nur einen {{rank}} freigelassen; Sie können nicht mehr freilassen.",
+      "RELEASE_RESPONDER_OVER_PROPOSER_other": "Der Antragsteller hat nur {{count}} {{rank}} freigelassen; Sie können nicht mehr als diese freilassen.",
+      "DENIED_BOARD_ONLY": "Machen Sie einen Zug auf dem Spielbrett.",
+      "AFTER_EXCHANGE_BOARD": "Platzierungen des Austauschs sind abgeschlossen. Machen Sie Ihren Zug auf dem Spielbrett.",
+      "INVALID_MOVE": "Dieser Zug ist nicht erlaubt.",
+      "NOT_YOUR_PIECE": "Das ist nicht Ihre Figur.",
+      "WAIT_OPPONENT": "Warten Sie auf Ihren Gegner.",
+      "LABEL_PRISON_YARD": "Gefängnishof",
+      "LABEL_HOSPITAL_GROUNDS": "Krankenhausgelände",
+      "LABEL_HOUSE_OF": "House of",
+      "LABEL_COMMONS": "Commons",
+      "LABEL_ALBERT": "Albert",
+      "LABEL_HALL": "Hall",
+      "LABEL_ARENA": "Arena",
+      "LABEL_PRISON": "Gefängnis",
+      "LABEL_HOSPITAL": "Krankenhaus"
+    },
     "sunspot": {
       "OPTIONAL_FLIP": "Sie können den Zug so einreichen wie er ist, oder Sie können zusätzlich einen inneren Stein, der Teil einer kombinierten Gruppe ist, auf Ihre Farbe umdrehen.",
       "MANDATORY_COUNTERFLIP": "Sie müssen eine Ihrer eigenen Rand-Untergruppen in derselben Gruppe wie der umgedrehte Stein umdrehen."
@@ -4917,6 +4956,7 @@
     "streetcar": "In dieser wohlhabenden Nachbarschaft ist der Bau von Wohnraum oder öffentlichen Verkehrsmitteln gesetzlich verboten. Heben Sie die Beschränkungen für Einfamilienhäuser auf, um Bürger bauen zu lassen und das Viertel erschwinglicher und vielfältiger zu machen. Verbinden Sie dann neue Gebäude mit Straßenbahnlinien Ihrer eigenen Farbe, um Punkte zu erzielen.",
     "strings": "Die Spieler wählen gleichzeitig eine Schnur aus, an der sie ziehen, wodurch Münzstapel bewegt, geteilt und zusammengefügt werden. Gewinner ist, wer als Erster fünf Münzen auf seine Heimatfelder bringt. Ziehen Sie die Strippen? Oder zieht Ihr Gegner an Ihren?",
     "subdivision": "Sie sind ein Immobilienentwickler, der mit anderen um die Erschließung eines neuen Wohngebiets konkurriert. Wo Sie bauen können, ist gewissen Einschränkungen unterworfen, und was neben Ihnen gebaut wird, beeinflusst Ihren Wert. Senken Sie den Wert Ihrer Konkurrenten, während Sie Ihren eigenen maximieren.",
+    "suffragetto": "Ein Wettkampf aus dem Jahr 1907 zwischen Suffragetten und der Polizei: Dringen Sie in das House of Commons oder die Albert Hall ein, während Sie die Gegenseite verhaften.",
     "sunspot": "Bilden Sie eine Schleife durch das Platzieren von Steinen und Umdrehen von Untergruppen.",
     "surmount": "Ein Auslöschungsspiel, bei dem größere Gruppen kleinere zerstören.",
     "susan": "In Susan ist es das Ziel, einen beliebigen gegnerischen Stein mit anderen Steinen zu umzingeln. Wenn Sie an der Reihe sind, dürfen Sie einen Stein platzieren oder auf ein benachbartes freies Feld schieben. Wenn Steine beider Spieler gleichzeitig umzingelt sind, verliert der Spieler, der gerade am Zug war. Das Spiel endet unentschieden, wenn beide Spieler nacheinander jeweils drei Verschiebungen durchgeführt haben.",
@@ -5245,6 +5285,7 @@
     "streetcar": "Streetcar Suburb",
     "strings": "Pulling Strings",
     "subdivision": "Subdivision",
+    "suffragetto": "Suffragetto",
     "sunspot": "Sunspot",
     "surmount": "Surmount",
     "susan": "Susan",
@@ -5397,6 +5438,7 @@
     "stapeldammen": "Stapeldammen II ist ein Spiel aus den 1960er Jahren, das von Tim ter Kuile entworfen wurde. Es gehört zur Bashni-Familie der Dame-Spiele. [Bashni](https://boardgamegeek.com/boardgame/36550/bashni) aus dem Jahr 1875 ist das erste Spiel, das echte Stapel verwendet (die Damen im Dame-Spiel sind keine Stapel). Dieses Konzept wurde mit dem viel berühmteren [Lasca](https://play.abstractplay.com/games/lasca) von 1911 bekannt. Stapeldammen ist eines der Spiele in dieser Tradition und wohl eines ihrer besten Designs. Es ist auch eines der Spiele, die Christian Freeling und Ed van Zon beim Entwurf von [Emergo](https://play.abstractplay.com/games/emergo) beeinflusst haben.",
     "stigmergy": "Sie beherrschen ein Feld, wenn mehr als die Hälfte der Sichtlinien dorthin an einem Stein Ihrer Farbe enden. Ihre Punktzahl ist die Summe der Anzahl der Steine Ihrer Farbe auf dem Brett und der Anzahl der von Ihnen beherrschten leeren Felder, zuzüglich eines Komi-Bonus und eines Button-Bonus. Der Button wird verwendet, wenn der Komi-Wert plus die Anzahl der Felder auf dem Brett gerade ist, und jeder Spieler kann einen Zug aussetzen und den Button beanspruchen, solange er noch nicht beansprucht wurde. Das Spiel endet, wenn beide Spieler nacheinander passen, wobei das Beanspruchen des Buttons nicht dazuzählt. Spieler können nicht passen, bis das gesamte Brett besetzt oder beherrscht wird.",
     "stiletto": "Ein Dolch stellt die Option für einen Doppelzug dar. Stiletto ist ein Spiel aus dem Jahr 2003 aus der Gomoku-Familie, bei dem die Spieler versuchen, eine Fünferreihe zu bilden. Der Hauptunterschied besteht darin, dass der zweite Spieler (traditionell Weiß) mit einem Dolch beginnt. Dies gleicht den starken Anfangsvorteil von Schwarz aus. Wenn ein Spieler den Dolch verwendet, übergibt er ihn an den Gegner.\n\nWas die verfügbare 'Macht' der Spieler angeht, liegt diese Variante zwischen Gomoku und Connect6. Die Tatsache, dass die Fähigkeit, zwei Steine zu spielen, nicht geteilt wird, verleiht dem Spiel zusätzliche Spannung.\n\nDie **Open-4**-Variante verbietet es, mit beiden Dolch-Steinen eine offene Vier zu bilden, was dem Dolch einen Teil seiner Macht nimmt.\n\n_Stiletto_, aus dem Italienischen, ist ein kleiner, schlanker Dolch mit einer langen, schmalen Klinge, der hauptsächlich für Stiche konzipiert ist.",
+    "suffragetto": "Gefangenenaustausch: Wenn sich mindestens zwölf Gefangene im Gefängnis und im Krankenhaus befinden, kann jeder Spieler einen Austausch von N (1–6) beantragen. Der Gegner nimmt an oder lehnt ab; bei Ablehnung muss der Antragsteller einen normalen Zug auf dem Spielbrett machen. Bei Annahme bewegt der Antragsteller N Gefangene aus der Haft in den Bereitstellungsbereich; pro Rang darf er nicht mehr freilassen, als der Gegner noch in Haft hat. Der Gegner bewegt N Gefangene mit beliebiger Zusammensetzung aus der Haft, darf aber keinen Anführer freilassen, es sei denn, der Antragsteller hat mindestens einen Anführer freigelassen, und darf nicht mehr Anführer freilassen als der Antragsteller (gar keine Anführer freizulassen ist erlaubt). Der Antragsteller macht einen normalen Zug auf dem Spielbrett, nachdem beide Seiten fertig sind. Kein Austausch möglich, solange die Bereitstellungshöfe (außerhalb der Haftplätze) besetzt sind.",
     "swarm": "Swarm ist ein Spiel, das erzwungene Stapel-Schläge nutzt, um die größtmögliche Gruppe auf einem kleinen Brett zu bilden. Dieses Spiel wurde entwickelt, um eine solide Anzahl von Zügen für kleine Brettgrößen zu bieten (ein Basis-3-Spiel dauert etwa 60 Züge und ein Basis-4-Spiel etwa 120 Züge). Swarm wurde 2026 von Kanare Kato entworfen.",
     "synapse": "Synapse wurde erstmals um 1970 von Pierre Berloquin vorgeschlagen. Dieses Spiel wird auf einem 4x4-Brett mit 15 Steinen in jeweils einer von zwei Farben gespielt. Jeder Spieler wählt ein bis drei Steine derselben Farbe und platziert sie im nächsten Feld, wobei die Farbe die vertikale oder horizontale Richtung bestimmt. Das Brett durfte insgesamt nicht mehr als 25 Steine enthalten. Später, im Jahr 1976, verwendete eine Variante desselben Autors homogene Steine, bei denen die Steinköpfe die Richtung determineden. Die derzeit implementierte Version basiert auf diesem Prinzip und verwendet Looney Pyramids. Dies ist ein größeres Brett mit mehr Spielsteinen, das 2005 von Joseph Kisenwether vorgeschlagen wurde.",
     "tablero": "Wenn Sie an der Reihe sind, sehen Sie die Würfel, mit denen Sie arbeiten müssen. Sobald Ihr Zug jedoch abgeschlossen ist, werden die Würfel neu gewürfelt. Ausprobieren von Zügen hilft nicht, da das Würfelergebnis erst nach dem Absenden des Zuges feststeht. Wenn Sie in der Spielhistorie zurückscrollen, sind die angezeigten Würfel die Würfel für den *nächsten* Zug. Die Würfel, die für den aktuell angezeigten Zug verwendet wurden, werden unter dem Brett angezeigt.\n\nWährend die meisten Züge eindeutig durch einfache Klicks ausgeführt werden können, ist manchmal eine Schaltfläche hilfreicher. Die Schaltflächen Setzen, Nehmen und Anstoßen links vom Brett stehen Ihnen bei Bedarf zur Verfügung.",

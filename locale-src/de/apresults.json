@@ -3311,6 +3311,34 @@
     "src": "{{player}} placed a park at {{where}}.",
     "out": "{{player}} hat einen Park bei {{where}} platziert."
   },
+  "suffragetto.EOG.default": {
+    "src": "{{player}} placed six pieces in the opponent's building.",
+    "out": "{{player}} hat sechs Spielfiguren im gegnerischen Gebäude platziert."
+  },
+  "suffragetto.EXCHANGE.accept_one": {
+    "src": "{{player}} accepted the exchange of {{count}} pair.",
+    "out": "{{player}} hat den Austausch von {{count}} Paar akzeptiert."
+  },
+  "suffragetto.EXCHANGE.accept_other": {
+    "src": "{{player}} accepted the exchange of {{count}} pairs.",
+    "out": "{{player}} hat den Austausch von {{count}} Paaren akzeptiert."
+  },
+  "suffragetto.EXCHANGE.deny": {
+    "src": "{{player}} denied the prisoner exchange.",
+    "out": "{{player}} hat den Gefangenenaustausch abgelehnt."
+  },
+  "suffragetto.EXCHANGE.offer_one": {
+    "src": "{{player}} offered to exchange {{count}} pair.",
+    "out": "{{player}} hat den Austausch von {{count}} Paar angeboten."
+  },
+  "suffragetto.EXCHANGE.offer_other": {
+    "src": "{{player}} offered to exchange {{count}} pairs.",
+    "out": "{{player}} hat den Austausch von {{count}} Paaren angeboten."
+  },
+  "suffragetto.EXCHANGE.release": {
+    "src": "{{player}} released a {{rank}} to {{where}}.",
+    "out": "{{player}} hat eine(n) {{rank}} nach {{where}} freigelassen."
+  },
   "susan.EOG.nonplacement": {
     "src": "The game has ended because no player has placed a piece for 6 plies.",
     "out": "Das Spiel ist zu Ende, da 6 Halbzüge lang kein Spieler einen Stein platziert hat."

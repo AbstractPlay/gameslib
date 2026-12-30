@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-29",
+  "generatedAt": "2026-12-30",
   "schemaVersion": 1,
   "entries": [
     {
@@ -8281,6 +8281,76 @@
       "newPath": "subdivision.PLACE.park",
       "newFullKey": "apresults:subdivision.PLACE.park",
       "english": "{{player}} placed a park at {{where}}."
+    },
+    {
+      "oldPath": "EOG.suffragetto",
+      "oldFullKey": "apresults:EOG.suffragetto",
+      "uid": "suffragetto",
+      "resultType": "EOG",
+      "newLeaf": "default",
+      "newPath": "suffragetto.EOG.default",
+      "newFullKey": "apresults:suffragetto.EOG.default",
+      "english": "{{player}} placed six pieces in the opponent's building."
+    },
+    {
+      "oldPath": "EXCHANGE.suffragetto_accept_one",
+      "oldFullKey": "apresults:EXCHANGE.suffragetto_accept_one",
+      "uid": "suffragetto",
+      "resultType": "EXCHANGE",
+      "newLeaf": "accept_one",
+      "newPath": "suffragetto.EXCHANGE.accept_one",
+      "newFullKey": "apresults:suffragetto.EXCHANGE.accept_one",
+      "english": "{{player}} accepted the exchange of {{count}} pair."
+    },
+    {
+      "oldPath": "EXCHANGE.suffragetto_accept_other",
+      "oldFullKey": "apresults:EXCHANGE.suffragetto_accept_other",
+      "uid": "suffragetto",
+      "resultType": "EXCHANGE",
+      "newLeaf": "accept_other",
+      "newPath": "suffragetto.EXCHANGE.accept_other",
+      "newFullKey": "apresults:suffragetto.EXCHANGE.accept_other",
+      "english": "{{player}} accepted the exchange of {{count}} pairs."
+    },
+    {
+      "oldPath": "EXCHANGE.suffragetto_deny",
+      "oldFullKey": "apresults:EXCHANGE.suffragetto_deny",
+      "uid": "suffragetto",
+      "resultType": "EXCHANGE",
+      "newLeaf": "deny",
+      "newPath": "suffragetto.EXCHANGE.deny",
+      "newFullKey": "apresults:suffragetto.EXCHANGE.deny",
+      "english": "{{player}} denied the prisoner exchange."
+    },
+    {
+      "oldPath": "EXCHANGE.suffragetto_offer_one",
+      "oldFullKey": "apresults:EXCHANGE.suffragetto_offer_one",
+      "uid": "suffragetto",
+      "resultType": "EXCHANGE",
+      "newLeaf": "offer_one",
+      "newPath": "suffragetto.EXCHANGE.offer_one",
+      "newFullKey": "apresults:suffragetto.EXCHANGE.offer_one",
+      "english": "{{player}} offered to exchange {{count}} pair."
+    },
+    {
+      "oldPath": "EXCHANGE.suffragetto_offer_other",
+      "oldFullKey": "apresults:EXCHANGE.suffragetto_offer_other",
+      "uid": "suffragetto",
+      "resultType": "EXCHANGE",
+      "newLeaf": "offer_other",
+      "newPath": "suffragetto.EXCHANGE.offer_other",
+      "newFullKey": "apresults:suffragetto.EXCHANGE.offer_other",
+      "english": "{{player}} offered to exchange {{count}} pairs."
+    },
+    {
+      "oldPath": "EXCHANGE.suffragetto_release",
+      "oldFullKey": "apresults:EXCHANGE.suffragetto_release",
+      "uid": "suffragetto",
+      "resultType": "EXCHANGE",
+      "newLeaf": "release",
+      "newPath": "suffragetto.EXCHANGE.release",
+      "newFullKey": "apresults:suffragetto.EXCHANGE.release",
+      "english": "{{player}} released a {{rank}} to {{where}}."
     },
     {
       "oldPath": "EOG.susan_nonplacement",

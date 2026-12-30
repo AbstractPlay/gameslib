@@ -1937,6 +1937,19 @@
       "park": "{{player}} placed a park at {{where}}."
     }
   },
+  "suffragetto": {
+    "EXCHANGE": {
+      "offer_one": "{{player}} offered to exchange {{count}} pair.",
+      "offer_other": "{{player}} offered to exchange {{count}} pairs.",
+      "accept_one": "{{player}} accepted the exchange of {{count}} pair.",
+      "accept_other": "{{player}} accepted the exchange of {{count}} pairs.",
+      "deny": "{{player}} denied the prisoner exchange.",
+      "release": "{{player}} released a {{rank}} to {{where}}."
+    },
+    "EOG": {
+      "default": "{{player}} placed six pieces in the opponent's building."
+    }
+  },
   "susan": {
     "EOG": {
       "nonplacement": "The game has ended because no player has placed a piece for 6 plies."

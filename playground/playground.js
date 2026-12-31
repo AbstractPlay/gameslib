@@ -807,12 +807,12 @@ function boardClickVolcano(row, col, piece) {
 
 // --- Customization Management ---
 const defaultCustomizationsLight = {
-    colourContext: { background: "#fff", board: "#fff", strokes: "#000", borders: "#000", labels: "#000", annotations: "#000", fill: "#000" },
+    colourContext: { background: "#fff", strokes: "#000", borders: "#000", labels: "#000", annotations: "#000", fill: "#000" },
     palette: [],
     glyphmap: [],
 };
 const defaultCustomizationsDark = {
-    colourContext: { background: "#222", board: "#222", strokes: "#6d6d6d", borders: "#000", labels: "#009fbf", annotations: "#99cccc", fill: "#e6f2f2" },
+    colourContext: { background: "#222", strokes: "#6d6d6d", borders: "#000", labels: "#009fbf", annotations: "#99cccc", fill: "#e6f2f2" },
     palette: [],
     glyphmap: [],
 };
@@ -845,22 +845,38 @@ function colourContextForTheme(stored, isDark) {
     const defaults = defaultCustomizationsForTheme(isDark).colourContext;
     const themed = isDark ? stored?.colourContextDark : stored?.colourContextLight;
     if (themed && typeof themed === "object") {
-        return { ...defaults, ...themed };
+        return sanitizePlaygroundColourContext({ ...defaults, ...themed });
     }
     // Legacy single `colourContext` only applies in light mode (older saved settings).
     if (!isDark && stored?.colourContext && typeof stored.colourContext === "object") {
-        return { ...defaults, ...stored.colourContext };
+        return sanitizePlaygroundColourContext({ ...defaults, ...stored.colourContext });
     }
     return { ...defaults };
 }
 
+/** Drop `board` when it matches `background` (same rule as prod `omitRedundantBoardFromColourContext`). */
+function sanitizePlaygroundColourContext(colourContext) {
+    if (!colourContext || typeof colourContext !== "object") {
+        return colourContext;
+    }
+    const { board, background } = colourContext;
+    if (board === undefined || background === undefined || board !== background) {
+        return { ...colourContext };
+    }
+    const { board: _removed, ...rest } = colourContext;
+    return rest;
+}
+
 function getRenderOptions(baseOpts = {}) {
     const opts = { ...baseOpts };
-    opts.contextGlobal = false;
-    opts.coloursGlobal = false;
     if (!opts.hasOwnProperty("colourContext")) {
-        opts.colourContext = { ...customizations.colourContext };
+        opts.colourContext = sanitizePlaygroundColourContext({ ...customizations.colourContext });
+    } else {
+        opts.colourContext = sanitizePlaygroundColourContext({ ...opts.colourContext });
     }
+    // Match prod: unset `board` → `_context_board` uses each game's `custom` default; explicit `board` overrides.
+    opts.contextGlobal = opts.colourContext.board === undefined;
+    opts.coloursGlobal = false;
     if (customizations.palette && customizations.palette.length > 0) {
         if (!opts.hasOwnProperty("colours")) {
             opts.colours = [...customizations.palette];

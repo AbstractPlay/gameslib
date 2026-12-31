@@ -1016,7 +1016,7 @@
       "BAD_KOMI": "La unua movo de la ludo devas esti entjero reprezentanta la nombron da pecoj meti en la komencan malliberejon. Pozitiva nombro metas pecojn apartenantajn al la unua ludanto. Negativaj nombroj, tiuj de la dua ludanto. Vi ne rajtas meti pli da pecoj en la malliberejo ol la nombro da ĉeloj sur la tabulo plus unu.",
       "BAD_KOMI_area": "La unua movo de la ludo devas esti entjera nombro da poentoj de komio. Pozitiva nombro donas la komion al la dua ludanto. Negativa nombro, al la unua ludanto. Vi ne rajtas proponi pli da komio ol la nombro da punktoj sur la tabulo plus unu.",
       "BAD_PASS": "Vi devas forigi malamikan pecon de la malliberejo por ke ĝi preterpasu.",
-      "BAD_PIE": "Vi ne rajtas akcepti la tortregulon en ĉi tiu momento de la ludo.",
+      "BAD_PIE": "Vi ne rajtas akcepti la interŝanĝan regulon en ĉi tiu momento de la ludo.",
       "INITIAL_INSTRUCTIONS_area": "Metu pecon sur valida malplena spaco, aŭ preterpasu. Preterpaso ankaŭ malhelpas la sekvan minimuman enkurson de via kontraŭulo.",
       "INITIAL_INSTRUCTIONS_komi": "Enmetu la nombron da unuaj ludantaj pecoj, kiujn vi volas meti en la komencan malliberejon. La dua ludanto tiam decidos, kiun sidlokon li prenos.",
       "INITIAL_INSTRUCTIONS_komi_area": "Enmetu, en poentoj, la komion kiun vi volas proponi. Pozitiva nombro donas la komion al la dua ludanto. Negativa nombro, al la unua ludanto. La alia ludanto tiam decidos, kiun sidlokon preni.",
@@ -1115,7 +1115,7 @@
       "BAD_MOVE": "Stakoj ne povas movi pli ol ilia alteco, kaj ili ne povas preteriri stakoj kontrolita de via kontraŭulo.",
       "BAD_PASS": "Vi ne rajtas preterpasi, dum vi havas validajn movadojn disponeblajn.",
       "INITIAL_INSTRUCTIONS_play": "Elektu stakon, kiun vi regas por moviĝi.",
-      "INITIAL_INSTRUCTIONS_offer": "Klaku pecon maldekstre de la tabulo kaj tiam ĉelon sur la tabulo por konstrui vian komencan oferton pri kuko. Vi povas meti du ĝis kvar pecojn, almenaŭ unu el ĉiu koloro, ne pli ol du el iu ajn koloro, en ajna konfiguracio de unuopaĵoj kaj stakoj, kiujn vi volas.",
+      "INITIAL_INSTRUCTIONS_offer": "Klaku pecon maldekstre de la tabulo kaj tiam ĉelon sur la tabulo por konstrui vian komencan interŝanĝoferton. Vi povas meti du ĝis kvar pecojn, almenaŭ unu el ĉiu koloro, ne pli ol du el iu ajn koloro, en ajna konfiguracio de unuopaĵoj kaj stakoj, kiujn vi volas.",
       "INITIAL_INSTRUCTIONS_response": "Vi nun devas elekti, kiun koloron ludi. Vi devas premi la butonon \"Swap ludanto seats\" por ludi kiel unua ludanto, aŭ preterpasi por daŭrigi kiel dua ludanto.",
       "PARTIAL": "Elektu celon",
       "PIE_BAD_CELL": "La ĉelo {{cell}} ne ŝajnas valida.",
@@ -1124,7 +1124,7 @@
       "PIE_PARTIAL_PLACE": "Klaku ĉelon por meti la pecon P{{pc}}.",
       "PIE_PC_FIRST": "Vi devas unue elekti pecon de la flanko de la tabulo antaŭ ol elekti ĉelon.",
       "PIE_TWO_EACH": "Vi ne rajtas meti pli ol du pecojn de iu ajn koloro.",
-      "PIE_TWO_FOUR": "Vi ne rajtas meti pli ol kvar pecojn kiam vi ofertas kukon."
+      "PIE_TWO_FOUR": "Vi ne rajtas meti pli ol kvar pecojn kiam vi preparas la interŝanĝoferton."
     },
     "bide": {
       "EMPTY_HAND": "Vi ne plu havas pecojn por meti.",
@@ -2028,7 +2028,7 @@
       "CYCLE": "Antaŭa pozicio ne povas esti ripetita; Super-Ko validas.",
       "INSTRUCTIONS": "Elektu intersekcion por meti pecon.",
       "INVALID_KOMI": "Vi devas elekti nombron en increments de 0,5 (kiel 4 aŭ 4.5) por aldoni al la poentaro de la dua ludanto.",
-      "INVALID_PIE": "Vi ne povas akcepti aŭ malakcepti tort- oferton nun.",
+      "INVALID_PIE": "Vi ne povas akcepti aŭ malakcepti interŝanĝoferton nun.",
       "INVALID_PLAYSECOND": "El ĉi tiu tabulstato vi ne povas elekti ludi due.",
       "INVALID_PASS": "Vi ne povas preterpasi nun.",
       "KOMI_CHOICE": "Vi povas aŭ fari la unuan movon sur la tabulo kaj lasi vian kontraŭulon konservi la bonuspunktojn (intega nombro) aŭ vi povas elekti \"ludu duan\" kaj preni la bonuspunktojn por vi mem.",
@@ -2486,7 +2486,7 @@
       "NOLOS": "Ekzistas neniu linio de vido al {{where}} de iuj da viaj pecoj.",
       "ONE_MORE": "Metu pecon de la alia koloro.",
       "SAME_CELL": "En la preparado, metu du pecojn sur malsamajn ĉelojn.",
-      "SECOND_PLAYER_PASS": "Aŭ invoku la pikan regulon por ludi kiel unua ludanto aŭ preterpasu por ludi kiel dua. Se vi jam vokis la kukon, via sola eblo estas preterpasi.",
+      "SECOND_PLAYER_PASS": "Aŭ uzu la interŝanĝan regulon por ludi kiel unua ludanto aŭ preterpasu por ludi kiel dua. Se la interŝanĝa regulo jam estis uzita, via sola eblo estas preterpasi.",
       "SECOND_STONE_NEIGHBOUR": "La dua ŝtono metita devas havi vojon al la unua ŝtono (ne povas esti apuda).",
       "TOO_MANY_MOVES": "Vi povas fari nur unu movon je vico, aŭ du en la preparo fazo kiel unua ludanto."
     },
@@ -2686,7 +2686,7 @@
     "oonpia": {
       "DESTINATION": "Elektu ĉelon por meti la pecon.",
       "INITIAL_INSTRUCTIONS": "Metu pecon de unu aŭ pli da tipo sur malplena spaco, aŭ preterpasu por preni malamikan pecon el la malliberejo anstataŭe (se unu estas havebla). Aŭ elektu pecon el la legendo, aŭ klaku la tablon por bicikli tra la haveblaj pecoj.",
-      "INITIAL_INSTRUCTIONS_komi": "Komi-pika oferto: enmetu la nombron da pecoj por meti en la malliberejon kiel kompenso por ne ludi la unuan ŝtonon. La alia ludanto tiam decidos, kiun sidlokon li prenu.",
+      "INITIAL_INSTRUCTIONS_komi": "Komi-oferto laŭ la interŝanĝa regulo: enmetu la nombron da pecoj por meti en la malliberejon kiel kompenso por ne ludi la unuan ŝtonon. La alia ludanto tiam decidos, kiun sidlokon li prenu.",
       "ARC": "Vi ne rajtas formi kvar-ŝtonan arkon de unu tipo, sendepende de la koloro.",
       "INVALID_CAPTURE": "Blua ŝtono ĉiam devas kapti iujn malamikajn aŭ amikajn ŝtonojn.",
       "INVALID_PLACE": "Metu ŝtonon de via propra koloro ne povas kapti ŝtonojn.",
@@ -2852,8 +2852,8 @@
       "INVALIDBUTTON": "La butono jam estas prenita aŭ ne estas uzata en ĉi tiu ludo.",
       "INVALIDKOMI": "La unua movo de la ludo devas esti entjero reprezentanta la nombron da punktoj la dua ludanto komencas kun. Vi ne rajtas oferti komi pli grandan ol la nombro da ĉeloj sur la tabulo plus unu.",
       "INVALIDPASS": "Vi ne povas preterpasi dum ekzistas nekontrolitaj intersekcoj aŭ la butono ankoraŭ devas esti prenita.",
-      "INVALIDPIE": "Vi ne povas akcepti aŭ malakcepti tort- oferton nun.",
-      "KOMI_CHOICE": "Invoku la kukon por ludi unue aŭ akceptu ludi kiel dua ludanto.",
+      "INVALIDPIE": "Vi ne povas akcepti aŭ malakcepti interŝanĝoferton nun.",
+      "KOMI_CHOICE": "Uzu la interŝanĝan regulon por ludi kiel unua ludanto aŭ akceptu ludi kiel dua ludanto.",
       "OPPONENT_CONTROL": "Vi ne povas meti sur la malplenan intersekcon {{cell}}, ĉar la kontraŭulo regas ĝin."
     },
     "plurality": {
@@ -2863,7 +2863,7 @@
       "INCOMPLETE_TURN": "Por kompletigi la vicon vi bezonas du amikajn poziciojn, poste unu kontraŭulon.",
       "INVALID_KOMI": "Vi devas elekti tutan nombron da punktoj por aldoni al la poento de la dua ludanto.",
       "INVALID_PASS": "Vi ne povas preterpasi nun.",
-      "INVALID_PIE": "Vi ne povas akcepti aŭ malakcepti tort- oferton nun.",
+      "INVALID_PIE": "Vi ne povas akcepti aŭ malakcepti interŝanĝoferton nun.",
       "INVALID_PLAYSECOND": "Vi ne povas elekti ludi la duan el tiu tabulstato.",
       "KOMI_CHOICE": "Vi povas aŭ fari la unuan movon sur la tabulo kaj lasi vian kontraŭulon konservi la bonuspunktojn (intega nombro) aŭ vi povas elekti \"ludu duan\" kaj preni la bonuspunktojn por vi mem."
     },
@@ -3645,11 +3645,11 @@
     },
     "tumbleweed": {
       "INITIAL_INSTRUCTIONS": "Metu pecon sur la tabulon.",
-      "INITIAL_INSTRUCTIONS_PASS": "Aŭ invoku la pikan regulon por ludi kiel unua ludanto aŭ preterpasu por ludi kiel dua. Se vi jam vokis la kukon, via sola eblo estas preterpasi.",
+      "INITIAL_INSTRUCTIONS_PASS": "Aŭ uzu la interŝanĝan regulon por ludi kiel unua ludanto aŭ preterpasu por ludi kiel dua. Se la interŝanĝa regulo jam estis uzita, via sola eblo estas preterpasi.",
       "INITIAL_INSTRUCTIONS_SETUP": "Prepara fazo: metu pecon de via koloro, tiam metu pecon de la koloro de via kontraŭulo.",
       "INITIAL_INSTRUCTIONS_SETUP_FREENEUTRAL": "Preparado: metu neŭtrala stako-2 peco, tiam metu pecon de via koloro, kaj tiam metu pecon de la koloro de via kontraŭulo.",
       "PASS_1ST": "Vi ne rajtas preterpasi la unuan nivelon.",
-      "PASS_2ND": "Aŭ invoku la pikan regulon por ludi kiel unua ludanto aŭ preterpasu por ludi kiel dua. Se vi jam vokis la kukon, via sola eblo estas preterpasi.",
+      "PASS_2ND": "Aŭ uzu la interŝanĝan regulon por ludi kiel unua ludanto aŭ preterpasu por ludi kiel dua. Se la interŝanĝa regulo jam estis uzita, via sola eblo estas preterpasi.",
       "PASS_3RD": "Vi ne rajtas preterpasi dum la tria duonvico.",
       "INSUFFICIENT_LOS": "Ne sufiĉas vidlinio por meti pecon sur {{cell}}.",
       "DUPLICATE": "Vi jam metis pecon ĉe {{where}}.",
@@ -3877,7 +3877,7 @@
       "NOT_ENOUGH_PIECES_TO_MOVE": "La stako ne havas tiom da pecoj por moviĝi.",
       "NOT_PLACED_ON_FRIEND": "Pecoj ne povas esti movitaj el kontraŭulaj stakoj.",
       "OCCUPIED_WALL": "Muroj devas esti metitaj sur malplenaj ĉeloj (ne inkluzivas ĉelojn de ĵus kaptitaj pecoj).",
-      "PIE_CHOICE": "Aŭ vi povas ludi kiel dua ludanto, aŭ premu la butonon \"Pie\" por interŝanĝi kolorojn kaj esti la unua ludanto. Via kontraŭulo ricevos 0,5 poentojn por oferti la kukon.",
+      "PIE_CHOICE": "Aŭ vi povas ludi kiel dua ludanto, aŭ premu la butonon \"Pie\" por interŝanĝi kolorojn kaj esti la unua ludanto. Via kontraŭulo ricevos 0,5 poentojn pro la interŝanĝoferto.",
       "RESERVE_EMPTY": "La rezervo estas malplena; Ne plu eblas metiĝi.",
       "SAME_WALL": "Ne eblas dufoje meti la saman muron.",
       "UNACCESSIBLE_PIECE": "Ne eblas meti/movi pecojn sur nealireblaj ĉeloj.",
@@ -4172,7 +4172,7 @@
     "conect": "Konektludo sur la kurba surfaco de konuso. La celo estas krei fermitan buklon de la rando de la ludanto al la centro, aŭ konekti vojon al la centro. Oni povas ludi sur projekcio izomorfa al la kutima Hex-rombo, kun kelkaj ĉeloj interkovritaj aŭ forigitaj.",
     "conhex": "En ConHex gajnas la unua ludanto, kiu konektas siajn asignitajn flankojn de kvadrata tabulo. La tabulo konsistas el neregulaj sesanguloj kaj kelkaj aliformaj plurlateroj. La ludantoj alterne metas siajn pecojn sur verticojn; ludanto povas alproprigi spacon post okupi almenaŭ duonon de ĝiaj verticoj.",
     "connect6": "Kunligu 6 (angle Connect6): La ludantoj laŭvice metas du ŝtonojn de sia koloro por fari vicon de ses aŭ pli. En la defaŭlta malfermo, la unua ludanto metas unu ŝtonon en la mezon de la tabulo. La ludo finiĝas per remizo se neniu faras sesopan vicon aŭ se okazas du sinsekvaj preterpasoj.",
-    "connecticut": "Connecticut estas konektludo, en kiu vi gajnas konektante viajn randojn per ĉeno de ortangule aŭ diagonale apudaj ŝtonoj. Dum via vico, metu aŭ unu ŝtonon aŭ triominon 1×3 (tri ŝtonojn en seninterrompa linio). La unua movo devas esti unuopa ŝtono, kaj la tortoregulon oni aplikas.",
+    "connecticut": "Connecticut estas konektludo, en kiu vi gajnas konektante viajn randojn per ĉeno de ortangule aŭ diagonale apudaj ŝtonoj. Dum via vico, metu aŭ unu ŝtonon aŭ triominon 1×3 (tri ŝtonojn en seninterrompa linio). La unua movo devas esti unuopa ŝtono, kaj la interŝanĝa regulo validas.",
     "connections": "Konektoj (angle Connections): Desegnu liniojn inter samkoloraj punktoj por konekti la flankojn de la tabulo, aŭ ĉirkaŭu la punktojn de la kontraŭulo por venki.",
     "conspirateurs": "Tradicia franca ludo, en kiu vi provas sekurigi ĉiujn viajn pecojn antaŭ ol la kontraŭulo sukcesas same.",
     "control": "Regado (angle Control) estas finia teritoria ludo sen remizoj kaj kun eleganta simpleco. Aldonu pecojn kie la kontraŭulo ne havas pli da influo, aŭ forigu pecojn kie vi havas pli da influo. Gajnas la lasta movanto.",
@@ -4373,7 +4373,7 @@
     "unane": "Unuigludo inspirita de Konane.",
     "unlur": "Malsimetria konektludo, en kiu unu ludanto provas formi Y kaj la alia provas konekti kontraŭajn flankojn. Atingi la celon de la kontraŭulo sen atingi la propran signifas malvenkon. La ludo komenciĝas per kontrakta fazo: ambaŭ ludantoj metas pecojn de la koloro de la Y-ludanto ĝis iu preterpasas, post kio la kontraŭulo fariĝas la Linio-ludanto.",
     "unstack": "Malstakigo (angle Unstack): Semu viajn stakojn por kapti la kontraŭulajn pecojn kaj fini kun pli da pecoj ol la kontraŭulo.",
-    "upperhand": "Supereco (angle Upper Hand): Ludo pri elmetado, en kiu vi provas esti la unua, kiu metas ĉiujn siajn pecojn. Se formiĝas platformo kaj almenaŭ tri pecoj sur ĝi havas la koloron de unu ludanto, plia samkolora peco estas aŭtomate metita sur ĝin, kio povas kaŭzi ĉenreagojn. La tortregulo validas.",
+    "upperhand": "Supereco (angle Upper Hand): Ludo pri elmetado, en kiu vi provas esti la unua, kiu metas ĉiujn siajn pecojn. Se formiĝas platformo kaj almenaŭ tri pecoj sur ĝi havas la koloron de unu ludanto, plia samkolora peco estas aŭtomate metita sur ĝin, kio povas kaŭzi ĉenreagojn. La interŝanĝa regulo validas.",
     "urbino": "En Urbino oni manipulas arkitektojn (kiel en la ludo Fabrik) por konstrui kvartalojn el diversspecaj konstruaĵoj laŭ kelkaj metreguloj. Kiam ne plu eblas movi, la kvartaloj estas poentataj, kaj gajnas la plej alta poentaro. La ludo ankaŭ inkluzivas la variaĵon \"Monuments\".",
     "valley": "Valo de Reĝo (angle King's Valley): Portu vian reĝon al la centra spaco, sed viaj pecoj devas ĉiam moviĝi kiel eble plej malproksimen. Kunlaboro estas nepra.",
     "veletas": "Teritoria ludo sen remizoj, en kiu la ludantoj regas plurajn neŭtralajn pafantojn kaj per ili pafas ŝtonojn de sia propra koloro. Por venki, ludanto devas pretendi la plimulton de la neŭtralaj pecoj, ĉirkaŭante ilin per pli grandaj grupoj de siaj pecoj ol tiuj de la kontraŭulo.",
@@ -4738,7 +4738,7 @@
     "intermedium": "Intermedium (ankaŭ nomata Stepping Stones) estas ludo de 1974 projektita de Matt Crispis. Ĝi estas ludo pri semado de stakoj, en kiu la ludantoj provas ĉirkaŭi la kontraŭan hejmbazon. Stakoj moviĝas nur diagonale, kaj ĉiu armeo komencas sur malsama diagonala koloro, do ili neniam povas kruci unu la alian (kiel du ŝakepiskopoj sur malsamkoloraj kvadratoj). Pecoj estas kaptataj per ĉirkaŭfermo de ĉiuj ortangule apudaj lokoj de kontraŭula stako.\n\nLaŭ la aŭtoro: \"[Intermedium] estas facile lernebla, sed povas konduki al komplikaj situacioj, kiuj postulas profundan analizon kaj antaŭpensadon. Unuopaj pecoj ne moviĝas, sed ili estas utilaj ŝtupoj por viaj kaptoj. Kaj ili povas revivi, se oni metas alian pecon sur ilin. Antaŭ ol vi regas la ludon, evitu fruajn atakojn kontraŭ la Urbo, kiuj povas esti multekostaj. Iom post iom kaj egale kreskigu vian forton, laŭeble regante la centron. Evitu ankaŭ konstrui «timindajn» stakojn el ses aŭ pli da pecoj — se tia stako estas kaptita, vi povas perdi la ludon per unu bato. Lasu kelkajn fortojn malantaŭe por defendi vian Urbon okaze de urĝo.\"",
     "invector": "Invector, projektita de Mark Steere en 2026, estas eliminludo inspirita de la antikva havaja ludo Kōnane. Invector komenciĝas per ŝaktabula ŝablono de ŝtonoj, havas mallongdistancajn kaptojn kaj estas ege simpla. Ĝi kombinas nur du bazajn, pretajn ingrediencojn: ortajn kaptojn al apuda loko kaj ortajn movojn al apuda loko pli proksima al la centro.",
     "jacynth": "Pliaj informoj pri la sistemo Decktet troveblas ĉe la [oficiala retejo de Decktet](https://www.decktet.com). La kartoj en la manoj de la ludantoj estas kaŝitaj de observantoj kaj kontraŭuloj.",
-    "killallgo": "La atakanto, kies ŝtonoj jam estas sur la tabulo, kiam la normala ludado komenciĝas, venkas malhelpante, ke la defendanto iam faru vivantan ĉenon. La defendanto venkas farante unu ĉenon, kiu ne povas esti kaptita. Poentado ne ekzistas.\n\nŜtonoj estas metataj kaj kaptataj kiel en Goo, kun la forigo laŭ Tromp-Taylor: post meto, la ĉenoj de la kontraŭulo sen liberecoj estas forigataj, poste via propra ĉeno, se ĝi havas neniun, do plurŝtona memmortigo estas permesita. Validas pozicia superko: neniu meto rajtas rekrei iun ajn pli fruan pozicion de la tabulo. Ambaŭ ludantoj rajtas preterpasi; se ambaŭ preterpasas sinsekve, la atakanto venkas.\n\nLa defendanto venkas tuj, kiam unu el la ĉenoj de la defendanto estas senkondiĉe viva: viva laŭ la algoritmo de Benson, tio estas, ke la atakanto neniam povus kapti ĝin, eĉ per senlime multaj sinsekvaj movoj. Tio estas la sola maniero venki kiel la defendanto. Ĉeno, kiu nur vivas en seki aŭ en koo, ne validas, do la defendanto devas daŭrigi la ludadon kaj fari el ĝi ĉenon, kiu tute ne povas esti kaptita.\n\nLa atakanto venkas tuj, kiam tio fariĝis neebla. Senkondiĉe vivaj ŝtonoj de la atakanto neniam povas esti forigitaj, kaj neniu punkto apud unu el ili iam povas kuŝi en okulo de vivanta ĉeno de la defendanto. Kiam neniu areo restanta ekster tiuj ŝtonoj enhavas du punktojn, kiuj estas nek apud unu la alia nek apud tiuj ŝtonoj, nenie plu estas spaco por la du okuloj, kiujn vivanta ĉeno bezonas, kaj la ludo finiĝas. La kontrolo ne rekonas ĉiun perditan pozicion; kiam ĝi ne ekagas, la ludado simple daŭras.\n\nMalfermoj: ĉe Pieboxing, la ludantoj laŭvice metas atakantajn ŝtonojn, ĝis unu el ili prenas la flankon de la atakanto; la alia ludanto tiam movas unue kiel la defendanto. La handikapa malfermo funkcias same, krom ke Ludanto 1 (la pli forta ludanto; do sidigu la donanton de la handikapo unua, kiam vi kreas la defion) unue fiksas la nombron de handikapaj ŝtonoj kaj Ludanto 2 komencas la metadon; se Ludanto 2 prenas la flankon de la atakanto, tiu tuj metas tiom da pliaj ŝtonoj. La klasika malfermo uzas la tradician pozicion de 17 ŝtonoj sur la tabulo 19×19, kaj la defendanto (Ludanto 1) movas unue. Ĉe la simpla torto, Ludanto 1 metas iun ajn nombron da atakantaj ŝtonoj kaj Ludanto 2 elektas flankon. Ĉe la ĝeneraligita torto de Hoctaph, Ludanto 1 elektas du grandojn de aroj (ĉiu almenaŭ 1, kune maksimume la nombro de punktoj minus 2, neniu pli ol duoble la alia), Ludanto 2 decidas, kiu metas la unuan aron, la alia ludanto tiam elektas flankon, kaj la atakanto metas la duan aron. En ĉiu malfermo la defendanto faras la unuan normalan movon.",
+    "killallgo": "La atakanto, kies ŝtonoj jam estas sur la tabulo, kiam la normala ludado komenciĝas, venkas malhelpante, ke la defendanto iam faru vivantan ĉenon. La defendanto venkas farante unu ĉenon, kiu ne povas esti kaptita. Poentado ne ekzistas.\n\nŜtonoj estas metataj kaj kaptataj kiel en Goo, kun la forigo laŭ Tromp-Taylor: post meto, la ĉenoj de la kontraŭulo sen liberecoj estas forigataj, poste via propra ĉeno, se ĝi havas neniun, do plurŝtona memmortigo estas permesita. Validas pozicia superko: neniu meto rajtas rekrei iun ajn pli fruan pozicion de la tabulo. Ambaŭ ludantoj rajtas preterpasi; se ambaŭ preterpasas sinsekve, la atakanto venkas.\n\nLa defendanto venkas tuj, kiam unu el la ĉenoj de la defendanto estas senkondiĉe viva: viva laŭ la algoritmo de Benson, tio estas, ke la atakanto neniam povus kapti ĝin, eĉ per senlime multaj sinsekvaj movoj. Tio estas la sola maniero venki kiel la defendanto. Ĉeno, kiu nur vivas en seki aŭ en koo, ne validas, do la defendanto devas daŭrigi la ludadon kaj fari el ĝi ĉenon, kiu tute ne povas esti kaptita.\n\nLa atakanto venkas tuj, kiam tio fariĝis neebla. Senkondiĉe vivaj ŝtonoj de la atakanto neniam povas esti forigitaj, kaj neniu punkto apud unu el ili iam povas kuŝi en okulo de vivanta ĉeno de la defendanto. Kiam neniu areo restanta ekster tiuj ŝtonoj enhavas du punktojn, kiuj estas nek apud unu la alia nek apud tiuj ŝtonoj, nenie plu estas spaco por la du okuloj, kiujn vivanta ĉeno bezonas, kaj la ludo finiĝas. La kontrolo ne rekonas ĉiun perditan pozicion; kiam ĝi ne ekagas, la ludado simple daŭras.\n\nMalfermoj: ĉe Pieboxing, la ludantoj laŭvice metas atakantajn ŝtonojn, ĝis unu el ili prenas la flankon de la atakanto; la alia ludanto tiam movas unue kiel la defendanto. La handikapa malfermo funkcias same, krom ke Ludanto 1 (la pli forta ludanto; do sidigu la donanton de la handikapo unua, kiam vi kreas la defion) unue fiksas la nombron de handikapaj ŝtonoj kaj Ludanto 2 komencas la metadon; se Ludanto 2 prenas la flankon de la atakanto, tiu tuj metas tiom da pliaj ŝtonoj. La klasika malfermo uzas la tradician pozicion de 17 ŝtonoj sur la tabulo 19×19, kaj la defendanto (Ludanto 1) movas unue. Ĉe la simpla interŝanĝa regulo, Ludanto 1 metas iun ajn nombron da atakantaj ŝtonoj kaj Ludanto 2 elektas flankon. Ĉe la ĝeneraligita interŝanĝa regulo de Hoctaph, Ludanto 1 elektas du grandojn de aroj (ĉiu almenaŭ 1, kune maksimume la nombro de punktoj minus 2, neniu pli ol duoble la alia), Ludanto 2 decidas, kiu metas la unuan aron, la alia ludanto tiam elektas flankon, kaj la atakanto metas la duan aron. En ĉiu malfermo la defendanto faras la unuan normalan movon.",
     "knightline": "Por oportuno, via stako estas dividita proksimume duone je via unua klako. Ĉiu posta klako sur la fontan aŭ celan stakon movas unu pecon. Kiam vi finis, klaku malplenan ĉelon aŭ premu la butonon Fini la movon.\n\nLa koordinatsistemo estas adaptita el tiu, kiun la programinto kreis por Hive, ludo sur senlima (sed tamen laŭracie granda) sesangula tabulo. La y-akso estas etikedita per karteziaj koordinatoj (pozitivaj kaj negativaj entjeroj). La x-akso estas etikedita per literoj laŭ alfabeta ordo, kun la origino ĉe (m, 0). Se movado laŭ la x-akso preterpasas la alfabeton en iu direkto, la literoj ricevas alian literon kiel prefikson (post z venas aa, ab, ac ktp.; antaŭ a venas zz, zy, zx ktp.). Oni ne atendas, ke la ludo atingos larĝon postulantan pli ol duliterajn koordinatojn, sed por kompleteco: post az venas ba, antaŭ za venas yz, kaj tiel plu. La tabulo ne povas atingi grandon, kiu kaŭzus ambiguecon.",
     "konane": "Ekzistas pluraj konkurantaj malfermaj protokoloj, sed la plej ofta regularo estas tiu de Naihe, uzata en turniroj ĉe la Bishop Museum en Havajo kaj priskribita en la referenco de BGG. Ĝi estas la regularo realigita ĉi tie.",
     "lasca": "Moveblo mezuras kiom proksimaj viaj pecoj estas al promocio. Via maksimuma moveblo estas la grando de la tabulo multiplikita per la nombro da stakoj, kiujn vi regas.\n\nMaterialo estas kalkulata donante al vi poenton por ĉiu amika peco en stako, kiun vi regas, kaj plian poenton se oficiro estas supre de tiu stako.",
@@ -4748,7 +4748,7 @@
     "magnate": "La nomoj de kelkaj agoj en Magnate estas ŝanĝitaj por klareco kaj koncizeco. Plene evoluigi novan posedaĵon nomiĝas \"Aĉeti\"; aĉeti akton por nova posedaĵo nomiĝas \"Akto\"; evoluigi aktojn (t.e. aldoni ludmarkojn al posedaĵo kun akto, ĉu la posedaĵo per tio plene evoluas aŭ ne) nomiĝas \"Aldoni\". Vendado de karto kaj interŝanĝo de tri emblemoludmarkoj kontraŭ unu ne ŝanĝiĝis.\n\nPor rapidigi la ĵetadon por rimedoj, ekzistas du pliaj agoj:\n* \"Preferi\" agordas, kiun emblemoludmarkon vi preferas ricevi kiam akto pagas pro ĵeto de la kontraŭulo. Se vi ne eksplicite elektas preferon, la programo elektas por vi la pli maloftan ludmarkon laŭ viaj ne-kronaj emblemoj kaj nuna provizo de ludmarkoj. La nun preferata ludmarko estas ĉirkaŭita en la interfaco, sed la kontraŭulo neniam vidas vian personan preferon.\n* \"Elekti\" estas deviga unua ago por kolekti emblemoludmarkojn kiam akto pagas pro via propra ĵeto. (Ĉiufoje kiam vi devas elekti emblemoludmarkon, kiu ne jam estas inter la viaj, vi ankoraŭ klaku la koncernan amason.)\n\nĈar vi povas fari plurajn agojn dum unu ludvico laŭ ajna ordo, ekzistas ankaŭ la ago \"Malfari\" por nuligi vian plej lastan agon, sendepende de tio, ĉu ĝi estis kompleta.\n\nRimarku, ke nur la fina rezulto de la rimeda ĵetkubo estas montrata, sed la probablodistribuo restas tiu de ĵeto de 2d10 kun elekto de la pli alta valoro. Impostado okazas kiam la pli malalta el 2d10 montras 1; tiam oni ĵetas emblemĵetkubon (aŭ du en la variaĵo de duobla impostado), kaj la emblemoj aperas sub la rimeda rezulto. La ĵeto estas protokolata fine de la vico de ludanto kaj atribuata al la sekva ludanto (kiu ĵetus en la fizika ludo). Krom por \"Elekti\", neniu ago de la uzanto estas bezonata; la servilo aŭtomate aldonas aŭ forigas rimedojn inter vicoj.\n\nKiam ludanto gvidas en distrikto, la Peono aŭ Senkulpigo de tiu distrikto estas konturita per la koloro de la ludanto. La unua egalecrompa poentaro (totala valoro de posedaĵoj) aperas en krampoj post la distrikta poentaro. La dua egalecrompo estas la totala nombro de restantaj ludmarkoj.",
     "mchess": "Se pasis sep sinsekvaj vicoj sen kapto, iu povas \"voki la horloĝon\" aldonante steleton (*) al la fino de sia movo. Tion eblas fari nur per elekto de la movo el la falmenuo. Post pliaj sep vicoj sen kapto, la ludo finiĝos kaj estos poentata.",
     "mirador": "Deklari okupas vian tutan vicon. Unue kompletigu vian ne-atakeblan konekton, poste deklaru dum via sekva vico; vi ne povas meti miradoron kaj deklari dum la sama vico.",
-    "murus": "La defaŭlta regularo estas \"Advanced Murus Gallicus\" (kun katapultoj). Defaŭlte, via unua movo estas redistribui unu el viaj komencaj turoj kiel murojn sur via dua vico. Ankaŭ la norma tortregulo disponeblas. Tri variaĵoj estas libere kombineblaj:\n\n* \"Basic\" revenigas la ludon al la stato \"sen katapultoj\".\n* \"Static\" malŝaltas la komencan redistribuon de turo.\n* \"Escape\" forigas la venkkondiĉon de trarompo.",
+    "murus": "La defaŭlta regularo estas \"Advanced Murus Gallicus\" (kun katapultoj). Defaŭlte, via unua movo estas redistribui unu el viaj komencaj turoj kiel murojn sur via dua vico. Ankaŭ la norma interŝanĝa regulo disponeblas. Tri variaĵoj estas libere kombineblaj:\n\n* \"Basic\" revenigas la ludon al la stato \"sen katapultoj\".\n* \"Static\" malŝaltas la komencan redistribuon de turo.\n* \"Escape\" forigas la venkkondiĉon de trarompo.",
     "mutternland": "Mutternland estis projektita de Hartmut Witt en 1997. Ĉi tiu realigo alimaniere traktas la komencajn metojn. En la origina ludo, dum la preparado, la ludantoj metis po unu *malamikan* pecon en ĉiu vico; ĉi tie ili metas unu amikan kaj poste unu kontraŭulan pecon (kun kelkaj limigoj por malhelpi malekvilibrajn komencojn pro la hazarda generado de la ludkampo). Tio rapidigas la preparadon kaj donas al ludanto iom da rego pri la propraj pecoj. Krome, pecojn puŝitajn de la tabulo, kiuj revenas al la provizo de la ludanto, remetas ilia posedanto.",
     "narrows": "Narrows, projektita de Mark Steere en 2026, estas unuigludo inspirita de la antikva havaja ludo Kōnane. Fidela al la spirito de Kōnane, Ūnane komenciĝas per ŝaktabula ŝablono de ŝtonoj kaj estas ege simpla. Ĉi-kaze la unuigcelo inkluzivas ortajn vojojn de malplenaj ĉeloj por konekti malsamajn grupojn de amikaj pecoj.",
     "oonpia": "Aŭ uzu la legendon por elekti pecon, aŭ klaku la saman lokon plurfoje por cikli tra ĉiuj eblaj pecoj. Baritaj ĉeloj estas emfazitaj: diafana punkto signifas, ke tie eblas meti nur punktitan ŝtonon (do la ĉelo estas barita por senpunktaj pecoj); diafana peco signifas, ke tie eblas meti nur senpunktan pecon (do la ĉelo estas barita por punktitaj pecoj). Se ambaŭ emfazoj ĉeestas, la ĉelo estas barita por ĉiuj pecoj.",
@@ -4790,7 +4790,7 @@
     "toguz": "Montri ŝanĝojn de stato en semludoj estas malfacile. La komence elektita kavo estas markita, same kiel ĉiu kapto. Malgrandaj nombroj montras la ŝanĝon de la nombro da ŝtonoj en ĉiu kavo. Se vi kredas, ke vi trovis programeraron, bonvolu sciigi nin en Discord.",
     "tricouleur": "Tricouleur estas ludo de 2005 projektita de Bill Taylor. Ĉiu ludanto havas armeon kun tri specoj de pecoj, el kiuj ĉiu povas kapti la sekvan laŭ ciklo; pensu pri Ŝtono-Papero-Tondilo (Cirklo-Kvadrato-Ikso). La movsinsekvo estas 12*, kaj ludanto devas uzi malsamajn pecojn (eblas ankaŭ preterpasi la tutan vicon). Peco povas moviĝi al malplena najbara ĉelo (lasante nemovitan kopion ĉe la origino) aŭ al malplena ĉelo inter la dek du duarangaj najbaroj, sendepende de la interaj pecoj. Ĉiu pli malforta kontraŭula peco, kiu fariĝas apuda al la movita peco, estas rekolorigita al la koloro de tiu peco. Ĉiu samforta kontraŭula peco, kiu fariĝas apuda al ĝi, estas forigita de la tabulo.\n\nLa ludo finiĝas kiam: (a) ambaŭ ludantoj sinsekve preterpasas; (b) la tabulo pleniĝas; (c) unu armeo estas detruita; aŭ (d) pozicio ripetiĝas tri fojojn. Gajnas tiu kun pli da pecoj de sia propra koloro entute.",
     "tumbleweed": "Ludanto pretendas spacon, se li havas pecon sur ĝi aŭ la plimulton de la vidlinioj al ĝi. La poentaro estas la kvanto da teritorio posedata de ĉiu ludanto. La ludo finiĝas kiam ambaŭ ludantoj sinsekve preterpasas. Ĝi finiĝas ankaŭ se la poentaro ne ŝanĝiĝas dum 20 duonvicoj.",
-    "twinflames": "Twin Flames estas reprojekto de 2026 de Product, originala koncepto de Nick Bentley el 2013. La unua ludanto devas komence meti amikan ŝtonon, kio malhelpas tro fortajn respondmovojn en la malfermo kaj tiel forigas la bezonon de tortregulo. La ceteraj movoj uzas sinsekvon 12*, en kiu la ludantoj povas meti ŝtonojn de ambaŭ koloroj. Je la fino de la ludo, ludanto kun unu sola konektita grupo ricevas tiom da poentoj, kiom estas pecoj en tiu grupo. Alia aldonita mekanismo estas muroj aŭ bariloj, kiuj reduktas la ĝeneralan konektitecon kaj igas grupojn pli rezistaj kontraŭ malamikaj atakoj. La aranĝo de bariloj estas hazardigita, kio pliigas la variecon kaj malfaciligas la evoluon de malferma teorio.",
+    "twinflames": "Twin Flames estas reprojekto de 2026 de Product, originala koncepto de Nick Bentley el 2013. La unua ludanto devas komence meti amikan ŝtonon, kio malhelpas tro fortajn respondmovojn en la malfermo kaj tiel forigas la bezonon de interŝanĝa regulo. La ceteraj movoj uzas sinsekvon 12*, en kiu la ludantoj povas meti ŝtonojn de ambaŭ koloroj. Je la fino de la ludo, ludanto kun unu sola konektita grupo ricevas tiom da poentoj, kiom estas pecoj en tiu grupo. Alia aldonita mekanismo estas muroj aŭ bariloj, kiuj reduktas la ĝeneralan konektitecon kaj igas grupojn pli rezistaj kontraŭ malamikaj atakoj. La aranĝo de bariloj estas hazardigita, kio pliigas la variecon kaj malfaciligas la evoluon de malferma teorio.",
     "twixt": "La notacio baziĝas sur la notacio de Hansel ĉe <http://www.ibiblio.org/twixtpuzzles/>. Inter la modifoj estas, ke forigo de ligilo eksplicite indikas ĝian direkton, kaj komoj apartigas la movojn. Por aldoni aŭ forigi ligilojn, klaku la kejlojn inter ili. Vi povas ankaŭ forigi ligilon klakante la linion mem.",
     "unane": "Ūnane, projektita de Mark Steere en 2026, estas unuigludo inspirita de la antikva havaja ludo Kōnane. Fidela al la spirito de Kōnane, Ūnane komenciĝas per ŝaktabula ŝablono de ŝtonoj, havas mallongdistancajn kaptojn kaj estas ege simpla. La nomo \"Ūnane\" kunfandas Una (hispane \"unu\") kaj Kōnane. Ĝi celas omaĝi al Kōnane, ne kulture alproprigi ĝin.\n\nŪnane havas multon komunan kun Kōnane, precipe ĉar en ambaŭ ludoj la ludantoj ĉefe provas izoli kaj forigi siajn proprajn ŝtonojn.",
     "viruswar": "Virus War (ankaŭ nomata Клоподавка aŭ Bug Supression) estas papera-kaj-krajona ludo ludata en Rusio ĉirkaŭ la 1970-aj/80-aj jaroj. La ludantoj havas `N` movojn en ĉiu vico (`N` dependas de la tabulgrando). Ĉiu havas hejmbazon en unu el du kontraŭaj anguloj. Dum sia vico, ludanto markas N kvadratojn de la krado. Li povas marki malplenan kvadraton (kreante novan viruson) aŭ anstataŭigi kontraŭulan viruson per defenda muro. Muro fariĝas ne plu ludebla. Tamen ludanto rajtas marki nur kvadratojn apudajn al la grupo de amikaj pecoj, kiu enhavas lian hejmbazon. Patigita ludanto malgajnas.",
@@ -5234,7 +5234,7 @@
     },
     "basalt": {
       "pie": {
-        "name": "Speciala torta oferto",
+        "name": "Speciala interŝanĝoferto",
         "description": "La unua ludanto metas 2–4 pecojn, poste la dua elektas, per kiu flanko ludi."
       }
     },
@@ -6524,12 +6524,12 @@
         "description": "La tradicia komenca pozicio de 17 ŝtonoj; la defendanto (Ludanto 1) movas unue. Nur 19×19."
       },
       "pie": {
-        "name": "Simpla torto",
-        "description": "Ludanto 1 metas iun ajn nombron da atakantaj ŝtonoj, poste Ludanto 2 elektas flankon. La kutima tortoregulo."
+        "name": "Simpla interŝanĝa regulo",
+        "description": "Ludanto 1 metas iun ajn nombron da atakantaj ŝtonoj, poste Ludanto 2 elektas flankon. La kutima interŝanĝa regulo."
       },
       "hoctaph": {
-        "name": "Ĝeneraligita torto de Hoctaph",
-        "description": "Ludanto 1 elektas du grandojn de aroj, Ludanto 2 elektas, kiu metas la unuan aron, la alia ludanto elektas flankon, kaj la atakanto metas la duan aron. La torto de Hoctaph (forumoj de OGS), ĝeneraligita al ĉiu tabulgrando de Samraku."
+        "name": "Ĝeneraligita interŝanĝa regulo de Hoctaph",
+        "description": "Ludanto 1 elektas du grandojn de aroj, Ludanto 2 elektas, kiu metas la unuan aron, la alia ludanto elektas flankon, kaj la atakanto metas la duan aron. La interŝanĝa regulo de Hoctaph (forumoj de OGS), ĝeneraligita al ĉiu tabulgrando de Samraku."
       }
     },
     "knightline": {
@@ -6843,7 +6843,7 @@
       },
       "hex5": {
         "name": "Hexhex 5 (61 spacoj)",
-        "description": "En tiu versio, la torta oferto estas ununura peco."
+        "description": "En tiu versio, la interŝanĝoferto estas ununura peco."
       },
       "limping": {
         "name": "Limpado 5-6 (75 spacoj)",
@@ -8306,10 +8306,10 @@
         "description": "Defaŭlta tabulo kun 7 neŭtralaj pecoj."
       },
       "#setup": {
-        "description": "La unua ludanto metas pafistojn kaj ŝtonon de ilia koloro, tiam la dua ludanto elektas ĉu ili volas invoki la tortregulon. Poste la dua ludanto metas pli da pafistoj kaj ŝtonon, kaj la ludo komenciĝas."
+        "description": "La unua ludanto metas pafistojn kaj ŝtonon de ilia koloro, tiam la dua ludanto elektas ĉu ili volas uzi la interŝanĝan regulon. Poste la dua ludanto metas pli da pafistoj kaj ŝtonon, kaj la ludo komenciĝas."
       },
       "random": {
-        "description": "La starttabulo havas pafistojn en randomigita pozicio. La unua ludanto faras normalan movo kaj la dua ludanto decidas ĉu ili volas invoki la tortregulon.",
+        "description": "La starttabulo havas pafistojn en randomigita pozicio. La unua ludanto faras normalan movo kaj la dua ludanto decidas ĉu ili volas uzi la interŝanĝan regulon.",
         "name": "La senvalora preparado"
       },
       "size-7": {

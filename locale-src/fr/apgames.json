@@ -231,6 +231,18 @@
     "src": "Stay",
     "out": "Rester"
   },
+  "buttons.suffragetto.EXCHANGE_ACCEPT": {
+    "src": "Accept exchange",
+    "out": "Accepter l'échange"
+  },
+  "buttons.suffragetto.EXCHANGE_DENY": {
+    "src": "Deny exchange",
+    "out": "Refuser l'échange"
+  },
+  "buttons.suffragetto.EXCHANGE_OFFER": {
+    "src": "Offer prisoner exchange",
+    "out": "Proposer un échange de prisonniers"
+  },
   "buttons.swap": {
     "src": "Swap colours",
     "out": "Échanger les couleurs"
@@ -2339,6 +2351,10 @@
     "src": "A vigil game using a sowing mechanism with stacks. A vigil game is one where some board position must always have line-of-sight to some or all of the player's pieces. In Sentinel, players are required to see the board center at the end of each one of their turns.",
     "out": "Un jeu de vigie utilisant un mécanisme de semailles avec des piles. Un jeu de vigie est un jeu dans lequel une position du plateau doit toujours avoir une ligne de vue sur une partie ou la totalité des pièces du joueur. Dans Sentinel, les joueurs doivent voir le centre du plateau à la fin de chacun de leurs tours."
   },
+  "descriptions.serpent": {
+    "src": "Drawless annihilation on a hexagonal board: place isolated stones or slide serpents along survival paths to capture dead enemy groups.",
+    "out": "Annihilation sans nulle sur un plateau hexagonal : placez des pierres isolées ou faites glisser des serpents le long de chemins de survie pour capturer les groupes ennemis morts."
+  },
   "descriptions.shapechess": {
     "src": "Shape Chess is a game in which players use their pieces to create line-symmetric shapes. Using three types of actions (placements, jumps, pushes), players aim to create symmetrical groups of six or more pieces, scoring more points for larger groups.",
     "out": "Shape Chess est un jeu dans lequel les joueurs utilisent leurs pièces pour créer des formes à symétrie axiale. À l'aide de trois types d'actions (placements, sauts, poussées), les joueurs visent à créer des groupes symétriques d'au moins six pièces, marquant plus de points pour les groupes plus grands."
@@ -2458,6 +2474,10 @@
   "descriptions.subdivision": {
     "src": "You are a real estate developer competing with others to develop a new subdivision. Where you build is somewhat restricted, and what gets built next to you affects your value. Bring down your competitors' values while maximizing your own.",
     "out": "Vous êtes un promoteur immobilier en compétition avec d'autres pour développer un nouveau lotissement. L'endroit où vous construisez est quelque peu restreint, et ce qui est construit à côté de vous affecte votre valeur. Réduisez la valeur de vos concurrents tout en maximisant la vôtre."
+  },
+  "descriptions.suffragetto": {
+    "src": "A 1907 contest between Suffragettes and Police: break into the House of Commons or Albert Hall while arresting the opposition.",
+    "out": "Un affrontement de 1907 entre Suffragettes et la Police : s'infiltrer dans la Chambre des communes ou l'Albert Hall tout en arrêtant l'opposition."
   },
   "descriptions.sunspot": {
     "src": "Form a loop through placing stones and flipping subgroups.",
@@ -3382,6 +3402,14 @@
   "displays.rootbound.hide-highlights.name": {
     "src": "Hide highlights",
     "out": "Masquer les surbrillances"
+  },
+  "displays.serpent.hide-survival-paths.description": {
+    "src": "Show move destinations only, without survival-path line markers.",
+    "out": "Afficher uniquement les destinations de déplacement, sans les marqueurs de lignes de chemin de survie."
+  },
+  "displays.serpent.hide-survival-paths.name": {
+    "src": "Hide survival paths",
+    "out": "Masquer les chemins de survie"
   },
   "displays.skisma.hide-enclosed.description": {
     "src": "Don't shade the zones enclosed by each player's groups, where the other player may only play a winning move.",
@@ -4679,6 +4707,10 @@
     "src": "Sentinel",
     "out": "Sentinel"
   },
+  "names.serpent": {
+    "src": "Serpent",
+    "out": "Serpent"
+  },
   "names.shapechess": {
     "src": "Shape Chess",
     "out": "Shape Chess"
@@ -4798,6 +4830,10 @@
   "names.subdivision": {
     "src": "Subdivision",
     "out": "Subdivision"
+  },
+  "names.suffragetto": {
+    "src": "Suffragetto",
+    "out": "Suffragetto"
   },
   "names.sunspot": {
     "src": "Sunspot",
@@ -5335,6 +5371,10 @@
     "src": "Vigil Games are a class of strategy games in which players must maintain an uninterrupted line of sight between their pieces and a designated reference point or region of the board. The first vigil game on record is 1892's Kastellet.\n\nSentinel is a vigil game where players always need to have at least one line-of-sight to the board's center. Sentinel is the second abstract game of this genre (after more than 130 years!), mixing typical movement and capture ludemes with permanent line-of-sight control of the central square.\n\nThe game mixes forward movement with sowing stacks which are the only way for armies to increase their size.",
     "out": "Les jeux de vigilance (Vigil Games) sont une catégorie de jeux de stratégie dans lesquels les joueurs doivent maintenir une ligne de vue ininterrompue entre leurs pièces et un point ou une région de référence désigné sur le plateau. Le premier jeu de vigilance répertorié est Kastellet en 1892.\n\nSentinel est un jeu de vigilance où les joueurs doivent toujours conserver au moins une ligne de vue vers le centre du plateau. Sentinel est le deuxième jeu abstrait de ce genre (après plus de 130 ans !), combinant des ludèmes classiques de déplacement et de capture avec un contrôle permanent par ligne de vue de la case centrale.\n\nLe jeu mêle déplacement vers l'avant et égrenage de piles, ce qui constitue le seul moyen pour les armées d'augmenter leur taille."
   },
+  "notes.serpent": {
+    "src": "Serpent groups are linear chains (or single eggs). After each move, dead groups are removed. Once you capture enemy stones you may no longer place; your opponent may still place until they capture.",
+    "out": "Les groupes de serpents sont des chaînes linéaires (ou des œufs isolés). Après chaque coup, les groupes morts sont retirés. Une fois que vous avez capturé des pierres ennemies, vous ne pouvez plus placer ; votre adversaire peut toujours placer jusqu'à ce qu'il capture."
+  },
   "notes.shapechess": {
     "src": "Shape Chess, 形棋 (shape - board game), was designed c.2010 by 日出 (Richu) from Guangzhou, China. The game has evolved into its current form through years of refinement within the Chinese game design community (quoted from Kanare_Abstract). This is not a Chess-like game, but one that uses a very original concept by making players build reflectional symmetric shapes. This implementation includes several board sizes, and also different winning scores, for players who prefer shorter or longer matches.",
     "out": "Shape Chess, 形棋 (jeu de plateau de formes), a été conçu vers 2010 par 日出 (Richu) de Guangzhou, en Chine. Le jeu a évolué vers sa forme actuelle après des années de perfectionnement au sein de la communauté chinoise de création de jeux (citation de Kanare_Abstract). Il ne s'agit pas d'un jeu de type Échecs, mais d'un jeu utilisant un concept très original en obligeant les joueurs à construire des formes présentant une symétrie axiale. Cette implémentation comprend plusieurs tailles de plateau, ainsi que différents scores de victoire pour les joueurs qui préfèrent des parties plus courtes ou plus longues."
@@ -5394,6 +5434,10 @@
   "notes.stiletto": {
     "src": "A dagger represents an option for a double move. Stiletto is a 2003 game from the family of Gomoku, where players try to make a five in-a-row. The main difference is that the second player (traditionally White) starts with a dagger. This allows to compensate for Black's strong initial advantage. When players use the dagger, they pass it to the adversary.\n\nIn terms of 'power' available to players, this variant lies between Gomoku and Connect6. The fact that the power to play two stones in not shared, adds tension to the gameplay.\n\nThe **Open-4** variant makes it illegal to create an open-4 with both dagger stones, which removes part of the dagger's power.\n\n_Stiletto_, from the Italian, is a small, slender dagger with a long, narrow blade designed primarily for thrusting.",
     "out": "Un stylet représente une option pour un double coup. Stiletto est un jeu de 2003 de la famille du Gomoku, où les joueurs tentent d'aligner cinq pièces. La différence principale est que le second joueur (traditionnellement Blanc) commence avec un stylet. Cela permet de compenser le fort avantage initial de Noir. Lorsque les joueurs utilisent le stylet, ils le passent à l'adversaire.\n\nEn termes de « puissance » disponible pour les joueurs, cette variante se situe entre Gomoku et Connect6. Le fait que le pouvoir de jouer deux pierres ne soit pas partagé ajoute de la tension au jeu.\n\nLa variante **Open-4** rend illégale la création d'un 4-ouvert avec les deux pierres du stylet, ce qui retire une partie de la puissance du stylet.\n\n_Stiletto_, de l'italien, est une petite dague effilée avec une lame longue et étroite conçue principalement pour frapper d'estoc."
+  },
+  "notes.suffragetto": {
+    "src": "Prisoner exchange: when at least twelve captives sit in Prison and Hospital, either player may submit exchange N (1–6). The opponent accepts or denies; if denied, the proposer must play a normal board move. If accepted, the proposer moves N captives from custody into staging; for each rank, they cannot release more than the opponent still has in custody. The opponent moves N captives from custody with any rank-and-file mix, but cannot release a leader unless the proposer released at least one leader, and cannot release more leaders than the proposer released (releasing no leaders is allowed). The proposer plays a normal board move after both sides finish. No exchange while staging yards (outside custody slots) are occupied.",
+    "out": "Échange de prisonniers : lorsqu'au moins douze captifs se trouvent en Prison et à l'Hôpital, l'un ou l'autre joueur peut proposer un échange N (1 à 6). L'adversaire accepte ou refuse ; en cas de refus, le proposant doit jouer un coup normal sur le plateau. En cas d'acceptation, le proposant déplace N captifs de la détention vers la zone de préparation ; pour chaque rang, il ne peut pas en libérer plus que ce que l'adversaire a encore en détention. L'adversaire déplace N captifs de la détention avec la combinaison de membres du rang de son choix, mais ne peut pas libérer de leader à moins que le proposant n'ait libéré au moins un leader, et ne peut pas libérer plus de leaders que le proposant n'en a libérés (ne libérer aucun leader est autorisé). Le proposant joue un coup normal sur le plateau une fois que les deux parties ont terminé. Aucun échange n'est possible tant que les cours de préparation (en dehors des emplacements de détention) sont occupées."
   },
   "notes.swarm": {
     "src": "Swarm is a game that uses forced stack-captures to create the largest possible group on a small board. This game is designed to provide a solid number of moves for small board sizes (a Base-3 game takes around 60 moves, and a Base-4 game takes around 120 moves). Swarm was designed by Kanare Kato in 2026.",
@@ -5982,6 +6026,10 @@
   "status.storisende.TOTALDISKS": {
     "src": "Total disks",
     "out": "Total des disques"
+  },
+  "status.suffragetto.CAPTURED": {
+    "src": "Captured",
+    "out": "Capturé"
   },
   "status.thuemorsego.ATTACKER": {
     "src": "Attacker",
@@ -15175,6 +15223,58 @@
     "src": "Sow the stack in any direction provided there's space to place all of its pieces (plus one). It is illegal to create un-sowable stacks. Captures are by replacement.",
     "out": "Semez la pile dans n'importe quelle direction s'il y a assez d'espace pour placer toutes ses pièces (plus une). Il est interdit de créer des piles qu'il est impossible de semer. Les captures se font par remplacement."
   },
+  "validation.serpent.GAMEOVER": {
+    "src": "The game is already over.",
+    "out": "La partie est déjà terminée."
+  },
+  "validation.serpent.ILLEGAL_MOVE": {
+    "src": "That move is not legal.",
+    "out": "Ce coup n'est pas légal."
+  },
+  "validation.serpent.ILLEGAL_PLACE": {
+    "src": "You may not place at {{where}}.",
+    "out": "Vous ne pouvez pas placer en {{where}}."
+  },
+  "validation.serpent.INITIAL_INSTRUCTIONS": {
+    "src": "Place a stone away from your own groups, or click your serpent and then a highlighted cell to move.",
+    "out": "Placez une pierre à l'écart de vos propres groupes, ou cliquez sur votre serpent puis sur une case en surbrillance pour vous déplacer."
+  },
+  "validation.serpent.INITIAL_MOVE": {
+    "src": "Click one of your serpents or eggs, then choose a destination.",
+    "out": "Cliquez sur l'un de vos serpents ou œufs, puis choisissez une destination."
+  },
+  "validation.serpent.INITIAL_PLACE": {
+    "src": "Place on an empty cell that is not adjacent to any of your stones.",
+    "out": "Placez sur une case vide qui n'est adjacente à aucune de vos pierres."
+  },
+  "validation.serpent.MUST_PLACE_OR_MOVE": {
+    "src": "You must place or move when able.",
+    "out": "Vous devez placer ou vous déplacer si vous le pouvez."
+  },
+  "validation.serpent.NOT_YOURS": {
+    "src": "{{where}} is not one of your pieces.",
+    "out": "{{where}} n'est pas l'une de vos pièces."
+  },
+  "validation.serpent.NO_DESTINATIONS": {
+    "src": "That serpent has no legal move.",
+    "out": "Ce serpent n'a aucun coup légal."
+  },
+  "validation.serpent.NO_PLACE_AFTER_CAPTURE": {
+    "src": "You may no longer place after making the first capture. Move one of your serpents instead.",
+    "out": "Vous ne pouvez plus placer après avoir effectué la première capture. Déplacez plutôt l'un de vos serpents."
+  },
+  "validation.serpent.PARTIAL_MOVE": {
+    "src": "Select a highlighted destination, or click a different serpent to move instead.",
+    "out": "Sélectionnez une destination en surbrillance, ou cliquez sur un autre serpent pour le déplacer."
+  },
+  "validation.serpent.SUICIDE_PLACE": {
+    "src": "That placement would leave only your new stone removed.",
+    "out": "Ce placement entraînerait uniquement le retrait de votre nouvelle pierre."
+  },
+  "validation.serpent.SUPERKO": {
+    "src": "You may not repeat a board position from one of your earlier turns.",
+    "out": "Vous ne pouvez pas répéter une position du plateau déjà obtenue lors d'un de vos tours précédents."
+  },
   "validation.shapechess.INITIAL_INSTRUCTIONS": {
     "src": "On this turn the player either (a) places a stone on an empty cell, (b) relocates a friendly stone to any empty cell, or (c) places a stone over an opponent stone that is pushed to an adjacent (orthogonal or diagonal) empty cell.",
     "out": "Pendant ce tour, le joueur soit (a) place une pierre sur une case vide, soit (b) déplace une pierre alliée vers n'importe quelle case vide, soit (c) place une pierre par-dessus une pierre adverse qui est poussée sur une case vide adjacente (orthogonale ou diagonale)."
@@ -16634,6 +16734,122 @@
   "validation.subdivision.PARTIAL_PLACEMENT": {
     "src": "Click an empty space on the board to place your {{size}} piece.",
     "out": "Cliquez sur un espace vide du plateau pour placer votre pièce de taille {{size}}."
+  },
+  "validation.suffragetto.AFTER_EXCHANGE_BOARD": {
+    "src": "Exchange placements are done. Make your move on the board.",
+    "out": "Les placements de l'échange sont terminés. Jouez votre coup sur le plateau."
+  },
+  "validation.suffragetto.CONTINUE_HOP": {
+    "src": "Hop again over a piece from a highlighted square, or press Move to finish.",
+    "out": "Sautez à nouveau par-dessus une pièce depuis une case en surbrillance, ou appuyez sur Déplacer pour terminer."
+  },
+  "validation.suffragetto.DENIED_BOARD_ONLY": {
+    "src": "Make a move on the board.",
+    "out": "Jouez un coup sur le plateau."
+  },
+  "validation.suffragetto.EXCHANGE_COUNT": {
+    "src": "Enter how many pairs to exchange (1–6), e.g. exchange 3.",
+    "out": "Entrez le nombre de paires à échanger (1–6), ex. échanger 3."
+  },
+  "validation.suffragetto.EXCHANGE_RESPONSE": {
+    "src": "Accept or deny the prisoner exchange.",
+    "out": "Acceptez ou refusez l'échange de prisonniers."
+  },
+  "validation.suffragetto.INITIAL_INSTRUCTIONS": {
+    "src": "Select one of your pieces to move.",
+    "out": "Sélectionnez l'une de vos pièces à déplacer."
+  },
+  "validation.suffragetto.INVALID_MOVE": {
+    "src": "That move is not legal.",
+    "out": "Ce coup n'est pas légal."
+  },
+  "validation.suffragetto.LABEL_ALBERT": {
+    "src": "Albert",
+    "out": "Albert"
+  },
+  "validation.suffragetto.LABEL_ARENA": {
+    "src": "Arena",
+    "out": "Arène"
+  },
+  "validation.suffragetto.LABEL_COMMONS": {
+    "src": "Commons",
+    "out": "Communes"
+  },
+  "validation.suffragetto.LABEL_HALL": {
+    "src": "Hall",
+    "out": "Hall"
+  },
+  "validation.suffragetto.LABEL_HOSPITAL": {
+    "src": "Hospital",
+    "out": "Hôpital"
+  },
+  "validation.suffragetto.LABEL_HOSPITAL_GROUNDS": {
+    "src": "Hospital Grounds",
+    "out": "Terrain de l'Hôpital"
+  },
+  "validation.suffragetto.LABEL_HOUSE_OF": {
+    "src": "House of",
+    "out": "Chambre des"
+  },
+  "validation.suffragetto.LABEL_PRISON": {
+    "src": "Prison",
+    "out": "Prison"
+  },
+  "validation.suffragetto.LABEL_PRISON_YARD": {
+    "src": "Prison Yard",
+    "out": "Cour de la prison"
+  },
+  "validation.suffragetto.NOT_YOUR_PIECE": {
+    "src": "That is not your piece.",
+    "out": "Ce n'est pas votre pièce."
+  },
+  "validation.suffragetto.RELEASE_OPPONENT_STOCK_one": {
+    "src": "Your opponent has only one matching {{rank}} in custody; you cannot release more than that.",
+    "out": "Votre adversaire n'a qu'un seul {{rank}} correspondant en détention ; vous ne pouvez pas en libérer davantage."
+  },
+  "validation.suffragetto.RELEASE_OPPONENT_STOCK_other": {
+    "src": "Your opponent has only {{count}} matching {{rank}} in custody; you cannot release more than that many.",
+    "out": "Votre adversaire n'a que {{count}} {{rank}} correspondants en détention ; vous ne pouvez pas en libérer davantage."
+  },
+  "validation.suffragetto.RELEASE_OPPONENT_STOCK_zero": {
+    "src": "Your opponent has no matching {{rank}} in custody; you cannot release another.",
+    "out": "Votre adversaire n'a aucun {{rank}} correspondant en détention ; vous ne pouvez pas en libérer d'autre."
+  },
+  "validation.suffragetto.RELEASE_PARTIAL": {
+    "src": "Add more staging cells, or submit when every placement is listed.",
+    "out": "Ajoutez d'autres cases de préparation, ou validez lorsque tous les placements sont répertoriés."
+  },
+  "validation.suffragetto.RELEASE_RANK_LEADER": {
+    "src": "leader",
+    "out": "leader"
+  },
+  "validation.suffragetto.RELEASE_RANK_RANK_AND_FILE": {
+    "src": "rank-and-file",
+    "out": "membre du rang"
+  },
+  "validation.suffragetto.RELEASE_RESPONDER_NO_PROPOSER_RANK": {
+    "src": "The proposer did not release any {{rank}}; you cannot release one.",
+    "out": "Le proposant n'a libéré aucun {{rank}} ; vous ne pouvez pas en libérer."
+  },
+  "validation.suffragetto.RELEASE_RESPONDER_OVER_PROPOSER_one": {
+    "src": "The proposer released only one {{rank}}; you cannot release more than that.",
+    "out": "Le proposant n'a libéré qu'un seul {{rank}} ; vous ne pouvez pas en libérer davantage."
+  },
+  "validation.suffragetto.RELEASE_RESPONDER_OVER_PROPOSER_other": {
+    "src": "The proposer released only {{count}} {{rank}}; you cannot release more than that many.",
+    "out": "Le proposant n'a libéré que {{count}} {{rank}} ; vous ne pouvez pas en libérer davantage."
+  },
+  "validation.suffragetto.RELEASE_STAGING": {
+    "src": "Place prisoners in your staging area in one submission, comma-separated (for example b6,b5). Click an empty staging cell for a rank-and-file piece, or click a leader in custody first, then the destination (notated *cell, for example *b1).",
+    "out": "Placez les prisonniers dans votre zone de préparation en une seule fois, séparés par des virgules (par exemple b6,b5). Cliquez sur une case de préparation vide pour un membre du rang, ou cliquez d'abord sur un leader en détention, puis sur la destination (notée *case, par exemple *b1)."
+  },
+  "validation.suffragetto.SELECT_DESTINATION": {
+    "src": "Click a highlighted square to move there.",
+    "out": "Cliquez sur une case en surbrillance pour vous y déplacer."
+  },
+  "validation.suffragetto.WAIT_OPPONENT": {
+    "src": "Wait for your opponent.",
+    "out": "Attendez votre adversaire."
   },
   "validation.sunspot.MANDATORY_COUNTERFLIP": {
     "src": "You must flip one of your own edge subgroups in the same group as the flipped stone.",
@@ -23434,6 +23650,30 @@
   "variants.sentinel.#board.name": {
     "src": "9x9 board",
     "out": "Plateau 9x9"
+  },
+  "variants.serpent.#board.group": {
+    "src": "board",
+    "out": "plateau"
+  },
+  "variants.serpent.#board.name": {
+    "src": "Hex size 5",
+    "out": "Hex taille 5"
+  },
+  "variants.serpent.hex-4.group": {
+    "src": "board",
+    "out": "plateau"
+  },
+  "variants.serpent.hex-4.name": {
+    "src": "Hex size 4",
+    "out": "Taille hex 4"
+  },
+  "variants.serpent.hex-6.group": {
+    "src": "board",
+    "out": "plateau"
+  },
+  "variants.serpent.hex-6.name": {
+    "src": "Hex size 6",
+    "out": "Taille hex 6"
   },
   "variants.shapechess.#board.name": {
     "src": "12x12 board",

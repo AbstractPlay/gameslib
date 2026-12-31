@@ -80,6 +80,11 @@
       "loseA": "Cedi artiglieria",
       "loseC": "Cedi cavalleria"
     },
+    "suffragetto": {
+      "EXCHANGE_OFFER": "Offri scambio di prigionieri",
+      "EXCHANGE_ACCEPT": "Accetta scambio",
+      "EXCHANGE_DENY": "Rifiuta scambio"
+    },
     "thuemorsego": {
       "attacker": "Gioca come attaccante"
     }
@@ -771,6 +776,9 @@
     },
     "storisende": {
       "TOTALDISKS": "Dischi totali"
+    },
+    "suffragetto": {
+      "CAPTURED": "Catturato"
     },
     "thuemorsego": {
       "NEXT_PLACEMENT": "Prossimi posizionamenti (hex)",
@@ -3590,6 +3598,21 @@
       "NO_STACK_TURN_3": "Nota che il primo giocatore non può creare una pila durante la sua seconda mossa.",
       "MOVE_INSTRUCTIONS": "Per prima cosa, fai clic su un tuo pezzo."
     },
+    "serpent": {
+      "INITIAL_INSTRUCTIONS": "Piazza una pedina lontano dai tuoi gruppi, oppure fai clic su un tuo serpente e poi su una casella evidenziata per muoverti.",
+      "INITIAL_PLACE": "Piazza su una casella vuota non adiacente a nessuna delle tue pedine.",
+      "INITIAL_MOVE": "Fai clic su uno dei tuoi serpenti o uova, poi scegli una destinazione.",
+      "PARTIAL_MOVE": "Seleziona una destinazione evidenziata, oppure fai clic su un serpente diverso per muovere quello.",
+      "NOT_YOURS": "{{where}} non è uno dei tuoi pezzi.",
+      "NO_DESTINATIONS": "Quel serpente non ha mosse legali.",
+      "ILLEGAL_PLACE": "Non puoi piazzare in {{where}}.",
+      "NO_PLACE_AFTER_CAPTURE": "Non puoi più posizionare dopo aver effettuato la prima cattura. Muovi invece uno dei tuoi serpenti.",
+      "ILLEGAL_MOVE": "Questa mossa non è valida.",
+      "MUST_PLACE_OR_MOVE": "Devi piazzare o muovere se ne hai la possibilità.",
+      "SUPERKO": "Non puoi ripetere una posizione del tavoliere già apparsa in uno dei tuoi turni precedenti.",
+      "SUICIDE_PLACE": "Quel piazzamento comporterebbe la rimozione della sola tua nuova pedina.",
+      "GAMEOVER": "La partita è già terminata."
+    },
     "shapechess": {
       "INITIAL_INSTRUCTIONS": "In questo turno il giocatore (a) posiziona una pietra su una casella vuota, (b) sposta una propria pietra in qualsiasi casella vuota, oppure (c) posiziona una pietra sopra una pietra avversaria che viene spinta in una casella vuota adiacente (ortogonale o diagonale).",
       "JUMP_INSTRUCTIONS": "Ora seleziona una casella vuota per posizionare la pietra selezionata.",
@@ -4014,6 +4037,37 @@
       "NEED_PARKS": "Non puoi piazzare un pezzo finché tutti i parchi non sono stati piazzati. Fai clic su una casella vuota per piazzare un parco.",
       "NO_PIECE": "Non hai un pezzo di dimensione {{size}} da piazzare.",
       "PARTIAL_PLACEMENT": "Fai clic su uno spazio vuoto del tabellone per piazzare il tuo pezzo da {{size}}."
+    },
+    "suffragetto": {
+      "INITIAL_INSTRUCTIONS": "Seleziona uno dei tuoi pezzi da muovere.",
+      "SELECT_DESTINATION": "Clicca su una casella evidenziata per spostarti lì.",
+      "CONTINUE_HOP": "Salta di nuovo oltre una pedina da una casella evidenziata, oppure premi Mossa per terminare.",
+      "EXCHANGE_COUNT": "Inserisci quante coppie scambiare (1–6), ad es. scambia 3.",
+      "EXCHANGE_RESPONSE": "Accetta o rifiuta lo scambio di prigionieri.",
+      "RELEASE_STAGING": "Posiziona i prigionieri nella tua area di smistamento in un unico invio, separati da virgole (ad esempio b6,b5). Clicca su una casella di smistamento vuota per una pedina semplice, oppure clicca prima su un leader in prigionia, poi sulla destinazione (indicata con *casella, ad esempio *b1).",
+      "RELEASE_PARTIAL": "Aggiungi altre caselle di smistamento, oppure invia quando ogni posizionamento è elencato.",
+      "RELEASE_RANK_LEADER": "leader",
+      "RELEASE_RANK_RANK_AND_FILE": "pedina semplice",
+      "RELEASE_OPPONENT_STOCK_zero": "Il tuo avversario non ha alcun/a {{rank}} corrispondente in prigionia; non puoi liberarne altri.",
+      "RELEASE_OPPONENT_STOCK_one": "Il tuo avversario ha solo un/a {{rank}} corrispondente in prigionia; non puoi liberarne di più.",
+      "RELEASE_OPPONENT_STOCK_other": "Il tuo avversario ha solo {{count}} {{rank}} corrispondenti in prigionia; non puoi liberarne di più.",
+      "RELEASE_RESPONDER_NO_PROPOSER_RANK": "Il proponente non ha liberato alcun/a {{rank}}; non puoi liberarne.",
+      "RELEASE_RESPONDER_OVER_PROPOSER_one": "Il proponente ha liberato solo un/a {{rank}}; non puoi liberarne di più.",
+      "RELEASE_RESPONDER_OVER_PROPOSER_other": "Il proponente ha liberato solo {{count}} {{rank}}; non puoi liberarne di più.",
+      "DENIED_BOARD_ONLY": "Effettua una mossa sulla scacchiera.",
+      "AFTER_EXCHANGE_BOARD": "I posizionamenti dello scambio sono completati. Effettua la tua mossa sulla scacchiera.",
+      "INVALID_MOVE": "Questa mossa non è valida.",
+      "NOT_YOUR_PIECE": "Quella non è una tua pedina.",
+      "WAIT_OPPONENT": "Attendi il tuo avversario.",
+      "LABEL_PRISON_YARD": "Cortile della Prigione",
+      "LABEL_HOSPITAL_GROUNDS": "Giardini dell'Ospedale",
+      "LABEL_HOUSE_OF": "Camera dei",
+      "LABEL_COMMONS": "Comuni",
+      "LABEL_ALBERT": "Albert",
+      "LABEL_HALL": "Hall",
+      "LABEL_ARENA": "Arena",
+      "LABEL_PRISON": "Prigione",
+      "LABEL_HOSPITAL": "Ospedale"
     },
     "sunspot": {
       "OPTIONAL_FLIP": "Puoi inviare la mossa così com'è, oppure puoi anche capovolgere al tuo colore una pietra interna che fa parte di un gruppo combinato.",
@@ -4871,6 +4925,7 @@
     "scribe": "Un gioco con carta e penna su una super-griglia 9×9 composta da nove mini-griglie 3×3. Vinci il maggior numero di mini-griglie o, nella variante avanzata, crea il super-glifo di maggior valore con le tue vittorie.",
     "selfo": "Un gioco di connessione su un tabellone esagonale. Ogni giocatore inizia con lo stesso numero di pezzi sparsi casualmente e, nel proprio turno, fa scorrere un pezzo su una casella vuota adiacente. Il primo giocatore che unisce tutti i propri pezzi in un unico gruppo vince.",
     "sentinel": "Un gioco di vigilia che utilizza un meccanismo di semina con pile. Un gioco di vigilia è un gioco in cui una determinata posizione del tabellone deve sempre avere una linea di vista verso alcuni o tutti i pezzi del giocatore. In Sentinel, ai giocatori è richiesto di vedere il centro del tabellone alla fine di ciascuno dei propri turni.",
+    "serpent": "Annientamento senza patta su un tavoliere esagonale: piazza pedine isolate o fai scorrere i serpenti lungo i percorsi di sopravvivenza per catturare i gruppi nemici morti.",
     "shapechess": "Shape Chess è un gioco in cui i giocatori usano i propri pezzi per creare forme a simmetria lineare. Utilizzando tre tipi di azioni (posizionamenti, salti, spinte), i giocatori mirano a creare gruppi simmetrici di sei o più pezzi, ottenendo più punti per i gruppi più grandi.",
     "shifty": "Un gioco di connessione in cui posizioni un pezzo ortogonalmente adiacente a un pezzo alleato, oppure muovi uno dei tuoi pezzi ortogonalmente adiacente a un pezzo alleato, con la mossa della donna degli scacchi, in una posizione non adiacente ortogonalmente a nessun altro pezzo alleato. I crosscut sono illegali. Il giocatore che forma un percorso ortogonale o diagonale che collega i suoi due lati vince.",
     "siegeofj": "Posiziona carte, che rappresentano eserciti, per esercitare pressione sui segmenti delle mura attorno alla città di Jacynth. Esercita la pressione maggiore sul maggior numero di segmenti per vincere.",
@@ -4901,6 +4956,7 @@
     "streetcar": "In questo quartiere benestante è contro la legge costruire alloggi o trasporti pubblici. Rimuovi i limiti alle abitazioni unifamiliari per consentire ai cittadini di costruire, rendendo il quartiere più accessibile e vario. Quindi collega i nuovi edifici con linee di tram del tuo colore per guadagnare punti.",
     "strings": "I giocatori scelgono contemporaneamente una corda da tirare, muovendo, dividendo e unendo pile di monete. Vince il primo che riesce a portare cinque monete sulle proprie caselle di partenza. Stai tirando tu le fila, o è il tuo avversario a manovrarti?",
     "subdivision": "Sei uno sviluppatore immobiliare in competizione con altri per sviluppare una nuova lottizzazione. Dove puoi costruire è parzialmente limitato, e ciò che viene costruito accanto a te influisce sul tuo valore. Riduci il valore dei tuoi concorrenti massimizzando al tempo stesso il tuo.",
+    "suffragetto": "Una sfida del 1907 tra Suffragette e Polizia: fai irruzione nella Camera dei Comuni o nell'Albert Hall arrestando gli avversari.",
     "sunspot": "Forma un anello piazzando pedine e ribaltando sottogruppi.",
     "surmount": "Un gioco di annientamento graduale in cui i gruppi più grandi distruggono quelli più piccoli.",
     "susan": "In Susan, l'obiettivo è circondare qualsiasi pezzo dell'avversario con altri pezzi. Nel tuo turno, puoi piazzare un pezzo o far scorrere un pezzo in uno spazio vuoto adiacente. Se entrambi i giocatori hanno una pedina circondata contemporaneamente, il giocatore che ha appena fatto il turno perde. La partita termina in parità se entrambi i giocatori eseguono tre scorrimenti a testa consecutivamente.",
@@ -5198,6 +5254,7 @@
     "scribe": "Scribe",
     "selfo": "Selfo",
     "sentinel": "Sentinel",
+    "serpent": "Serpent",
     "shapechess": "Shape Chess",
     "shifty": "Shifty",
     "siegeofj": "Siege of Jacynth",
@@ -5228,6 +5285,7 @@
     "streetcar": "Streetcar Suburb",
     "strings": "Pulling Strings",
     "subdivision": "Subdivision",
+    "suffragetto": "Suffragetto",
     "sunspot": "Sunspot",
     "surmount": "Surmount",
     "susan": "Susan",
@@ -5364,6 +5422,7 @@
     "scribe": "La tabella di riferimento dei glifi è mostrata nel margine sinistro. Un punto indica il posizionamento più recente di ciascun giocatore. Quando una mini-griglia si riempie, vengono calcolati i punti glifo e il punteggio più alto si aggiudica la griglia (in caso di parità, la griglia va al giocatore che l'ha completata).",
     "selfo": "La posizione iniziale è casuale: i pezzi di entrambi i giocatori sono sparsi sul tabellone, senza alcun pezzo già racchiuso, nessun giocatore già connesso e nessuna vittoria immediata per il primo giocatore.\n\nNel tuo turno, muovi uno dei tuoi pezzi in una casella vuota adiacente. Vinci muovendoti in modo che tutti i tuoi pezzi formino un unico gruppo di pezzi reciprocamente adiacenti; solo il giocatore che ha appena mosso può vincere in questo modo. Un giocatore che non ha mosse legali perde.\n\nUn pezzo è _racchiuso_ quando i tuoi pezzi non possono raggiungersi tutti attraverso caselle non occupate dal tuo avversario, poiché i pezzi avversari e il bordo del tabellone ne isolano alcuni. Se, dopo una mossa, entrambi i giocatori hanno pezzi racchiusi, nessuno dei due potrà mai connettersi e la partita termina in parità. Con la variante **Senza racchiudimento**, non è consentita una mossa che racchiuderebbe un pezzo avversario, a meno che quella mossa non vinca direttamente la partita.\n\nIl secondo giocatore può usare la regola della torta per scambiare i lati dopo la prima mossa.",
     "sentinel": "I giochi di sorveglianza (Vigil Games) sono una classe di giochi di strategia in cui i giocatori devono mantenere una linea di vista ininterrotta tra i propri pezzi e un punto di riferimento o una regione designata del tabellone. Il primo gioco di questo genere di cui si ha notizia è Kastellet del 1892.\n\nSentinel è un gioco di sorveglianza in cui i giocatori devono sempre avere almeno una linea di vista verso il centro del tabellone. Sentinel è il secondo gioco astratto di questo genere (dopo oltre 130 anni!), che unisce i ludemi tipici di movimento e cattura con il controllo permanente in linea di vista della casella centrale.\n\nIl gioco unisce il movimento in avanti con la semina di pile, che è l'unico modo per gli eserciti di aumentare le proprie dimensioni.",
+    "serpent": "I gruppi di serpenti sono catene lineari (o uova singole). Dopo ogni mossa, i gruppi morti vengono rimossi. Una volta catturate le pedine nemiche non potrai più piazzare; il tuo avversario potrà ancora piazzare finché non effettua una cattura.",
     "shapechess": "Shape Chess, 形棋 (forma - gioco da tavolo), è stato progettato c.2010 da 日出 (Richu) di Guangzhou, Cina. Il gioco si è evoluto nella sua forma attuale attraverso anni di perfezionamento all'interno della comunità cinese di game design (citato da Kanare_Abstract). Non è un gioco di tipo scacchistico, ma sfrutta un concetto molto originale facendo costruire ai giocatori forme a simmetria speculare. Questa implementazione include diverse dimensioni del tabellone e anche diversi punteggi di vittoria, per i giocatori che preferiscono partite più brevi o più lunghe.",
     "siegeofj": "Maggiori informazioni sul sistema Decktet sono disponibili sul [sito ufficiale del Decktet](https://www.decktet.com). Le carte nella mano dei giocatori sono nascoste agli osservatori e sono nascoste agli avversari finché il mazzo non è vuoto, momento in cui i giocatori dispongono di informazione perfetta e le mani vengono rivelate.",
     "skisma": "Una pedina è circondata quando, a causa di un singolo gruppo avversario, può raggiungere meno della metà delle caselle di bordo. I percorsi possono passare attraverso qualsiasi casella tranne le pedine di quel gruppo. Non puoi piazzare una pedina dove verrebbe circondata, a meno che tale piazzamento non porti alla vittoria. Un giocatore senza mosse legali perde, anche quando il tabellone è pieno: chi riempie l'ultima casella vince e non ci sono patte. Sui tabelloni quadrati, le pedine si collegano in gruppi sia in diagonale che in ortogonale, ma i percorsi vanno solo in ortogonale, quindi una catena diagonale costituisce un muro.",
@@ -5379,6 +5438,7 @@
     "stapeldammen": "Stapeldammen II è un gioco degli anni '60 progettato da Tim ter Kuile. È un gioco appartenente alla famiglia delle Dame Bashni. [Bashni](https://boardgamegeek.com/boardgame/36550/bashni), del 1875, è il primo gioco che utilizza vere e proprie pile (i Dama della Dama tradizionale non sono pile). Questo concetto è diventato famoso con il ben più celebre [Lasca](https://play.abstractplay.com/games/lasca) del 1911. Stapeldammen fa parte di questa stirpe ed è, con tutta probabilità, uno dei suoi migliori design. È anche uno dei giochi che ha influenzato Christian Freeling ed Ed van Zon nella creazione di [Emergo](https://play.abstractplay.com/games/emergo).",
     "stigmergy": "Controlli uno spazio se più della metà delle linee di vista verso di esso terminano con una pedina del tuo colore. Il tuo punteggio è la somma del numero di pedine del tuo colore sul tavoliere e del numero di spazi vuoti che controlli, più un bonus komi e un bonus bottone. Il bottone viene utilizzato quando il valore del komi più il numero di spazi sul tavoliere è pari, e qualsiasi giocatore può saltare un turno e reclamare il bottone se non è ancora stato reclamato. La partita termina quando entrambi i giocatori passano di seguito, ma reclamare il bottone non conta ai fini di questo. I giocatori non possono passare finché l'intero tavoliere non è occupato o controllato.",
     "stiletto": "Un pugnale rappresenta un'opzione per fare una doppia mossa. Stiletto è un gioco del 2003 appartenente alla famiglia del Gomoku, in cui i giocatori cercano di allineare cinque pedine. La differenza principale è che il secondo giocatore (tradizionalmente il Bianco) inizia con un pugnale. Questo permette di compensare il forte vantaggio iniziale del Nero. Quando i giocatori usano il pugnale, lo passano all'avversario.\n\nIn termini di 'potere' a disposizione dei giocatori, questa variante si colloca tra il Gomoku e il Connect6. Il fatto che il potere di giocare due pedine non sia condiviso aggiunge tensione al gioco.\n\nLa variante **Open-4** rende illegale creare un quattro aperto con entrambe le pedine del pugnale, il che rimuove parte del potere del pugnale.\n\n_Stiletto_, dall'italiano, è un piccolo e sottile pugnale con una lama lunga e stretta progettata principalmente per affondare i colpi.",
+    "suffragetto": "Scambio di prigionieri: quando almeno dodici prigionieri si trovano in Prigione e in Ospedale, ciascun giocatore può proporre uno scambio N (1–6). L'avversario accetta o rifiuta; se rifiuta, il proponente deve effettuare una normale mossa sulla scacchiera. Se accetta, il proponente sposta N prigionieri dalla prigionia all'area di smistamento; per ciascun ruolo, non può liberarne più di quanti l'avversario ne abbia ancora in prigionia. L'avversario sposta N prigionieri dalla prigionia con qualsiasi combinazione di pedine semplici, ma non può liberare un leader a meno che il proponente non ne abbia liberato almeno uno, e non può liberare più leader di quanti ne abbia liberati il proponente (è consentito non liberare alcun leader). Il proponente effettua una normale mossa sulla scacchiera dopo che entrambe le parti hanno terminato. Nessuno scambio è consentito finché i cortili di smistamento (all'esterno degli spazi di prigionia) sono occupati.",
     "swarm": "Swarm è un gioco che utilizza catture di pile forzate per creare il gruppo più grande possibile su un tavoliere di piccole dimensioni. Questo gioco è progettato per offrire un numero consistente di mosse per tavolieri piccoli (una partita Base-3 richiede circa 60 mosse e una partita Base-4 ne richiede circa 120). Swarm è stato progettato da Kanare Kato nel 2026.",
     "synapse": "Synapse è stato proposto per la prima volta intorno al 1970 da Pierre Berloquin. Questo gioco si gioca su un tavoliere 4x4 con 15 pedine per ciascuno dei due colori. Ogni giocatore sceglie da uno a tre fiammiferi dello stesso colore e li posiziona nella casella successiva, dove il colore definisce la direzione verticale o orizzontale. Il tavoliere non può avere più di 25 pedine in totale. Più tardi, nel 1976, una variante dello stesso autore utilizza fiammiferi omogenei in cui la testa dei fiammiferi definisce la direzione. La versione attualmente implementata si basa su questo principio, utilizzando le Looney Pyramids. Si tratta di un tavoliere più grande con più pezzi, proposto nel 2005 da Joseph Kisenwether.",
     "tablero": "Quando è il tuo turno, vedrai i dadi a tua disposizione, ma una volta completata la mossa, i dadi verranno rilanciati. L'esplorazione delle mosse non è utile perché il lancio dei dadi non è definitivo finché la mossa non viene inviata. Quando scorri a ritroso la cronologia della partita, i dadi che vedi sono quelli del turno *successivo*. I dadi usati per fare la mossa che stai visualizzando sono mostrati sotto il tavoliere.\n\nSebbene la maggior parte delle mosse possa essere effettuata in modo univoco con semplici clic, a volte un pulsante può essere più d'aiuto. I pulsanti Posiziona, Prendi e Sbalza (Place, Take, Bump) a sinistra del tavoliere sono lì se ne hai bisogno.",
@@ -5907,6 +5967,12 @@
       "hide-highlights": {
         "description": "Non evidenziare le Regioni Rivendicate.",
         "name": "Nascondi evidenziazioni"
+      }
+    },
+    "serpent": {
+      "hide-survival-paths": {
+        "name": "Nascondi i percorsi di sopravvivenza",
+        "description": "Mostra solo le destinazioni delle mosse, senza gli indicatori di linea dei percorsi di sopravvivenza."
       }
     },
     "skisma": {
@@ -9343,6 +9409,20 @@
     "sentinel": {
       "#board": {
         "name": "Tabellone 9x9"
+      }
+    },
+    "serpent": {
+      "hex-4": {
+        "name": "Dimensione esagonale 4",
+        "group": "tavoliere"
+      },
+      "#board": {
+        "name": "Esagonale dimensione 5",
+        "group": "tavoliere"
+      },
+      "hex-6": {
+        "name": "Dimensione esagonale 6",
+        "group": "tavoliere"
       }
     },
     "shapechess": {

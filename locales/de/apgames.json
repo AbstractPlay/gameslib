@@ -80,6 +80,11 @@
       "loseA": "Artillerie aufgeben",
       "loseC": "Kavallerie aufgeben"
     },
+    "suffragetto": {
+      "EXCHANGE_OFFER": "Gefangenenaustausch anbieten",
+      "EXCHANGE_ACCEPT": "Tausch akzeptieren",
+      "EXCHANGE_DENY": "Tausch ablehnen"
+    },
     "thuemorsego": {
       "attacker": "Als Angreifer spielen"
     }
@@ -771,6 +776,9 @@
     },
     "storisende": {
       "TOTALDISKS": "Gesamtzahl Scheiben"
+    },
+    "suffragetto": {
+      "CAPTURED": "Gefangen"
     },
     "thuemorsego": {
       "NEXT_PLACEMENT": "Nächste Setzungen (Hex)",
@@ -3590,6 +3598,21 @@
       "NO_STACK_TURN_3": "Beachten Sie, dass der erste Spieler in seinem zweiten Zug keinen Stapel bilden kann.",
       "MOVE_INSTRUCTIONS": "Klicken Sie zuerst auf einen eigenen Stein."
     },
+    "serpent": {
+      "INITIAL_INSTRUCTIONS": "Platziere einen Stein getrennt von deinen eigenen Gruppen oder klicke auf deine Schlange und dann auf ein hervorgehobenes Feld, um zu ziehen.",
+      "INITIAL_PLACE": "Setze auf ein leeres Feld, das an keinen deiner Steine angrenzt.",
+      "INITIAL_MOVE": "Klicke auf eine deiner Schlangen oder eines deiner Eier und wähle dann ein Ziel.",
+      "PARTIAL_MOVE": "Wähle ein hervorgehobenes Ziel oder klicke auf eine andere Schlange, um stattdessen mit dieser zu ziehen.",
+      "NOT_YOURS": "{{where}} ist keiner deiner Steine.",
+      "NO_DESTINATIONS": "Diese Schlange hat keinen legalen Zug.",
+      "ILLEGAL_PLACE": "Du darfst nicht bei {{where}} platzieren.",
+      "NO_PLACE_AFTER_CAPTURE": "Du darfst nach dem ersten Schlagen nicht mehr einsetzen. Ziehe stattdessen eine deiner Schlangen.",
+      "ILLEGAL_MOVE": "Dieser Zug ist nicht erlaubt.",
+      "MUST_PLACE_OR_MOVE": "Du musst einsetzen oder ziehen, wenn möglich.",
+      "SUPERKO": "Du darfst keine Brettstellung aus einem deiner früheren Züge wiederholen.",
+      "SUICIDE_PLACE": "Dieses Einsetzen würde dazu führen, dass nur dein neuer Stein entfernt wird.",
+      "GAMEOVER": "Das Spiel ist bereits beendet."
+    },
     "shapechess": {
       "INITIAL_INSTRUCTIONS": "In diesem Zug führt der Spieler entweder (a) das Platzieren eines Steins auf einem leeren Feld aus, (b) das Versetzen eines eigenen Steins auf ein beliebiges leeres Feld, oder (c) das Platzieren eines Steins über einem gegnerischen Stein, der auf ein benachbartes (orthogonales oder diagonales) leeres Feld geschoben wird.",
       "JUMP_INSTRUCTIONS": "Wählen Sie nun ein leeres Feld aus, um den ausgewählten Stein zu platzieren.",
@@ -4014,6 +4037,37 @@
       "NEED_PARKS": "Sie dürfen keinen Stein platzieren, bis alle Parks platziert wurden. Klicken Sie auf ein leeres Feld, um einen Park zu platzieren.",
       "NO_PIECE": "Sie haben keinen Stein der Größe {{size}} zum Platzieren.",
       "PARTIAL_PLACEMENT": "Klicken Sie auf ein leeres Feld auf dem Spielbrett, um Ihren {{size}}-Stein zu platzieren."
+    },
+    "suffragetto": {
+      "INITIAL_INSTRUCTIONS": "Wähle einen deiner Steine zum Ziehen.",
+      "SELECT_DESTINATION": "Klicken Sie auf ein hervorgehobenes Feld, um dorthin zu ziehen.",
+      "CONTINUE_HOP": "Überspringen Sie erneut eine Figur von einem hervorgehobenen Feld aus oder drücken Sie Ziehen zum Beenden.",
+      "EXCHANGE_COUNT": "Geben Sie ein, wie viele Paare getauscht werden sollen (1–6), z. B. Austausch 3.",
+      "EXCHANGE_RESPONSE": "Nehmen Sie den Gefangenenaustausch an oder lehnen Sie ihn ab.",
+      "RELEASE_STAGING": "Platzieren Sie Gefangene in einer einzigen Bestätigung kommagetrennt in Ihrem Bereitstellungsbereich (zum Beispiel b6,b5). Klicken Sie für eine einfache Figur auf ein leeres Bereitstellungsfeld oder klicken Sie zuerst auf einen Anführer in Haft und dann auf das Ziel (notiert als *Feld, zum Beispiel *b1).",
+      "RELEASE_PARTIAL": "Fügen Sie weitere Bereitstellungsfelder hinzu oder bestätigen Sie, wenn jede Platzierung aufgeführt ist.",
+      "RELEASE_RANK_LEADER": "Anführer",
+      "RELEASE_RANK_RANK_AND_FILE": "einfache Figur",
+      "RELEASE_OPPONENT_STOCK_zero": "Ihr Gegner hat keinen passenden {{rank}} in Haft; Sie können keinen weiteren freilassen.",
+      "RELEASE_OPPONENT_STOCK_one": "Ihr Gegner hat nur einen passenden {{rank}} in Haft; Sie können nicht mehr freilassen.",
+      "RELEASE_OPPONENT_STOCK_other": "Ihr Gegner hat nur {{count}} passende {{rank}} in Haft; Sie können nicht mehr als diese freilassen.",
+      "RELEASE_RESPONDER_NO_PROPOSER_RANK": "Der Antragsteller hat keinen {{rank}} freigelassen; Sie können keinen freilassen.",
+      "RELEASE_RESPONDER_OVER_PROPOSER_one": "Der Antragsteller hat nur einen {{rank}} freigelassen; Sie können nicht mehr freilassen.",
+      "RELEASE_RESPONDER_OVER_PROPOSER_other": "Der Antragsteller hat nur {{count}} {{rank}} freigelassen; Sie können nicht mehr als diese freilassen.",
+      "DENIED_BOARD_ONLY": "Machen Sie einen Zug auf dem Spielbrett.",
+      "AFTER_EXCHANGE_BOARD": "Platzierungen des Austauschs sind abgeschlossen. Machen Sie Ihren Zug auf dem Spielbrett.",
+      "INVALID_MOVE": "Dieser Zug ist nicht erlaubt.",
+      "NOT_YOUR_PIECE": "Das ist nicht Ihre Figur.",
+      "WAIT_OPPONENT": "Warten Sie auf Ihren Gegner.",
+      "LABEL_PRISON_YARD": "Gefängnishof",
+      "LABEL_HOSPITAL_GROUNDS": "Krankenhausgelände",
+      "LABEL_HOUSE_OF": "House of",
+      "LABEL_COMMONS": "Commons",
+      "LABEL_ALBERT": "Albert",
+      "LABEL_HALL": "Hall",
+      "LABEL_ARENA": "Arena",
+      "LABEL_PRISON": "Gefängnis",
+      "LABEL_HOSPITAL": "Krankenhaus"
     },
     "sunspot": {
       "OPTIONAL_FLIP": "Sie können den Zug so einreichen wie er ist, oder Sie können zusätzlich einen inneren Stein, der Teil einer kombinierten Gruppe ist, auf Ihre Farbe umdrehen.",
@@ -4871,6 +4925,7 @@
     "scribe": "Ein Stift-und-Papier-Spiel auf einem 9×9-Supergitter aus neun 3×3-Minigittern. Gewinne die meisten Minigitter oder bilde in der fortgeschrittenen Variante die wertvollste Superglyphe aus deinen Siegen.",
     "selfo": "Ein Verbindungsspiel auf einem sechseckigen Spielbrett. Beide Spieler beginnen mit derselben Anzahl zufällig verstreuter Steine. Wenn Sie an der Reihe sind, schieben Sie einen Stein auf ein angrenzendes freies Feld. Der erste Spieler, der alle seine eigenen Steine zu einer einzigen Gruppe zusammenführt, gewinnt.",
     "sentinel": "Ein Wachsamkeitsspiel mit einem Sämechanismus mit Stapeln. Ein Wachsamkeitsspiel ist ein Spiel, bei dem eine bestimmte Brettposition immer eine Sichtlinie zu einigen oder allen Figuren des Spielers haben muss. In Sentinel müssen die Spieler am Ende jedes ihrer Züge die Brettmitte sehen können.",
+    "serpent": "Remislose Vernichtung auf einem hexagonalen Spielbrett: Platziere isolierte Steine oder ziehe Schlangen entlang von Überlebenspfaden, um tote gegnerische Gruppen zu schlagen.",
     "shapechess": "Shape Chess ist ein Spiel, bei dem die Spieler ihre Figuren verwenden, um achsensymmetrische Formen zu bilden. Unter Verwendung von drei Aktionsarten (Platzierungen, Sprünge, Schiebeaktionen) zielen die Spieler darauf ab, symmetrische Gruppen aus sechs oder mehr Figuren zu bilden, wobei größere Gruppen mehr Punkte bringen.",
     "shifty": "Ein Verbindungsspiel, bei dem Sie entweder einen Stein orthogonal angrenzend an einen eigenen Stein platzieren oder einen Ihrer Steine mit einem Schachdamenzug orthogonal angrenzend an einen eigenen Stein bewegen, und zwar an einen Ort, der an keinen anderen eigenen Stein orthogonal angrenzt. Kreuzschnitte sind unzulässig. Der Spieler, der einen orthogonalen oder diagonalen Pfad bildet, der seine zwei Seiten verbindet, gewinnt.",
     "siegeofj": "Platzieren Sie Karten, die Armeen darstellen, um Druck auf Abschnitte der Mauer um die Stadt Jacynth auszuüben. Üben Sie den größten Druck auf die meisten Abschnitte aus, um zu gewinnen.",
@@ -4901,6 +4956,7 @@
     "streetcar": "In dieser wohlhabenden Nachbarschaft ist der Bau von Wohnraum oder öffentlichen Verkehrsmitteln gesetzlich verboten. Heben Sie die Beschränkungen für Einfamilienhäuser auf, um Bürger bauen zu lassen und das Viertel erschwinglicher und vielfältiger zu machen. Verbinden Sie dann neue Gebäude mit Straßenbahnlinien Ihrer eigenen Farbe, um Punkte zu erzielen.",
     "strings": "Die Spieler wählen gleichzeitig eine Schnur aus, an der sie ziehen, wodurch Münzstapel bewegt, geteilt und zusammengefügt werden. Gewinner ist, wer als Erster fünf Münzen auf seine Heimatfelder bringt. Ziehen Sie die Strippen? Oder zieht Ihr Gegner an Ihren?",
     "subdivision": "Sie sind ein Immobilienentwickler, der mit anderen um die Erschließung eines neuen Wohngebiets konkurriert. Wo Sie bauen können, ist gewissen Einschränkungen unterworfen, und was neben Ihnen gebaut wird, beeinflusst Ihren Wert. Senken Sie den Wert Ihrer Konkurrenten, während Sie Ihren eigenen maximieren.",
+    "suffragetto": "Ein Wettkampf aus dem Jahr 1907 zwischen Suffragetten und der Polizei: Dringen Sie in das House of Commons oder die Albert Hall ein, während Sie die Gegenseite verhaften.",
     "sunspot": "Bilden Sie eine Schleife durch das Platzieren von Steinen und Umdrehen von Untergruppen.",
     "surmount": "Ein Auslöschungsspiel, bei dem größere Gruppen kleinere zerstören.",
     "susan": "In Susan ist es das Ziel, einen beliebigen gegnerischen Stein mit anderen Steinen zu umzingeln. Wenn Sie an der Reihe sind, dürfen Sie einen Stein platzieren oder auf ein benachbartes freies Feld schieben. Wenn Steine beider Spieler gleichzeitig umzingelt sind, verliert der Spieler, der gerade am Zug war. Das Spiel endet unentschieden, wenn beide Spieler nacheinander jeweils drei Verschiebungen durchgeführt haben.",
@@ -5198,6 +5254,7 @@
     "scribe": "Scribe",
     "selfo": "Selfo",
     "sentinel": "Sentinel",
+    "serpent": "Serpent",
     "shapechess": "Shape Chess",
     "shifty": "Shifty",
     "siegeofj": "Siege of Jacynth",
@@ -5228,6 +5285,7 @@
     "streetcar": "Streetcar Suburb",
     "strings": "Pulling Strings",
     "subdivision": "Subdivision",
+    "suffragetto": "Suffragetto",
     "sunspot": "Sunspot",
     "surmount": "Surmount",
     "susan": "Susan",
@@ -5364,6 +5422,7 @@
     "scribe": "Die Glyphen-Referenztabelle wird am linken Rand angezeigt. Ein Punkt markiert die jeweils letzte Platzierung jedes Spielers. Wenn sich ein Minigitter füllt, werden die Glyphenpunkte zusammengezählt und die höhere Punktzahl gewinnt dieses Gitter (bei Gleichstand gewinnt der Spieler, der es fertiggestellt hat).",
     "selfo": "Die Startaufstellung ist zufällig: Die Steine beider Spieler sind über das Spielbrett verstreut, wobei kein Stein bereits eingeschlossen ist, kein Spieler bereits verbunden ist und es keinen sofortigen Sieg für den ersten Spieler gibt.\n\nWenn Sie an der Reihe sind, bewegen Sie einen Ihrer Steine auf ein angrenzendes freies Feld. Sie gewinnen, indem Sie so ziehen, dass alle Ihre Steine eine einzige Gruppe aus untereinander angrenzenden Steinen bilden; nur der Spieler, der gerade gezogen hat, kann auf diese Weise gewinnen. Ein Spieler, der keinen legalen Zug hat, verliert.\n\nEin Stein ist _eingeschlossen_, wenn Ihre Steine sich nicht mehr alle über Felder erreichen können, die nicht vom Gegner besetzt sind, weil gegnerische Steine und der Brettrand sie begrenzen. Wenn nach einem Zug beide Spieler eingeschlossene Steine haben, kann keiner mehr alle Steine verbinden und das Spiel endet unentschieden. In der Variante **Kein Einschließen** ist ein Zug, der einen gegnerischen Stein einschließen würde, nicht erlaubt, es sei denn, dieser Zug gewinnt das Spiel direkt.\n\nDer zweite Spieler darf nach dem ersten Zug die Pie-Regel anwenden, um die Seiten zu tauschen.",
     "sentinel": "Vigil-Spiele sind eine Klasse von Strategiespielen, bei denen die Spieler eine ununterbrochene Sichtlinie zwischen ihren Steinen und einem bestimmten Referenzpunkt oder einer Region des Spielbretts aufrechterhalten müssen. Das erste dokumentierte Vigil-Spiel ist Kastellet aus dem Jahr 1892.\n\nSentinel ist ein Vigil-Spiel, bei dem die Spieler immer mindestens eine Sichtlinie zum Zentrum des Spielbretts haben müssen. Sentinel ist das zweite abstrakte Spiel dieses Genres (nach mehr als 130 Jahren!), das typische Bewegungs- und Schlagludeme mit permanenter Sichtlinienkontrolle des zentralen Feldes kombiniert.\n\nDas Spiel kombiniert Vorwärtsbewegung mit dem Säen von Stapeln, was die einzige Möglichkeit für Armeen ist, ihre Größe zu vergrößern.",
+    "serpent": "Schlangen-Gruppen sind lineare Ketten (oder einzelne Eier). Nach jedem Zug werden tote Gruppen entfernt. Sobald du gegnerische Steine schlägst, darfst du keine Steine mehr einsetzen; dein Gegner darf weiterhin einsetzen, bis er schlägt.",
     "shapechess": "Shape Chess, 形棋 (Form-Brettspiel), wurde um 2010 von 日出 (Richu) aus Guangzhou, China, entworfen. Das Spiel hat sich durch jahrelange Verfeinerung innerhalb der chinesischen Spieledesign-Community zu seiner heutigen Form entwickelt (zitiert nach Kanare_Abstract). Dies ist kein schachähnliches Spiel, sondern eines, das ein sehr originelles Konzept verwendet, indem es die Spieler achsensymmetrische Formen bauen lässt. Diese Implementierung enthält mehrere Brettgrößen und auch verschiedene Siegpunktzahlen für Spieler, die kürzere oder längere Partien bevorzugen.",
     "siegeofj": "Weitere Informationen zum Decktet-System finden Sie auf der [offiziellen Decktet-Website](https://www.decktet.com). Karten auf den Händen der Spieler sind vor Beobachtern verborgen, und sie sind vor Gegnern verborgen, bis das Deck leer ist. Ab diesem Zeitpunkt haben die Spieler perfekte Informationen, sodass die Hände aufgedeckt werden.",
     "skisma": "Ein Stein ist umringt, wenn er aufgrund einer einzelnen gegnerischen Gruppe weniger als die Hälfte der Randfelder erreichen kann. Pfade können über jedes Feld verlaufen, außer über die Steine dieser Gruppe. Du darfst keinen Stein dort platzieren, wo er umringt wäre, es sei denn, dieser Zug gewinnt das Spiel. Ein Spieler ohne legalen Zug verliert, auch wenn das Brett voll ist: Wer das letzte Feld besetzt, gewinnt, und es gibt keine Unentschieden. Auf quadratischen Brettern verbinden sich Steine sowohl diagonal als auch orthogonal zu Gruppen, aber Pfade verlaufen nur orthogonal, sodass eine diagonale Kette eine Wand darstellt.",
@@ -5379,6 +5438,7 @@
     "stapeldammen": "Stapeldammen II ist ein Spiel aus den 1960er Jahren, das von Tim ter Kuile entworfen wurde. Es gehört zur Bashni-Familie der Dame-Spiele. [Bashni](https://boardgamegeek.com/boardgame/36550/bashni) aus dem Jahr 1875 ist das erste Spiel, das echte Stapel verwendet (die Damen im Dame-Spiel sind keine Stapel). Dieses Konzept wurde mit dem viel berühmteren [Lasca](https://play.abstractplay.com/games/lasca) von 1911 bekannt. Stapeldammen ist eines der Spiele in dieser Tradition und wohl eines ihrer besten Designs. Es ist auch eines der Spiele, die Christian Freeling und Ed van Zon beim Entwurf von [Emergo](https://play.abstractplay.com/games/emergo) beeinflusst haben.",
     "stigmergy": "Sie beherrschen ein Feld, wenn mehr als die Hälfte der Sichtlinien dorthin an einem Stein Ihrer Farbe enden. Ihre Punktzahl ist die Summe der Anzahl der Steine Ihrer Farbe auf dem Brett und der Anzahl der von Ihnen beherrschten leeren Felder, zuzüglich eines Komi-Bonus und eines Button-Bonus. Der Button wird verwendet, wenn der Komi-Wert plus die Anzahl der Felder auf dem Brett gerade ist, und jeder Spieler kann einen Zug aussetzen und den Button beanspruchen, solange er noch nicht beansprucht wurde. Das Spiel endet, wenn beide Spieler nacheinander passen, wobei das Beanspruchen des Buttons nicht dazuzählt. Spieler können nicht passen, bis das gesamte Brett besetzt oder beherrscht wird.",
     "stiletto": "Ein Dolch stellt die Option für einen Doppelzug dar. Stiletto ist ein Spiel aus dem Jahr 2003 aus der Gomoku-Familie, bei dem die Spieler versuchen, eine Fünferreihe zu bilden. Der Hauptunterschied besteht darin, dass der zweite Spieler (traditionell Weiß) mit einem Dolch beginnt. Dies gleicht den starken Anfangsvorteil von Schwarz aus. Wenn ein Spieler den Dolch verwendet, übergibt er ihn an den Gegner.\n\nWas die verfügbare 'Macht' der Spieler angeht, liegt diese Variante zwischen Gomoku und Connect6. Die Tatsache, dass die Fähigkeit, zwei Steine zu spielen, nicht geteilt wird, verleiht dem Spiel zusätzliche Spannung.\n\nDie **Open-4**-Variante verbietet es, mit beiden Dolch-Steinen eine offene Vier zu bilden, was dem Dolch einen Teil seiner Macht nimmt.\n\n_Stiletto_, aus dem Italienischen, ist ein kleiner, schlanker Dolch mit einer langen, schmalen Klinge, der hauptsächlich für Stiche konzipiert ist.",
+    "suffragetto": "Gefangenenaustausch: Wenn sich mindestens zwölf Gefangene im Gefängnis und im Krankenhaus befinden, kann jeder Spieler einen Austausch von N (1–6) beantragen. Der Gegner nimmt an oder lehnt ab; bei Ablehnung muss der Antragsteller einen normalen Zug auf dem Spielbrett machen. Bei Annahme bewegt der Antragsteller N Gefangene aus der Haft in den Bereitstellungsbereich; pro Rang darf er nicht mehr freilassen, als der Gegner noch in Haft hat. Der Gegner bewegt N Gefangene mit beliebiger Zusammensetzung aus der Haft, darf aber keinen Anführer freilassen, es sei denn, der Antragsteller hat mindestens einen Anführer freigelassen, und darf nicht mehr Anführer freilassen als der Antragsteller (gar keine Anführer freizulassen ist erlaubt). Der Antragsteller macht einen normalen Zug auf dem Spielbrett, nachdem beide Seiten fertig sind. Kein Austausch möglich, solange die Bereitstellungshöfe (außerhalb der Haftplätze) besetzt sind.",
     "swarm": "Swarm ist ein Spiel, das erzwungene Stapel-Schläge nutzt, um die größtmögliche Gruppe auf einem kleinen Brett zu bilden. Dieses Spiel wurde entwickelt, um eine solide Anzahl von Zügen für kleine Brettgrößen zu bieten (ein Basis-3-Spiel dauert etwa 60 Züge und ein Basis-4-Spiel etwa 120 Züge). Swarm wurde 2026 von Kanare Kato entworfen.",
     "synapse": "Synapse wurde erstmals um 1970 von Pierre Berloquin vorgeschlagen. Dieses Spiel wird auf einem 4x4-Brett mit 15 Steinen in jeweils einer von zwei Farben gespielt. Jeder Spieler wählt ein bis drei Steine derselben Farbe und platziert sie im nächsten Feld, wobei die Farbe die vertikale oder horizontale Richtung bestimmt. Das Brett durfte insgesamt nicht mehr als 25 Steine enthalten. Später, im Jahr 1976, verwendete eine Variante desselben Autors homogene Steine, bei denen die Steinköpfe die Richtung determineden. Die derzeit implementierte Version basiert auf diesem Prinzip und verwendet Looney Pyramids. Dies ist ein größeres Brett mit mehr Spielsteinen, das 2005 von Joseph Kisenwether vorgeschlagen wurde.",
     "tablero": "Wenn Sie an der Reihe sind, sehen Sie die Würfel, mit denen Sie arbeiten müssen. Sobald Ihr Zug jedoch abgeschlossen ist, werden die Würfel neu gewürfelt. Ausprobieren von Zügen hilft nicht, da das Würfelergebnis erst nach dem Absenden des Zuges feststeht. Wenn Sie in der Spielhistorie zurückscrollen, sind die angezeigten Würfel die Würfel für den *nächsten* Zug. Die Würfel, die für den aktuell angezeigten Zug verwendet wurden, werden unter dem Brett angezeigt.\n\nWährend die meisten Züge eindeutig durch einfache Klicks ausgeführt werden können, ist manchmal eine Schaltfläche hilfreicher. Die Schaltflächen Setzen, Nehmen und Anstoßen links vom Brett stehen Ihnen bei Bedarf zur Verfügung.",
@@ -5907,6 +5967,12 @@
       "hide-highlights": {
         "description": "Beanspruchte Regionen nicht hervorheben.",
         "name": "Hervorhebungen ausblenden"
+      }
+    },
+    "serpent": {
+      "hide-survival-paths": {
+        "name": "Überlebenspfade ausblenden",
+        "description": "Nur Zugziele anzeigen, ohne Linienmarkierungen für Überlebenspfade."
       }
     },
     "skisma": {
@@ -9343,6 +9409,20 @@
     "sentinel": {
       "#board": {
         "name": "9x9-Brett"
+      }
+    },
+    "serpent": {
+      "hex-4": {
+        "name": "Hex-Größe 4",
+        "group": "Brett"
+      },
+      "#board": {
+        "name": "Hex-Größe 5",
+        "group": "Brett"
+      },
+      "hex-6": {
+        "name": "Hex-Größe 6",
+        "group": "Brett"
       }
     },
     "shapechess": {

@@ -80,6 +80,11 @@
       "loseA": "Give up artillery",
       "loseC": "Give up cavalry"
     },
+    "suffragetto": {
+      "EXCHANGE_OFFER": "Offer prisoner exchange",
+      "EXCHANGE_ACCEPT": "Accept exchange",
+      "EXCHANGE_DENY": "Deny exchange"
+    },
     "thuemorsego": {
       "attacker": "Play as the attacker"
     }
@@ -771,6 +776,9 @@
     },
     "storisende": {
       "TOTALDISKS": "Total disks"
+    },
+    "suffragetto": {
+      "CAPTURED": "Captured"
     },
     "thuemorsego": {
       "NEXT_PLACEMENT": "Next placements (hex)",
@@ -3590,6 +3598,21 @@
       "NO_STACK_TURN_3": "Notice that the first player cannot make a stack in his second move.",
       "MOVE_INSTRUCTIONS": "First, click on a friendly piece."
     },
+    "serpent": {
+      "INITIAL_INSTRUCTIONS": "Place a stone away from your own groups, or click your serpent and then a highlighted cell to move.",
+      "INITIAL_PLACE": "Place on an empty cell that is not adjacent to any of your stones.",
+      "INITIAL_MOVE": "Click one of your serpents or eggs, then choose a destination.",
+      "PARTIAL_MOVE": "Select a highlighted destination, or click a different serpent to move instead.",
+      "NOT_YOURS": "{{where}} is not one of your pieces.",
+      "NO_DESTINATIONS": "That serpent has no legal move.",
+      "ILLEGAL_PLACE": "You may not place at {{where}}.",
+      "NO_PLACE_AFTER_CAPTURE": "You may no longer place after making the first capture. Move one of your serpents instead.",
+      "ILLEGAL_MOVE": "That move is not legal.",
+      "MUST_PLACE_OR_MOVE": "You must place or move when able.",
+      "SUPERKO": "You may not repeat a board position from one of your earlier turns.",
+      "SUICIDE_PLACE": "That placement would leave only your new stone removed.",
+      "GAMEOVER": "The game is already over."
+    },
     "shapechess": {
       "INITIAL_INSTRUCTIONS": "On this turn the player either (a) places a stone on an empty cell, (b) relocates a friendly stone to any empty cell, or (c) places a stone over an opponent stone that is pushed to an adjacent (orthogonal or diagonal) empty cell.",
       "JUMP_INSTRUCTIONS": "Now select an empty cell to place the selected stone.",
@@ -4014,6 +4037,37 @@
       "NEED_PARKS": "You may not place a piece until all parks are placed. Click an empty cell to place a park.",
       "NO_PIECE": "You don't have a size {{size}} piece to place.",
       "PARTIAL_PLACEMENT": "Click an empty space on the board to place your {{size}} piece."
+    },
+    "suffragetto": {
+      "INITIAL_INSTRUCTIONS": "Select one of your pieces to move.",
+      "SELECT_DESTINATION": "Click a highlighted square to move there.",
+      "CONTINUE_HOP": "Hop again over a piece from a highlighted square, or press Move to finish.",
+      "EXCHANGE_COUNT": "Enter how many pairs to exchange (1–6), e.g. exchange 3.",
+      "EXCHANGE_RESPONSE": "Accept or deny the prisoner exchange.",
+      "RELEASE_STAGING": "Place prisoners in your staging area in one submission, comma-separated (for example b6,b5). Click an empty staging cell for a rank-and-file piece, or click a leader in custody first, then the destination (notated *cell, for example *b1).",
+      "RELEASE_PARTIAL": "Add more staging cells, or submit when every placement is listed.",
+      "RELEASE_RANK_LEADER": "leader",
+      "RELEASE_RANK_RANK_AND_FILE": "rank-and-file",
+      "RELEASE_OPPONENT_STOCK_zero": "Your opponent has no matching {{rank}} in custody; you cannot release another.",
+      "RELEASE_OPPONENT_STOCK_one": "Your opponent has only one matching {{rank}} in custody; you cannot release more than that.",
+      "RELEASE_OPPONENT_STOCK_other": "Your opponent has only {{count}} matching {{rank}} in custody; you cannot release more than that many.",
+      "RELEASE_RESPONDER_NO_PROPOSER_RANK": "The proposer did not release any {{rank}}; you cannot release one.",
+      "RELEASE_RESPONDER_OVER_PROPOSER_one": "The proposer released only one {{rank}}; you cannot release more than that.",
+      "RELEASE_RESPONDER_OVER_PROPOSER_other": "The proposer released only {{count}} {{rank}}; you cannot release more than that many.",
+      "DENIED_BOARD_ONLY": "Make a move on the board.",
+      "AFTER_EXCHANGE_BOARD": "Exchange placements are done. Make your move on the board.",
+      "INVALID_MOVE": "That move is not legal.",
+      "NOT_YOUR_PIECE": "That is not your piece.",
+      "WAIT_OPPONENT": "Wait for your opponent.",
+      "LABEL_PRISON_YARD": "Prison Yard",
+      "LABEL_HOSPITAL_GROUNDS": "Hospital Grounds",
+      "LABEL_HOUSE_OF": "House of",
+      "LABEL_COMMONS": "Commons",
+      "LABEL_ALBERT": "Albert",
+      "LABEL_HALL": "Hall",
+      "LABEL_ARENA": "Arena",
+      "LABEL_PRISON": "Prison",
+      "LABEL_HOSPITAL": "Hospital"
     },
     "sunspot": {
       "OPTIONAL_FLIP": "You may submit the move as-is, or you may additionally flip an interior stone that is part of a combined group to your colour.",
@@ -4871,6 +4925,7 @@
     "scribe": "A pen-and-paper game on a 9×9 super grid of nine 3×3 mini grids. Win the most mini grids, or in the advanced game, form the highest-value super glyph from your victories.",
     "selfo": "A connection game on a hexagonal board. Each player starts with the same number of pieces scattered at random, and on your turn you slide one piece to an adjacent empty cell. The first player to bring all of their own pieces together into a single group wins.",
     "sentinel": "A vigil game using a sowing mechanism with stacks. A vigil game is one where some board position must always have line-of-sight to some or all of the player's pieces. In Sentinel, players are required to see the board center at the end of each one of their turns.",
+    "serpent": "Drawless annihilation on a hexagonal board: place isolated stones or slide serpents along survival paths to capture dead enemy groups.",
     "shapechess": "Shape Chess is a game in which players use their pieces to create line-symmetric shapes. Using three types of actions (placements, jumps, pushes), players aim to create symmetrical groups of six or more pieces, scoring more points for larger groups.",
     "shifty": "A connection game where you either place a piece orthogonally adjacent to a friendly piece, or move one of your pieces orthogonally adjacent to a friendly piece, by a chess queen's move, to a location not orthogonally adjacent to any other friendly pieces. Crosscuts are illegal. The player that forms an orthogonal or diagonal path connecting their two sides wins.",
     "siegeofj": "Place cards, representing armies, to exert pressure on segments of the wall around the city of Jacynth. Exert the most pressure on the most segments to win.",
@@ -4901,6 +4956,7 @@
     "streetcar": "It's against the law to build housing or transit in this wealthy neighborhood. Remove single-family housing limits to let citizens build, making the neighborhood more affordable and diverse. Then connect new buildings with streetcar lines of your own color to score points.",
     "strings": "Players simultaneously choose a string to pull, moving, splitting, and joining stacks of coins. The winner is the first one able to get five coins on their home spaces. Are you pulling strings? Or is your opponent pulling yours?",
     "subdivision": "You are a real estate developer competing with others to develop a new subdivision. Where you build is somewhat restricted, and what gets built next to you affects your value. Bring down your competitors' values while maximizing your own.",
+    "suffragetto": "A 1907 contest between Suffragettes and Police: break into the House of Commons or Albert Hall while arresting the opposition.",
     "sunspot": "Form a loop through placing stones and flipping subgroups.",
     "surmount": "An exnihilation game in which larger groups destroy smaller ones.",
     "susan": "In Susan, the goal is to surround any opponent's piece with other pieces. On your turn, you may place a piece or slide a piece to an adjacent empty space. If both players have a stone surrounded simultaneously, the player that just took their turn loses. The game ends in a tie if both players performed three slides each consecutively.",
@@ -5198,6 +5254,7 @@
     "scribe": "Scribe",
     "selfo": "Selfo",
     "sentinel": "Sentinel",
+    "serpent": "Serpent",
     "shapechess": "Shape Chess",
     "shifty": "Shifty",
     "siegeofj": "Siege of Jacynth",
@@ -5228,6 +5285,7 @@
     "streetcar": "Streetcar Suburb",
     "strings": "Pulling Strings",
     "subdivision": "Subdivision",
+    "suffragetto": "Suffragetto",
     "sunspot": "Sunspot",
     "surmount": "Surmount",
     "susan": "Susan",
@@ -5364,6 +5422,7 @@
     "scribe": "The glyph reference chart is shown in the left margin. A dot marks each player's most recent placement. When a mini grid fills, glyph points are tallied and the higher score wins that grid (ties go to the player who completed it).",
     "selfo": "The starting position is random: both players' pieces are scattered over the board, with no piece already enclosed, no player already connected, and no immediate win for the first player.\n\nOn your turn, move one of your pieces to an adjacent empty cell. You win by moving so that all of your pieces form one group of mutually adjacent pieces; only the player who has just moved can win this way. A player who has no legal move loses.\n\nA piece is _enclosed_ when your pieces cannot all reach each other through cells not occupied by your opponent, because opposing pieces and the board edge wall some of them off. If, after a move, both players have enclosed pieces, neither can ever connect and the game is a draw. With the **No enclosure** variant, a move that would enclose an opposing piece is not allowed, unless that move wins the game outright.\n\nThe second player may use the pie rule to swap sides after the first move.",
     "sentinel": "Vigil Games are a class of strategy games in which players must maintain an uninterrupted line of sight between their pieces and a designated reference point or region of the board. The first vigil game on record is 1892's Kastellet.\n\nSentinel is a vigil game where players always need to have at least one line-of-sight to the board's center. Sentinel is the second abstract game of this genre (after more than 130 years!), mixing typical movement and capture ludemes with permanent line-of-sight control of the central square.\n\nThe game mixes forward movement with sowing stacks which are the only way for armies to increase their size.",
+    "serpent": "Serpent groups are linear chains (or single eggs). After each move, dead groups are removed. Once you capture enemy stones you may no longer place; your opponent may still place until they capture.",
     "shapechess": "Shape Chess, 形棋 (shape - board game), was designed c.2010 by 日出 (Richu) from Guangzhou, China. The game has evolved into its current form through years of refinement within the Chinese game design community (quoted from Kanare_Abstract). This is not a Chess-like game, but one that uses a very original concept by making players build reflectional symmetric shapes. This implementation includes several board sizes, and also different winning scores, for players who prefer shorter or longer matches.",
     "siegeofj": "More information on the Decktet system can be found on the [official Decktet website](https://www.decktet.com). Cards in players' hands are hidden from observers, and they are hidden from opponents until the deck is empty, at which point the players have perfect information, so the hands are revealed.",
     "skisma": "A stone is surrounded when, because of a single enemy group, it can reach fewer than half of the edge cells. Paths may go through any cell except that group's stones. You may not place a stone where it would be surrounded, unless that placement wins. A player with no legal move loses, also when the board is full: whoever fills the last cell wins, and there are no draws. On square boards, stones connect into groups diagonally as well as orthogonally, but paths only go orthogonally, so a diagonal chain is a wall.",
@@ -5379,6 +5438,7 @@
     "stapeldammen": "Stapeldammen II is a 1960s game designed by Tim ter Kuile. This is a game from the Bashni family of Checkers games. [Bashni](https://boardgamegeek.com/boardgame/36550/bashni), from 1875, is the first game that uses true stacks (Checkers' Kings are not stacks). This concept became well-known with the much more famous 1911's [Lasca](https://play.abstractplay.com/games/lasca). Stapeldammen is one of the games in this lineage and is, arguably, one of its best designs. It is also one of the games that influenced Christian Freeling and Ed van Zon when designing [Emergo](https://play.abstractplay.com/games/emergo).",
     "stigmergy": "You control a space if more than half of the lines of sight to it end at a piece of your color. Your score is the sum of the number of pieces of your color on the board and the number of empty spaces you control, plus a komi bonus and a button bonus. The button is used when the komi value plus the number of spaces on the board is even, and any player may take a turn off and claim the button if it has yet to be claimed. The game ends when both players pass in succession, but claiming the button does not count toward this. Players cannot pass until the entire board is occupied or controlled.",
     "stiletto": "A dagger represents an option for a double move. Stiletto is a 2003 game from the family of Gomoku, where players try to make a five in-a-row. The main difference is that the second player (traditionally White) starts with a dagger. This allows to compensate for Black's strong initial advantage. When players use the dagger, they pass it to the adversary.\n\nIn terms of 'power' available to players, this variant lies between Gomoku and Connect6. The fact that the power to play two stones in not shared, adds tension to the gameplay.\n\nThe **Open-4** variant makes it illegal to create an open-4 with both dagger stones, which removes part of the dagger's power.\n\n_Stiletto_, from the Italian, is a small, slender dagger with a long, narrow blade designed primarily for thrusting.",
+    "suffragetto": "Prisoner exchange: when at least twelve captives sit in Prison and Hospital, either player may submit exchange N (1–6). The opponent accepts or denies; if denied, the proposer must play a normal board move. If accepted, the proposer moves N captives from custody into staging; for each rank, they cannot release more than the opponent still has in custody. The opponent moves N captives from custody with any rank-and-file mix, but cannot release a leader unless the proposer released at least one leader, and cannot release more leaders than the proposer released (releasing no leaders is allowed). The proposer plays a normal board move after both sides finish. No exchange while staging yards (outside custody slots) are occupied.",
     "swarm": "Swarm is a game that uses forced stack-captures to create the largest possible group on a small board. This game is designed to provide a solid number of moves for small board sizes (a Base-3 game takes around 60 moves, and a Base-4 game takes around 120 moves). Swarm was designed by Kanare Kato in 2026.",
     "synapse": "Synapse was first proposed, c.1970, by Pierre Berloquin. This game is played on a 4x4 board with 15 stones of each one of two colors. Each player chooses one to three matches of the same color, and place them in the next square, where the color defines the vertical or horizontal direction. The board could not have more than 25 stones in total. Later, in 1976, a variant by the same author uses homogenous matches where the matches' heads define the direction. The current implemented version is based on this principle, using Looney Pyramids. This is a larger board with more pieces, proposed in 2005, by Joseph Kisenwether.",
     "tablero": "When it's your turn, you will see the dice you have to work with, but once your move is complete, the dice will reroll. Exploration is not helpful because the dice roll is not finalized until after the move is submitted. As you scroll back through the game history, the dice you see are the dice for the *next* turn. The dice used to make the move you're seeing are displayed below the board.\n\nWhile most moves can be unambiguously made by simple clicks, sometimes a button is more helpful. The Place, Take, and Bump buttons to the left of the board are there if you need them.",
@@ -5907,6 +5967,12 @@
       "hide-highlights": {
         "description": "Don't highlight the Claimed Regions.",
         "name": "Hide highlights"
+      }
+    },
+    "serpent": {
+      "hide-survival-paths": {
+        "name": "Hide survival paths",
+        "description": "Show move destinations only, without survival-path line markers."
       }
     },
     "skisma": {
@@ -9343,6 +9409,20 @@
     "sentinel": {
       "#board": {
         "name": "9x9 board"
+      }
+    },
+    "serpent": {
+      "hex-4": {
+        "name": "Hex size 4",
+        "group": "board"
+      },
+      "#board": {
+        "name": "Hex size 5",
+        "group": "board"
+      },
+      "hex-6": {
+        "name": "Hex size 6",
+        "group": "board"
       }
     },
     "shapechess": {

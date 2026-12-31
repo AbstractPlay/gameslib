@@ -1689,6 +1689,14 @@
       "mutual_enclosure": "The game has ended in a draw because both players have enclosed pieces and neither can ever connect."
     }
   },
+  "serpent": {
+    "PLACE": {
+      "default": "{{player}} placed at {{where}}."
+    },
+    "EOG": {
+      "annihilate": "All opposing serpents were removed."
+    }
+  },
   "siegeofj": {
     "PLACE": {
       "default": "{{player}} placed \"{{what}}\" next to {{where}}."
@@ -1927,6 +1935,19 @@
   "subdivision": {
     "PLACE": {
       "park": "{{player}} placed a park at {{where}}."
+    }
+  },
+  "suffragetto": {
+    "EXCHANGE": {
+      "offer_one": "{{player}} offered to exchange {{count}} pair.",
+      "offer_other": "{{player}} offered to exchange {{count}} pairs.",
+      "accept_one": "{{player}} accepted the exchange of {{count}} pair.",
+      "accept_other": "{{player}} accepted the exchange of {{count}} pairs.",
+      "deny": "{{player}} denied the prisoner exchange.",
+      "release": "{{player}} released a {{rank}} to {{where}}."
+    },
+    "EOG": {
+      "default": "{{player}} placed six pieces in the opponent's building."
     }
   },
   "susan": {

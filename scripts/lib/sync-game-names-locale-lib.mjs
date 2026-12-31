@@ -1,7 +1,8 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { Project, SyntaxKind } from "ts-morph";
+import { SyntaxKind } from "ts-morph";
+import { sharedGamesProject } from "./apgames-extract-ts.mjs";
 import { MANAGED_LANGS } from "../locale-prune.mjs";
 import { writeLocaleJson, formatLocaleJson, normalizeLocaleJsonText } from "../locale-json-format.mjs";
 import {
@@ -104,17 +105,6 @@ export function mergeNamesIntoApgames(apgames, expectedNames, keyOrderSource = a
     return out;
 }
 
-function loadProject() {
-    const project = new Project({
-        tsConfigFilePath: path.join(ROOT, "tsconfig.json"),
-        skipAddingFilesFromTsConfig: true,
-    });
-    for (const filePath of collectGameFiles(GAMES_DIR, DEFAULT_SKIP_FILES)) {
-        project.addSourceFileAtPath(filePath);
-    }
-    return project;
-}
-
 function loadEnglishNames() {
     const apgames = JSON.parse(fs.readFileSync(APGAMES_PATH, "utf8"));
     return apgames.names ?? {};
@@ -159,7 +149,7 @@ function seedManagedLocales(englishNames) {
 
 /** @returns {Record<string, string>} */
 export function discoverGameNamesFromRegistry() {
-    return discoverGameNames(loadProject(), GAMES_DIR);
+    return discoverGameNames(sharedGamesProject(), GAMES_DIR);
 }
 
 /** Sync `names.{uid}` in English from `gameinfo.name` (same data as apgames merge overlay). */

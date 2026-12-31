@@ -127,6 +127,22 @@ export function isAxialPolymatrixHexConnected(cells: PolymatrixHex): boolean {
     return true;
 }
 
+/** Occupied axial origin — minimum `q`, then minimum `r` (matches renderer polyomino hex playfield). */
+export function polymatrixHexOriginCell(cells: PolymatrixHex): { q: number; r: number } {
+    let minQ = Infinity;
+    let minR = Infinity;
+    for (const [q, r] of cells) {
+        if (q < minQ || (q === minQ && r < minR)) {
+            minQ = q;
+            minR = r;
+        }
+    }
+    if (!Number.isFinite(minQ)) {
+        return { q: 0, r: 0 };
+    }
+    return { q: minQ, r: minR };
+}
+
 /** Shift so min `(q,r)` is `(0,0)` — legend/staging icons match niche-polyhex style. */
 export function translatePolymatrixHexToOrigin(cells: PolymatrixHex): PolymatrixHex {
     let minQ = Infinity;

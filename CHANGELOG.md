@@ -13,9 +13,9 @@ Since the `1.0.0-beta` release, the version in `package.json` has stayed at `1.0
 
 ### Added
 
-- **New games (dev / experimental only):** Bagh Chal, Colorfield, Golomb's Game, Ice Palace, Lag, Make Muster, Pallanguli, Rout, Sleepers, Squares.
+- **New games (dev / experimental only):** Bagh Chal, Colorfield, Golomb's Game, Ice Palace, Lag, Make Muster, Pallanguli, Rout, Serpent, Sleepers, Squares, Suffragetto.
 
-## [1.0.0-ci] - 2026-12-24
+## [1.0.0-ci] - 2026-12-31
 
 ### Added
 
@@ -23,6 +23,10 @@ Since the `1.0.0-beta` release, the version in `package.json` has stayed at `1.0
 
 ### Changed
 
+- **TZAAR:** flat and stacked views use a customizable board backfill (default `#fedc9f`).
+- **Playground:** honour game `_context_board` defaults (e.g. TZAAR backfill) unless Board is set under Customize; no longer pins `contextGlobal` false with a white `colourContext.board`.
+
+- **Locale / lint:** share one parsed `ts-morph` project across locale-en read paths and the game-names locale check; `npm run locale-en -- check keys` runs both in one process during `npm run lint` (less memory and duplicate parsing on large game trees).
 - **Docs:** document that `validateMove` is authoritative and `handleClick` should return validation for the emitted move string ([game object](/gameslib/game-object/), [creating games](/gameslib/creating-games/)).
 
 ### Fixed

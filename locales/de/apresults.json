@@ -1689,6 +1689,14 @@
       "mutual_enclosure": "Das Spiel endet unentschieden, da beide Spieler eingeschlossene Steine haben und keiner mehr eine Verbindung herstellen kann."
     }
   },
+  "serpent": {
+    "PLACE": {
+      "default": "{{player}} setzte auf {{where}}."
+    },
+    "EOG": {
+      "annihilate": "Alle gegnerischen Schlangen wurden entfernt."
+    }
+  },
   "siegeofj": {
     "PLACE": {
       "default": "{{player}} hat \"{{what}}\" neben {{where}} platziert."
@@ -1927,6 +1935,19 @@
   "subdivision": {
     "PLACE": {
       "park": "{{player}} hat einen Park bei {{where}} platziert."
+    }
+  },
+  "suffragetto": {
+    "EXCHANGE": {
+      "offer_one": "{{player}} hat den Austausch von {{count}} Paar angeboten.",
+      "offer_other": "{{player}} hat den Austausch von {{count}} Paaren angeboten.",
+      "accept_one": "{{player}} hat den Austausch von {{count}} Paar akzeptiert.",
+      "accept_other": "{{player}} hat den Austausch von {{count}} Paaren akzeptiert.",
+      "deny": "{{player}} hat den Gefangenenaustausch abgelehnt.",
+      "release": "{{player}} hat eine(n) {{rank}} nach {{where}} freigelassen."
+    },
+    "EOG": {
+      "default": "{{player}} hat sechs Spielfiguren im gegnerischen Gebäude platziert."
     }
   },
   "susan": {

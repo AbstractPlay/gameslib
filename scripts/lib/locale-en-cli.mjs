@@ -8,9 +8,12 @@ const NAMESPACE_TOKENS = new Set(["apgames", "apresults", "both"]);
  */
 export function parseLocaleEnArgv(argv) {
     let rest = [...argv];
-    let subcommand = "check";
-    if (rest.length > 0 && SUBCOMMANDS.has(rest[0])) {
-        subcommand = rest.shift();
+    const subcommands = [];
+    while (rest.length > 0 && SUBCOMMANDS.has(rest[0])) {
+        subcommands.push(rest.shift());
+    }
+    if (subcommands.length === 0) {
+        subcommands.push("check");
     }
 
     let namespaceToken;
@@ -32,7 +35,7 @@ export function parseLocaleEnArgv(argv) {
             : "both";
 
     return {
-        subcommand,
+        subcommands,
         namespaces,
         write: flags.has("--write"),
         warn: flags.has("--warn"),
@@ -51,6 +54,7 @@ Usage:
   npm run locale-en                              check both merged files (default)
   npm run locale-en -- merge --write             merge sources → locales/en/*.json (+ path map, managed names)
   npm run locale-en -- keys --warn --strict --summary
+  npm run locale-en -- check keys --warn --strict --summary   lint: one process
   npm run locale-en -- remap --write             apgames: src-match; apresults: path-map
   npm run locale-en -- prune [--write] [--uid <uid>]
   npm run locale-en -- audit                       strict coverage summary
@@ -58,6 +62,6 @@ Usage:
 Namespace (optional, default both — apgames then apresults):
   apgames | apresults | both
 
-Subcommands: merge | check | keys | remap | prune | audit | help
+Subcommands: merge | check | keys | remap | prune | audit | help (chain multiple, e.g. check keys)
 `);
 }

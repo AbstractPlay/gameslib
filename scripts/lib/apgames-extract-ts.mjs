@@ -23,6 +23,18 @@ export function loadGamesProject() {
     return project;
 }
 
+let sharedProject = null;
+
+/** One parsed project for every read-only pass; parsing all games is slow and memory-hungry. Callers that edit nodes use loadGamesProject. */
+export function sharedGamesProject() {
+    return sharedProject ??= loadGamesProject();
+}
+
+/** Drop the shared AST (tests and locale-en cache resets). */
+export function resetSharedGamesProject() {
+    sharedProject = null;
+}
+
 /**
  * @param {import("ts-morph").Node} node
  * @returns {string | undefined}
@@ -161,7 +173,7 @@ export function discoverGameinfoOverlay(legacySlice) {
     const notes = {};
     const pointerViolations = [];
 
-    const project = loadGamesProject();
+    const project = sharedGamesProject();
     for (const filePath of collectGameFiles(GAMES_DIR, DEFAULT_SKIP_FILES)) {
         const sourceFile = project.getSourceFile(filePath);
         if (!sourceFile) {
@@ -240,7 +252,7 @@ function loadLegacySlice() {
 
 export function discoverGameApgamesEnOverlay() {
     const overlay = {};
-    const project = loadGamesProject();
+    const project = sharedGamesProject();
 
     for (const filePath of collectGameFiles(GAMES_DIR, DEFAULT_SKIP_FILES)) {
         const sourceFile = project.getSourceFile(filePath);

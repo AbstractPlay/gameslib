@@ -2,8 +2,13 @@
 import path from "node:path";
 import { SyntaxKind } from "ts-morph";
 import { collectLeaves } from "../../locale-prune.mjs";
-import { collectGameFiles, DEFAULT_SKIP_FILES, getLiteralProperty } from "../../registry-discovery.mjs";
-import { loadGamesProject, objectLiteralToPlain } from "../apgames-extract-ts.mjs";
+import { objectLiteralToPlain } from "../apgames-extract-ts.mjs";
+import {
+    expandSourcePathsForUid,
+    findUidForSourceFile,
+    getLocaleEnGamesContext,
+    resetLocaleEnGamesContext,
+} from "../locale-en-games-context.mjs";
 import { REPO_ROOT } from "../apgames-en-paths.mjs";
 import { MERGED_EN_ARESULTS, mergedApresultsUsesNestedShape } from "../apresults-en-paths.mjs";
 import { mergeApresultsEnSources } from "../apresults-en-merge.mjs";
@@ -25,9 +30,6 @@ const BASE_TS = path.join(GAMES_DIR, "_base.ts");
 /** Catalog leaves only referenced via dynamic `apresults:SCRIBE.*` templates. */
 /** Per-uid catalog suffixes only referenced via dynamic `apresults:scribe.SCRIBE.*` templates. */
 const ORPHAN_EXCLUDE_PREFIXES = ["SCRIBE.glyphs.", "SCRIBE.mini."];
-
-/** @type {{ project: import("ts-morph").Project, uidToPaths: Map<string, string[]> } | null} */
-let cachedGamesContext = null;
 
 /**
  * @param {import("ts-morph").Node} node
@@ -342,61 +344,8 @@ function applyDynamicTemplatePrefixRefs(refs, prefixes, catalogLeaves) {
     }
 }
 
-function findUidForSourceFile(sourceFile) {
-    for (const cls of sourceFile.getClasses()) {
-        if (!cls.isExported() || !cls.getName()?.endsWith("Game")) {
-            continue;
-        }
-        const gameinfoProp = cls.getStaticProperty("gameinfo");
-        if (!gameinfoProp?.isKind(SyntaxKind.PropertyDeclaration)) {
-            continue;
-        }
-        const init = gameinfoProp.getInitializer();
-        if (!init?.isKind(SyntaxKind.ObjectLiteralExpression)) {
-            continue;
-        }
-        return getLiteralProperty(init, "uid");
-    }
-    return undefined;
-}
-
-function expandSourcePathsForUid(uid, primaryPaths) {
-    const out = [...primaryPaths];
-    const subDir = path.join(GAMES_DIR, uid);
-    if (fs.existsSync(subDir)) {
-        for (const filePath of collectGameFiles(subDir, DEFAULT_SKIP_FILES)) {
-            if (!out.includes(filePath)) {
-                out.push(filePath);
-            }
-        }
-    }
-    return out;
-}
-
-function getGamesContext() {
-    if (!cachedGamesContext) {
-        const project = loadGamesProject();
-        const uidToPaths = new Map();
-        for (const filePath of collectGameFiles(GAMES_DIR, DEFAULT_SKIP_FILES)) {
-            const sourceFile = project.getSourceFile(filePath);
-            if (!sourceFile) {
-                continue;
-            }
-            const uid = findUidForSourceFile(sourceFile);
-            if (!uid) {
-                continue;
-            }
-            const list = uidToPaths.get(uid) ?? [];
-            list.push(filePath);
-            uidToPaths.set(uid, list);
-        }
-        cachedGamesContext = { project, uidToPaths };
-    }
-    return cachedGamesContext;
-}
-
 export function resetApresultsGamesContextCache() {
-    cachedGamesContext = null;
+    resetLocaleEnGamesContext();
 }
 
 /**
@@ -414,7 +363,7 @@ export function loadApresultsCatalogPathSet() {
  * @returns {Set<string>} global refs from GameBase chat helpers
  */
 function collectGlobalApresultsRefs() {
-    const { project } = getGamesContext();
+    const { project } = getLocaleEnGamesContext();
     const sourceFile = project.getSourceFile(BASE_TS);
     if (!sourceFile) {
         return new Set();
@@ -427,7 +376,7 @@ function collectGlobalApresultsRefs() {
  * @returns {Set<string>}
  */
 export function collectAllApresultsRefPaths() {
-    const { project, uidToPaths } = getGamesContext();
+    const { project, uidToPaths } = getLocaleEnGamesContext();
     const merged = mergeApresultsEnSources();
     const refs = new Set(collectGlobalApresultsRefs());
     if (mergedApresultsEogHasLeaf(merged, "_general", "default")) {
@@ -537,7 +486,7 @@ function catalogOldPathsFromGameApresultsEnExport(sourceFile, uid) {
 export function findMissingApresultsReferences(options = {}) {
     const { uidFilter } = options;
     const catalog = loadApresultsCatalogPathSet();
-    const { project, uidToPaths } = getGamesContext();
+    const { project, uidToPaths } = getLocaleEnGamesContext();
     const missing = new Set();
     const uids = uidFilter ? [uidFilter] : [...uidToPaths.keys()];
 
@@ -579,7 +528,7 @@ export function findOrphanApresultsLeaves(options = {}) {
         return [];
     }
     const merged = mergeApresultsEnSources();
-    const { project, uidToPaths } = getGamesContext();
+    const { project, uidToPaths } = getLocaleEnGamesContext();
     const paths = expandSourcePathsForUid(uidFilter, uidToPaths.get(uidFilter) ?? []);
     if (!paths.length) {
         return [`no game source found for uid ${uidFilter}`];

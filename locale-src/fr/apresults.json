@@ -2807,6 +2807,14 @@
     "src": "The game has ended in a draw because both players have enclosed pieces and neither can ever connect.",
     "out": "La partie s'est terminée par un match nul car les deux joueurs ont des pièces encerclées et aucun d'eux ne pourra jamais se connecter."
   },
+  "serpent.EOG.annihilate": {
+    "src": "All opposing serpents were removed.",
+    "out": "Tous les serpents adverses ont été éliminés."
+  },
+  "serpent.PLACE.default": {
+    "src": "{{player}} placed at {{where}}.",
+    "out": "{{player}} a placé en {{where}}."
+  },
   "siegeofj.PLACE.default": {
     "src": "{{player}} placed \"{{what}}\" next to {{where}}.",
     "out": "{{player}} a placé \"{{what}}\" à côté de {{where}}."
@@ -3302,6 +3310,34 @@
   "subdivision.PLACE.park": {
     "src": "{{player}} placed a park at {{where}}.",
     "out": "{{player}} a placé un parc en {{where}}."
+  },
+  "suffragetto.EOG.default": {
+    "src": "{{player}} placed six pieces in the opponent's building.",
+    "out": "{{player}} a placé six pièces dans le bâtiment adverse."
+  },
+  "suffragetto.EXCHANGE.accept_one": {
+    "src": "{{player}} accepted the exchange of {{count}} pair.",
+    "out": "{{player}} a accepté l'échange de {{count}} paire."
+  },
+  "suffragetto.EXCHANGE.accept_other": {
+    "src": "{{player}} accepted the exchange of {{count}} pairs.",
+    "out": "{{player}} a accepté l'échange de {{count}} paires."
+  },
+  "suffragetto.EXCHANGE.deny": {
+    "src": "{{player}} denied the prisoner exchange.",
+    "out": "{{player}} a refusé l'échange de prisonniers."
+  },
+  "suffragetto.EXCHANGE.offer_one": {
+    "src": "{{player}} offered to exchange {{count}} pair.",
+    "out": "{{player}} a proposé d'échanger {{count}} paire."
+  },
+  "suffragetto.EXCHANGE.offer_other": {
+    "src": "{{player}} offered to exchange {{count}} pairs.",
+    "out": "{{player}} a proposé d'échanger {{count}} paires."
+  },
+  "suffragetto.EXCHANGE.release": {
+    "src": "{{player}} released a {{rank}} to {{where}}.",
+    "out": "{{player}} a libéré un {{rank}} vers {{where}}."
   },
   "susan.EOG.nonplacement": {
     "src": "The game has ended because no player has placed a piece for 6 plies.",

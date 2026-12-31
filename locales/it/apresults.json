@@ -1689,6 +1689,14 @@
       "mutual_enclosure": "La partita è terminata in pareggio perché entrambi i giocatori hanno pezzi racchiusi e nessuno dei due potrà mai connettersi."
     }
   },
+  "serpent": {
+    "PLACE": {
+      "default": "{{player}} ha piazzato in {{where}}."
+    },
+    "EOG": {
+      "annihilate": "Tutti i serpenti avversari sono stati rimossi."
+    }
+  },
   "siegeofj": {
     "PLACE": {
       "default": "{{player}} ha posizionato \"{{what}}\" accanto a {{where}}."
@@ -1927,6 +1935,19 @@
   "subdivision": {
     "PLACE": {
       "park": "{{player}} ha posizionato un parco in {{where}}."
+    }
+  },
+  "suffragetto": {
+    "EXCHANGE": {
+      "offer_one": "{{player}} ha offerto lo scambio di {{count}} coppia.",
+      "offer_other": "{{player}} ha offerto lo scambio di {{count}} coppie.",
+      "accept_one": "{{player}} ha accettato lo scambio di {{count}} coppia.",
+      "accept_other": "{{player}} ha accettato lo scambio di {{count}} coppie.",
+      "deny": "{{player}} ha rifiutato lo scambio di prigionieri.",
+      "release": "{{player}} ha liberato un {{rank}} in {{where}}."
+    },
+    "EOG": {
+      "default": "{{player}} ha posizionato sei pezzi nell'edificio dell'avversario."
     }
   },
   "susan": {

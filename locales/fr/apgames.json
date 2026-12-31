@@ -80,6 +80,11 @@
       "loseA": "Céder de l'artillerie",
       "loseC": "Céder de la cavalerie"
     },
+    "suffragetto": {
+      "EXCHANGE_OFFER": "Proposer un échange de prisonniers",
+      "EXCHANGE_ACCEPT": "Accepter l'échange",
+      "EXCHANGE_DENY": "Refuser l'échange"
+    },
     "thuemorsego": {
       "attacker": "Jouer en tant qu'attaquant"
     }
@@ -771,6 +776,9 @@
     },
     "storisende": {
       "TOTALDISKS": "Total des disques"
+    },
+    "suffragetto": {
+      "CAPTURED": "Capturé"
     },
     "thuemorsego": {
       "NEXT_PLACEMENT": "Prochaines poses (hex)",
@@ -3590,6 +3598,21 @@
       "NO_STACK_TURN_3": "Remarquez que le premier joueur ne peut pas former de pile lors de son second coup.",
       "MOVE_INSTRUCTIONS": "Cliquez d'abord sur une pièce alliée."
     },
+    "serpent": {
+      "INITIAL_INSTRUCTIONS": "Placez une pierre à l'écart de vos propres groupes, ou cliquez sur votre serpent puis sur une case en surbrillance pour vous déplacer.",
+      "INITIAL_PLACE": "Placez sur une case vide qui n'est adjacente à aucune de vos pierres.",
+      "INITIAL_MOVE": "Cliquez sur l'un de vos serpents ou œufs, puis choisissez une destination.",
+      "PARTIAL_MOVE": "Sélectionnez une destination en surbrillance, ou cliquez sur un autre serpent pour le déplacer.",
+      "NOT_YOURS": "{{where}} n'est pas l'une de vos pièces.",
+      "NO_DESTINATIONS": "Ce serpent n'a aucun coup légal.",
+      "ILLEGAL_PLACE": "Vous ne pouvez pas placer en {{where}}.",
+      "NO_PLACE_AFTER_CAPTURE": "Vous ne pouvez plus placer après avoir effectué la première capture. Déplacez plutôt l'un de vos serpents.",
+      "ILLEGAL_MOVE": "Ce coup n'est pas légal.",
+      "MUST_PLACE_OR_MOVE": "Vous devez placer ou vous déplacer si vous le pouvez.",
+      "SUPERKO": "Vous ne pouvez pas répéter une position du plateau déjà obtenue lors d'un de vos tours précédents.",
+      "SUICIDE_PLACE": "Ce placement entraînerait uniquement le retrait de votre nouvelle pierre.",
+      "GAMEOVER": "La partie est déjà terminée."
+    },
     "shapechess": {
       "INITIAL_INSTRUCTIONS": "Pendant ce tour, le joueur soit (a) place une pierre sur une case vide, soit (b) déplace une pierre alliée vers n'importe quelle case vide, soit (c) place une pierre par-dessus une pierre adverse qui est poussée sur une case vide adjacente (orthogonale ou diagonale).",
       "JUMP_INSTRUCTIONS": "Sélectionnez maintenant une case vide pour y placer la pierre sélectionnée.",
@@ -4014,6 +4037,37 @@
       "NEED_PARKS": "Vous ne pouvez pas placer de pièce tant que tous les parcs ne sont pas placés. Cliquez sur une case vide pour placer un parc.",
       "NO_PIECE": "Vous n'avez pas de pièce de taille {{size}} à placer.",
       "PARTIAL_PLACEMENT": "Cliquez sur un espace vide du plateau pour placer votre pièce de taille {{size}}."
+    },
+    "suffragetto": {
+      "INITIAL_INSTRUCTIONS": "Sélectionnez l'une de vos pièces à déplacer.",
+      "SELECT_DESTINATION": "Cliquez sur une case en surbrillance pour vous y déplacer.",
+      "CONTINUE_HOP": "Sautez à nouveau par-dessus une pièce depuis une case en surbrillance, ou appuyez sur Déplacer pour terminer.",
+      "EXCHANGE_COUNT": "Entrez le nombre de paires à échanger (1–6), ex. échanger 3.",
+      "EXCHANGE_RESPONSE": "Acceptez ou refusez l'échange de prisonniers.",
+      "RELEASE_STAGING": "Placez les prisonniers dans votre zone de préparation en une seule fois, séparés par des virgules (par exemple b6,b5). Cliquez sur une case de préparation vide pour un membre du rang, ou cliquez d'abord sur un leader en détention, puis sur la destination (notée *case, par exemple *b1).",
+      "RELEASE_PARTIAL": "Ajoutez d'autres cases de préparation, ou validez lorsque tous les placements sont répertoriés.",
+      "RELEASE_RANK_LEADER": "leader",
+      "RELEASE_RANK_RANK_AND_FILE": "membre du rang",
+      "RELEASE_OPPONENT_STOCK_zero": "Votre adversaire n'a aucun {{rank}} correspondant en détention ; vous ne pouvez pas en libérer d'autre.",
+      "RELEASE_OPPONENT_STOCK_one": "Votre adversaire n'a qu'un seul {{rank}} correspondant en détention ; vous ne pouvez pas en libérer davantage.",
+      "RELEASE_OPPONENT_STOCK_other": "Votre adversaire n'a que {{count}} {{rank}} correspondants en détention ; vous ne pouvez pas en libérer davantage.",
+      "RELEASE_RESPONDER_NO_PROPOSER_RANK": "Le proposant n'a libéré aucun {{rank}} ; vous ne pouvez pas en libérer.",
+      "RELEASE_RESPONDER_OVER_PROPOSER_one": "Le proposant n'a libéré qu'un seul {{rank}} ; vous ne pouvez pas en libérer davantage.",
+      "RELEASE_RESPONDER_OVER_PROPOSER_other": "Le proposant n'a libéré que {{count}} {{rank}} ; vous ne pouvez pas en libérer davantage.",
+      "DENIED_BOARD_ONLY": "Jouez un coup sur le plateau.",
+      "AFTER_EXCHANGE_BOARD": "Les placements de l'échange sont terminés. Jouez votre coup sur le plateau.",
+      "INVALID_MOVE": "Ce coup n'est pas légal.",
+      "NOT_YOUR_PIECE": "Ce n'est pas votre pièce.",
+      "WAIT_OPPONENT": "Attendez votre adversaire.",
+      "LABEL_PRISON_YARD": "Cour de la prison",
+      "LABEL_HOSPITAL_GROUNDS": "Terrain de l'Hôpital",
+      "LABEL_HOUSE_OF": "Chambre des",
+      "LABEL_COMMONS": "Communes",
+      "LABEL_ALBERT": "Albert",
+      "LABEL_HALL": "Hall",
+      "LABEL_ARENA": "Arène",
+      "LABEL_PRISON": "Prison",
+      "LABEL_HOSPITAL": "Hôpital"
     },
     "sunspot": {
       "OPTIONAL_FLIP": "Vous pouvez valider le coup en l'état, ou retourner en plus une pierre intérieure faisant partie d'un groupe combiné vers votre couleur.",
@@ -4871,6 +4925,7 @@
     "scribe": "Un jeu papier-crayon sur une super-grille 9×9 composée de neuf mini-grilles 3×3. Remportez le plus grand nombre de mini-grilles ou, dans la variante avancée, formez le super-glyphe de plus grande valeur grâce à vos victoires.",
     "selfo": "Un jeu de connexion sur un plateau hexagonal. Chaque joueur commence avec le même nombre de pièces dispersées au hasard, et à votre tour, vous glissez une pièce vers une case vide adjacente. Le premier joueur à rassembler toutes ses pièces en un seul groupe gagne.",
     "sentinel": "Un jeu de vigie utilisant un mécanisme de semailles avec des piles. Un jeu de vigie est un jeu dans lequel une position du plateau doit toujours avoir une ligne de vue sur une partie ou la totalité des pièces du joueur. Dans Sentinel, les joueurs doivent voir le centre du plateau à la fin de chacun de leurs tours.",
+    "serpent": "Annihilation sans nulle sur un plateau hexagonal : placez des pierres isolées ou faites glisser des serpents le long de chemins de survie pour capturer les groupes ennemis morts.",
     "shapechess": "Shape Chess est un jeu dans lequel les joueurs utilisent leurs pièces pour créer des formes à symétrie axiale. À l'aide de trois types d'actions (placements, sauts, poussées), les joueurs visent à créer des groupes symétriques d'au moins six pièces, marquant plus de points pour les groupes plus grands.",
     "shifty": "Un jeu de connexion où vous placez soit une pièce de manière orthogonale adjacente à une pièce amie, soit vous déplacez l'une de vos pièces de manière orthogonale adjacente à une pièce amie, par un déplacement de reine d'échecs, vers un emplacement qui n'est pas orthogonalement adjacent à d'autres pièces amies. Les coupes croisées sont interdites. Le joueur qui forme un chemin orthogonal ou diagonal reliant ses deux côtés gagne.",
     "siegeofj": "Placez des cartes, représentant des armées, pour exercer une pression sur des segments du mur autour de la cité de Jacynth. Exercez le plus de pression sur le plus de segments pour gagner.",
@@ -4901,6 +4956,7 @@
     "streetcar": "Il est interdit par la loi de construire des logements ou des transports dans ce quartier aisé. Supprimez les limites de logements unifamiliaux pour permettre aux citoyens de construire, rendant le quartier plus abordable et diversifié. Connectez ensuite les nouveaux bâtiments avec des lignes de tramway de votre couleur pour marquer des points.",
     "strings": "Les joueurs choisissent simultanément une ficelle à tirer, déplaçant, séparant et fusionnant des piles de pièces de monnaie. Le gagnant est le premier à amener cinq pièces sur ses cases de départ. C'est vous qui tirez les ficelles ? Ou est-ce votre adversaire qui tire les vôtres ?",
     "subdivision": "Vous êtes un promoteur immobilier en compétition avec d'autres pour développer un nouveau lotissement. L'endroit où vous construisez est quelque peu restreint, et ce qui est construit à côté de vous affecte votre valeur. Réduisez la valeur de vos concurrents tout en maximisant la vôtre.",
+    "suffragetto": "Un affrontement de 1907 entre Suffragettes et la Police : s'infiltrer dans la Chambre des communes ou l'Albert Hall tout en arrêtant l'opposition.",
     "sunspot": "Formez une boucle en plaçant des pierres et en retournant des sous-groupes.",
     "surmount": "Un jeu d'exnihilation dans lequel les grands groupes détruisent les plus petits.",
     "susan": "Dans Susan, le but est d'encercler n'importe quelle pièce adverse avec d'autres pièces. À votre tour, vous pouvez placer une pièce ou faire glisser une pièce vers une case adjacente vide. Si les deux joueurs ont une pierre encerclée simultanément, le joueur qui vient de jouer son tour perd. La partie se termine par une égalité si les deux joueurs ont effectué trois glissements consécutifs chacun.",
@@ -5198,6 +5254,7 @@
     "scribe": "Scribe",
     "selfo": "Selfo",
     "sentinel": "Sentinel",
+    "serpent": "Serpent",
     "shapechess": "Shape Chess",
     "shifty": "Shifty",
     "siegeofj": "Siege of Jacynth",
@@ -5228,6 +5285,7 @@
     "streetcar": "Streetcar Suburb",
     "strings": "Pulling Strings",
     "subdivision": "Subdivision",
+    "suffragetto": "Suffragetto",
     "sunspot": "Sunspot",
     "surmount": "Surmount",
     "susan": "Susan",
@@ -5364,6 +5422,7 @@
     "scribe": "Le tableau de référence des glyphes est affiché dans la marge de gauche. Un point indique le dernier coup de chaque joueur. Lorsqu'une mini-grille est remplie, les points de glyphe sont comptabilisés et le score le plus élevé remporte cette grille (en cas d'égalité, la victoire revient au joueur qui l'a complétée).",
     "selfo": "La position de départ est aléatoire : les pièces des deux joueurs sont dispersées sur le plateau, sans qu'aucune pièce ne soit déjà encerclée, qu'aucun joueur ne soit déjà connecté et sans victoire immédiate pour le premier joueur.\n\nÀ votre tour, déplacez l'une de vos pièces vers une case vide adjacente. Vous gagnez en vous déplaçant de sorte que toutes vos pièces forment un groupe unique de pièces mutuellement adjacentes ; seul le joueur qui vient de jouer peut gagner de cette façon. Un joueur qui n'a aucun coup légal perd.\n\nUne pièce est _encerclée_ lorsque vos pièces ne peuvent pas toutes s'atteindre via des cases non occupées par votre adversaire, car les pièces adverses et le bord du plateau en isolent certaines. Si, après un coup, les deux joueurs ont des pièces encerclées, aucun ne pourra jamais se connecter et la partie est nulle. Avec la variante **Sans encerclement**, un coup qui encerclerait une pièce adverse n'est pas autorisé, à moins que ce coup ne gagne immédiatement la partie.\n\nLe second joueur peut utiliser la règle du gâteau pour échanger les rôles après le premier coup.",
     "sentinel": "Les jeux de vigilance (Vigil Games) sont une catégorie de jeux de stratégie dans lesquels les joueurs doivent maintenir une ligne de vue ininterrompue entre leurs pièces et un point ou une région de référence désigné sur le plateau. Le premier jeu de vigilance répertorié est Kastellet en 1892.\n\nSentinel est un jeu de vigilance où les joueurs doivent toujours conserver au moins une ligne de vue vers le centre du plateau. Sentinel est le deuxième jeu abstrait de ce genre (après plus de 130 ans !), combinant des ludèmes classiques de déplacement et de capture avec un contrôle permanent par ligne de vue de la case centrale.\n\nLe jeu mêle déplacement vers l'avant et égrenage de piles, ce qui constitue le seul moyen pour les armées d'augmenter leur taille.",
+    "serpent": "Les groupes de serpents sont des chaînes linéaires (ou des œufs isolés). Après chaque coup, les groupes morts sont retirés. Une fois que vous avez capturé des pierres ennemies, vous ne pouvez plus placer ; votre adversaire peut toujours placer jusqu'à ce qu'il capture.",
     "shapechess": "Shape Chess, 形棋 (jeu de plateau de formes), a été conçu vers 2010 par 日出 (Richu) de Guangzhou, en Chine. Le jeu a évolué vers sa forme actuelle après des années de perfectionnement au sein de la communauté chinoise de création de jeux (citation de Kanare_Abstract). Il ne s'agit pas d'un jeu de type Échecs, mais d'un jeu utilisant un concept très original en obligeant les joueurs à construire des formes présentant une symétrie axiale. Cette implémentation comprend plusieurs tailles de plateau, ainsi que différents scores de victoire pour les joueurs qui préfèrent des parties plus courtes ou plus longues.",
     "siegeofj": "Plus d'informations sur le système Decktet sont disponibles sur le [site officiel de Decktet](https://www.decktet.com). Les cartes dans la main des joueurs sont cachées aux spectateurs, et elles sont cachées aux adversaires jusqu'à ce que la pioche soit vide, moment auquel les joueurs disposent d'une information parfaite et où les mains sont révélées.",
     "skisma": "Une pierre est encerclée lorsque, à cause d'un seul groupe adverse, elle peut atteindre moins de la moitié des cases du bord. Les chemins peuvent passer par n'importe quelle case sauf les pierres de ce groupe. Vous ne pouvez pas placer une pierre là où elle serait encerclée, sauf si ce coup vous fait gagner. Un joueur sans coup légal perd, y compris lorsque le plateau est plein : quiconque remplit la dernière case gagne, et il n'y a pas de partie nulle. Sur les plateaux carrés, les pierres se connectent en groupes aussi bien en diagonale qu'en orthogonale, mais les chemins ne vont qu'en orthogonale, une chaîne diagonale forme donc un mur.",
@@ -5379,6 +5438,7 @@
     "stapeldammen": "Stapeldammen II est un jeu des années 1960 conçu par Tim ter Kuile. Il s'agit d'un jeu de la famille de dames Bashni. [Bashni](https://boardgamegeek.com/boardgame/36550/bashni), datant de 1875, est le premier jeu à utiliser de véritables piles (les dames aux dames ne sont pas des piles). Ce concept est devenu célèbre avec le très connu [Lasca](https://play.abstractplay.com/games/lasca) de 1911. Stapeldammen est l'un des jeux de cette lignée et constitue sans doute l'un de ses meilleurs designs. C'est aussi l'un des jeux qui a influencé Christian Freeling et Ed van Zon lors de la création d'[Emergo](https://play.abstractplay.com/games/emergo).",
     "stigmergy": "Vous contrôlez un espace si plus de la moitié des lignes de vue menant à celui-ci se terminent sur une pièce de votre couleur. Votre score est la somme du nombre de pièces de votre couleur sur le plateau et du nombre d'espaces vides que vous contrôlez, plus un bonus de komi et un bonus de bouton. Le bouton est utilisé lorsque la valeur du komi plus le nombre d'espaces sur le plateau est pair, et tout joueur peut passer son tour et réclamer le bouton s'il n'a pas encore été réclamé. La partie se termine lorsque les deux joueurs passent successivement, mais réclamer le bouton ne compte pas. Les joueurs ne peuvent pas passer tant que la totalité du plateau n'est pas occupée ou contrôlée.",
     "stiletto": "Un stylet représente une option pour un double coup. Stiletto est un jeu de 2003 de la famille du Gomoku, où les joueurs tentent d'aligner cinq pièces. La différence principale est que le second joueur (traditionnellement Blanc) commence avec un stylet. Cela permet de compenser le fort avantage initial de Noir. Lorsque les joueurs utilisent le stylet, ils le passent à l'adversaire.\n\nEn termes de « puissance » disponible pour les joueurs, cette variante se situe entre Gomoku et Connect6. Le fait que le pouvoir de jouer deux pierres ne soit pas partagé ajoute de la tension au jeu.\n\nLa variante **Open-4** rend illégale la création d'un 4-ouvert avec les deux pierres du stylet, ce qui retire une partie de la puissance du stylet.\n\n_Stiletto_, de l'italien, est une petite dague effilée avec une lame longue et étroite conçue principalement pour frapper d'estoc.",
+    "suffragetto": "Échange de prisonniers : lorsqu'au moins douze captifs se trouvent en Prison et à l'Hôpital, l'un ou l'autre joueur peut proposer un échange N (1 à 6). L'adversaire accepte ou refuse ; en cas de refus, le proposant doit jouer un coup normal sur le plateau. En cas d'acceptation, le proposant déplace N captifs de la détention vers la zone de préparation ; pour chaque rang, il ne peut pas en libérer plus que ce que l'adversaire a encore en détention. L'adversaire déplace N captifs de la détention avec la combinaison de membres du rang de son choix, mais ne peut pas libérer de leader à moins que le proposant n'ait libéré au moins un leader, et ne peut pas libérer plus de leaders que le proposant n'en a libérés (ne libérer aucun leader est autorisé). Le proposant joue un coup normal sur le plateau une fois que les deux parties ont terminé. Aucun échange n'est possible tant que les cours de préparation (en dehors des emplacements de détention) sont occupées.",
     "swarm": "Swarm est un jeu qui utilise des captures de piles forcées pour créer le plus grand groupe possible sur un petit plateau. Ce jeu est conçu pour offrir un nombre solide de coups pour de petites tailles de plateau (une partie en Base-3 prend environ 60 coups, et une partie en Base-4 prend environ 120 coups). Swarm a été conçu par Kanare Kato en 2026.",
     "synapse": "Synapse a été proposé pour la première fois vers 1970 par Pierre Berloquin. Ce jeu se joue sur un plateau 4x4 avec 15 pierres de chacune des deux couleurs. Chaque joueur choisit une à trois allumettes de la même couleur et les place dans la case suivante, où la couleur définit la direction verticale ou horizontale. Le plateau ne pouvait pas contenir plus de 25 pierres au total. Plus tard, en 1976, une variante du même auteur utilise des allumettes homogènes dont la tête définit la direction. La version actuellement implémentée repose sur ce principe, en utilisant des Looney Pyramids. Il s'agit d'un plateau plus grand avec plus de pièces, proposé en 2005 par Joseph Kisenwether.",
     "tablero": "Lorsque c'est votre tour, vous verrez les dés avec lesquels vous devez jouer, mais une fois votre coup terminé, les dés seront relancés. L'exploration n'est pas utile car le tirage des dés n'est finalisé qu'après la validation du coup. Lorsque vous remontez l'historique de la partie, les dés que vous voyez sont ceux du tour *suivant*. Les dés utilisés pour faire le coup que vous observez sont affichés sous le plateau.\n\nBien que la plupart des coups puissent être effectués de manière univoque par de simples clics, un bouton est parfois plus utile. Les boutons Placer, Prendre et Bousculer à gauche du plateau sont là si vous en avez besoin.",
@@ -5907,6 +5967,12 @@
       "hide-highlights": {
         "description": "Ne pas mettre en surbrillance les régions revendiquées.",
         "name": "Masquer les surbrillances"
+      }
+    },
+    "serpent": {
+      "hide-survival-paths": {
+        "name": "Masquer les chemins de survie",
+        "description": "Afficher uniquement les destinations de déplacement, sans les marqueurs de lignes de chemin de survie."
       }
     },
     "skisma": {
@@ -9343,6 +9409,20 @@
     "sentinel": {
       "#board": {
         "name": "Plateau 9x9"
+      }
+    },
+    "serpent": {
+      "hex-4": {
+        "name": "Taille hex 4",
+        "group": "plateau"
+      },
+      "#board": {
+        "name": "Hex taille 5",
+        "group": "plateau"
+      },
+      "hex-6": {
+        "name": "Taille hex 6",
+        "group": "plateau"
       }
     },
     "shapechess": {

@@ -259,7 +259,7 @@
       "default": "{{player}} kaptis stakon ĉe {{where}}."
     },
     "EOG": {
-      "score": "{{player}} gajnas kun la plej multe da kaptitaj stakoj.",
+      "score": "{{player}} gajnas kun la plej multaj kaptitaj stakoj.",
       "score_log": "{{player}} gajnas kun {{count}} kaptitaj stakoj.",
       "tiebreak": "{{player}} gajnas laŭ la regulo por rompi egalon.",
       "stack6": "{{player}} gajnas kompletigante stakon de ses.",
@@ -651,7 +651,7 @@
       "skipped": "{{player}} ne havis permesitan movon kaj preterpasis."
     },
     "EOG": {
-      "score": "{{player}} gajnas kun la plej multe da kontrolataj pecoj.",
+      "score": "{{player}} gajnas kun la plej multaj kontrolataj pecoj.",
       "score_log": "{{player}} gajnas kun {{count}} kontrolataj pecoj.",
       "tie": "La ludo estas remiza — ambaŭ ludantoj kontrolas la saman nombron da pecoj.",
       "tie_log": "La ludo estas remiza kun po {{count}} kontrolataj pecoj."

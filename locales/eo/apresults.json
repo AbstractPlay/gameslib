@@ -75,9 +75,13 @@
     "EOG": {
       "consecutive_passes": "La ludo finiĝis, ĉar ambaŭ ludantoj sinsekve preterpasis.",
       "default": "La ludo finiĝis.",
+      "elimination": "La ludo finiĝis ĉar unu ludanto estis eliminita.",
+      "breakthrough": "La ludo finiĝis ĉar ludanto trabreĉis ĝis la celo.",
       "material": "La ludo finiĝis, ĉar ambaŭ ludantoj havas nesufiĉan materialon.",
+      "repetition": "La ludo finiĝis ĉar la sama pozicio okazis plurfoje kun la sama ludanto.",
       "repetition_one": "La ludo finiĝis, ĉar la sama pozicio reokazis kun la sama ludanto movonta.",
       "repetition_other": "La ludo finiĝis, ĉar la sama pozicio okazis {{count}} fojojn kun la sama ludanto movonta.",
+      "repetition_positional": "La ludo finiĝis ĉar la sama pozicio okazis plurfoje.",
       "repetition_positional_one": "La ludo finiĝis, ĉar la sama pozicio reokazis.",
       "repetition_positionas_other": "La ludo finiĝis, ĉar la sama pozicio okazis {{count}} fojojn.",
       "stalemate": "La ludo finiĝis, ĉar unu ludanto ne plu havas movojn.",
@@ -118,6 +122,7 @@
     },
     "PASS": {
       "forced": "{{player}} estis devigita preterpasi.",
+      "keep": "{{player}} konservis sian koloron.",
       "pie": "{{player}} akceptis la komioferton kaj plu ludos kiel la dua.",
       "simple": "{{player}} preterpasis.",
       "tiebreaker": "{{player}} preterpasis kaj gajnis la egalecrompon."
@@ -196,6 +201,30 @@
     "WINNERS_one": "La jena ludanto gajnis: {{winners}}.",
     "WINNERS_other": "La jenaj ludantoj gajnis: {{winners}}."
   },
+  "agofmars": {
+    "DECKDRAW": {
+      "default": "{{player}} prenis el la sako piramidon {{colour}}{{count}}."
+    },
+    "MOVE": {
+      "default": "{{player}} movis piramidon de {{from}} al {{to}}."
+    },
+    "OBJECTIVES": {
+      "default": "{{player}} elektis siajn celojn."
+    },
+    "OBJECTIVE_SWAP": {
+      "default": "{{player}} interŝanĝis la celajn multiplikantojn {{columnA}} kaj {{columnB}}."
+    },
+    "PASS": {
+      "noObjSwap": "{{player}} ne interŝanĝis celojn."
+    },
+    "PLACE": {
+      "default": "{{player}} metis piramidon {{colour}}{{count}} ĉe {{where}}."
+    },
+    "SWAP": {
+      "board": "{{player}} interŝanĝis {{colour1}}{{size1}} ĉe {{cell1}} kaj {{colour2}}{{size2}} ĉe {{cell2}}.",
+      "board_cells": "{{player}} interŝanĝis la piramidojn ĉe {{cell1}} kaj {{cell2}}."
+    }
+  },
   "logger": {
     "ADD": {
       "default": "La arbo ĉe {{where}} kreskis je unu stadio."
@@ -210,6 +239,32 @@
       "logger": "{{player}} metis sian hakiston ĉe {{where}}.",
       "plant": "{{player}} plantis arbeton ĉe {{where}}.",
       "spawn": "Nova arbeto ekkreskis ĉe {{where}}."
+    }
+  },
+  "lyngk": {
+    "COLOUR": {
+      "1": "ruĝo",
+      "2": "bluo",
+      "3": "verdo",
+      "4": "flavo",
+      "5": "purpuro"
+    },
+    "CLAIM": {
+      "default": "{{player}} okupis la koloron {{colourName}}."
+    },
+    "MOVE": {
+      "default": "{{player}} movis {{cells}}."
+    },
+    "CAPTURE": {
+      "default": "{{player}} kaptis stakon ĉe {{where}}."
+    },
+    "EOG": {
+      "score": "{{player}} gajnas kun la plej multe da kaptitaj stakoj.",
+      "score_log": "{{player}} gajnas kun {{count}} kaptitaj stakoj.",
+      "tiebreak": "{{player}} gajnas laŭ la regulo por rompi egalon.",
+      "stack6": "{{player}} gajnas kompletigante stakon de ses.",
+      "stack6_tiebreak": "{{player}} gajnas kun poentaro {{count}} por rompi egalon.",
+      "draw": "La ludo estas remiza."
     }
   },
   "magnate": {
@@ -251,6 +306,20 @@
       "default": "{{player}} forigis ligilon ĉe {{where}}."
     }
   },
+  "tzaar": {
+    "PLACE": {
+      "default": "{{player}} metis pecon {{piece}} ĉe {{where}}."
+    },
+    "MOVE": {
+      "capture": "{{player}} moviĝis de {{from}} al {{to}}, kaptante pecon {{piece}}.",
+      "strengthen": "{{player}} plifortigis de {{from}} al {{to}}.",
+      "pass": "{{player}} preterpasis la duan agon."
+    },
+    "EOG": {
+      "types": "{{player}} gajnas — la kontraŭulo ne plu havas ĉiujn tri tipojn de pecoj sur la tabulo.",
+      "immobilize": "{{player}} gajnas — la kontraŭulo ne povas fari devigan kapton."
+    }
+  },
   "cifra": {
     "AFFILIATE": {
       "db": "{{player}} elektis ludi per la malhelaj pecoj el la supra vico.",
@@ -289,7 +358,9 @@
     },
     "DESTROY": {
       "default": "{{colour}} {{what}} estis kaptita en kaptilo ĉe {{where}}."
-    }
+    },
+    "ROLL_one": "La ĵetkubo de {{player}} montras 1: unu paŝo dum ĉi tiu vico.",
+    "ROLL_other": "La ĵetkubo de {{player}} montras {{count}}: ĝis {{count}} paŝoj dum ĉi tiu vico."
   },
   "biscuit": {
     "ANNOUNCE": {
@@ -340,6 +411,11 @@
     },
     "SWAP": {
       "default": "{{player}} interŝanĝis {{what}} el la bazaro kontraŭ {{with}} ĉe {{where}}."
+    }
+  },
+  "dodo": {
+    "EOG": {
+      "immobilize": "{{player}} ne havas permesitan movon kaj gajnas la ludon."
     }
   },
   "elOso": {
@@ -488,6 +564,19 @@
       "no_formation": "neniu formacio"
     }
   },
+  "selfo": {
+    "EOG": {
+      "mutual_enclosure": "La ludo finiĝis per remizo ĉar ambaŭ ludantoj havas enfermitajn pecojn kaj neniu el ili iam povos konektiĝi."
+    }
+  },
+  "serpent": {
+    "PLACE": {
+      "default": "{{player}} metis pecon ĉe {{where}}."
+    },
+    "EOG": {
+      "annihilate": "Ĉiuj serpentoj de la kontraŭulo estis forigitaj."
+    }
+  },
   "stawvs": {
     "ANNOUNCE": {
       "default": "{{player}} ne povis movi kaj devas de nun preterpasi. La pecoj de tiu ludanto restas sur la jenaj piramidoj: {{pyramids}}."
@@ -553,6 +642,21 @@
       "and": "kaj"
     }
   },
+  "dvonn": {
+    "REMOVE": {
+      "isolated_one": "1 stako estis forigita ĉar ĝi perdis kontakton kun DVONN.",
+      "isolated_other": "{{count}} stakoj estis forigitaj ĉar ili perdis kontakton kun DVONN."
+    },
+    "PASS": {
+      "skipped": "{{player}} ne havis permesitan movon kaj preterpasis."
+    },
+    "EOG": {
+      "score": "{{player}} gajnas kun la plej multe da kontrolataj pecoj.",
+      "score_log": "{{player}} gajnas kun {{count}} kontrolataj pecoj.",
+      "tie": "La ludo estas remiza — ambaŭ ludantoj kontrolas la saman nombron da pecoj.",
+      "tie_log": "La ludo estas remiza kun po {{count}} kontrolataj pecoj."
+    }
+  },
   "bao": {
     "BLOCK": {
       "default": "La kavo {{pit}} estas en kutakatia (blokita)."
@@ -564,6 +668,13 @@
     },
     "MOVE": {
       "default": "Komenca direkto de movado: {{direction}}."
+    }
+  },
+  "bashni": {
+    "EOG": {
+      "stagnation": "La ludo finiĝis per remizo ĉar la pozicio stagnis.",
+      "stagnation_log": "La ludo finiĝis per remizo ĉar la nombro kaj konsisto de la pecoj restis senŝanĝaj dum {{count}} sinsekvaj movoj.",
+      "repetition": "La ludo finiĝis ĉar la sama pozicio okazis tri fojojn kun la sama ludanto."
     }
   },
   "veletas": {
@@ -613,7 +724,8 @@
       "singletons_other": "{{player}} alproprigis la restantajn {{count}} pecojn sur sia koloro."
     },
     "EOG": {
-      "singletons": "La ludo finiĝis, ĉar ĉiuj ĉeloj enhavas nur unuopajn pecojn."
+      "singletons": "La ludo finiĝis, ĉar ĉiuj ĉeloj enhavas nur unuopajn pecojn.",
+      "repetition": "La ludo finiĝis ĉar la sama pozicio de la tabulo ripetiĝis."
     },
     "TAKE": {
       "col_one": "{{player}} kolektis 1 pecon el la kolumno {{col}}.",
@@ -631,6 +743,34 @@
   "circleOfLife": {
     "CAPTURE_one": "{{player}} formanĝis la kontraŭulan specion {{prey}} ({{count}} ŝtono) ĉe {{where}}.",
     "CAPTURE_other": "{{player}} formanĝis la kontraŭulan specion {{prey}} ({{count}} ŝtonoj) ĉe {{where}}."
+  },
+  "clearpath": {
+    "EOG": {
+      "cutoff": "{{player}} gajnas per izolado.",
+      "cutoff_log": "{{player}} ne plu havas iun ajn eblan konekton, do {{winner}} ne estas haltigebla. La streketita linio montras unu el la eblaj konektoj ankoraŭ malfermitaj al {{winner}}."
+    }
+  },
+  "colorfield": {
+    "PLACE": {
+      "segment": "{{player}} desegnis la segmenton {{where}}.",
+      "connector": "{{player}} formis la konektilon {{where}}."
+    },
+    "CLAIM": {
+      "region_one": "{{player}} okupis regionon de {{count}} kvadrato, ĉirkaŭitan de {{red}} ruĝaj segmentoj kaj {{blue}} bluaj segmentoj.",
+      "region_other": "{{player}} okupis regionon de {{count}} kvadratoj, ĉirkaŭitan de {{red}} ruĝaj segmentoj kaj {{blue}} bluaj segmentoj.",
+      "cubes_one": "{{player}} okupis volumenon de {{count}} kubo kun {{red}} ruĝaj segmentoj kontraŭ {{blue}} bluaj.",
+      "cubes_other": "{{player}} okupis volumenon de {{count}} kuboj kun {{red}} ruĝaj segmentoj kontraŭ {{blue}} bluaj.",
+      "units_one": "{{player}} okupis volumenon de {{count}} unuo kun {{red}} ruĝaj segmentoj kontraŭ {{blue}} bluaj.",
+      "units_other": "{{player}} okupis volumenon de {{count}} unuoj kun {{red}} ruĝaj segmentoj kontraŭ {{blue}} bluaj."
+    },
+    "PASS": {
+      "skipped": "{{player}} ne havis disponeblan movon, do la vico estis preterlasita."
+    },
+    "EOG": {
+      "squares": "{{player}} posedas pli ol duonon de la kvadratoj.",
+      "cubes": "{{player}} posedas pli ol duonon de la kuboj.",
+      "units": "{{player}} posedas pli ol duonon de la unuoj."
+    }
   },
   "crosshairs": {
     "CAPTURE": {
@@ -675,6 +815,9 @@
     "REMOVE": {
       "opponent": "{{player}} elektis reteni la kontraŭulan vaganton ĉe {{how}} kaj forigis la vaganton ĉe {{where}}.",
       "self": "{{player}} elektis reteni sian propran vaganton ĉe {{how}} kaj forigis la vaganton ĉe {{where}}."
+    },
+    "EOG": {
+      "stalemate": "La ludo finiĝis per remizo ĉar ludanto ne povas fari pliajn movojn."
     }
   },
   "fightopia": {
@@ -713,6 +856,18 @@
     "MOVE_one": "{{player}} movis 3×3-pecon, kiu enhavis {{count}} ŝtonon, de {{from}} al {{to}}.",
     "MOVE_other": "{{player}} movis 3×3-pecon, kiu enhavis {{count}} ŝtonojn, de {{from}} al {{to}}."
   },
+  "gipf": {
+    "MOVE": {
+      "push": "{{player}} puŝis de {{from}} al {{to}}."
+    },
+    "CAPTURE": {
+      "rowSummary": "{{player}} kaptis pecojn el la jenaj ĉeloj: {{cells}}. Inter ili estis {{ownCount}} propraj pecoj kaj {{enemyCount}} malamikaj pecoj."
+    },
+    "EOG": {
+      "reserve": "{{player}} gajnas ĉar la kontraŭulo ne havas rezervon.",
+      "gipf": "{{player}} gajnas ĉar la kontraŭulo ne havas GIPF-pecon sur la tabulo."
+    }
+  },
   "hens": {
     "CAPTURE": {
       "chick": "{{player}} kaptis kokidon ĉe {{where}}.",
@@ -725,6 +880,22 @@
     },
     "MOVE": {
       "king": "{{player}} movis la reĝon de {{from}} al {{to}}."
+    },
+    "EOG": {
+      "repetition": "La ludo finiĝis ĉar la sama pozicio okazis tri fojojn kun la sama ludanto."
+    }
+  },
+  "hinge": {
+    "MOVE": {
+      "default": "{{player}} svingis de {{from}} al {{to}}."
+    },
+    "CONVERT": {
+      "default_one": "{{player}} renversis la pecon ĉe {{where}}.",
+      "default_other": "{{player}} renversis pecojn ĉe {{where}}."
+    },
+    "EOG": {
+      "annihilate": "Ĉiuj ĵetonoj de la kontraŭulo estis kaptitaj.",
+      "immobilize": "La kontraŭulo ne havas permesitan movon."
     }
   },
   "lasca": {
@@ -786,10 +957,26 @@
       "default": "{{player}} pafis per katapulto de {{from}} al {{to}}."
     }
   },
+  "muster": {
+    "PLACE": {
+      "default": "{{player}} metis diskon ĉe {{where}}."
+    },
+    "MOVE": {
+      "jump": "{{player}} saltis de {{from}} al {{to}}."
+    },
+    "EOG": {
+      "unify": "{{player}} unuigis ĉiujn diskojn sur la tabulo kaj ne povas meti alian.",
+      "trap": "{{player}} kaptiligis parton de la armeo de la kontraŭulo."
+    }
+  },
   "onyx": {
     "CAPTURE": {
       "default": "Paro da pecoj kaptiĝis ĉe {{where1}} kaj {{where2}}."
     }
+  },
+  "oonpia": {
+    "CAPTURE_one": "{{player}} kaptis 1 ŝtonon.",
+    "CAPTURE_other": "{{player}} kaptis {{count}} ŝtonojn."
   },
   "orb": {
     "CAPTURE": {
@@ -811,16 +998,52 @@
       "23": "{{player}} promociis sferoidon al globo ĉe {{where}}."
     }
   },
+  "outbound": {
+    "CAPTURE": {
+      "flip_one": "{{player}} renversis la ŝtonon de la defendanto ĉe {{where}}.",
+      "flip_other": "{{player}} renversis {{count}} ŝtonojn de la defendanto: {{where}}."
+    },
+    "CLAIM": {
+      "white": "{{player}} deklaris, ke la ĉasisto povas haltigi la defendanton, kaj ludas kiel la ĉasisto."
+    },
+    "EOG": {
+      "edge": "La ludo finiĝis ĉar la reĝo atingis la randon de la tabulo.",
+      "trapped": "La ludo finiĝis ĉar la reĝo ne havas spirpunktojn kaj ne povas kreski."
+    }
+  },
   "owlman": {
     "CAPTURE": {
       "approach": "{{player}} fortimigis la helpanton ĉe {{where}} el la arbaro.",
       "replacement": "{{player}} formanĝis la pecon ĉe {{where}}."
+    },
+    "EOG": {
+      "daybreak": "La ludo finiĝis ĉar tagiĝis antaŭ ol la Strighomo estis kaptiligita.",
+      "discovered": "La ludo finiĝis ĉar la Doktoro estis malkovrita.",
+      "doc_killed": "La ludo finiĝis ĉar la Doktoro estis kaptita.",
+      "no_helpers": "La ludo finiĝis ĉar ĉiuj helpantoj de la Doktoro estis kaptitaj.",
+      "trapped": "La ludo finiĝis ĉar la Strighomo ne povis moviĝi."
     }
   },
   "pente": {
     "CAPTURE": {
       "default": "{{player}} kaptis {{count}} pecojn.",
       "self": "{{player}} kaptis {{count}} proprajn pecojn."
+    }
+  },
+  "petrary": {
+    "STEP": {
+      "stack": "{{player}} movis stakon de {{from}} al {{to}}."
+    },
+    "STACK": {
+      "default": "{{player}} stakigis {{what}} de {{from}} sur la soldaton ĉe {{to}}."
+    },
+    "LAUNCH": {
+      "default": "{{player}} ĵetis soldaton de {{from}} kaj trafis la malamikan pecon {{what}} ĉe {{to}}."
+    },
+    "EOG": {
+      "sovereign": "La ludo finiĝis ĉar regnestro estis trafita.",
+      "farrow": "La ludo finiĝis ĉar regnestro komencis sian vicon sur la malproksima vico.",
+      "consecutive_passes": "La ludo finiĝis per remizo ĉar ambaŭ ludantoj preterpasis sinsekve."
     }
   },
   "reversi": {
@@ -870,7 +1093,8 @@
       "encirclement": "La ludo finiĝis, ĉar la defendantoj estas ĉirkaŭitaj.",
       "exit_fort": "La ludo finiĝis, ĉar la defendantoj kreis elirfortikaĵon.",
       "king_captured": "La ludo finiĝis, ĉar la reĝo estis kaptita.",
-      "king_escaped": "La ludo finiĝis, ĉar la reĝo eskapis."
+      "king_escaped": "La ludo finiĝis, ĉar la reĝo eskapis.",
+      "repetition": "La ludo finiĝis ĉar la sama pozicio okazis tri fojojn kun la sama ludanto."
     },
     "MOVE": {
       "default": "{{player}} movis pecon de {{from}} al {{to}}.",
@@ -886,9 +1110,58 @@
       "default": "{{player}} movis pecon de grando {{size}} de {{from}} al {{to}}."
     }
   },
+  "thricewise": {
+    "SELECT": {
+      "default": "{{player}} elektis {{card}}."
+    }
+  },
+  "thuemorsego": {
+    "CAPTURE": {
+      "suicide_one": "{{player}} forigis sian propran ŝtonon per memmortigo.",
+      "suicide_other": "{{player}} forigis {{count}} el siaj propraj ŝtonoj per memmortigo."
+    },
+    "CLAIM": {
+      "attacker": "{{player}} elektis ludi kiel la atakanto."
+    },
+    "DECLARE": {
+      "stones_one": "{{player}} fiksis la handikapon al unu ŝtono.",
+      "stones_other": "{{player}} fiksis la handikapon al {{count}} ŝtonoj.",
+      "komi_one": "{{player}} donis al sia kontraŭulo inversan egaligon de {{count}} poento.",
+      "komi_other": "{{player}} donis al sia kontraŭulo inversan egaligon de {{count}} poentoj."
+    },
+    "EOG": {
+      "repetition": "La ludo finiĝis per remizo ĉar la sama pozicio okazis kvin fojojn.",
+      "pass_alive": "La ludo finiĝis, ĉar la defendanto formis senkondiĉe vivan ĉenon.",
+      "no_room": "La ludo finiĝis, ĉar la senkondiĉe vivaj ŝtonoj de la atakanto lasas al la defendanto neniun spacon por formi senkondiĉe vivan ĉenon.",
+      "no_moves": "La ludo finiĝis ĉar la ludanto, kies vico estas, ne havas permesitan movon."
+    },
+    "PASS": {
+      "handicap": "{{player}} donis handikapan ŝtonon preterpasante."
+    },
+    "PLACE": {
+      "setup": "{{player}} metis atakantan ŝtonon ĉe {{where}}."
+    },
+    "REMOVE": {
+      "dead_one": "La ŝtono markita kiel morta estis forigita de la tabulo.",
+      "dead_other": "La {{count}} ŝtonoj markitaj kiel mortaj estis forigitaj de la tabulo."
+    },
+    "SELECT": {
+      "marked_one": "{{player}} markis unu ŝtonon kiel mortan.",
+      "marked_other": "{{player}} markis {{count}} ŝtonojn kiel mortajn.",
+      "changed_one": "{{player}} ŝanĝis la markadon: unu ŝtono estas markita kiel morta.",
+      "changed_other": "{{player}} ŝanĝis la markadon: {{count}} ŝtonoj estas markitaj kiel mortaj.",
+      "cleared": "{{player}} forviŝis la markadon: neniu ŝtono estas markita kiel morta.",
+      "locked": "La markado de mortaj ŝtonoj finiĝis: neniu ŝtono estas markita kiel morta, kaj preterpasoj ne havas markadon por la resto de la ludo."
+    }
+  },
   "tricouleur": {
     "CAPTURE": {
       "default": "{{count}} pecoj ŝanĝis koloron."
+    },
+    "EOG": {
+      "elimination": "La ludo finiĝis ĉar la pecoj de unu ludanto estis eliminitaj.",
+      "full_board": "La ludo finiĝis ĉar la tabulo estas plena.",
+      "repetition": "La ludo finiĝis ĉar la sama pozicio okazis tri fojojn kun la sama ludanto."
     },
     "MOVE": {
       "duplicate": "{{player}} duobligis pecon de {{from}} al {{to}}.",
@@ -899,6 +1172,9 @@
     "CAPTURE": {
       "default": "{{player}} kaptis stakon de grando {{count}} ĉe {{where}}.",
       "self": "{{player}} plifortigis stakon de grando {{count}} ĉe {{where}}."
+    },
+    "FOG_STACK_LOST": {
+      "default": "Via stako de grandeco {{count}} ĉe {{where}} estis kaptita."
     },
     "PLACE": {
       "default": "{{player}} metis stakon de grando {{count}} ĉe {{where}}."
@@ -915,6 +1191,11 @@
   "exxit": {
     "CLAIM": {
       "default": "{{player}} alproprigis la randan spacon ĉe {{where}}."
+    }
+  },
+  "fanorona": {
+    "EOG": {
+      "repetition": "La ludo finiĝis ĉar la sama pozicio okazis kvar fojojn kun la sama ludanto."
     }
   },
   "fnap": {
@@ -937,7 +1218,17 @@
       "default": "{{player}} influis ĉe {{where}}."
     }
   },
+  "kachit": {
+    "EOG": {
+      "invasion": "La ludo finiĝis ĉar reĝa peco invadis la kontraŭan palacon.",
+      "regicide": "La ludo finiĝis ĉar reĝa peco estis kaptita."
+    }
+  },
   "meg": {
+    "EOG": {
+      "countdown": "La ludo finiĝis ĉar la inversa nombrado atingis nulon.",
+      "goal": "La ludo finiĝis ĉar ludanto trafis golejon."
+    },
     "CLAIM": {
       "default": "{{player}} prenis la pilkon kaj metis ĝin ĉe {{where}}."
     },
@@ -966,16 +1257,29 @@
   "bridges": {
     "CONNECT": {
       "default": "{{player}} konstruis ponton inter {{left}} kaj {{right}}."
+    },
+    "EOG": {
+      "double_pass": "La ludo finiĝis ĉar ambaŭ ludantoj preterpasis."
     }
   },
   "pontedd": {
     "CONNECT": {
       "default": "{{player}} metis ponton inter {{left}} kaj {{right}}."
+    },
+    "EOG": {
+      "bridges": "La ludo finiĝis kun egalaj poentaroj kaj insuloj; gajnas la ludanto kun pli da pontoj.",
+      "islands": "La ludo finiĝis kun egala poentaro; gajnas la ludanto kun pli da insuloj.",
+      "score": "La ludo finiĝis kiam ambaŭ ludantoj finis konstrui; gajnas la pli alta poentaro."
     }
   },
   "courtesan": {
     "CONVERT": {
       "default": "La reĝo kaj la korteganino interŝanĝis poziciojn ĉe {{where}}."
+    }
+  },
+  "croda": {
+    "EOG": {
+      "repetition": "La ludo finiĝis ĉar la sama pozicio okazis tri fojojn kun la sama ludanto."
     }
   },
   "moonsquad": {
@@ -992,14 +1296,64 @@
       "default": "{{player}} prenis ercon ({{ore}})."
     }
   },
+  "morelli": {
+    "CONVERT": {
+      "default_one": "{{player}} konvertis la pecon ĉe {{where}}.",
+      "default_other": "{{player}} konvertis pecojn ĉe {{where}}."
+    },
+    "SET": {
+      "default_one": "{{player}} kompletigis kadron {{frames}}.",
+      "default_other": "{{player}} kompletigis kadrojn {{frames}}."
+    },
+    "CLAIM": {
+      "default": "{{player}} okupis la tronon."
+    },
+    "EOG": {
+      "no_moves": "La ludo finiĝis ĉar la ludanto, kies vico estas, ne havas permesitan movon.",
+      "draw": "La ludo estas remiza; neniu iam okupis la tronon."
+    }
+  },
   "pacru": {
     "CONVERT": {
       "default": "{{player}} konvertis {{where}}."
+    },
+    "EOG": {
+      "last_man_standing": "La ludo finiĝis ĉar nur unu ludanto ankoraŭ havas ĉevrojn sur la tabulo.",
+      "score": "La ludo finiĝis ĉar ludanto atingis la celan poentaron."
     }
   },
   "paintbucket": {
     "CONVERT_one": "{{player}} konvertis 1 pecon ĉe {{where}}.",
     "CONVERT_other": "{{player}} konvertis {{count}} pecojn ekde {{where}}."
+  },
+  "pallanguli": {
+    "CAPTURE": {
+      "default_one": "{{count}} semo estis kaptita ĉe {{pit}}.",
+      "default_other": "{{count}} semoj estis kaptitaj ĉe {{pit}}."
+    },
+    "PASU": {
+      "default": "{{player}} formis pasu ({{count}} semoj) ĉe {{pit}}."
+    },
+    "RESET_FRESH": {
+      "default": "Nova ludo komenciĝis per nova tabulo."
+    },
+    "RESET_REFILL": {
+      "default": "Kavaĵoj estis replenigitaj el la provizejoj; troaj kaj rubaj kavaĵoj transiĝas."
+    },
+    "STALEMATE_CLOCK": {
+      "default": "{{count}} duonmovoj sen kapto aŭ pasu (la rondo finiĝas ĉe 60)."
+    },
+    "STALEMATE_CLOCK_URGENT": {
+      "default_one": "Restas {{remaining}} duonmovo antaŭ ol blokiĝo finas la rondon.",
+      "default_other": "Restas {{remaining}} duonmovoj antaŭ ol blokiĝo finas la rondon."
+    },
+    "STALEMATE_ROUND": {
+      "default": "Neniuj kaptoj dum 60 duonmovoj; la rondo finiĝas kaj la restantaj semoj sur la tabulo iras al la provizejo de la posedanto de ĉiu vico."
+    },
+    "SOW": {
+      "default_one": "{{player}} semis {{count}} semon el {{pit}}.",
+      "default_other": "{{player}} semis {{count}} semojn el {{pit}}."
+    }
   },
   "storisende": {
     "CONVERT": {
@@ -1053,6 +1407,18 @@
       "new": "{{player}} elkovis novan birdon per {{what}}."
     }
   },
+  "eneda": {
+    "CAPTURE": {
+      "default": "{{player}} sufokis ŝtonojn ĉe {{where}}."
+    },
+    "PASS": {
+      "default": "{{player}} prenis pecon de la kontraŭulo el la malliberejo kaj preterpasis.",
+      "pie": "{{player}} akceptis la proponon pri egaligaj poentoj kaj ludas due."
+    },
+    "EOG": {
+      "immobilize": "La kontraŭulo ne havas permesitan vicon."
+    }
+  },
   "evenatodds": {
     "DECKDRAW": {
       "default": "{{player}} tiris kahelon el la kahelprovizo."
@@ -1078,6 +1444,16 @@
       "tentative_choose": "{{player}} elektis la kvinan ŝtonon ĉe {{where}}."
     }
   },
+  "residuel": {
+    "PLACE": {
+      "default": "{{player}} metis pecon ĉe {{where}}."
+    },
+    "CLAIM": {
+      "default_one": "{{player}} okupis areon de {{count}} rombo.",
+      "default_other": "{{player}} okupis areon de {{count}} romboj.",
+      "final_placement_bonus": "{{player}} ricevis unu kroman poenton ĉar {{lastPlayer}} metis la lastan pecon kiel unua ludanto."
+    }
+  },
   "btt": {
     "DELTASCORE": {
       "opponent_gain_one": "Kontraŭulo akiris {{delta}} poenton.",
@@ -1100,6 +1476,7 @@
   },
   "camelot": {
     "EOG": {
+      "breakthrough": "La ludo finiĝis ĉar ludanto movis du el siaj pecoj en la kastelon de la kontraŭulo.",
       "claim_draw_progression": "La ludo finiĝis, ĉar {{player}} postulis remizon laŭ la 50-mova regulo.",
       "claim_draw_repetition": "La ludo finiĝis, ĉar {{player}} postulis remizon pro ripeto."
     },
@@ -1125,7 +1502,9 @@
   "gonnect": {
     "EOG": {
       "cascading_subboard": "{{player}} venkis sur la {{size}}x{{size}}-subtabulo.",
-      "direct_connection": "{{player}} venkis per rekta konekto."
+      "direct_connection": "{{player}} venkis per rekta konekto.",
+      "repetition": "La ludo finiĝis ĉar la sama pozicio de la tabulo ripetiĝis.",
+      "stalemate": "La ludo finiĝis ĉar ludanto ne havas permesitajn movojn."
     }
   },
   "susan": {
@@ -1156,11 +1535,28 @@
     }
   },
   "anache": {
+    "EOG": {
+      "breakthrough": "La ludo finiĝis ĉar ludanto okupis la angulajn kvadratojn de la kontraŭulo.",
+      "stalemate": "La ludo finiĝis ĉar ludanto ne havas permesitajn movojn."
+    },
     "MOVE": {
       "dragon": "{{player}} movis grupon de grando {{count}} per draka movo de {{from}} en la direkto {{dir}}.",
       "dragon_jump": "{{player}} saltigis sian drakon de {{from}} al {{to}}.",
       "knight": "{{player}} movis grupon de grando {{count}} per ĉevala movo de {{from}} en la direkto {{dir}}.",
       "man": "{{player}} movis grupon de grando {{count}} de {{from}} en la direkto {{dir}}."
+    }
+  },
+  "anda": {
+    "CAPTURE": {
+      "default": "{{player}} sufokis ŝtonojn ĉe {{where}}."
+    },
+    "PASS": {
+      "default": "{{player}} prenis pecon de la kontraŭulo el la malliberejo kaj preterpasis.",
+      "pie": "{{player}} akceptis la proponon pri egaligaj poentoj kaj ludas due."
+    },
+    "EOG": {
+      "annihilate": "Ĉiuj grupoj de la kontraŭulo estas forigitaj.",
+      "no_moves": "La ludanto, kies vico estas, ne havas permesitan meton."
     }
   },
   "ataxx": {
@@ -1169,7 +1565,11 @@
       "split": "{{player}} disigis pecon de {{from}} al {{to}}."
     },
     "CAPTURE_one": "1 peco konvertiĝis.",
-    "CAPTURE_other": "{{count}} pecoj konvertiĝis."
+    "CAPTURE_other": "{{count}} pecoj konvertiĝis.",
+    "EOG": {
+      "elimination": "La ludo finiĝis ĉar unu flanko ne plu havas pecojn sur la tabulo.",
+      "repetition": "La ludo finiĝis ĉar la sama pozicio okazis tri fojojn."
+    }
   },
   "byte": {
     "MOVE": {
@@ -1281,6 +1681,10 @@
   "entropy": {
     "PASS": {
       "default": "{{player}} elektis movi neniun pecon dum ĉi tiu vico."
+    },
+    "status": {
+      "ORDER": "Ordo",
+      "CHAOS": "Kaoso"
     }
   },
   "linage": {
@@ -1295,6 +1699,10 @@
   },
   "tablero": {
     "PASS": {
+      "default": "{{player}} puŝetis!",
+      "afterTake": "{{player}} estis devigita preterpasi por ke la preninto povu ludi denove."
+    },
+    "BUMP": {
       "default": "{{player}} puŝetis!"
     },
     "ROLL": {
@@ -1340,9 +1748,30 @@
       "default": "{{player}} metis kahelon ĉe {{where}}."
     }
   },
+  "chameleon": {
+    "EOG": {
+      "annihilation": "La ludo finiĝis ĉar ĉiuj pecoj de unu ludanto estis ekstermitaj.",
+      "full_infiltration": "La ludo finiĝis ĉar ludanto plene enfiltriĝis en la kontraŭan flankon.",
+      "last_minute_infiltration": "La ludo finiĝis ĉar ludanto enfiltriĝis dum la fina meto."
+    }
+  },
   "connecticut": {
     "PLACE": {
       "default": "{{player}} metis triominon ĉe {{where}}."
+    }
+  },
+  "connections": {
+    "EOG": {
+      "loop": "La ludo finiĝis ĉar ludanto kompletigis buklon.",
+      "path": "La ludo finiĝis ĉar ludanto konektis siajn punktojn."
+    }
+  },
+  "counterflow": {
+    "PASS": {
+      "skipped": "{{player}} ne havis disponeblan movon, do la vico estis preterlasita."
+    },
+    "EOG": {
+      "groups": "Ĉiuj grupoj de {{player}} havas almenaŭ unu damludan pecon en la malproksima vico."
     }
   },
   "court": {
@@ -1363,6 +1792,11 @@
     "PLACE": {
       "henge": "{{player}} metis henĝan pecon ĉe {{where}}.",
       "piece": "{{player}} metis pecon ĉe {{where}}."
+    },
+    "EOG": {
+      "henge_last": "La ludo finiĝis ĉar ludanto metis sian lastan henge-pecon.",
+      "no_moves": "La ludo finiĝis, ĉar la ludanto, kies vico estas, ne havas permesitan meton.",
+      "scoring": "La ludo finiĝis ĉar la poenta strio pleniĝis."
     }
   },
   "nex": {
@@ -1400,6 +1834,57 @@
   "siegeofj": {
     "PLACE": {
       "default": "{{player}} metis \"{{what}}\" apud {{where}}."
+    }
+  },
+  "skisma": {
+    "EOG": {
+      "surround": "La ludo finiĝis ĉar malamika ŝtono estis ĉirkaŭita."
+    }
+  },
+  "sleepers": {
+    "EOG": {
+      "morale": "{{player}} gajnis ĉar kontraŭulo estis eliminita pro malkuraĝiĝo.",
+      "capture": "{{player}} gajnis ĉar kontraŭulo estis eliminita per kapto.",
+      "attrition": "{{player}} gajnis ĉar kontraŭulo estis eliminita pro elĉerpiĝo.",
+      "liberation": "{{player}} gajnis per liberigo.",
+      "success": "{{player}} gajnis per sukceso.",
+      "last_opponent": "{{player}} gajnis kiel la lasta ludanto en la ludo."
+    },
+    "RECRUIT": {
+      "default": "{{player}} rekrutis {{agent}} ĉe {{where}}."
+    },
+    "RECRUIT_HIDDEN": {
+      "default": "{{player}} rekrutis dormantan agenton ĉe {{where}}."
+    },
+    "FLIP_WAKE": {
+      "default": "{{player}} renversas {{where}}, malkaŝante {{agent}}."
+    },
+    "FLIP_DOWN": {
+      "default": "{{player}} renversas {{where}} kun la vizaĝo malsupren."
+    },
+    "MOVE_AGENT": {
+      "default": "{{player}} movis {{agent}} de {{from}} al {{to}}."
+    },
+    "CAPTURE_AGENT": {
+      "default": "{{agent}} estis kaptita ĉe {{where}}."
+    },
+    "CAPTURE_HIDDEN": {
+      "default": "Dormanta agento estis kaptita ĉe {{where}}."
+    },
+    "IMMIGRATION_RETURN": {
+      "default": "{{agent}} estis redonita de {{where}}."
+    },
+    "IMMIGRATION_RETURN_HIDDEN": {
+      "default": "Dormanta agento estis redonita de {{where}}."
+    },
+    "DESTROY_AGENTS": {
+      "default": "Agentoj estis detruitaj ĉe {{where}}."
+    },
+    "USE": {
+      "default": "{{player}} uzis {{agent}}."
+    },
+    "SWAP": {
+      "default": "{{player}} interŝanĝis {{where}} kun {{with}}."
     }
   },
   "spire": {
@@ -1444,12 +1929,28 @@
       "park": "{{player}} metis parkon ĉe {{where}}."
     }
   },
+  "suffragetto": {
+    "EXCHANGE": {
+      "offer_one": "{{player}} ofertis interŝanĝi {{count}} paron.",
+      "offer_other": "{{player}} ofertis interŝanĝi {{count}} parojn.",
+      "accept_one": "{{player}} akceptis la interŝanĝon de {{count}} paro.",
+      "accept_other": "{{player}} akceptis la interŝanĝon de {{count}} paroj.",
+      "deny": "{{player}} rifuzis la interŝanĝon de kaptitoj.",
+      "release": "{{player}} liberigis kaptiton de tipo {{rank}} al {{where}}."
+    },
+    "EOG": {
+      "default": "{{player}} metis ses pecojn en la konstruaĵon de la kontraŭulo."
+    }
+  },
   "synapse": {
     "PLACE": {
       "default": "{{player}} metis pecon de grando {{size}} ĉe {{where}}, direktitan al {{dir}}."
     }
   },
   "trax": {
+    "EOG": {
+      "stalemate": "La ludo finiĝis ĉar ĉiuj ludeblaj kaheloj estis uzitaj sen venko (la lasta ludanto, kiu moviĝis, perdas)."
+    },
     "PLACE": {
       "default": "{{player}} metis {{piece}} ĉe {{algebraic}} ({{where}})."
     }
@@ -1478,8 +1979,17 @@
     }
   },
   "cubeo": {
+    "EOG": {
+      "promotion": "La ludo finiĝis ĉar ludanto promociis ĵetkubon al la venka valoro.",
+      "nomoves": "La ludo finiĝis ĉar la ludanto, kies vico estas, ne havas permesitan agon."
+    },
     "PROMOTE": {
       "default": "{{player}} promociis la ĵetkubon ĉe {{where}} de {{from}} al {{to}}."
+    }
+  },
+  "dama": {
+    "EOG": {
+      "repetition": "La ludo finiĝis ĉar la sama pozicio okazis tri fojojn kun la sama ludanto."
     }
   },
   "lielow": {
@@ -1509,6 +2019,31 @@
       "default": "{{player}} movis sian glisilon ĉe {{where}} trans la randon de la tabulo."
     }
   },
+  "go": {
+    "EOG": {
+      "repetition": "La ludo finiĝis ĉar la sama pozicio ripetiĝis (superko)."
+    }
+  },
+  "golomb": {
+    "SELECT": {
+      "default": "{{player}} elektis la pentominon {{what}}."
+    },
+    "PLACE": {
+      "default": "{{player}} metis la pentominon {{what}} ĉe {{where}}."
+    },
+    "REMOVE": {
+      "default": "{{player}} forigis la pentominon {{what}} de la tabulo."
+    },
+    "CAPTURE": {
+      "default": "{{player}} kaptis la pentominon {{what}}."
+    },
+    "SWAP": {
+      "default": "{{player}} preterpasis kaj interŝanĝis manojn."
+    },
+    "EOG": {
+      "repetition": "La ludo finiĝis per remizo ĉar la sama pozicio okazis kvin fojojn kun la sama ludanto movonta."
+    }
+  },
   "guerrilla": {
     "RESET": {
       "default": "{{player}} gajnis la unuan ludon. La dua ludo komenciĝis kun interŝanĝitaj roloj."
@@ -1524,9 +2059,98 @@
       "default": "{{player}} transdonis pilkon de la koloro {{who}} al la kontraŭulo."
     }
   },
+  "squares": {
+    "ANNOUNCE": {
+      "flank": "Estas flanka atako: la defendanto devas retiriĝi se ĝi povas."
+    },
+    "CAPTURE": {
+      "default": "La unuo de {{player}} ĉe {{where}} estis eliminita.",
+      "artillery": "La artilerio de {{player}} ĉe {{where}} estis eliminita.",
+      "cavalry": "La kavalerio de {{player}} ĉe {{where}} estis eliminita.",
+      "infantry": "La infanterio de {{player}} ĉe {{where}} estis eliminita.",
+      "reserve": "{{player}} perdis unuon el sia rezervo.",
+      "reserve_artillery": "{{player}} perdis artilerion el sia rezervo.",
+      "reserve_cavalry": "{{player}} perdis kavalerion el sia rezervo.",
+      "reserve_infantry": "{{player}} perdis infanterion el sia rezervo."
+    },
+    "EOG": {
+      "points": "La ludo finiĝis ĉar unuoj valoraj je dek poentoj estis eliminitaj.",
+      "repetition": "La ludo finiĝis ĉar la sama pozicio okazis tri fojojn.",
+      "reserve": "La ludo finiĝis ĉar unuo eniris la malamikan rezervon.",
+      "stuck": "La ludo finiĝis ĉar ludanto ne povis kompletigi duoblan vicon."
+    },
+    "FIRE": {
+      "default": "La unuo de {{player}} ĉe {{from}} atakis {{to}}.",
+      "artillery": "La artilerio de {{player}} ĉe {{from}} atakis {{to}}.",
+      "cavalry": "La kavalerio de {{player}} ĉe {{from}} atakis {{to}}.",
+      "infantry": "La infanterio de {{player}} ĉe {{from}} atakis {{to}}."
+    },
+    "MOVE": {
+      "advance": "La unuo de {{player}} antaŭeniris de {{from}} al {{to}}.",
+      "advance_artillery": "La artilerio de {{player}} antaŭeniris de {{from}} al {{to}}.",
+      "advance_cavalry": "La kavalerio de {{player}} antaŭeniris de {{from}} al {{to}}.",
+      "advance_infantry": "La infanterio de {{player}} antaŭeniris de {{from}} al {{to}}.",
+      "displaced": "La unuo de {{player}} ĉe {{from}} estis elpuŝita de la retiriĝanta kavalerio kaj retroiris al {{to}}.",
+      "displaced_artillery": "La artilerio de {{player}} ĉe {{from}} estis elpuŝita de la retiriĝanta kavalerio kaj retroiris al {{to}}.",
+      "displaced_cavalry": "La kavalerio de {{player}} ĉe {{from}} estis elpuŝita de la retiriĝanta kavalerio kaj retroiris al {{to}}.",
+      "displaced_infantry": "La infanterio de {{player}} ĉe {{from}} estis elpuŝita de la retiriĝanta kavalerio kaj retroiris al {{to}}.",
+      "double": "{{player}} dediĉis duoblan vicon al movado de unuo de {{from}} al {{to}}.",
+      "double_artillery": "{{player}} dediĉis duoblan vicon al movado de artilerio de {{from}} al {{to}}.",
+      "double_cavalry": "{{player}} dediĉis duoblan vicon al movado de kavalerio de {{from}} al {{to}}.",
+      "double_infantry": "{{player}} dediĉis duoblan vicon al movado de infanterio de {{from}} al {{to}}.",
+      "move": "{{player}} movis unuon de {{from}} al {{to}}.",
+      "move_artillery": "{{player}} movis artilerion de {{from}} al {{to}}.",
+      "move_cavalry": "{{player}} movis kavalerion de {{from}} al {{to}}.",
+      "move_infantry": "{{player}} movis infanterion de {{from}} al {{to}}.",
+      "retreat": "La unuo de {{player}} retiriĝis de {{from}} al {{to}}.",
+      "retreat_artillery": "La artilerio de {{player}} retiriĝis de {{from}} al {{to}}.",
+      "retreat_cavalry": "La kavalerio de {{player}} retiriĝis de {{from}} al {{to}}.",
+      "retreat_infantry": "La infanterio de {{player}} retiriĝis de {{from}} al {{to}}."
+    },
+    "PASS": {
+      "default": "{{player}} preterpasis kaj poste havos duoblan vicon."
+    },
+    "SELECT": {
+      "option1": "{{player}} elektis elimini la defendanton kaj retiri ambaŭ atakantajn unuojn.",
+      "option2": "{{player}} elektis interŝanĝi la subtenantan unuon kontraŭ la defendanto.",
+      "option3": "{{player}} elektis interŝanĝi la atakantan unuon kontraŭ la defendanto.",
+      "option4": "{{player}} elektis retiri la atakantan unuon.",
+      "option5": "{{player}} elektis retiri la subtenantan unuon.",
+      "stand": "La unuo de {{player}} ĉe {{where}} restas surloke.",
+      "stand_chosen": "La unuo de {{player}} ĉe {{where}} defendas sian pozicion.",
+      "stand_forced": "La unuo de {{player}} ĉe {{where}} ne povas retiriĝi kaj devas resti surloke.",
+      "stay": "{{player}} rifuzis antaŭeniri.",
+      "support": "La unuo ĉe {{where}} subtenas la atakon.",
+      "support_artillery": "Artilerio ĉe {{where}} subtenas la atakon.",
+      "support_cavalry": "Kavalerio ĉe {{where}} subtenas la atakon.",
+      "support_infantry": "Infanterio ĉe {{where}} subtenas la atakon."
+    }
+  },
   "prudh": {
     "SOW": {
       "default": "{{player}} semis dampecojn de {{from}} al {{to}}."
+    }
+  },
+  "punct": {
+    "PLACE": {
+      "default": "{{player}} metis {{what}} ĉe {{where}}."
+    },
+    "MOVE": {
+      "default": "{{player}} movis {{what}}."
+    },
+    "EOG": {
+      "connect": "{{player}} konektis du kontraŭajn flankojn.",
+      "center": "{{player}} gajnas kontrolante pli grandan parton de la centra zono.",
+      "draw": "La ludo estas remiza."
+    }
+  },
+  "qbf": {
+    "PLACE": {
+      "root": "{{player}} metis la radikon ĉe {{where}}."
+    },
+    "EOG": {
+      "root": "{{player}} okupas la radikon.",
+      "settled": "La posedanto de la radiko ne plu povis ŝanĝiĝi. {{player}} okupas la radikon."
     }
   },
   "rincala": {
@@ -1536,6 +2160,54 @@
   "wunchunk": {
     "SWAP": {
       "default": "{{player}} interŝanĝis sidlokojn kaj elektis ludi kiel la unua."
+    }
+  },
+  "yinsh": {
+    "MOVE": {
+      "ring": "{{player}} movis ringon de {{from}} al {{to}}."
+    },
+    "ROW": {
+      "markers": "{{player}} forigis vicon da markiloj: {{cells}}.",
+      "ring": "{{player}} gajnis ringon de {{where}}."
+    },
+    "EOG": {
+      "score": "{{player}} gajnas akirante sufiĉe da ringoj.",
+      "pool": "La komuna provizo de markiloj estas malplena; {{player}} gajnas kun pli da akiritaj ringoj.",
+      "draw": "La komuna provizo de markiloj estas malplena kun egala nombro da akiritaj ringoj; la ludo estas remiza."
+    }
+  },
+  "yonkoma": {
+    "EOG": {
+      "crosscut": "{{player}} kompletigis kructranĉon kaj perdas la ludon."
+    }
+  },
+  "yonmoque": {
+    "EOG": {
+      "four": "La ludo finiĝis ĉar ludanto faris kvar en vico.",
+      "five": "La ludo finiĝis ĉar ludanto faris kvin en vico."
+    }
+  },
+  "zertz": {
+    "MOVE": {
+      "place": "{{player}} metis globeton de koloro {{colour}} ĉe {{where}}.",
+      "remove": "{{player}} forigis la ringon ĉe {{where}}.",
+      "jump": "{{player}} saltis de {{from}} al {{to}}."
+    },
+    "CAPTURE": {
+      "jump": "{{player}} kaptis globeton de koloro {{colour}} ĉe {{where}}.",
+      "isolation": "{{player}} izolis kaj kaptis globeton de koloro {{colour}} ĉe {{where}}."
+    },
+    "EOG": {
+      "each": "{{player}} gajnas kaptante sufiĉe da globetoj de ĉiu koloro.",
+      "each_log": "{{player}} gajnas kaptante {{count}} globetojn de ĉiu koloro.",
+      "white": "{{player}} gajnas kaptante sufiĉe da blankaj globetoj.",
+      "white_log": "{{player}} gajnas kaptante {{count}} blankajn globetojn.",
+      "grey": "{{player}} gajnas kaptante sufiĉe da grizaj globetoj.",
+      "grey_log": "{{player}} gajnas kaptante {{count}} grizajn globetojn.",
+      "black": "{{player}} gajnas kaptante sufiĉe da nigraj globetoj.",
+      "black_log": "{{player}} gajnas kaptante {{count}} nigrajn globetojn.",
+      "full": "{{player}} gajnas — la tabulo estas plena.",
+      "repetition": "La ludo estas remiza pro ripeto."
     }
   },
   "sploof": {
@@ -1575,6 +2247,15 @@
     },
     "SACRIFICE": {
       "sacrifice": "{{player}} oferis {{what}} en la sistemo {{where}}."
+    }
+  },
+  "icepalace": {
+    "ANNOUNCE": {
+      "build": "{{player}} gajnis la manon kaj konstruas el la korto la Glacipalacon, uzante {{count}} piramidojn. Unu permesita maniero konstrui ĝin estas `{{move}}`.",
+      "nobuild": "{{player}} gajnis la manon, sed nenion el la korto eblas enkonstrui en la Glacipalacon."
+    },
+    "REMOVE": {
+      "default": "{{what}} estis forĵetita kaj forigita el la ludo."
     }
   },
   "tritium": {

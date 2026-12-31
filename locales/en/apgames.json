@@ -2037,6 +2037,15 @@
       "PLACE_IN_OPEN": "You may only place pieces in the open area.",
       "PLACE_IN_RANGE": "You may only place pieces that are within one regular move of an existing piece."
     },
+    "fibonacci": {
+      "SUPPORT": "Place a round Support.",
+      "STRIKE": "Place a triangular Strike.",
+      "CORE": "Place your square Core.",
+      "SELECT": "Select a Support or Strike. Actions remaining — {{left}}.",
+      "TARGET": "Select a highlighted destination or exchange.",
+      "PASS": "No actions remain. Enter pass.",
+      "BAD": "That action is illegal in the current position."
+    },
     "fightopia": {
       "BAD_CAPTURE_pawn": "Pawns can only be captured by opposing tanks if they lie along the tank's long axis and there are no obstructions.",
       "BAD_CAPTURE_tank": "Tanks can only be captured if they are in direct contact with the enemy giant.",
@@ -4736,6 +4745,7 @@
     "fabrik": "In Fabrik, players manipulate workers to determine where pieces can be placed. The goal is to get a certain number of your pieces in a row. In the default game, players can move either worker. The \"Arbeiter\" variant gives each player control over a specific worker.",
     "fanorona": "Fanorona is the national game of Madagascar, and it is believed to have been derived from the game of Alquerque. Checkers can move to adjacent empty spaces and capture opposing pieces by approach or withdrawal. As long as you can keep capturing, you may continue to move. Continue until you capture all your opponent's pieces!",
     "fendo": "In Fendo, players manoeuvre their pieces to build fences, eventually creating closed off areas that hopefully only they control. Once all the pieces are isolated, the player who controls the most area wins.",
+    "fibonacci": "Move through friendly groups and exchange pieces to surround the opposing Core with six Strikes. Each adjacent enemy Strike costs you an action.",
     "fightopia": "A \"get to your opponent's home row\" game where you have three different sizes of pieces. Each moves and captures differently.",
     "flume": "Place stones to make connections. Connecting to three or four other pieces allows you to place another stone. When the board is full, the player with the most stones on the board wins.",
     "fnap": "A tile laying game where players simultaneously select the tile they will play, but only one player gets to place them both. Points are scored by dominating rows and columns and by creating groups of connected (and disconnected) tiles.",
@@ -5063,6 +5073,7 @@
     "fabrik": "Fabrik",
     "fanorona": "Fanorona",
     "fendo": "Fendo",
+    "fibonacci": "Fibonacci",
     "fightopia": "Fightopia",
     "flume": "Flume",
     "fnap": "FNAP",
@@ -7473,6 +7484,23 @@
       },
       "size-11": {
         "name": "11x11 board"
+      }
+    },
+    "fibonacci": {
+      "#mode": {
+        "name": "Classic"
+      },
+      "go": {
+        "name": "Go Start",
+        "description": "Alternate placing Supports, Strikes and finally Cores."
+      },
+      "cards": {
+        "name": "Cards",
+        "description": "Draw for actions. Connect all six Strikes with at least three beside the opposing Core."
+      },
+      "same": {
+        "name": "Same type",
+        "description": "Only friendly pieces of the same type extend movement."
       }
     },
     "flume": {

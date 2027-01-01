@@ -72,6 +72,10 @@ import { trinityWinner, visiblePieceCounts, type WinReason } from "./tzaar/win.j
 
 const FLAT_HEIGHT_TEXT_SCALE = 0.75;
 
+const TZAAR_BOARD = "#fedc9f";
+const boardColour: Colourfuncs = { func: "custom", default: TZAAR_BOARD, palette: "_context_board" };
+const TZAAR_BOARD_BACKFILL = { type: "board" as const, colour: boardColour };
+
 const TOTT_BORDER_DEFAULT = "#33a02c";
 const TZARRA_BORDER_DEFAULT = "#1f78b4";
 const TZAAR_BORDER_DEFAULT = "#e31a1c";
@@ -332,6 +336,7 @@ export class TzaarGame extends GameBase {
             { num: 10, default: TZAAR_P1_CHARIOT_INNER, explanation: "Player 1 Tzaar inner", player: 1 },
             { num: 11, default: TZAAR_PIECE_BORDER, explanation: "Player 2 Tzaar border", player: 2 },
             { num: 12, default: TZAAR_P2_CHARIOT_INNER, explanation: "Player 2 Tzaar inner", player: 2 },
+            { name: "board", default: TZAAR_BOARD, explanation: "Board colour" },
         ],
         categories: [
             "goal>annihilate",
@@ -1296,6 +1301,7 @@ export class TzaarGame extends GameBase {
                 maxWidth: 9,
                 rotate: 90,
                 blocked: TZAAR_BLOCKED_RENDER as [RowCol, ...RowCol[]],
+                backFill: TZAAR_BOARD_BACKFILL,
             },
             legend,
             pieces,
@@ -1329,6 +1335,7 @@ export class TzaarGame extends GameBase {
                 maxWidth: 9,
                 rotate: 90,
                 blocked: TZAAR_BLOCKED_RENDER as [RowCol, ...RowCol[]],
+                backFill: TZAAR_BOARD_BACKFILL,
             },
             legend: {
                 A: stackedTottLegend(p1, 3),

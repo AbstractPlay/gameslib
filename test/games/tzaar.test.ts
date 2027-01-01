@@ -431,12 +431,21 @@ describe("TzaarGame", () => {
         expect(typeof rep.pieces).to.equal("string");
         expect(rep.board?.style).to.equal("hex-of-tri");
         expect(rep.options).to.include("reverse-numbers");
+        expect(rep.board?.backFill?.type).to.equal("board");
+        expect((rep.board?.backFill?.colour as { palette?: string }).palette).to.equal("_context_board");
     });
 
     it("stacked display uses stacking-offset renderer", () => {
         const g = new TzaarGame();
         const rep = g.render({ altDisplays: ["stacked"] });
         expect(rep.renderer).to.equal("stacking-offset");
+        expect(rep.board?.backFill?.type).to.equal("board");
+    });
+
+    it("exposes customizable board colour in gameinfo", () => {
+        const board = TzaarGame.gameinfo.customizations?.find((c) => "name" in c && c.name === "board");
+        expect(board).to.not.equal(undefined);
+        expect(board!.default).to.equal("#fedc9f");
     });
 
     it("flat display shows stack height numeral only when height exceeds one", () => {

@@ -1937,6 +1937,19 @@
       "park": "{{player}} ha posizionato un parco in {{where}}."
     }
   },
+  "suffragetto": {
+    "EXCHANGE": {
+      "offer_one": "{{player}} ha offerto lo scambio di {{count}} coppia.",
+      "offer_other": "{{player}} ha offerto lo scambio di {{count}} coppie.",
+      "accept_one": "{{player}} ha accettato lo scambio di {{count}} coppia.",
+      "accept_other": "{{player}} ha accettato lo scambio di {{count}} coppie.",
+      "deny": "{{player}} ha rifiutato lo scambio di prigionieri.",
+      "release": "{{player}} ha liberato un {{rank}} in {{where}}."
+    },
+    "EOG": {
+      "default": "{{player}} ha posizionato sei pezzi nell'edificio dell'avversario."
+    }
+  },
   "susan": {
     "EOG": {
       "nonplacement": "La partita è terminata perché nessun giocatore ha piazzato un pezzo per 6 semimosse."

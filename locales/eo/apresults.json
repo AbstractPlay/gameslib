@@ -128,7 +128,7 @@
       "tiebreaker": "{{player}} preterpasis kaj gajnis la egalecrompon."
     },
     "PIE": {
-      "default": "{{player}} aplikis la tortoregulon."
+      "default": "{{player}} aplikis la interŝanĝan regulon."
     },
     "PLACE": {
       "PYRAMID_1": "{{player}} metis malgrandan pecon ĉe {{where}}.",

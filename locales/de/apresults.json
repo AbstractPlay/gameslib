@@ -1937,6 +1937,19 @@
       "park": "{{player}} hat einen Park bei {{where}} platziert."
     }
   },
+  "suffragetto": {
+    "EXCHANGE": {
+      "offer_one": "{{player}} hat den Austausch von {{count}} Paar angeboten.",
+      "offer_other": "{{player}} hat den Austausch von {{count}} Paaren angeboten.",
+      "accept_one": "{{player}} hat den Austausch von {{count}} Paar akzeptiert.",
+      "accept_other": "{{player}} hat den Austausch von {{count}} Paaren akzeptiert.",
+      "deny": "{{player}} hat den Gefangenenaustausch abgelehnt.",
+      "release": "{{player}} hat eine(n) {{rank}} nach {{where}} freigelassen."
+    },
+    "EOG": {
+      "default": "{{player}} hat sechs Spielfiguren im gegnerischen Gebäude platziert."
+    }
+  },
   "susan": {
     "EOG": {
       "nonplacement": "Das Spiel ist zu Ende, da 6 Halbzüge lang kein Spieler einen Stein platziert hat."

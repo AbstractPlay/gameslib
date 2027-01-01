@@ -80,6 +80,11 @@
       "loseA": "Céder de l'artillerie",
       "loseC": "Céder de la cavalerie"
     },
+    "suffragetto": {
+      "EXCHANGE_OFFER": "Proposer un échange de prisonniers",
+      "EXCHANGE_ACCEPT": "Accepter l'échange",
+      "EXCHANGE_DENY": "Refuser l'échange"
+    },
     "thuemorsego": {
       "attacker": "Jouer en tant qu'attaquant"
     }
@@ -771,6 +776,9 @@
     },
     "storisende": {
       "TOTALDISKS": "Total des disques"
+    },
+    "suffragetto": {
+      "CAPTURED": "Capturé"
     },
     "thuemorsego": {
       "NEXT_PLACEMENT": "Prochaines poses (hex)",
@@ -4030,6 +4038,37 @@
       "NO_PIECE": "Vous n'avez pas de pièce de taille {{size}} à placer.",
       "PARTIAL_PLACEMENT": "Cliquez sur un espace vide du plateau pour placer votre pièce de taille {{size}}."
     },
+    "suffragetto": {
+      "INITIAL_INSTRUCTIONS": "Sélectionnez l'une de vos pièces à déplacer.",
+      "SELECT_DESTINATION": "Cliquez sur une case en surbrillance pour vous y déplacer.",
+      "CONTINUE_HOP": "Sautez à nouveau par-dessus une pièce depuis une case en surbrillance, ou appuyez sur Déplacer pour terminer.",
+      "EXCHANGE_COUNT": "Entrez le nombre de paires à échanger (1–6), ex. échanger 3.",
+      "EXCHANGE_RESPONSE": "Acceptez ou refusez l'échange de prisonniers.",
+      "RELEASE_STAGING": "Placez les prisonniers dans votre zone de préparation en une seule fois, séparés par des virgules (par exemple b6,b5). Cliquez sur une case de préparation vide pour un membre du rang, ou cliquez d'abord sur un leader en détention, puis sur la destination (notée *case, par exemple *b1).",
+      "RELEASE_PARTIAL": "Ajoutez d'autres cases de préparation, ou validez lorsque tous les placements sont répertoriés.",
+      "RELEASE_RANK_LEADER": "leader",
+      "RELEASE_RANK_RANK_AND_FILE": "membre du rang",
+      "RELEASE_OPPONENT_STOCK_zero": "Votre adversaire n'a aucun {{rank}} correspondant en détention ; vous ne pouvez pas en libérer d'autre.",
+      "RELEASE_OPPONENT_STOCK_one": "Votre adversaire n'a qu'un seul {{rank}} correspondant en détention ; vous ne pouvez pas en libérer davantage.",
+      "RELEASE_OPPONENT_STOCK_other": "Votre adversaire n'a que {{count}} {{rank}} correspondants en détention ; vous ne pouvez pas en libérer davantage.",
+      "RELEASE_RESPONDER_NO_PROPOSER_RANK": "Le proposant n'a libéré aucun {{rank}} ; vous ne pouvez pas en libérer.",
+      "RELEASE_RESPONDER_OVER_PROPOSER_one": "Le proposant n'a libéré qu'un seul {{rank}} ; vous ne pouvez pas en libérer davantage.",
+      "RELEASE_RESPONDER_OVER_PROPOSER_other": "Le proposant n'a libéré que {{count}} {{rank}} ; vous ne pouvez pas en libérer davantage.",
+      "DENIED_BOARD_ONLY": "Jouez un coup sur le plateau.",
+      "AFTER_EXCHANGE_BOARD": "Les placements de l'échange sont terminés. Jouez votre coup sur le plateau.",
+      "INVALID_MOVE": "Ce coup n'est pas légal.",
+      "NOT_YOUR_PIECE": "Ce n'est pas votre pièce.",
+      "WAIT_OPPONENT": "Attendez votre adversaire.",
+      "LABEL_PRISON_YARD": "Cour de la prison",
+      "LABEL_HOSPITAL_GROUNDS": "Terrain de l'Hôpital",
+      "LABEL_HOUSE_OF": "Chambre des",
+      "LABEL_COMMONS": "Communes",
+      "LABEL_ALBERT": "Albert",
+      "LABEL_HALL": "Hall",
+      "LABEL_ARENA": "Arène",
+      "LABEL_PRISON": "Prison",
+      "LABEL_HOSPITAL": "Hôpital"
+    },
     "sunspot": {
       "OPTIONAL_FLIP": "Vous pouvez valider le coup en l'état, ou retourner en plus une pierre intérieure faisant partie d'un groupe combiné vers votre couleur.",
       "MANDATORY_COUNTERFLIP": "Vous devez retourner l'un de vos propres sous-groupes de bordure situé dans le même groupe que la pierre retournée."
@@ -4917,6 +4956,7 @@
     "streetcar": "Il est interdit par la loi de construire des logements ou des transports dans ce quartier aisé. Supprimez les limites de logements unifamiliaux pour permettre aux citoyens de construire, rendant le quartier plus abordable et diversifié. Connectez ensuite les nouveaux bâtiments avec des lignes de tramway de votre couleur pour marquer des points.",
     "strings": "Les joueurs choisissent simultanément une ficelle à tirer, déplaçant, séparant et fusionnant des piles de pièces de monnaie. Le gagnant est le premier à amener cinq pièces sur ses cases de départ. C'est vous qui tirez les ficelles ? Ou est-ce votre adversaire qui tire les vôtres ?",
     "subdivision": "Vous êtes un promoteur immobilier en compétition avec d'autres pour développer un nouveau lotissement. L'endroit où vous construisez est quelque peu restreint, et ce qui est construit à côté de vous affecte votre valeur. Réduisez la valeur de vos concurrents tout en maximisant la vôtre.",
+    "suffragetto": "Un affrontement de 1907 entre Suffragettes et la Police : s'infiltrer dans la Chambre des communes ou l'Albert Hall tout en arrêtant l'opposition.",
     "sunspot": "Formez une boucle en plaçant des pierres et en retournant des sous-groupes.",
     "surmount": "Un jeu d'exnihilation dans lequel les grands groupes détruisent les plus petits.",
     "susan": "Dans Susan, le but est d'encercler n'importe quelle pièce adverse avec d'autres pièces. À votre tour, vous pouvez placer une pièce ou faire glisser une pièce vers une case adjacente vide. Si les deux joueurs ont une pierre encerclée simultanément, le joueur qui vient de jouer son tour perd. La partie se termine par une égalité si les deux joueurs ont effectué trois glissements consécutifs chacun.",
@@ -5245,6 +5285,7 @@
     "streetcar": "Streetcar Suburb",
     "strings": "Pulling Strings",
     "subdivision": "Subdivision",
+    "suffragetto": "Suffragetto",
     "sunspot": "Sunspot",
     "surmount": "Surmount",
     "susan": "Susan",
@@ -5397,6 +5438,7 @@
     "stapeldammen": "Stapeldammen II est un jeu des années 1960 conçu par Tim ter Kuile. Il s'agit d'un jeu de la famille de dames Bashni. [Bashni](https://boardgamegeek.com/boardgame/36550/bashni), datant de 1875, est le premier jeu à utiliser de véritables piles (les dames aux dames ne sont pas des piles). Ce concept est devenu célèbre avec le très connu [Lasca](https://play.abstractplay.com/games/lasca) de 1911. Stapeldammen est l'un des jeux de cette lignée et constitue sans doute l'un de ses meilleurs designs. C'est aussi l'un des jeux qui a influencé Christian Freeling et Ed van Zon lors de la création d'[Emergo](https://play.abstractplay.com/games/emergo).",
     "stigmergy": "Vous contrôlez un espace si plus de la moitié des lignes de vue menant à celui-ci se terminent sur une pièce de votre couleur. Votre score est la somme du nombre de pièces de votre couleur sur le plateau et du nombre d'espaces vides que vous contrôlez, plus un bonus de komi et un bonus de bouton. Le bouton est utilisé lorsque la valeur du komi plus le nombre d'espaces sur le plateau est pair, et tout joueur peut passer son tour et réclamer le bouton s'il n'a pas encore été réclamé. La partie se termine lorsque les deux joueurs passent successivement, mais réclamer le bouton ne compte pas. Les joueurs ne peuvent pas passer tant que la totalité du plateau n'est pas occupée ou contrôlée.",
     "stiletto": "Un stylet représente une option pour un double coup. Stiletto est un jeu de 2003 de la famille du Gomoku, où les joueurs tentent d'aligner cinq pièces. La différence principale est que le second joueur (traditionnellement Blanc) commence avec un stylet. Cela permet de compenser le fort avantage initial de Noir. Lorsque les joueurs utilisent le stylet, ils le passent à l'adversaire.\n\nEn termes de « puissance » disponible pour les joueurs, cette variante se situe entre Gomoku et Connect6. Le fait que le pouvoir de jouer deux pierres ne soit pas partagé ajoute de la tension au jeu.\n\nLa variante **Open-4** rend illégale la création d'un 4-ouvert avec les deux pierres du stylet, ce qui retire une partie de la puissance du stylet.\n\n_Stiletto_, de l'italien, est une petite dague effilée avec une lame longue et étroite conçue principalement pour frapper d'estoc.",
+    "suffragetto": "Échange de prisonniers : lorsqu'au moins douze captifs se trouvent en Prison et à l'Hôpital, l'un ou l'autre joueur peut proposer un échange N (1 à 6). L'adversaire accepte ou refuse ; en cas de refus, le proposant doit jouer un coup normal sur le plateau. En cas d'acceptation, le proposant déplace N captifs de la détention vers la zone de préparation ; pour chaque rang, il ne peut pas en libérer plus que ce que l'adversaire a encore en détention. L'adversaire déplace N captifs de la détention avec la combinaison de membres du rang de son choix, mais ne peut pas libérer de leader à moins que le proposant n'ait libéré au moins un leader, et ne peut pas libérer plus de leaders que le proposant n'en a libérés (ne libérer aucun leader est autorisé). Le proposant joue un coup normal sur le plateau une fois que les deux parties ont terminé. Aucun échange n'est possible tant que les cours de préparation (en dehors des emplacements de détention) sont occupées.",
     "swarm": "Swarm est un jeu qui utilise des captures de piles forcées pour créer le plus grand groupe possible sur un petit plateau. Ce jeu est conçu pour offrir un nombre solide de coups pour de petites tailles de plateau (une partie en Base-3 prend environ 60 coups, et une partie en Base-4 prend environ 120 coups). Swarm a été conçu par Kanare Kato en 2026.",
     "synapse": "Synapse a été proposé pour la première fois vers 1970 par Pierre Berloquin. Ce jeu se joue sur un plateau 4x4 avec 15 pierres de chacune des deux couleurs. Chaque joueur choisit une à trois allumettes de la même couleur et les place dans la case suivante, où la couleur définit la direction verticale ou horizontale. Le plateau ne pouvait pas contenir plus de 25 pierres au total. Plus tard, en 1976, une variante du même auteur utilise des allumettes homogènes dont la tête définit la direction. La version actuellement implémentée repose sur ce principe, en utilisant des Looney Pyramids. Il s'agit d'un plateau plus grand avec plus de pièces, proposé en 2005 par Joseph Kisenwether.",
     "tablero": "Lorsque c'est votre tour, vous verrez les dés avec lesquels vous devez jouer, mais une fois votre coup terminé, les dés seront relancés. L'exploration n'est pas utile car le tirage des dés n'est finalisé qu'après la validation du coup. Lorsque vous remontez l'historique de la partie, les dés que vous voyez sont ceux du tour *suivant*. Les dés utilisés pour faire le coup que vous observez sont affichés sous le plateau.\n\nBien que la plupart des coups puissent être effectués de manière univoque par de simples clics, un bouton est parfois plus utile. Les boutons Placer, Prendre et Bousculer à gauche du plateau sont là si vous en avez besoin.",

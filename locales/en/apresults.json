@@ -1539,6 +1539,12 @@
       "default": "{{player}} sowed checkers from {{from}} to {{to}}."
     }
   },
+  "pumpkin": {
+    "EOG": {
+      "eaten": "The game has ended because two or fewer pumpkins are left on the board.",
+      "planted": "The game has ended because the last pumpkin has been planted."
+    }
+  },
   "punct": {
     "PLACE": {
       "default": "{{player}} placed {{what}} at {{where}}."

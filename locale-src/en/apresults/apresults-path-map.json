@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-31",
+  "generatedAt": "2027-01-01",
   "schemaVersion": 1,
   "entries": [
     {
@@ -6261,6 +6261,26 @@
       "newPath": "prudh.SOW.default",
       "newFullKey": "apresults:prudh.SOW.default",
       "english": "{{player}} sowed checkers from {{from}} to {{to}}."
+    },
+    {
+      "oldPath": "EOG.pumpkin_eaten",
+      "oldFullKey": "apresults:EOG.pumpkin_eaten",
+      "uid": "pumpkin",
+      "resultType": "EOG",
+      "newLeaf": "eaten",
+      "newPath": "pumpkin.EOG.eaten",
+      "newFullKey": "apresults:pumpkin.EOG.eaten",
+      "english": "The game has ended because two or fewer pumpkins are left on the board."
+    },
+    {
+      "oldPath": "EOG.pumpkin_planted",
+      "oldFullKey": "apresults:EOG.pumpkin_planted",
+      "uid": "pumpkin",
+      "resultType": "EOG",
+      "newLeaf": "planted",
+      "newPath": "pumpkin.EOG.planted",
+      "newFullKey": "apresults:pumpkin.EOG.planted",
+      "english": "The game has ended because the last pumpkin has been planted."
     },
     {
       "oldPath": "EOG.punct_center",

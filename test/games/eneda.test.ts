@@ -60,7 +60,7 @@ describe("Eneda", () => {
         expect(g.prison[0]).to.equal(3);
     });
 
-    it("rejects suicide when only the placed stone is smothered", () => {
+    it("self-captures a lone smothered placement to prison after the smother cascade", () => {
         const size = 7;
         const board = new Map<string, 1 | 2>([
             ["b3", 1],
@@ -83,7 +83,8 @@ describe("Eneda", () => {
             board,
             blockedEnemyReps: [],
         });
-        expect(sim.illegal).to.equal("suicide");
+        expect(sim.illegal).to.equal(undefined);
+        expect(sim.captured).to.include("c4");
     });
 
     it("merged capture result and chat parity on smother ply", () => {

@@ -15,6 +15,12 @@ Since the `1.0.0-beta` release, the version in `package.json` has stayed at `1.0
 
 - **New games (dev / experimental only):** Bagh Chal, Colorfield, Golomb's Game, Ice Palace, Lag, Make Muster, Pallanguli, Rout, Serpent, Sleepers, Squares, Suffragetto.
 
+## [1.0.0-ci] - 2027-01-02
+
+### Fixed
+
+- **Anda / Eneda:** end-of-turn smother resolution repeats enemy-then-friendly captures until none remain, then balances prison (fixes chains where friendly removals leave newly smothered enemy groups).
+
 ## [1.0.0-ci] - 2026-12-31
 
 ### Added

@@ -299,7 +299,7 @@ describe("Anda", () => {
         }
     });
 
-    it("rejects hex suicide when only the placed stone is smothered", () => {
+    it("self-captures a lone smothered hex placement to prison after the smother cascade", () => {
         const graph = makeHexGraph(5);
         const board = new Map<string, 1 | 2>([
             ["e4", 1],
@@ -321,10 +321,11 @@ describe("Anda", () => {
             board,
             blockedEnemyReps: [],
         });
-        expect(sim.illegal).to.equal("suicide");
+        expect(sim.illegal).to.equal(undefined);
+        expect(sim.captured).to.include("e5");
     });
 
-    it("rejects square Anatla suicide when only the placed stone is smothered", () => {
+    it("self-captures a lone smothered square Anatla placement to prison after the smother cascade", () => {
         const size = 7;
         const board = new Map<string, 1 | 2>([
             ["b3", 1],
@@ -347,7 +348,37 @@ describe("Anda", () => {
             board,
             blockedEnemyReps: [],
         });
-        expect(sim.illegal).to.equal("suicide");
+        expect(sim.illegal).to.equal(undefined);
+        expect(sim.captured).to.include("c4");
+    });
+
+    it("recursively smothers enemy after friendly removals in one turn", () => {
+        const graph = makeHexGraph(7);
+        const board = new Map<string, 1 | 2>([
+            ["h3", 1], ["c7", 1], ["d3", 2], ["i8", 2], ["g10", 1], ["h10", 2], ["g11", 1], ["k3", 2],
+            ["j5", 1], ["j6", 2], ["k5", 1], ["i4", 2], ["h6", 1], ["g5", 2], ["f4", 1], ["g4", 2], ["f3", 1],
+            ["g3", 2], ["f5", 1], ["g6", 2], ["d4", 1], ["e2", 2], ["f2", 1], ["c3", 2], ["g7", 1], ["g8", 2],
+            ["e6", 1], ["f6", 2], ["f7", 1], ["e5", 2], ["e4", 1], ["d5", 2], ["c4", 1], ["f9", 2], ["e8", 1],
+            ["c5", 2], ["g9", 1], ["f8", 2], ["h8", 1], ["h7", 2], ["i7", 1], ["i6", 2], ["i5", 1], ["j7", 2],
+            ["e9", 1], ["e7", 2], ["f10", 1], ["c6", 2], ["d7", 1], ["d6", 2], ["l6", 1], ["k7", 2], ["l7", 1],
+            ["k8", 2], ["l8", 1], ["k9", 2], ["m4", 1], ["l5", 2], ["k6", 1], ["l4", 2], ["m5", 1], ["m3", 2],
+            ["j3", 1], ["j4", 2], ["i3", 1], ["k2", 2], ["h2", 1], ["g2", 2], ["h1", 1], ["f1", 2], ["e1", 1],
+            ["b4", 2], ["b3", 1],
+        ]);
+        const sim = simulatePlacementTurn({
+            boardKind: "hex",
+            orthBreathOnly: false,
+            graph,
+            player: 2,
+            placements: ["a3"],
+            prison: [4, 0],
+            board,
+            blockedEnemyReps: [],
+        });
+        expect(sim.illegal).to.equal(undefined);
+        expect(sim.captured).to.include.members(["h10", "e2", "d3", "c3", "e1"]);
+        expect(sim.board.has("e1")).to.equal(false);
+        expect(sim.prison).to.deep.equal([19, 0]);
     });
 
     it("offsets prison when smother captures balance surplus stones", () => {

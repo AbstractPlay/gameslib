@@ -69,12 +69,41 @@ function captureSmotheredHex(
     return captured;
 }
 
+/** Enemy smothers, then friendly; repeat until a full pass captures nothing. Prison is not reduced here. */
+function cascadeSmothersHex(
+    board: Map<string, playerid>,
+    graph: HexTriGraph,
+    prison: [number, number],
+    player: playerid,
+): string[] {
+    const enemy: playerid = player === 1 ? 2 : 1;
+    const captured: string[] = [];
+    for (;;) {
+        const enemyCap = captureSmotheredHex(board, graph, prison, [enemy]);
+        const selfCap = captureSmotheredHex(board, graph, prison, [player]);
+        if (enemyCap.length === 0 && selfCap.length === 0) {
+            break;
+        }
+        captured.push(...enemyCap, ...selfCap);
+    }
+    return captured;
+}
+
 export function applySmothersAnda(
     board: Map<string, playerid>,
     graph: HexTriGraph,
     prison: [number, number],
 ): string[] {
-    return captureSmotheredHex(board, graph, prison, [2, 1]);
+    const captured: string[] = [];
+    for (;;) {
+        const p2 = captureSmotheredHex(board, graph, prison, [2]);
+        const p1 = captureSmotheredHex(board, graph, prison, [1]);
+        if (p2.length === 0 && p1.length === 0) {
+            break;
+        }
+        captured.push(...p2, ...p1);
+    }
+    return captured;
 }
 
 function captureSmotheredSquare(
@@ -96,13 +125,42 @@ function captureSmotheredSquare(
     return captured;
 }
 
+function cascadeSmothersSquare(
+    board: Map<string, playerid>,
+    size: number,
+    orthBreathOnly: boolean,
+    prison: [number, number],
+    player: playerid,
+): string[] {
+    const enemy: playerid = player === 1 ? 2 : 1;
+    const captured: string[] = [];
+    for (;;) {
+        const enemyCap = captureSmotheredSquare(board, size, orthBreathOnly, prison, [enemy]);
+        const selfCap = captureSmotheredSquare(board, size, orthBreathOnly, prison, [player]);
+        if (enemyCap.length === 0 && selfCap.length === 0) {
+            break;
+        }
+        captured.push(...enemyCap, ...selfCap);
+    }
+    return captured;
+}
+
 export function applySmothersSquare(
     board: Map<string, playerid>,
     size: number,
     orthBreathOnly: boolean,
     prison: [number, number],
 ): string[] {
-    return captureSmotheredSquare(board, size, orthBreathOnly, prison, [2, 1]);
+    const captured: string[] = [];
+    for (;;) {
+        const p2 = captureSmotheredSquare(board, size, orthBreathOnly, prison, [2]);
+        const p1 = captureSmotheredSquare(board, size, orthBreathOnly, prison, [1]);
+        if (p2.length === 0 && p1.length === 0) {
+            break;
+        }
+        captured.push(...p2, ...p1);
+    }
+    return captured;
 }
 
 export type SimulateOpts = {
@@ -142,8 +200,7 @@ export function simulatePlacementTurn(opts: SimulateOpts): SimulateResult {
 
     let captured: string[] = [];
     if (opts.boardKind === "hex") {
-        captured = captureSmotheredHex(board, opts.graph!, prison, [enemy]);
-        reducePrison(prison);
+        captured = cascadeSmothersHex(board, opts.graph!, prison, opts.player);
 
         const suicide = suicideIfOnlyPlacementsSmothered(
             smotheredHexCells(board, opts.graph!, opts.player),
@@ -155,12 +212,10 @@ export function simulatePlacementTurn(opts: SimulateOpts): SimulateResult {
             return suicide;
         }
 
-        captured.push(...captureSmotheredHex(board, opts.graph!, prison, [opts.player]));
         reducePrison(prison);
     } else {
         const breathOrthOnly = opts.orthBreathOnly;
-        captured = captureSmotheredSquare(board, opts.squareSize!, breathOrthOnly, prison, [enemy]);
-        reducePrison(prison);
+        captured = cascadeSmothersSquare(board, opts.squareSize!, breathOrthOnly, prison, opts.player);
 
         const suicide = suicideIfOnlyPlacementsSmothered(
             smotheredSquareCells(board, opts.squareSize!, opts.player, breathOrthOnly),
@@ -172,7 +227,6 @@ export function simulatePlacementTurn(opts: SimulateOpts): SimulateResult {
             return suicide;
         }
 
-        captured.push(...captureSmotheredSquare(board, opts.squareSize!, breathOrthOnly, prison, [opts.player]));
         reducePrison(prison);
 
         if (territorial) {
